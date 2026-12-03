@@ -65,7 +65,9 @@ def check_branch(base: str) -> list[str]:
     ).stdout.split()
     touches_product = any(path.startswith(PRODUCT_PATHS) and "/tests/" not in path for path in diff)
     has_fragment = any(path.startswith("changelog.d/") and NAME.match(Path(path).name) for path in diff)
-    if touches_product and not has_fragment:
+    # A release branch consumes the fragments into CHANGELOG.md (towncrier build): that counts.
+    is_release = "CHANGELOG.md" in diff
+    if touches_product and not (has_fragment or is_release):
         return ["this branch changes the site but adds no fragment to changelog.d/"]
     return []
 

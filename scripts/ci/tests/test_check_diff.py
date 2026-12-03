@@ -162,6 +162,9 @@ class PersonalDataTests(unittest.TestCase):
     def test_emails(self):
         self.assertIn("email", rules("README.md", f"fale com {EMAIL}"))
         self.assertEqual(rules("README.md", "use qa@example.test e noreply@anthropic.com"), [])
+        # GitHub's private commit address passes; a lookalike domain does not.
+        self.assertEqual(rules("README.md", "by 123+someone@users.noreply.github.com"), [])
+        self.assertIn("email", rules("README.md", "by someone@evilusers.noreply.github.com"))
         self.assertEqual(rules("templates/a.html", '<img src="icon@2x.png">'), [])
 
     def test_personal_text_never_rendered(self):

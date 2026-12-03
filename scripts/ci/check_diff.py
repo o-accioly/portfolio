@@ -397,7 +397,9 @@ def check_personal(path: str, number: int, text: str) -> Iterator[Finding]:
         domain, tld = match["domain"].lower(), match["tld"].lower()
         if tld in FILE_TLDS or PLACEHOLDER_DOMAINS.search(domain) or address in ALLOWED_EMAILS:
             continue
-        if domain.endswith("users.noreply.github.com"):
+        # GitHub's private commit addresses: the exact domain or a subdomain, never a lookalike
+        # such as "evilusers.noreply.github.com".
+        if domain == "users.noreply.github.com" or domain.endswith(".users.noreply.github.com"):
             continue
         yield Finding(path, number, "email", "an e-mail address: use a placeholder or the CONTACT_EMAIL setting", text)
         break
