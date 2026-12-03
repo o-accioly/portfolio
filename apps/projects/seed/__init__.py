@@ -22,7 +22,15 @@ def load(get_model: GetModel, data: dict[str, Any]) -> None:
             key=row["key"], defaults={"position": row["position"], **translated(row, "name")}
         )
     skills = {skill.key: skill for skill in Skill.objects.all()}
+    try:
+        SlugRedirect = get_model("SlugRedirect")
+    except LookupError:  # migration 0002 runs before the table exists; 0005 loads the redirects
+        SlugRedirect = None
     for row in data["projects"]:
+        previous = row.get("previous_slugs", [])
+        # A renamed project: move the existing row to its new slug instead of creating a twin.
+        if previous and not Project.objects.filter(slug=row["slug"]).exists():
+            Project.objects.filter(slug__in=previous).update(slug=row["slug"])
         project, _ = Project.objects.update_or_create(
             slug=row["slug"],
             defaults={
@@ -32,6 +40,7 @@ def load(get_model: GetModel, data: dict[str, Any]) -> None:
             },
         )
         project.skills.set([skills[key] for key in row["skills"]])
+        load_redirects(SlugRedirect, project, previous)
         # Highlights, facts and layers have no identity beyond their text: the file is the truth, so
         # they are rebuilt. Screens do have one (section + key) and carry uploaded media, so they are
         # updated in place and only the ones gone from the file are removed.
@@ -55,11 +64,18 @@ def load(get_model: GetModel, data: dict[str, Any]) -> None:
         project.screens.exclude(pk__in=kept).delete()
 
 
+def load_redirects(SlugRedirect: Any, project: Any, previous: list[str]) -> None:
+    if SlugRedirect is None:
+        return
+    for old_slug in previous:
+        SlugRedirect.objects.update_or_create(old_slug=old_slug, defaults={"project": project})
+
+
 def export(get_model: GetModel) -> dict[str, Any]:
     LayerKind = get_model("LayerKind")
     Project = get_model("Project")
     projects = Project.objects.order_by("position").prefetch_related(
-        "skills__group", "highlights", "facts", "layers__kind", "screens"
+        "skills__group", "highlights", "facts", "layers__kind", "screens", "slug_redirects"
     )
     return {
         "layer_kinds": [
@@ -70,6 +86,7 @@ def export(get_model: GetModel) -> dict[str, Any]:
                 "slug": p.slug,
                 **{field: getattr(p, field) for field in PLAIN_FIELDS},
                 "is_published": p.is_published,
+                "previous_slugs": sorted(r.old_slug for r in p.slug_redirects.all()),
                 "skills": [s.key for s in sorted(p.skills.all(), key=lambda s: (s.group.position, s.position))],
                 **values(p, *TEXT_FIELDS),
                 "highlights": [values(h, "text")["text"] for h in p.highlights.all()],

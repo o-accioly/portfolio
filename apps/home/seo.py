@@ -16,6 +16,8 @@ from django.utils.text import slugify
 from apps.profile import selectors as profile_selectors
 from apps.profile.models import Profile
 
+from .portrait import portrait
+
 OG_DIR = settings.BASE_DIR / "static" / "og"
 LANGUAGE_TAGS = {"pt-br": "pt-BR", "en": "en", "es": "es"}
 
@@ -70,6 +72,7 @@ def entities(
     tag = LANGUAGE_TAGS.get(language, language)
     city, _, state = profile.company_city.partition(", ")
     works_for: list[dict[str, Any]] = [{"@id": ids["org"]}]
+    photo = portrait(profile.name)
     for employer in employers or []:
         node = {"@type": "Organization", "name": employer["name"]}
         if employer.get("url"):
@@ -96,6 +99,19 @@ def entities(
             "worksFor": works_for,
             "knowsAbout": skills,
             "sameAs": [profile.linkedin_url, profile.github_url],
+            **(
+                {
+                    "image": {
+                        "@type": "ImageObject",
+                        "url": absolute(photo["largest"]),
+                        "width": photo["size"],
+                        "height": photo["size"],
+                        "caption": profile.name,
+                    }
+                }
+                if photo
+                else {}
+            ),
         },
         {
             "@type": "Organization",

@@ -21,4 +21,4 @@ jobs:
         with:
           python-version: "3.14"
       - run: pip install pip-audit
-      - run: pip-audit -r requirements/base.txt -r requirements/production.txt --progress-spinner off
+      - run: pip-audit --no-deps --disable-pip -r requirements/production.lock.txt --progress-spinner off

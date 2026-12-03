@@ -26,7 +26,7 @@ from apps.skills.models import Skill
 from apps.skills.selectors import skill_groups
 
 from .devices import DEFAULT_DEVICE, DEVICES, LARGE_DEVICES
-from .models import Project, ProjectLayer, ProjectScreen
+from .models import Project, ProjectLayer, ProjectScreen, SlugRedirect
 from .shots import AssetRef, Assets, Shot, inside_shots, shots_for
 
 METER_CELLS = 5
@@ -229,3 +229,12 @@ def last_modified() -> date | None:
 
 def published_slugs() -> list[str]:
     return cached("slugs", lambda: list(Project.objects.published().values_list("slug", flat=True)), language="all")
+
+
+def redirect_target(old_slug: str) -> str | None:
+    """The current slug of a published project that used to live at `old_slug`, if any."""
+
+    def build():
+        return dict(SlugRedirect.objects.filter(project__is_published=True).values_list("old_slug", "project__slug"))
+
+    return cached("slug-redirects", build, language="all").get(old_slug)

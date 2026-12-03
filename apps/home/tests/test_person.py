@@ -65,7 +65,9 @@ class PersonPageTests(TestCase):
         self.assertEqual(person["alumniOf"]["name"], self.profile.school)
         self.assertEqual(person["worksFor"][0]["@id"], f"{settings.SITE_URL}/#organization")
         self.assertIn("Kaya Mind", {org.get("name") for org in person["worksFor"]})
-        self.assertNotIn("image", person)  # no photo of the author exists; none is invented
+        # The portrait built by scripts/portrait.py from the author's own LinkedIn photo.
+        self.assertTrue(person["image"]["url"].endswith("/static/brand/author/gabriel-accioly-800.webp"))
+        self.assertEqual((person["image"]["width"], person["image"]["height"]), (800, 800))
         self.assertIn("dateModified", page)
         crumbs = graph["BreadcrumbList"]["itemListElement"]
         self.assertEqual(crumbs[-1]["name"], self.profile.name)
@@ -103,3 +105,17 @@ class NotFoundTests(TestCase):
         html = self.client.get("/en/projects/nope/").content.decode()
         self.assertNotIn(f"<title>{escape(Profile.get_solo().name)} (", html)
         self.assertIn('<meta name="robots" content="noindex">', html)
+
+
+class PortraitTests(TestCase):
+    def test_author_page_shows_the_portrait_in_modern_formats(self) -> None:
+        html = self.client.get(f"/en/{person_slug()}/").content.decode()
+        self.assertIn('type="image/avif"', html)
+        self.assertIn('type="image/webp"', html)
+        self.assertIn('width="480" height="480"', html)
+        self.assertIn(f'alt="Portrait of {Profile.get_solo().name}"', html)
+
+    def test_person_node_carries_the_image_on_every_page(self) -> None:
+        html = self.client.get("/pt-br/").content.decode()
+        self.assertIn('"image":{"@type":"ImageObject"', html)
+        self.assertIn("/static/brand/author/", html)

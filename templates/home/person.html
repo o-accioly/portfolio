@@ -22,7 +22,14 @@
         </div>
       </div>
       <aside class="content-start" aria-labelledby="facts-title">
-        <h2 class="legend" id="facts-title">{{ t.about.facts_title }}</h2>
+        {% if portrait %}
+        <picture class="person-portrait">
+          <source type="image/avif" srcset="{{ portrait.avif }}" sizes="(min-width: 64rem) 16rem, 12rem">
+          <source type="image/webp" srcset="{{ portrait.webp }}" sizes="(min-width: 64rem) 16rem, 12rem">
+          <img src="{{ portrait.src }}" alt="{{ portrait_alt }}" width="480" height="480" fetchpriority="high" decoding="async">
+        </picture>
+        {% endif %}
+        <h2 class="legend{% if portrait %} mt-8{% endif %}" id="facts-title">{{ t.about.facts_title }}</h2>
         <dl class="facts mt-3">
           {% for fact in t.about.facts %}
           <div>

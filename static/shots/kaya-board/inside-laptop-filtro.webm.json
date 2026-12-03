@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-filtro.webm",
+  "duration": 12.64,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 134462,
+    "mp4": 172270,
+    "small_webm": 60512,
+    "small_mp4": 73270
+  },
+  "sha256": {
+    "webm": "4e91c2295857e7120d8972712f0d4d08cdf95017971995f76ec549d780ae85e9",
+    "mp4": "43f33f0fe370beb054a222c12dc0774b1ab7794fb2d382515692e071b1c3bc5f",
+    "small_webm": "d7bdde73500db373e5c7e2e7849851757b03659e63d5d8f0fd3c9a0bc9e584ff",
+    "small_mp4": "dd7d352503c7785a69e59fb8af5a44d1ff77801256319ad2c3411360a4b72aea",
+    "poster": "df7ca01464ae1c6a240c8c7a21ea69035451486cb72d023aee5c0c400ae36def"
+  }
+}

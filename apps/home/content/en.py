@@ -136,6 +136,7 @@ CONTENT = {
         "company_title": "oAccioly Faz.",
         "company": "oAccioly Faz is my company, and it's through it that I take on projects. The name says what "
         "I do: discovery, architecture, code, integrations, deployment and support.",
+        "portrait_alt": "Portrait of {name}",
         "facts_title": "Fact sheet",
         "facts": [
             ["Name", "Gabriel Accioly"],

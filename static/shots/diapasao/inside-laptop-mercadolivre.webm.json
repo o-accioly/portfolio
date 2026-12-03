@@ -1,0 +1,23 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-mercadolivre.webm",
+  "duration": 36.64,
+  "poster_at": 0.0,
+  "kept": [
+    "mp4"
+  ],
+  "capped": [],
+  "bytes": {
+    "webm": 436408,
+    "mp4": 661669,
+    "small_webm": 186581,
+    "small_mp4": 277192
+  },
+  "sha256": {
+    "webm": "21428eeab7e9fe53edf25ebf5db6d8884096bd5f2ed09a87c5b647ff072eba6c",
+    "mp4": "362ca611a7236b3c209c2cc92b6c166b9b396c7496163ccfc3b2c18a1a6165c0",
+    "small_webm": "fcdcafdedc95b834c1b268003350a5b9d6df411b8c42d91c8281276aa3eaf335",
+    "small_mp4": "0a32f651e325444557f69cc3a31ce948a1dc96b76a1d71b87739ba3975c14dda",
+    "poster": "a1901d85c6c8becf8098a7b30c02ac80affd25370b6e330d495856f4b6fd8efc"
+  }
+}

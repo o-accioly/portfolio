@@ -103,7 +103,7 @@ stage_security_code() {
 }
 
 stage_security_deps() {
-  pip-audit -r requirements/base.txt -r requirements/production.txt --progress-spinner off
+  pip-audit --no-deps --disable-pip -r requirements/production.lock.txt --progress-spinner off
 }
 
 stage_secrets() {

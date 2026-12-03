@@ -1,0 +1,5 @@
+# Floors for transitive dependencies with published vulnerabilities (found by Trivy / pip-audit).
+# Kept here, not in base.txt, because the app does not import them directly.
+msgpack>=1.2.3        # CVE-2026-114613, GHSA-6v7p-g79w-8964 (via channels-redis)
+urllib3>=2.8.0        # CVE-2026-97687, CVE-2026-97689 (via sentry-sdk / requests)
+setuptools>=78.1.1    # CVE-2025-47273

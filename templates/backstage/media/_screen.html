@@ -25,6 +25,13 @@
       {% else %}
       <div class="bs-frame" style="--ratio: {{ device.ratio }}" data-empty>No file</div>
       {% endif %}
+      {% if device.job %}
+      {# The video uploaded last for this device, while the worker has not published it. #}
+      <p class="bs-small" role="status" data-job="{{ device.job.status }}">
+        <span class="bs-status"{% if device.job.status == "failed" %} data-tone="danger"{% endif %}><span class="lamp" data-on="true"></span>{% if device.job.status == "failed" %}Video conversion failed{% elif device.job.status == "running" %}Converting the video (attempt {{ device.job.attempts }} of 3){% else %}Video waiting to be converted{% endif %}</span>
+        {% if device.job.status == "failed" and device.job.error %}<span class="bs-error block">{{ device.job.error }}</span>{% elif device.job.status == "pending" and device.job.error %}<span class="bs-muted block">Retrying after: {{ device.job.error }}</span>{% endif %}
+      </p>
+      {% endif %}
       <ul class="bs-kinds">
         {% for cell in device.cells %}
         <li class="bs-kind" data-source="{{ cell.source }}">
@@ -55,7 +62,7 @@
         <select id="kind-{{ screen.pk }}" name="kind">{% for kind in row.kinds %}<option value="{{ kind.value }}">{{ kind.label }}</option>{% endfor %}</select></div>
       <div class="bs-field"><label class="bs-label" for="file-{{ screen.pk }}">File</label>
         <input id="file-{{ screen.pk }}" type="file" name="file" required accept="image/png,image/jpeg,image/webp,video/webm,video/mp4" aria-describedby="file-{{ screen.pk }}-help" data-preview-input>
-        <p class="bs-help" id="file-{{ screen.pk }}-help">PNG, JPEG or WebP up to {{ limits.image }} MB (converted to WebP, metadata removed). WebM or MP4 up to {{ limits.video }} MB.</p></div>
+        <p class="bs-help" id="file-{{ screen.pk }}-help">PNG, JPEG or WebP up to {{ limits.image }} MB (converted to WebP, metadata removed). WebM or MP4 up to {{ limits.video }} MB (converted in the background into light copies for computers and phones, plus a poster).</p></div>
       <div class="bs-preview" data-preview hidden></div>
       <button class="key key-primary justify-self-start" type="submit">{% bs_icon "upload" 16 %}Upload</button>
     </form>

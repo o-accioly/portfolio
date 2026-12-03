@@ -6,6 +6,7 @@ import io
 import shutil
 import tempfile
 from pathlib import Path
+from unittest import mock
 
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
@@ -229,7 +230,19 @@ class StorageTests(TestCase):
 
     def test_a_screen_that_exists_only_as_uploads_shows_up(self) -> None:
         screen = ProjectScreen.objects.create(project=self.project, section="inside", key="novo", caption="Novo")
-        with self.captureOnCommitCallbacks(execute=True):
+        # The real conversion is covered by test_video.py; here only how the site picks the files up.
+        converted = {
+            kind: uploads.ProcessedFile(content=WEBM if ext == "webm" else MP4, extension=ext, width=1280, height=800)
+            for kind, ext in [
+                ("video_webm", "webm"),
+                ("video_mp4", "mp4"),
+                ("small_webm", "webm"),
+                ("small_mp4", "mp4"),
+            ]
+        }
+        converted["poster"] = uploads.ProcessedFile(content=image_bytes("WEBP"), extension="webp", width=120, height=80)
+        transcode = mock.patch.object(uploads, "transcode", return_value=converted)
+        with self.captureOnCommitCallbacks(execute=True), transcode:
             asset = media.store(screen, "laptop", "full", upload("a.png", image_bytes()), then=self.record)
             video = media.store(screen, "laptop", "video_webm", upload("a.webm", WEBM, "video/webm"), then=self.record)
         with translation.override("en"):

@@ -4,7 +4,8 @@ One page, several writes, each with its own codename (`action_permissions`):
 
 | `action`        | needs            | does                                                    |
 |-----------------|------------------|---------------------------------------------------------|
-| `upload`        | `media.upload`   | validates, re-encodes and stores a file (replaces)      |
+| `upload`        | `media.upload`   | validates and stores a file; a video is queued for the   |
+|                 |                  | worker (`manage.py media_worker`), which converts it     |
 | `remove`        | `media.delete`   | removes an uploaded file (the static capture comes back) |
 | `caption`       | `projects.edit`  | the screen's caption in three languages                 |
 | `add_screen`    | `projects.edit`  | a new screen (monitor page or inside gallery)           |
@@ -24,7 +25,7 @@ from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.core.files.uploadhandler import StopUpload, TemporaryFileUploadHandler
 from django.db import transaction
-from django.db.models import Count, Max, Q, Sum
+from django.db.models import Count, Max, Prefetch, Q, Sum
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
@@ -34,7 +35,7 @@ from django.views.generic import TemplateView
 from apps.projects import media as media_service
 from apps.projects import uploads
 from apps.projects.devices import DEVICES
-from apps.projects.models import AssetKind, Project, ProjectScreen, ScreenAsset
+from apps.projects.models import AssetKind, Project, ProjectScreen, ScreenAsset, TranscodeJob
 from apps.projects.shots import _manifest
 
 from ..audit import record_audit
@@ -46,8 +47,17 @@ from ..mixins import Gated
 BODY_LIMIT = uploads.VIDEO_MAX_BYTES + 512 * 1024
 KINDS_BY_SECTION = {
     ProjectScreen.Section.MONITOR: (AssetKind.FULL, AssetKind.COVER),
-    ProjectScreen.Section.INSIDE: (AssetKind.FULL, AssetKind.POSTER, AssetKind.VIDEO_WEBM, AssetKind.VIDEO_MP4),
+    ProjectScreen.Section.INSIDE: (
+        AssetKind.FULL,
+        AssetKind.POSTER,
+        AssetKind.VIDEO_WEBM,
+        AssetKind.VIDEO_MP4,
+        AssetKind.SMALL_WEBM,
+        AssetKind.SMALL_MP4,
+    ),
 }
+#: Shown on the page but never uploaded by hand: the worker writes them from the uploaded video.
+DERIVED_KINDS = frozenset({AssetKind.SMALL_WEBM, AssetKind.SMALL_MP4})
 
 
 class LimitedUploadHandler(TemporaryFileUploadHandler):
@@ -122,9 +132,15 @@ def _static_files(slug: str) -> dict[tuple[str, str], dict[tuple[str, str], dict
             "width": item["size"][0],
             "height": item["size"][1],
         }
-        for kind, ext in (("video_webm", "webm"), ("video_mp4", "mp4")):
-            if ext in item.get("video", {}):
-                files[(device, kind)] = {"url": static(f"shots/{slug}/{item['video'][ext]}"), "width": 0, "height": 0}
+        videos = item.get("video", {})
+        for kind, key in (
+            ("video_webm", "webm"),
+            ("video_mp4", "mp4"),
+            ("small_webm", "small_webm"),
+            ("small_mp4", "small_mp4"),
+        ):
+            if key in videos:
+                files[(device, kind)] = {"url": static(f"shots/{slug}/{videos[key]}"), "width": 0, "height": 0}
     return found
 
 
@@ -166,10 +182,18 @@ class MediaView(Gated, TemplateView):
     def screens(self, bound: dict[int, Any] | None = None) -> list[dict[str, Any]]:
         bound = bound or {}
         statics = _static_files(self.project.slug)
-        screens = list(self.project.screens.prefetch_related("assets").order_by("section", "position", "pk"))
+        open_jobs = TranscodeJob.objects.exclude(status=TranscodeJob.Status.DONE).order_by("-created_at", "-pk")
+        screens = list(
+            self.project.screens.prefetch_related("assets", Prefetch("jobs", queryset=open_jobs)).order_by(
+                "section", "position", "pk"
+            )
+        )
         rows = []
         for screen in screens:
             uploaded = {(asset.device, asset.kind): asset for asset in screen.assets.all()}
+            jobs: dict[str, TranscodeJob] = {}
+            for job in screen.jobs.all():  # newest first: the first one per device is the one that counts
+                jobs.setdefault(job.device, job)
             static_files = statics.get((screen.section, screen.key), {})
             kinds = KINDS_BY_SECTION[ProjectScreen.Section(screen.section)]
             devices = []
@@ -206,6 +230,7 @@ class MediaView(Gated, TemplateView):
                         "preview": preview,
                         "video": next((c for c in cells if c["is_video"] and c["source"]), None),
                         "filled": any(c["source"] for c in cells),
+                        "job": jobs.get(device.key),
                     }
                 )
             rows.append(
@@ -213,7 +238,7 @@ class MediaView(Gated, TemplateView):
                     "screen": screen,
                     "caption_form": bound.get(screen.pk) or CaptionForm(instance=screen, prefix=f"cap-{screen.pk}"),
                     "devices": devices,
-                    "kinds": [{"value": k, "label": AssetKind(k).label} for k in kinds],
+                    "kinds": [{"value": k, "label": AssetKind(k).label} for k in kinds if k not in DERIVED_KINDS],
                     "uploads": len(uploaded),
                 }
             )
@@ -264,23 +289,30 @@ class MediaView(Gated, TemplateView):
     def do_upload(self, request: HttpRequest) -> HttpResponse:
         screen = self._screen(request.POST.get("screen"))
         form = UploadForm(request.POST, request.FILES)
-        allowed = {str(k) for k in KINDS_BY_SECTION[ProjectScreen.Section(screen.section)]}
+        allowed = {str(k) for k in KINDS_BY_SECTION[ProjectScreen.Section(screen.section)] if k not in DERIVED_KINDS}
         if not form.is_valid() or form.cleaned_data["kind"] not in allowed:
             messages.error(request, "Choose the device, the kind and the file.")
             return HttpResponseRedirect(self._url(f"screen-{screen.pk}"))
         device, kind = form.cleaned_data["device"], form.cleaned_data["kind"]
 
-        def audit(asset: ScreenAsset, changes: dict[str, list[Any]]) -> None:
+        def audit(asset: ScreenAsset | TranscodeJob, changes: dict[str, list[Any]]) -> None:
             record_audit(
                 request, "media.upload", asset, changes={"device": [None, device], "kind": [None, kind], **changes}
             )
 
         try:
-            media_service.store(screen, device, kind, form.cleaned_data["file"], then=audit)
+            if kind in uploads.UPLOADED_VIDEO_KINDS:
+                # Converted by the worker, never in this request: the web process has no ffmpeg.
+                media_service.enqueue(screen, device, kind, form.cleaned_data["file"], request.user, then=audit)
+            else:
+                media_service.store(screen, device, kind, form.cleaned_data["file"], then=audit)
         except ValidationError as error:
             messages.error(request, " ".join(error.messages))
         else:
-            messages.success(request, f"{AssetKind(kind).label} for {device} uploaded.")
+            if kind in uploads.UPLOADED_VIDEO_KINDS:
+                messages.success(request, f"Video for {device} received: it shows on the site once it is converted.")
+            else:
+                messages.success(request, f"{AssetKind(kind).label} for {device} uploaded.")
         return HttpResponseRedirect(self._url(f"screen-{screen.pk}"))
 
     def do_remove(self, request: HttpRequest) -> HttpResponse:

@@ -1,0 +1,23 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-fatura.webm",
+  "duration": 63.36,
+  "poster_at": 0.0,
+  "kept": [
+    "mp4"
+  ],
+  "capped": [],
+  "bytes": {
+    "webm": 904816,
+    "mp4": 1449700,
+    "small_webm": 371289,
+    "small_mp4": 552815
+  },
+  "sha256": {
+    "webm": "11cd452ee48c8f86ee2028f11677fb6b58c4bcc5299e10b52856da519be09c8b",
+    "mp4": "8e8a6c40a2a7ecc552656758f4186dcad5a000c14a0ec85007fa4daed8d75843",
+    "small_webm": "a7f0b16a1b8e7614821ea49924bffa1072e81ff9b200b6148f696528ec2e215e",
+    "small_mp4": "5fe421b11229da4337b5bb88fc190ec33b2d5f7702d8d90eec716e49f1a29eb6",
+    "poster": "6ce5c4731648fccc0a5bdfc5264f64ab2b0a9403e7f7f40d80e987b6bb95e830"
+  }
+}

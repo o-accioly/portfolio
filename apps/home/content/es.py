@@ -138,6 +138,7 @@ CONTENT = {
         "company": "oAccioly Faz es mi empresa, y a través de ella atiendo proyectos. El nombre dice lo que hago "
         "(en portugués, “faz” es “hace”): el descubrimiento, la arquitectura, el código, las integraciones, el "
         "deploy y el soporte.",
+        "portrait_alt": "Retrato de {name}",
         "facts_title": "Ficha",
         "facts": [
             ["Nombre", "Gabriel Accioly"],

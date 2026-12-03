@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from django.http import Http404, HttpRequest, HttpResponse
+from django.http import Http404, HttpRequest, HttpResponse, HttpResponsePermanentRedirect
 from django.urls import reverse
 from django.utils.translation import get_language
 from django.views.decorators.http import require_safe
@@ -64,6 +64,10 @@ def project_detail(request: HttpRequest, slug: str) -> HttpResponse:
     language = pages.active_language()
     current = selectors.project_detail(slug)
     if current is None:
+        # A renamed project keeps its old links: one permanent move to the current address.
+        target = selectors.redirect_target(slug)
+        if target:
+            return HttpResponsePermanentRedirect(reverse("projects:detail", args=[target]))
         raise Http404(slug)
     projects = pages.cards(content)
     index = next(i for i, p in enumerate(projects) if p["slug"] == slug)

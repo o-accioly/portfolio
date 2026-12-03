@@ -193,6 +193,15 @@ Os segredos do 2FA ficam cifrados (AES-GCM) com as chaves de `BACKSTAGE_TOTP_KEY
 3. Recifre tudo com a chave nova: `manage.py backstage_rewrap_totp`.
 4. Tire a chave antiga da lista e faça o deploy.
 
+Vídeo enviado na página de telas não é convertido na requisição: o original fica numa fila
+(`TranscodeJob`, fora do caminho público de mídia) e `manage.py media_worker` gera as cópias leves
+(WebM e MP4 para computador e celular, mais o pôster), publica tudo numa transação e registra a
+auditoria em nome de quem enviou. A página mostra "aguardando", "convertendo" ou o erro; uma falha
+tenta de novo duas vezes, com espera crescente. Em produção o worker é o serviço `media_worker` do
+`docker-compose.yml` (alvo `worker` do `Dockerfile`, o único com ffmpeg). No desenvolvimento, com
+`ffmpeg` instalado: `.venv/bin/python manage.py media_worker` (ou `--once` para um vídeo só). Os
+vídeos versionados em `static/shots/` passam por `scripts/compress_media.py`.
+
 Para girar o `DJANGO_SECRET_KEY` (vazamento, saída de alguém com acesso ao servidor), mova o valor atual
 para `DJANGO_SECRET_KEY_FALLBACKS`, defina o novo e faça o deploy; sessões e assinaturas antigas continuam
 válidas até você esvaziar a lista.

@@ -2024,3 +2024,20 @@
     forced-color-adjust: none;
   }
 }
+
+/* The author's portrait on the author page: a square print in the console's frame. */
+@layer components {
+  .person-portrait {
+    display: block;
+    width: min(100%, 16rem);
+  }
+  .person-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px var(--groove-a), 0 18px 40px -24px rgb(0 0 0 / 0.55);
+  }
+}

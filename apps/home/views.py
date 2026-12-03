@@ -25,6 +25,7 @@ from apps.skills import selectors as skill_selectors
 
 from . import pages, seo
 from .content import get_content
+from .portrait import portrait
 
 # ---- pages ------------------------------------------------------------------------------
 
@@ -85,6 +86,8 @@ def person(request: HttpRequest, person: str) -> HttpResponse:
         **pages.common(content),
         "timeline": pages.timeline(content),
         "bio": seo.bio(content, profile),
+        "portrait": portrait(profile.name),
+        "portrait_alt": content["about"]["portrait_alt"].format(name=profile.name),
         "page_title": title,
         "page_description": description,
         "og_image": image,

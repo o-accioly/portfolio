@@ -1,8 +1,9 @@
 # Production stack for Dokploy (Docker Compose). Dokploy adds the Traefik labels and the
 # dokploy-network when a domain is set in its Domains tab, and injects the variables below from
 # its Environment tab (see .env.example). Migrations run once, in their own container, before web.
-# Uploaded screens live in the `media` volume: written by `web`, served read-only by `media`
-# (Dokploy domain: same host, path /media, service media, port 80, path not stripped).
+# Uploaded screens live in the `media` volume: written by `web` and `media_worker`, served read-only
+# by `media` (Dokploy domain: same host, path /media, service media, port 80, path not stripped).
+# Uploaded videos are converted by `media_worker`, the only image with ffmpeg (Dockerfile `worker`).
 services:
   db:
     image: postgres:18-alpine
@@ -95,6 +96,28 @@ services:
       traefik.http.middlewares.portfolio-www-to-root.redirectregex.regex: "^https?://www\\.oacciolyfaz\\.com/(.*)"
       traefik.http.middlewares.portfolio-www-to-root.redirectregex.replacement: "https://oacciolyfaz.com/$${1}"
       traefik.http.middlewares.portfolio-www-to-root.redirectregex.permanent: "true"
+
+  # Converts the videos uploaded in the backstage (queue in Postgres, `manage.py media_worker`). Same
+  # code and environment as web, plus ffmpeg; it serves nothing. Stops after the job in hand.
+  media_worker:
+    build:
+      context: .
+      target: worker
+    image: oaccioly/portfolio-worker:latest
+    restart: unless-stopped
+    environment: *app-env
+    volumes:
+      - media:/app/media
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    stop_grace_period: 60s
+    healthcheck:
+      test: ["CMD", "python", "manage.py", "media_worker", "--healthy"]
+      interval: 60s
+      timeout: 10s
+      start_period: 30s
+      retries: 3
 
   # Uploaded screens, read-only: only random-named .webp/.webm/.mp4 under /media/projects/<slug>/
   # are served (anything else is 404), never listed, never sniffed, never run as a page.

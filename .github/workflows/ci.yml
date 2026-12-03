@@ -63,7 +63,7 @@ jobs:
       - name: Bandit (SAST)
         run: bandit -c pyproject.toml -r apps config -q
       - name: pip-audit (known vulnerabilities)
-        run: pip-audit -r requirements/base.txt -r requirements/production.txt --progress-spinner off
+        run: pip-audit --no-deps --disable-pip -r requirements/production.lock.txt --progress-spinner off
 
   tests:
     name: Tests and migrations

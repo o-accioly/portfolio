@@ -346,7 +346,16 @@
     "name": "atendimento",
     "video": {
      "webm": "inside-laptop-atendimento.webm",
-     "mp4": "inside-laptop-atendimento.mp4"
+     "mp4": "inside-laptop-atendimento.mp4",
+     "small_webm": "inside-laptop-atendimento.small.webm",
+     "small_mp4": "inside-laptop-atendimento.small.mp4",
+     "bytes": {
+      "webm": 532876,
+      "mp4": 610037,
+      "small_webm": 219217,
+      "small_mp4": 250030
+     },
+     "duration": 38.32
     }
    },
    {
@@ -359,7 +368,16 @@
     "name": "crm",
     "video": {
      "webm": "inside-laptop-crm.webm",
-     "mp4": "inside-laptop-crm.mp4"
+     "mp4": "inside-laptop-crm.mp4",
+     "small_webm": "inside-laptop-crm.small.webm",
+     "small_mp4": "inside-laptop-crm.small.mp4",
+     "bytes": {
+      "webm": 492864,
+      "mp4": 841446,
+      "small_webm": 204460,
+      "small_mp4": 311511
+     },
+     "duration": 37.32
     }
    },
    {
@@ -372,7 +390,16 @@
     "name": "fatura",
     "video": {
      "webm": "inside-laptop-fatura.webm",
-     "mp4": "inside-laptop-fatura.mp4"
+     "mp4": "inside-laptop-fatura.mp4",
+     "small_webm": "inside-laptop-fatura.small.webm",
+     "small_mp4": "inside-laptop-fatura.small.mp4",
+     "bytes": {
+      "webm": 904816,
+      "mp4": 1449700,
+      "small_webm": 371289,
+      "small_mp4": 552815
+     },
+     "duration": 63.36
     }
    },
    {
@@ -385,7 +412,16 @@
     "name": "mercadolivre",
     "video": {
      "webm": "inside-laptop-mercadolivre.webm",
-     "mp4": "inside-laptop-mercadolivre.mp4"
+     "mp4": "inside-laptop-mercadolivre.mp4",
+     "small_webm": "inside-laptop-mercadolivre.small.webm",
+     "small_mp4": "inside-laptop-mercadolivre.small.mp4",
+     "bytes": {
+      "webm": 436408,
+      "mp4": 661669,
+      "small_webm": 186581,
+      "small_mp4": 277192
+     },
+     "duration": 36.64
     }
    },
    {
@@ -398,7 +434,16 @@
     "name": "pdv",
     "video": {
      "webm": "inside-laptop-pdv.webm",
-     "mp4": "inside-laptop-pdv.mp4"
+     "mp4": "inside-laptop-pdv.mp4",
+     "small_webm": "inside-laptop-pdv.small.webm",
+     "small_mp4": "inside-laptop-pdv.small.mp4",
+     "bytes": {
+      "webm": 904271,
+      "mp4": 958270,
+      "small_webm": 393638,
+      "small_mp4": 399193
+     },
+     "duration": 53.8
     }
    },
    {
@@ -411,7 +456,16 @@
     "name": "produtos",
     "video": {
      "webm": "inside-laptop-produtos.webm",
-     "mp4": "inside-laptop-produtos.mp4"
+     "mp4": "inside-laptop-produtos.mp4",
+     "small_webm": "inside-laptop-produtos.small.webm",
+     "small_mp4": "inside-laptop-produtos.small.mp4",
+     "bytes": {
+      "webm": 855890,
+      "mp4": 1189020,
+      "small_webm": 346240,
+      "small_mp4": 458261
+     },
+     "duration": 55.32
     }
    }
   ]
@@ -699,12 +753,21 @@
     "name": "landing",
     "video": {
      "webm": "inside-laptop-landing.webm",
-     "mp4": "inside-laptop-landing.mp4"
+     "mp4": "inside-laptop-landing.mp4",
+     "small_webm": "inside-laptop-landing.small.webm",
+     "small_mp4": "inside-laptop-landing.small.mp4",
+     "bytes": {
+      "webm": 424593,
+      "mp4": 528044,
+      "small_webm": 175872,
+      "small_mp4": 168435
+     },
+     "duration": 15.28
     }
    }
   ]
  },
- "kaya-dashboard": {
+ "kaya-board": {
   "pages": {
    "home": {
     "desktop": {
@@ -962,7 +1025,16 @@
     "name": "landing",
     "video": {
      "webm": "inside-laptop-landing.webm",
-     "mp4": "inside-laptop-landing.mp4"
+     "mp4": "inside-laptop-landing.mp4",
+     "small_webm": "inside-laptop-landing.small.webm",
+     "small_mp4": "inside-laptop-landing.small.mp4",
+     "bytes": {
+      "webm": 477404,
+      "mp4": 590862,
+      "small_webm": 209909,
+      "small_mp4": 185957
+     },
+     "duration": 14.08
     }
    },
    {
@@ -975,7 +1047,16 @@
     "name": "painel",
     "video": {
      "webm": "inside-laptop-painel.webm",
-     "mp4": "inside-laptop-painel.mp4"
+     "mp4": "inside-laptop-painel.mp4",
+     "small_webm": "inside-laptop-painel.small.webm",
+     "small_mp4": "inside-laptop-painel.small.mp4",
+     "bytes": {
+      "webm": 153984,
+      "mp4": 260052,
+      "small_webm": 70536,
+      "small_mp4": 88663
+     },
+     "duration": 15.0
     }
    },
    {
@@ -988,7 +1069,16 @@
     "name": "filtro",
     "video": {
      "webm": "inside-laptop-filtro.webm",
-     "mp4": "inside-laptop-filtro.mp4"
+     "mp4": "inside-laptop-filtro.mp4",
+     "small_webm": "inside-laptop-filtro.small.webm",
+     "small_mp4": "inside-laptop-filtro.small.mp4",
+     "bytes": {
+      "webm": 134462,
+      "mp4": 172270,
+      "small_webm": 60512,
+      "small_mp4": 73270
+     },
+     "duration": 12.64
     }
    },
    {
@@ -1001,7 +1091,16 @@
     "name": "backstage",
     "video": {
      "webm": "inside-laptop-backstage.webm",
-     "mp4": "inside-laptop-backstage.mp4"
+     "mp4": "inside-laptop-backstage.mp4",
+     "small_webm": "inside-laptop-backstage.small.webm",
+     "small_mp4": "inside-laptop-backstage.small.mp4",
+     "bytes": {
+      "webm": 259081,
+      "mp4": 442809,
+      "small_webm": 94947,
+      "small_mp4": 136341
+     },
+     "duration": 15.44
     }
    }
   ]

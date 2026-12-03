@@ -11,8 +11,11 @@ being stored under a misleading name. Then:
   survives) and re-encoded as WebP. Covers and posters are capped at 2560 px wide; a full page keeps
   its height up to WebP's limit and a total-pixel cap.
 - **Videos** are accepted only as WebM (EBML header with the `webm` doc type) or MP4 (an `ftyp` box
-  with a known brand), each with its own extension. They are stored as they came: the server has no
-  transcoder, and the media server sends them with `nosniff` and `default-src 'none'`.
+  with a known brand), each with its own extension. They are never published as they came: the
+  original waits, outside the public media path, in a `TranscodeJob`, and `manage.py media_worker`
+  (the only process with ffmpeg) runs it through `video.py` (forced demuxer, video track only, metadata
+  dropped, a length cap and a hard time budget) into a large and a phone rendition in both formats plus
+  a poster. The media server sends them with `nosniff` and `default-src 'none'`.
 - SVG, HTML, XML, GIF or anything else is refused. Stored names are random (`models.asset_upload_to`).
 """
 
@@ -28,6 +31,7 @@ from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import UploadedFile
 from PIL import Image, ImageOps, UnidentifiedImageError
 
+from . import video
 from .models import AssetKind
 
 MB = 1024 * 1024
@@ -42,6 +46,19 @@ WEBP_MAX_SIDE = 16383
 #: Pixels a stored full page may have after resizing.
 OUTPUT_MAX_PIXELS = 30_000_000
 WEBP_QUALITY = 82
+
+#: Longest recording the worker converts.
+VIDEO_MAX_SECONDS = 120
+#: Wall-clock budget for one conversion: probe, four renditions and the poster.
+TRANSCODE_TIMEOUT = 15 * 60
+#: Rendition key of `video.RENDITIONS` -> the asset kind that stores it.
+RENDITION_KINDS = {
+    "webm": AssetKind.VIDEO_WEBM,
+    "mp4": AssetKind.VIDEO_MP4,
+    "small_webm": AssetKind.SMALL_WEBM,
+    "small_mp4": AssetKind.SMALL_MP4,
+}
+UPLOADED_VIDEO_KINDS = frozenset({AssetKind.VIDEO_WEBM, AssetKind.VIDEO_MP4})
 
 IMAGE_FORMATS = {"PNG": {"png"}, "JPEG": {"jpg", "jpeg"}, "WEBP": {"webp"}}
 MP4_BRANDS = {b"isom", b"iso2", b"iso4", b"iso5", b"iso6", b"mp41", b"mp42", b"avc1", b"M4V ", b"dash"}
@@ -156,9 +173,58 @@ def process_video(upload: UploadedFile, kind: str) -> ProcessedFile:
     return ProcessedFile(content=data, extension=expected, width=None, height=None)
 
 
+def converted(result: video.Result) -> dict[AssetKind, ProcessedFile]:
+    """The files `video.transcode` wrote, read back as the assets they become (renditions and poster)."""
+    files: dict[AssetKind, ProcessedFile] = {}
+    for key, output in result.renditions.items():
+        if output.bytes > VIDEO_MAX_BYTES:
+            raise ValidationError("The converted video is too large.", code="too_large")
+        files[RENDITION_KINDS[key]] = ProcessedFile(
+            content=output.path.read_bytes(),
+            extension=video.RENDITION_BY_KEY[key].container,
+            width=output.width,
+            height=output.height,
+        )
+    files[AssetKind.POSTER] = ProcessedFile(
+        content=result.poster.path.read_bytes(),
+        extension="webp",
+        width=result.poster.width,
+        height=result.poster.height,
+    )
+    return files
+
+
+def transcode(
+    content: bytes | ProcessedFile,
+    extension: str = "",
+    *,
+    speed: video.Speed = video.ARCHIVE,
+    timeout: float = TRANSCODE_TIMEOUT,
+) -> dict[AssetKind, ProcessedFile]:
+    """A validated video as its four renditions and a poster, by asset kind (needs ffmpeg).
+
+    Runs in `manage.py media_worker`, never in a web request: the web process has no ffmpeg.
+    """
+    if isinstance(content, ProcessedFile):
+        content, extension = content.content, content.extension
+    with video.workspace() as folder:
+        source = folder / f"source.{extension}"
+        source.write_bytes(content)
+        try:
+            result = video.transcode(source, folder, "out", speed=speed, timeout=timeout, max_seconds=VIDEO_MAX_SECONDS)
+        except video.VideoError as error:
+            raise ValidationError(str(error), code="video") from None
+        return converted(result)
+
+
 def process(upload: UploadedFile, kind: str) -> ProcessedFile:
-    """Validate and normalise an upload for an asset of `kind` (raises `ValidationError`)."""
-    if kind in {AssetKind.VIDEO_WEBM, AssetKind.VIDEO_MP4}:
+    """Validate and normalise an upload for an asset of `kind` (raises `ValidationError`).
+
+    A video comes back validated but not yet converted: the worker does that (`media.enqueue`).
+    """
+    if kind in {AssetKind.SMALL_WEBM, AssetKind.SMALL_MP4}:
+        raise ValidationError("This file is made from the uploaded video; upload the video instead.", code="kind")
+    if kind in UPLOADED_VIDEO_KINDS:
         return process_video(upload, kind)
     if kind in {AssetKind.FULL, AssetKind.COVER, AssetKind.POSTER}:
         return process_image(upload, kind)

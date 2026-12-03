@@ -1,0 +1,25 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-landing.mp4",
+  "duration": 14.08,
+  "poster_at": 0.0,
+  "kept": [
+    "webm"
+  ],
+  "capped": [
+    "webm"
+  ],
+  "bytes": {
+    "webm": 477404,
+    "mp4": 590862,
+    "small_webm": 209909,
+    "small_mp4": 185957
+  },
+  "sha256": {
+    "webm": "e916b788657ddee26f8d722d637327006655de4bbd9c7a47cc86cb6964a9f244",
+    "mp4": "4e99a503b1ab9d6cb8fee14445537f6db0aa2930c13f26b872e6a3831505f100",
+    "small_webm": "ffc1b68b2d167b996214d626ee8a04e665e7ee1a7d738912fe7ff60058fc0cc5",
+    "small_mp4": "4261aacb0326bc67e9872eae42ff49c13dd90cf2a387afba357b75759197abc8",
+    "poster": "67be8f161f22d9371e53db3c4ae7693f48e17486c24fae18bb911a0258fb7751"
+  }
+}

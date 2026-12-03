@@ -85,6 +85,7 @@
    "demo_screens": false,
    "position": 0,
    "is_published": true,
+   "previous_slugs": [],
    "skills": [
     "python",
     "django",
@@ -417,6 +418,7 @@
    "demo_screens": false,
    "position": 1,
    "is_published": true,
+   "previous_slugs": [],
    "skills": [
     "python",
     "django",
@@ -673,6 +675,7 @@
    "demo_screens": false,
    "position": 2,
    "is_published": true,
+   "previous_slugs": [],
    "skills": [
     "python",
     "django",
@@ -924,6 +927,7 @@
    "demo_screens": false,
    "position": 3,
    "is_published": true,
+   "previous_slugs": [],
    "skills": [
     "python",
     "django",
@@ -1118,7 +1122,7 @@
    ]
   },
   {
-   "slug": "kaya-dashboard",
+   "slug": "kaya-board",
    "code": "DB",
    "name": "Kaya Board",
    "since": 2022,
@@ -1128,6 +1132,9 @@
    "demo_screens": true,
    "position": 4,
    "is_published": true,
+   "previous_slugs": [
+    "kaya-dashboard"
+   ],
    "skills": [
     "python",
     "django",
@@ -1417,6 +1424,7 @@
    "demo_screens": true,
    "position": 5,
    "is_published": true,
+   "previous_slugs": [],
    "skills": [
     "python",
     "django",
@@ -1665,6 +1673,7 @@
    "demo_screens": true,
    "position": 6,
    "is_published": true,
+   "previous_slugs": [],
    "skills": [
     "php",
     "symfony",
@@ -1924,6 +1933,7 @@
    "demo_screens": false,
    "position": 7,
    "is_published": true,
+   "previous_slugs": [],
    "skills": [
     "python",
     "django",
@@ -2161,6 +2171,7 @@
    "demo_screens": false,
    "position": 8,
    "is_published": true,
+   "previous_slugs": [],
    "skills": [
     "python",
     "django",
@@ -2375,6 +2386,7 @@
    "demo_screens": true,
    "position": 9,
    "is_published": true,
+   "previous_slugs": [],
    "skills": [
     "python",
     "django",
@@ -2655,6 +2667,7 @@
    "demo_screens": true,
    "position": 10,
    "is_published": true,
+   "previous_slugs": [],
    "skills": [
     "python",
     "django",
@@ -2899,6 +2912,7 @@
    "demo_screens": true,
    "position": 11,
    "is_published": true,
+   "previous_slugs": [],
    "skills": [
     "python",
     "django",

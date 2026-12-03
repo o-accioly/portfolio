@@ -132,27 +132,35 @@ def shots_for(slug: str, assets: Assets | None = None) -> dict[str, list[Shot]]:
     return result
 
 
+#: Video keys of an inside item -> the asset kind of an upload that provides it.
+VIDEO_KINDS = {"webm": "video_webm", "mp4": "video_mp4", "small_webm": "small_webm", "small_mp4": "small_mp4"}
+
+
 def _inside_upload(name: str, device: str, uploaded: dict[str, AssetRef], base: dict) -> dict | None:
-    """`base` (the static item, or an empty one) with the uploaded files of the same screen on top."""
+    """`base` (the static item, or an empty one) with the uploaded files of the same screen on top.
+
+    Uploaded recordings replace the static ones as a set: a large upload is never paired with a static
+    phone copy of a different recording.
+    """
     image = uploaded.get("full") or uploaded.get("poster")
     if image is None and not base:
         return None
-    shot = dict(base) or {"name": name, "device": device, "webm": "", "mp4": ""}
+    shot = dict(base) or {"name": name, "device": device, **dict.fromkeys(VIDEO_KINDS, "")}
     if image is not None:
         shot.update(src=image.url, width=image.width, height=image.height)
-    if "video_webm" in uploaded:
-        shot["webm"] = uploaded["video_webm"].url
-    if "video_mp4" in uploaded:
-        shot["mp4"] = uploaded["video_mp4"].url
+    if any(kind in uploaded for kind in VIDEO_KINDS.values()):
+        for key, kind in VIDEO_KINDS.items():
+            shot[key] = uploaded[kind].url if kind in uploaded else ""
     return shot
 
 
 def inside_shots(slug: str, assets: Assets | None = None) -> list[dict[str, str | int]]:
     """Hand-picked screens from behind a login (`inside-*.webp`), when the author added any.
 
-    A screen may come with a recording (`.webm` / `.mp4` of the same name) that plays in place.
-    Uploaded files of the same screen replace the static ones; an inside screen that exists only as
-    uploads is appended in screen order.
+    A screen may come with a recording (`.webm` / `.mp4` of the same name, and `.small.webm` /
+    `.small.mp4` for phones) that plays in place; the still is its poster. Uploaded files of the same
+    screen replace the static ones; an inside screen that exists only as uploads is appended in screen
+    order.
     """
     shots = []
     seen: set[str] = set()
@@ -166,8 +174,7 @@ def inside_shots(slug: str, assets: Assets | None = None) -> list[dict[str, str 
             "width": item["size"][0],
             "height": item["size"][1],
             "device": device,
-            "webm": static(f"shots/{slug}/{video['webm']}") if "webm" in video else "",
-            "mp4": static(f"shots/{slug}/{video['mp4']}") if "mp4" in video else "",
+            **{key: static(f"shots/{slug}/{video[key]}") if key in video else "" for key in VIDEO_KINDS},
         }
         shots.append(_inside_upload(name, device, _uploaded(assets, INSIDE, name, device), base))
         seen.add(name)

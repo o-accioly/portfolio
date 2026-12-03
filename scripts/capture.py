@@ -62,7 +62,7 @@ SITES: dict[str, dict[str, str]] = {
     },
     # The public landing (dashboard.kayamind.com redirects here) and its login. The logged-in
     # pages come from a local demonstration with fictional brands (README > Prints).
-    "kaya-dashboard": {
+    "kaya-board": {
         "home": "https://kayabiz.com/",
         "entrar": "https://kayabiz.com/usuario/entrar/",
     },
@@ -87,7 +87,7 @@ SITES: dict[str, dict[str, str]] = {
 # Page order of the projects captured (partly) by hand from a demonstration environment; it wins
 # over SITES.
 DEMO_ORDER: dict[str, list[str]] = {
-    "kaya-dashboard": ["home", "ambiente", "pacientes", "precos", "console", "eventos", "entrar"],
+    "kaya-board": ["home", "ambiente", "pacientes", "precos", "console", "eventos", "entrar"],
     "kayaeducation": ["home", "aula", "conteudo", "engajamento", "entrar", "painel", "trilha"],
     "sabo": ["home", "consultas", "custo"],
     "standup": ["home", "operacional", "daily", "ata"],
@@ -95,13 +95,13 @@ DEMO_ORDER: dict[str, list[str]] = {
 
 # Order of the "inside" gallery (recordings and stills); names not listed follow, alphabetically.
 INSIDE_ORDER: dict[str, list[str]] = {
-    "kaya-dashboard": ["landing", "painel", "filtro", "backstage"],
+    "kaya-board": ["landing", "painel", "filtro", "backstage"],
 }
 
 # Extra CSS per project, for what a public capture should leave out.
 SITE_CSS: dict[str, str] = {
     # The landing names customer companies; the portfolio shows no third party by name.
-    "kaya-dashboard": "section:has(> div > ul.uppercase) { display: none !important; }",
+    "kaya-board": "section:has(> div > ul.uppercase) { display: none !important; }",
 }
 
 COVER = "home"
@@ -325,6 +325,24 @@ def capture(slugs: list[str], force: bool = False) -> None:
         browser.close()
 
 
+VIDEO_FILES = {"webm": ".webm", "mp4": ".mp4", "small_webm": ".small.webm", "small_mp4": ".small.mp4"}
+
+
+def inside_videos(folder: Path, stem: str) -> dict:
+    """The recordings of one inside screen: file names, their weight and, once compressed, the duration."""
+    found = {key: f"{stem}{suffix}" for key, suffix in VIDEO_FILES.items() if (folder / f"{stem}{suffix}").exists()}
+    if not found:
+        return {}
+    videos: dict = dict(found)
+    videos["bytes"] = {key: (folder / name).stat().st_size for key, name in found.items()}
+    note = folder / f"{stem}.webm.json"  # written by scripts/compress_media.py
+    if note.exists():
+        duration = json.loads(note.read_text(encoding="utf-8")).get("duration")
+        if duration:
+            videos["duration"] = duration
+    return videos
+
+
 def write_manifest() -> None:
     """Describe what is on disk, so the site never opens an image at request time.
 
@@ -343,8 +361,9 @@ def write_manifest() -> None:
             if stem.startswith("inside-"):
                 _, device, *rest = stem.split("-")
                 entry = {"file": file.name, "size": size, "device": device, "name": "-".join(rest)}
-                # A screen recording with the same name plays in place of the still.
-                videos = {ext: f"{stem}.{ext}" for ext in ("webm", "mp4") if file.with_suffix(f".{ext}").exists()}
+                # A screen recording with the same name plays in place of the still, with lighter
+                # copies for phones (`<stem>.small.webm` / `.small.mp4`, see scripts/compress_media.py).
+                videos = inside_videos(folder, stem)
                 if videos:
                     entry["video"] = videos
                 inside.append(entry)

@@ -9,11 +9,13 @@ from __future__ import annotations
 
 import secrets
 
+from django.conf import settings
 from django.core.files.storage import default_storage
 from django.core.validators import MaxValueValidator, MinValueValidator, RegexValidator
 from django.db import models, transaction
 from django.db.models import Prefetch, Q
-from django.db.models.signals import post_delete
+from django.db.models.signals import post_delete, pre_save
+from django.utils import timezone
 
 from apps.core.models import OrderedModel, TimeStampedModel, lines
 from apps.skills.models import Skill
@@ -193,6 +195,9 @@ class AssetKind(models.TextChoices):
     VIDEO_WEBM = "video_webm", "WebM video"
     VIDEO_MP4 = "video_mp4", "MP4 video"
     POSTER = "poster", "Video poster"
+    # Written by the transcoder next to every uploaded video, never uploaded by hand.
+    SMALL_WEBM = "small_webm", "WebM video for phones"
+    SMALL_MP4 = "small_mp4", "MP4 video for phones"
 
 
 DEVICE_KEYS = [device.key for device in DEVICES]
@@ -202,13 +207,14 @@ class ScreenAsset(TimeStampedModel):
     """A file uploaded in the backstage for one screen, device and kind.
 
     When it exists it wins over the static capture of the same screen (`static/shots/`); removing it
-    brings the static file back. Files are written only by `apps.projects.uploads` (re-encoded images,
-    magic-byte-checked videos) and removed from disk once the transaction that dropped them commits.
+    brings the static file back. Files are written only by `apps.projects.uploads` (re-encoded images;
+    magic-byte-checked videos, transcoded into large and phone renditions plus a poster) and removed
+    from disk once the transaction that dropped them commits.
     """
 
     Kind = AssetKind
     IMAGE_KINDS = frozenset({AssetKind.FULL, AssetKind.COVER, AssetKind.POSTER})
-    VIDEO_KINDS = frozenset({AssetKind.VIDEO_WEBM, AssetKind.VIDEO_MP4})
+    VIDEO_KINDS = frozenset({AssetKind.VIDEO_WEBM, AssetKind.VIDEO_MP4, AssetKind.SMALL_WEBM, AssetKind.SMALL_MP4})
     #: Set by the upload pipeline before saving; read by `asset_upload_to`.
     extension = "bin"
 
@@ -241,6 +247,74 @@ class ScreenAsset(TimeStampedModel):
         return self.kind in self.VIDEO_KINDS
 
 
+def job_upload_to(instance: TranscodeJob, filename: str) -> str:
+    """`transcode/<random>.<ext>`: outside `projects/`, so the public media server never serves it."""
+    return f"transcode/{secrets.token_hex(16)}.{instance.extension}"
+
+
+class TranscodeJob(TimeStampedModel):
+    """An uploaded recording waiting for `manage.py media_worker` to turn it into web video.
+
+    The web process only validates the upload (magic bytes, size) and stores the original here; the
+    worker, the only process with ffmpeg, claims the oldest pending job, writes the renditions and
+    the poster as `ScreenAsset`s and removes the original in the same transaction.
+    """
+
+    class Status(models.TextChoices):
+        PENDING = "pending", "Waiting"
+        RUNNING = "running", "Converting"
+        DONE = "done", "Done"
+        FAILED = "failed", "Failed"
+
+    MAX_ATTEMPTS = 3
+    #: Set by the upload pipeline before saving; read by `job_upload_to`.
+    extension = "bin"
+
+    screen = models.ForeignKey(ProjectScreen, on_delete=models.CASCADE, related_name="jobs", verbose_name="screen")
+    device = models.CharField("device", max_length=10, choices=[(key, key) for key in DEVICE_KEYS])
+    kind = models.CharField(
+        "uploaded as",
+        max_length=12,
+        choices=[(AssetKind.VIDEO_WEBM, AssetKind.VIDEO_WEBM.label), (AssetKind.VIDEO_MP4, AssetKind.VIDEO_MP4.label)],
+    )
+    original = models.FileField("original", upload_to=job_upload_to, max_length=200, blank=True)
+    bytes = models.PositiveIntegerField("size (bytes)")
+    sha256 = models.CharField("SHA-256", max_length=64)
+    uploaded_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="+",
+        verbose_name="uploaded by",
+    )
+    status = models.CharField("status", max_length=8, choices=Status, default=Status.PENDING)
+    error = models.CharField("error", max_length=200, blank=True)
+    attempts = models.PositiveSmallIntegerField("attempts", default=0)
+    run_after = models.DateTimeField("not before", default=timezone.now)
+    started_at = models.DateTimeField("started", null=True, blank=True)
+    finished_at = models.DateTimeField("finished", null=True, blank=True)
+
+    class Meta:
+        verbose_name = "video conversion"
+        verbose_name_plural = "video conversions"
+        ordering = ("created_at",)
+        indexes = [models.Index(fields=["status", "run_after"], name="transcode_job_queue_idx")]
+        constraints = [
+            models.CheckConstraint(condition=Q(device__in=DEVICE_KEYS), name="transcode_job_device_valid"),
+            models.CheckConstraint(
+                condition=Q(kind__in=[AssetKind.VIDEO_WEBM, AssetKind.VIDEO_MP4]), name="transcode_job_kind_valid"
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.screen} · {self.device} · {self.get_status_display()}"
+
+
+def _job_deleted(sender, instance: TranscodeJob, **kwargs) -> None:
+    remove_file_on_commit(instance.original.name)
+
+
 def remove_file_on_commit(name: str) -> None:
     """Delete a stored file once the surrounding transaction commits (never on a rollback)."""
     if name:
@@ -253,3 +327,35 @@ def _asset_deleted(sender, instance: ScreenAsset, **kwargs) -> None:
 
 
 post_delete.connect(_asset_deleted, sender=ScreenAsset, dispatch_uid="projects-screen-asset-file")
+post_delete.connect(_job_deleted, sender=TranscodeJob, dispatch_uid="projects-transcode-job-file")
+
+
+class SlugRedirect(TimeStampedModel):
+    """A project's previous address. Renaming a slug keeps every old link alive with a 301."""
+
+    old_slug = models.SlugField("old slug", max_length=40, unique=True)
+    project = models.ForeignKey(
+        Project, on_delete=models.CASCADE, related_name="slug_redirects", verbose_name="project"
+    )
+
+    class Meta:
+        verbose_name = "slug redirect"
+        verbose_name_plural = "slug redirects"
+        ordering = ("old_slug",)
+
+    def __str__(self) -> str:
+        return f"{self.old_slug} → {self.project.slug}"
+
+
+def _remember_old_slug(sender, instance: Project, **kwargs) -> None:
+    """Before a slug changes, record the old one so `/projects/<old>/` redirects to the new page."""
+    if not instance.pk:
+        return
+    old = Project.objects.filter(pk=instance.pk).values_list("slug", flat=True).first()
+    if old and old != instance.slug:
+        SlugRedirect.objects.update_or_create(old_slug=old, defaults={"project": instance})
+    # A slug taken back by the project (or reused) is a page again, not a redirect.
+    SlugRedirect.objects.filter(old_slug=instance.slug).delete()
+
+
+pre_save.connect(_remember_old_slug, sender=Project, dispatch_uid="projects-remember-old-slug")
