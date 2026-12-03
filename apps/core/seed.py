@@ -3,7 +3,7 @@
 A content app has a `seed` package with `FILE` (the JSON path), `load(get_model, data)` and
 `export(get_model)`. Loading is idempotent (update or create by natural key) and takes a model
 getter, so a data migration can run it against historical models and `manage.py content_seed`
-against the live ones. Translated values are `{"pt-br": ..., "en": ..., "es": ...}` objects.
+against the live ones. Translated values are `{"en": ..., "pt-br": ..., "es": ...}` objects; English is the source.
 """
 
 from __future__ import annotations
@@ -14,7 +14,8 @@ from importlib import import_module
 from pathlib import Path
 from typing import Any
 
-LANGUAGES = ("pt-br", "en", "es")
+LANGUAGES = ("en", "pt-br", "es")
+SOURCE_LANGUAGE = "en"
 # Load order follows the foreign keys: tracks point at skill groups, projects at skills.
 SEED_APPS = ("skills", "profile", "projects")
 
@@ -26,13 +27,13 @@ def column(field: str, language: str) -> str:
 
 
 def translated(values: dict[str, Any], *fields: str) -> dict[str, str]:
-    """`{"kind": {"pt-br": "x", ...}}` -> `{"kind": "x", "kind_pt_br": "x", "kind_en": ...}`."""
+    """`{"kind": {"en": "x", ...}}` -> `{"kind": "x", "kind_en": "x", "kind_pt_br": ...}`."""
     out: dict[str, str] = {}
     for field in fields:
         by_language = values.get(field) or {}
         # The bare field first: on live (translated) models it writes to the *active* language's
         # column, so the per-language values that follow must win.
-        out[field] = by_language.get("pt-br", "")
+        out[field] = by_language.get(SOURCE_LANGUAGE, "")
         for language in LANGUAGES:
             out[column(field, language)] = by_language.get(language, "")
     return out

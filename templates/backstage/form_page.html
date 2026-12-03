@@ -8,12 +8,12 @@
     {% if form.plain_fields %}
     <section class="bs-panel"><div class="bs-panel-body bs-form-grid">{% for field in form.plain_fields %}{% include "backstage/_c/field.html" with field=field %}{% endfor %}</div></section>
     {% endif %}
-    <section class="bs-panel" aria-label="Textos por idioma">{% include "backstage/_c/lang_tabs.html" with prefix="obj" %}</section>
+    <section class="bs-panel" aria-label="Text by language">{% include "backstage/_c/lang_tabs.html" with prefix="obj" %}</section>
   </fieldset>
   {% if can_edit %}
   <div class="bs-form-actions">
-    <a class="key key-small" href="{{ cancel_url }}">Cancelar</a>
-    <button class="key key-primary" type="submit">Salvar alterações</button>
+    <a class="key key-small" href="{{ cancel_url }}">Cancel</a>
+    <button class="key key-primary" type="submit">Save changes</button>
   </div>
   {% endif %}
 </form>

@@ -13,8 +13,8 @@
   "company_cnpj": "65.469.093/0001-43",
   "company_city": "Pouso Alegre, MG",
   "headline": {
-   "pt-br": "Engenheiro de software full-stack, com perfil Forward Deployed.",
    "en": "Full-stack software engineer with a Forward Deployed profile.",
+   "pt-br": "Engenheiro de software full-stack, com perfil Forward Deployed.",
    "es": "Ingeniero de software full-stack, con perfil Forward Deployed."
   }
  },
@@ -27,8 +27,8 @@
    "group": "lang",
    "position": 0,
    "role": {
-    "pt-br": "Desenvolvedor Python: aplicações Django, scraping, ETL e automação",
     "en": "Python developer: Django applications, scraping, ETL and automation",
+    "pt-br": "Desenvolvedor Python: aplicações Django, scraping, ETL e automação",
     "es": "Desarrollador Python: aplicaciones Django, scraping, ETL y automatización"
    }
   },
@@ -40,8 +40,8 @@
    "group": "ui",
    "position": 1,
    "role": {
-    "pt-br": "Instrutor de desenvolvimento de jogos",
     "en": "Game development instructor",
+    "pt-br": "Instrutor de desenvolvimento de jogos",
     "es": "Instructor de desarrollo de videojuegos"
    }
   },
@@ -53,8 +53,8 @@
    "group": "data",
    "position": 2,
    "role": {
-    "pt-br": "Volt-x: automação de financiamento solar entre vários bancos",
     "en": "Volt-x: solar financing automation across several banks",
+    "pt-br": "Volt-x: automação de financiamento solar entre vários bancos",
     "es": "Volt-x: automatización de financiamiento solar entre varios bancos"
    }
   },
@@ -66,8 +66,8 @@
    "group": "ai",
    "position": 3,
    "role": {
-    "pt-br": "Scraping, previsão com IA e bot no Telegram",
     "en": "Scraping, AI forecasting and a Telegram bot",
+    "pt-br": "Scraping, previsão com IA e bot no Telegram",
     "es": "Scraping, predicción con IA y bot en Telegram"
    }
   },
@@ -79,8 +79,8 @@
    "group": "infra",
    "position": 4,
    "role": {
-    "pt-br": "Cientista de dados e desenvolvedor Django",
     "en": "Data scientist and Django developer",
+    "pt-br": "Cientista de dados e desenvolvedor Django",
     "es": "Científico de datos y desarrollador Django"
    }
   },
@@ -92,8 +92,8 @@
    "group": "integ",
    "position": 5,
    "role": {
-    "pt-br": "Desenvolvedor full-stack",
     "en": "Full-stack developer",
+    "pt-br": "Desenvolvedor full-stack",
     "es": "Desarrollador full-stack"
    }
   },
@@ -105,8 +105,8 @@
    "group": "lang",
    "position": 6,
    "role": {
-    "pt-br": "Fundador e engenheiro",
     "en": "Founder and engineer",
+    "pt-br": "Fundador e engenheiro",
     "es": "Fundador e ingeniero"
    }
   }

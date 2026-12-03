@@ -28,7 +28,7 @@ from ..mixins import Gated
 class SkillsView(Gated, TemplateView):
     module = "skills"
     template_name = "backstage/skills/index.html"
-    title = "Tecnologias"
+    title = "Technologies"
     nav_key = "skills"
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
@@ -53,10 +53,10 @@ class SkillEditView(AuditedFormMixin, Gated, UpdateView):
     audit_action = "skill.edit"
 
     def get_title(self) -> str:
-        return self.object.name_pt_br or self.object.name
+        return self.object.name
 
     def get_crumbs(self) -> list[tuple[str, str]]:
-        return [("Tecnologias", reverse("backstage:skills"))]
+        return [("Technologies", reverse("backstage:skills"))]
 
     def get_success_url(self) -> str:
         return reverse("backstage:skills")
@@ -81,7 +81,7 @@ class ProfileView(AuditedFormMixin, Gated, UpdateView):
     write_action = "edit"
     form_class = ProfileForm
     template_name = "backstage/profile.html"
-    title = "Perfil"
+    title = "Profile"
     nav_key = "profile"
     audit_action = "profile.edit"
 
@@ -110,7 +110,7 @@ class ProfileView(AuditedFormMixin, Gated, UpdateView):
 class LegalListView(Gated, TemplateView):
     module = "legal"
     template_name = "backstage/legal/index.html"
-    title = "Documentos legais"
+    title = "Legal documents"
     nav_key = "legal"
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
@@ -134,7 +134,7 @@ class LegalEditView(AuditedFormMixin, Gated, UpdateView):
         return self.object.get_kind_display()
 
     def get_crumbs(self) -> list[tuple[str, str]]:
-        return [("Documentos legais", reverse("backstage:legal"))]
+        return [("Legal documents", reverse("backstage:legal"))]
 
     def get_success_url(self) -> str:
         return reverse("backstage:legal_document", args=[self.object.pk])
@@ -146,7 +146,7 @@ class LegalEditView(AuditedFormMixin, Gated, UpdateView):
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         kwargs.setdefault("formsets", self.get_formsets())
         context = super().get_context_data(**kwargs)
-        with override("pt-br"):
+        with override("en"):
             public = reverse(f"legal:{self.object.kind}")
         context.update(
             can_edit=self.can("legal.edit"),
@@ -179,10 +179,10 @@ class LegalEditView(AuditedFormMixin, Gated, UpdateView):
             setattr(self.object, name, form.cleaned_data[name])
         changes = diff(before, snapshot(self.object, fields))
         if not changes:
-            messages.info(request, "Nada mudou.")
+            messages.info(request, "Nothing changed.")
             return HttpResponseRedirect(self.get_success_url())
         with transaction.atomic():
             self.object.save(update_fields=[*fields, "updated_at"])
             record_audit(request, "legal.publish", self.object, changes=changes)
-        messages.success(request, "Versão publicada.")
+        messages.success(request, "Version published.")
         return HttpResponseRedirect(self.get_success_url())

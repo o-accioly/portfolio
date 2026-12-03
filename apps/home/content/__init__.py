@@ -1,9 +1,9 @@
 """Copy for the three languages.
 
-Each language is a module with one `CONTENT` dict of the same shape. Portuguese is the source; a
+Each language is a module with one `CONTENT` dict of the same shape. English is the source; a
 test compares the key trees so a missing translation fails the suite instead of shipping a blank
 label. Features that own their screens (consent banner, legal pages, live cursors, PWA) keep their
-copy beside each other in `features/<name>.py` as `COPY = {"pt-br": {...}, "en": {...}, "es": {...}}`,
+copy beside each other in `features/<name>.py` as `COPY = {"en": {...}, "pt-br": {...}, "es": {...}}`,
 merged here under the feature's name. Language detection and URL prefixes still come from Django.
 """
 

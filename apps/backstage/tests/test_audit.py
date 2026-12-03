@@ -118,15 +118,15 @@ class OneEntryPerWriteTests(BackstageTestCase):
         data = {
             "group": skill.group_id,
             "position": skill.position,
-            "name_pt_br": "Nome novo",
-            "name_en": skill.name_en or "",
+            "name_pt_br": skill.name_pt_br or "",
+            "name_en": "New name",
             "name_es": skill.name_es or "",
         }
         if skill.is_build_tool:
             data["is_build_tool"] = "on"
         response = self.client.post(url, data)
         self.assert_one_entry("skill.edit", response)
-        self.assertEqual(AuditLog.objects.latest("pk").changes["name_pt_br"][1], "Nome novo")
+        self.assertEqual(AuditLog.objects.latest("pk").changes["name_en"][1], "New name")
 
     def test_no_change_writes_nothing(self) -> None:
         skill = Skill.objects.first()
@@ -134,8 +134,8 @@ class OneEntryPerWriteTests(BackstageTestCase):
         data = {
             "group": skill.group_id,
             "position": skill.position,
-            "name_pt_br": skill.name_pt_br,
-            "name_en": skill.name_en or "",
+            "name_pt_br": skill.name_pt_br or "",
+            "name_en": skill.name_en,
             "name_es": skill.name_es or "",
         }
         if skill.is_build_tool:

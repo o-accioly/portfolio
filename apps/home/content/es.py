@@ -1,4 +1,4 @@
-"""Spanish copy. Mirrors `pt_br.py` key by key."""
+"""Spanish copy. Mirrors `en.py` (the source language) key by key."""
 
 CONTENT = {
     "meta": {

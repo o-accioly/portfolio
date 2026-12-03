@@ -15,8 +15,8 @@ from apps.core import views as core_views
 from apps.home import views
 from apps.home.sitemaps import PortfolioSitemap
 
-admin.site.site_header = "Portfólio · oAccioly Faz"
-admin.site.site_title = "Portfólio"
+admin.site.site_header = "Portfolio · oAccioly Faz"
+admin.site.site_title = "Portfolio"
 
 urlpatterns = [
     path("health/", core_views.health, name="health"),

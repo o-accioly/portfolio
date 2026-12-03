@@ -3,14 +3,14 @@
 <div class="bs-head">
   <div>
     <h1 class="bs-title">{{ page_title }}</h1>
-    <p class="bs-lede">Quem entra no backstage e com qual papel. Cada pessoa só gerencia quem tem nível abaixo do seu.</p>
+    <p class="bs-lede">Who can enter the backstage and with which role. Each person manages only those ranked below them.</p>
   </div>
-  {% if can_manage %}<div class="bs-actions"><a class="key key-primary" href="{% url 'backstage:member_add' %}">{% bs_icon "plus" 16 %}Adicionar pessoa</a></div>{% endif %}
+  {% if can_manage %}<div class="bs-actions"><a class="key key-primary" href="{% url 'backstage:member_add' %}">{% bs_icon "plus" 16 %}Add a person</a></div>{% endif %}
 </div>
 {% if owners %}
 <section class="bs-panel mb-4" aria-labelledby="owners-title">
-  <div class="bs-panel-head"><h2 class="bs-panel-title" id="owners-title">Donos (superusuários)</h2><span class="bs-small bs-muted">Têm tudo e não aparecem como membros. Mudam só pelo terminal do servidor.</span></div>
-  <ul class="bs-feed">{% for owner in owners %}<li><span class="lamp" data-on="true"></span><span class="bs-row-title">{{ owner.get_username }}</span><span class="bs-small bs-muted">{% if owner.backstage_totp %}com 2FA{% else %}sem 2FA{% endif %}</span></li>{% endfor %}</ul>
+  <div class="bs-panel-head"><h2 class="bs-panel-title" id="owners-title">Owners (superusers)</h2><span class="bs-small bs-muted">They have everything and are not listed as members. They change only from the server's terminal.</span></div>
+  <ul class="bs-feed">{% for owner in owners %}<li><span class="lamp" data-on="true"></span><span class="bs-row-title">{{ owner.get_username }}</span><span class="bs-small bs-muted">{% if owner.backstage_totp %}with 2FA{% else %}without 2FA{% endif %}</span></li>{% endfor %}</ul>
 </section>
 {% endif %}
 <section class="bs-panel">

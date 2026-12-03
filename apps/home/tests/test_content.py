@@ -7,7 +7,8 @@ from django.test import SimpleTestCase
 
 from apps.home.content import get_content
 
-LANGUAGES = ("pt-br", "en", "es")
+# English is the source; the others must mirror its structure and placeholders.
+LANGUAGES = ("en", "pt-br", "es")
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
 
 
@@ -29,13 +30,13 @@ def strings(value: Any, path: str = "") -> list[tuple[str, str]]:
 
 class ContentTests(SimpleTestCase):
     def test_every_language_has_the_same_structure(self) -> None:
-        source = shape(get_content("pt-br"))
+        source = shape(get_content(LANGUAGES[0]))
         for language in LANGUAGES[1:]:
             with self.subTest(language=language):
                 self.assertEqual(shape(get_content(language)), source)
 
     def test_placeholders_survive_translation(self) -> None:
-        source = dict(strings(get_content("pt-br")))
+        source = dict(strings(get_content(LANGUAGES[0])))
         for language in LANGUAGES[1:]:
             for path, text in strings(get_content(language)):
                 with self.subTest(language=language, path=path):

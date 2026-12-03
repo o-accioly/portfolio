@@ -22,22 +22,24 @@ LANGUAGE_SUFFIXES = ("", "_pt_br", "_en", "_es")
 
 class LegalDocument(TimeStampedModel):
     class Kind(models.TextChoices):
-        TERMS = "terms", "Termos de uso"
-        PRIVACY = "privacy", "Política de privacidade"
-        COOKIES = "cookies", "Política de cookies"
+        TERMS = "terms", "Terms of use"
+        PRIVACY = "privacy", "Privacy policy"
+        COOKIES = "cookies", "Cookie policy"
 
-    kind = models.CharField("tipo", max_length=10, choices=Kind.choices, unique=True)
+    kind = models.CharField("kind", max_length=10, choices=Kind.choices, unique=True)
     version = models.CharField(
-        "versão", max_length=20, help_text="Mude a cada alteração de conteúdo (por exemplo, a data: 2026-12-03)."
+        "version", max_length=20, help_text="Change it on every content edit (for example, the date: 2026-12-03)."
     )
-    effective_date = models.DateField("em vigor desde")
-    is_published = models.BooleanField("publicado", default=True)
-    title = models.CharField("título", max_length=120)
-    summary = models.TextField("resumo", help_text="Uma ou duas frases no alto da página e na descrição para busca.")
+    effective_date = models.DateField("effective since")
+    is_published = models.BooleanField("published", default=True)
+    title = models.CharField("title", max_length=120)
+    summary = models.TextField(
+        "summary", help_text="One or two sentences at the top of the page and in the search description."
+    )
 
     class Meta:
-        verbose_name = "documento legal"
-        verbose_name_plural = "documentos legais"
+        verbose_name = "legal document"
+        verbose_name_plural = "legal documents"
         ordering = ("kind",)
 
     def __str__(self) -> str:
@@ -46,13 +48,15 @@ class LegalDocument(TimeStampedModel):
 
 class LegalSection(OrderedModel, TimeStampedModel):
     document = models.ForeignKey(LegalDocument, on_delete=models.CASCADE, related_name="sections")
-    anchor = models.SlugField("âncora", max_length=60, help_text="Igual nos três idiomas; vira o #link do tópico.")
-    heading = models.CharField("título", max_length=160)
-    body = models.TextField("texto", help_text="HTML simples: parágrafos, listas, links e tabelas.")
+    anchor = models.SlugField(
+        "anchor", max_length=60, help_text="The same in all three languages; becomes the section's #link."
+    )
+    heading = models.CharField("heading", max_length=160)
+    body = models.TextField("body", help_text="Plain HTML: paragraphs, lists, links and tables.")
 
     class Meta(OrderedModel.Meta):
-        verbose_name = "tópico"
-        verbose_name_plural = "tópicos"
+        verbose_name = "section"
+        verbose_name_plural = "sections"
         constraints = [models.UniqueConstraint(fields=("document", "anchor"), name="legal_section_unique_anchor")]
 
     def __str__(self) -> str:

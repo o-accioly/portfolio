@@ -103,7 +103,10 @@ jobs:
           DJANGO_SECRET_KEY: ci-only-${{ github.run_id }}-not-a-real-secret-value-0123456789
           DJANGO_ALLOWED_HOSTS: example.test
           DJANGO_CSRF_TRUSTED_ORIGINS: https://example.test
-        run: python manage.py check --deploy --fail-level WARNING
+        # A throwaway 2FA key per run: production refuses to start without a real one.
+        run: |
+          BACKSTAGE_TOTP_KEYS="$(python -c 'import secrets; print(secrets.token_urlsafe(32))')" \
+            python manage.py check --deploy --fail-level WARNING
       - name: Build the stylesheet
         run: python manage.py tailwind build
       - name: Test suite

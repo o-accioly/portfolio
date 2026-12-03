@@ -2,13 +2,13 @@
 <div class="bs-table-wrap">
   <table class="bs-table bs-matrix">
     <caption class="sr-only">{{ caption }}</caption>
-    <thead><tr><th scope="col" class="legend">Módulo</th>{% for label in action_labels %}<th scope="col" class="legend text-center">{{ label }}</th>{% endfor %}</tr></thead>
+    <thead><tr><th scope="col" class="legend">Module</th>{% for label in action_labels %}<th scope="col" class="legend text-center">{{ label }}</th>{% endfor %}</tr></thead>
     <tbody>
       {% for row in matrix %}
       <tr>
         <th scope="row">{{ row.label }}</th>
         {% for cell in row.cells %}
-        <td>{% if cell %}<label class="bs-cell" title="{{ cell.help }}"><input type="checkbox" name="{{ field_name }}" value="{{ cell.code }}"{% if cell.checked %} checked{% endif %}{% if cell.locked %} disabled{% endif %}><span class="sr-only">{{ row.label }}: {{ cell.help }}</span></label>{% else %}<span class="bs-cell-none" aria-label="não se aplica">·</span>{% endif %}</td>
+        <td>{% if cell %}<label class="bs-cell" title="{{ cell.help }}"><input type="checkbox" name="{{ field_name }}" value="{{ cell.code }}"{% if cell.checked %} checked{% endif %}{% if cell.locked %} disabled{% endif %}><span class="sr-only">{{ row.label }}: {{ cell.help }}</span></label>{% else %}<span class="bs-cell-none" aria-label="not applicable">·</span>{% endif %}</td>
         {% endfor %}
       </tr>
       {% endfor %}

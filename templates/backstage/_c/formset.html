@@ -10,7 +10,7 @@
     <div class="bs-form-grid">
       {% for field in row.visible_fields %}{% if field.name != "DELETE" %}{% include "backstage/_c/field.html" with field=field %}{% endif %}{% endfor %}
     </div>
-    {% if row.instance.pk and row.DELETE %}<label class="bs-check bs-small mt-2">{{ row.DELETE }}<span>Remover esta linha ao salvar</span></label>{% endif %}
+    {% if row.instance.pk and row.DELETE %}<label class="bs-check bs-small mt-2">{{ row.DELETE }}<span>Remove this row on save</span></label>{% endif %}
   </fieldset>
   {% endfor %}
 </section>

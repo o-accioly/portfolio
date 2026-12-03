@@ -23,6 +23,7 @@ COPY . .
 RUN DJANGO_SETTINGS_MODULE=config.settings.production \
     DJANGO_SECRET_KEY=build-only-never-served \
     DJANGO_ALLOWED_HOSTS=build DJANGO_CSRF_TRUSTED_ORIGINS=https://build \
+    BACKSTAGE_TOTP_KEYS=build-only-never-used-for-2fa-0123456789abcdefghij \
     sh -c "python manage.py tailwind build && python manage.py collectstatic --noinput"
 
 FROM base AS runtime

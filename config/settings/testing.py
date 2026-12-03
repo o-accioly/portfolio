@@ -7,11 +7,14 @@ service container for it.
 import tempfile
 from pathlib import Path
 
+from apps.backstage.keys import DEV_TOTP_KEY
+
 from .base import *
 from .base import DATABASES, STORAGES, env
 
 DEBUG = False
 SECRET_KEY = "test-only-not-a-secret"  # noqa: S105  # nosec B105
+BACKSTAGE_TOTP_KEYS = env.list("BACKSTAGE_TOTP_KEYS", default=[DEV_TOTP_KEY])
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 CACHES = {
     "default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"},

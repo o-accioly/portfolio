@@ -76,13 +76,13 @@ class MediaIndexView(BackstageListView):
     module = "media"
     template_name = "backstage/media/index.html"
     partial_template_name = "backstage/media/_results.html"
-    title = "Telas e mídia"
+    title = "Screens and media"
     nav_key = "media"
-    caption = "Telas por projeto"
+    caption = "Screens by project"
     search_fields = ("name", "slug")
-    search_label = "Buscar projeto"
-    sorts = {"posicao": ("Posição", "position"), "nome": ("Nome", "name"), "arquivos": ("Arquivos", "asset_total")}
-    default_sort = "posicao"
+    search_label = "Search projects"
+    sorts = {"position": ("Position", "position"), "name": ("Name", "name"), "files": ("Files", "asset_total")}
+    default_sort = "position"
 
     def base_queryset(self):
         return Project.objects.annotate(
@@ -156,7 +156,7 @@ class MediaView(Gated, TemplateView):
         return self.project.name
 
     def get_crumbs(self) -> list[tuple[str, str]]:
-        return [("Telas e mídia", reverse("backstage:media"))]
+        return [("Screens and media", reverse("backstage:media"))]
 
     def _url(self, anchor: str = "") -> str:
         return reverse("backstage:project_media", args=[self.project.pk]) + (f"#{anchor}" if anchor else "")
@@ -239,7 +239,7 @@ class MediaView(Gated, TemplateView):
         return context
 
     def public_url(self) -> str:
-        with override("pt-br"):
+        with override("en"):
             return reverse("projects:detail", args=[self.project.slug])
 
     # ---- write -----------------------------------------------------------------------------------
@@ -254,7 +254,7 @@ class MediaView(Gated, TemplateView):
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         action = request.POST.get("action")
         if getattr(request, "_upload_too_large", False):
-            messages.error(request, f"Arquivo grande demais: o limite é {uploads.VIDEO_MAX_BYTES // uploads.MB} MB.")
+            messages.error(request, f"File too large: the limit is {uploads.VIDEO_MAX_BYTES // uploads.MB} MB.")
             return HttpResponseRedirect(self._url())
         handler = getattr(self, f"do_{action}", None)
         if handler is None:  # unreachable past the permission gate, kept as a second lock
@@ -266,8 +266,8 @@ class MediaView(Gated, TemplateView):
         form = UploadForm(request.POST, request.FILES)
         allowed = {str(k) for k in KINDS_BY_SECTION[ProjectScreen.Section(screen.section)]}
         if not form.is_valid() or form.cleaned_data["kind"] not in allowed:
-            messages.error(request, "Escolha o formato, o tipo e o arquivo.")
-            return HttpResponseRedirect(self._url(f"tela-{screen.pk}"))
+            messages.error(request, "Choose the device, the kind and the file.")
+            return HttpResponseRedirect(self._url(f"screen-{screen.pk}"))
         device, kind = form.cleaned_data["device"], form.cleaned_data["kind"]
 
         def audit(asset: ScreenAsset, changes: dict[str, list[Any]]) -> None:
@@ -280,8 +280,8 @@ class MediaView(Gated, TemplateView):
         except ValidationError as error:
             messages.error(request, " ".join(error.messages))
         else:
-            messages.success(request, f"{AssetKind(kind).label} de {device} enviado.")
-        return HttpResponseRedirect(self._url(f"tela-{screen.pk}"))
+            messages.success(request, f"{AssetKind(kind).label} for {device} uploaded.")
+        return HttpResponseRedirect(self._url(f"screen-{screen.pk}"))
 
     def do_remove(self, request: HttpRequest) -> HttpResponse:
         try:
@@ -298,9 +298,9 @@ class MediaView(Gated, TemplateView):
                 changes={"device": [target.device, None], "kind": [target.kind, None], **changes},
             )
 
-        anchor = f"tela-{asset.screen_id}"
+        anchor = f"screen-{asset.screen_id}"
         media_service.remove(asset, then=audit)
-        messages.success(request, "Arquivo removido. Se houver print estático, ele volta a aparecer.")
+        messages.success(request, "File removed. If there is a static capture, it shows again.")
         return HttpResponseRedirect(self._url(anchor))
 
     def do_caption(self, request: HttpRequest) -> HttpResponse:
@@ -308,17 +308,17 @@ class MediaView(Gated, TemplateView):
         before = {f: getattr(screen, f) for f in CaptionForm._meta.fields}
         form = CaptionForm(request.POST, instance=screen, prefix=f"cap-{screen.pk}")
         if not form.is_valid():
-            messages.error(request, "Confira a legenda: o português é obrigatório.")
+            messages.error(request, "Check the caption: English is required.")
             return self.render_to_response(self.get_context_data(bound_captions={screen.pk: form}))
         if not form.has_changed():
-            messages.info(request, "Nada mudou.")
-            return HttpResponseRedirect(self._url(f"tela-{screen.pk}"))
+            messages.info(request, "Nothing changed.")
+            return HttpResponseRedirect(self._url(f"screen-{screen.pk}"))
         with transaction.atomic():
             form.save()
             changes = {f: [before[f], getattr(screen, f)] for f in form.changed_data}
             record_audit(request, "screen.edit", screen, changes=changes)
-        messages.success(request, "Legenda salva.")
-        return HttpResponseRedirect(self._url(f"tela-{screen.pk}"))
+        messages.success(request, "Caption saved.")
+        return HttpResponseRedirect(self._url(f"screen-{screen.pk}"))
 
     def do_add_screen(self, request: HttpRequest) -> HttpResponse:
         form = ScreenForm(request.POST, project=self.project, prefix="new")
@@ -333,8 +333,8 @@ class MediaView(Gated, TemplateView):
             record_audit(
                 request, "screen.add", screen, changes={"section": [None, screen.section], "key": [None, screen.key]}
             )
-        messages.success(request, "Tela criada. Envie os arquivos de cada formato.")
-        return HttpResponseRedirect(self._url(f"tela-{screen.pk}"))
+        messages.success(request, "Screen created. Upload the files for each device.")
+        return HttpResponseRedirect(self._url(f"screen-{screen.pk}"))
 
     def do_move(self, request: HttpRequest) -> HttpResponse:
         screen = self._screen(request.POST.get("screen"))
@@ -353,13 +353,13 @@ class MediaView(Gated, TemplateView):
                         item.position = position
                         item.save(update_fields=["position"])
                 record_audit(request, "screen.reorder", screen, changes={"order": [before, [s.key for s in siblings]]})
-        return HttpResponseRedirect(self._url(f"tela-{screen.pk}"))
+        return HttpResponseRedirect(self._url(f"screen-{screen.pk}"))
 
     def do_delete_screen(self, request: HttpRequest) -> HttpResponse:
         screen = self._screen(request.POST.get("screen"))
         if request.POST.get("confirm") != "1":
-            messages.error(request, "Marque a confirmação para apagar a tela.")
-            return HttpResponseRedirect(self._url(f"tela-{screen.pk}"))
+            messages.error(request, "Tick the confirmation to delete the screen.")
+            return HttpResponseRedirect(self._url(f"screen-{screen.pk}"))
         with transaction.atomic():
             record_audit(
                 request,
@@ -368,5 +368,5 @@ class MediaView(Gated, TemplateView):
                 changes={"key": [screen.key, None], "uploads": [screen.assets.count(), 0]},
             )
             screen.delete()
-        messages.success(request, "Tela apagada.")
+        messages.success(request, "Screen deleted.")
         return HttpResponseRedirect(self._url())

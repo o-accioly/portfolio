@@ -1,4 +1,5 @@
-"""English copy. Mirrors `pt_br.py` key by key."""
+"""English copy: the source language. `pt_br.py` and `es.py` mirror this structure key by key
+(`apps/home/tests/test_content.py` fails when they drift)."""
 
 CONTENT = {
     "meta": {

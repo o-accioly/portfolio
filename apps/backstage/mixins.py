@@ -41,7 +41,7 @@ SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
 LAST_SEEN_KEY = "backstage:last_seen"
 VERIFIED_KEY = "backstage:verified"
 TOUCH_EVERY_SECONDS = 60
-DENIED = "Sem permissão para esta ação."
+DENIED = "You do not have permission for this action."
 
 
 def is_partial(request: HttpRequest) -> bool:
@@ -75,9 +75,9 @@ class ConsoleView:
         return None
 
     def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
-        # The console speaks pt-BR whatever the browser asks for; rendering happens inside, so
-        # dates, numbers and the translated fields' fallbacks follow it too.
-        with translation.override("pt-br"):
+        # The console speaks English (the project's source language) whatever the browser asks
+        # for; rendering happens inside, so dates, numbers and the translated fields follow it too.
+        with translation.override("en"):
             response = self.gate(request) or super().dispatch(request, *args, **kwargs)  # type: ignore[misc]
             if hasattr(response, "render") and not getattr(response, "is_rendered", True):
                 response.render()
@@ -106,7 +106,7 @@ class BackstageView(ConsoleView):
             raise Http404
         if self._idle(request):
             logout(request)
-            messages.info(request, "Sua sessão terminou por inatividade. Entre de novo para continuar.")
+            messages.info(request, "Your session ended after a period of inactivity. Sign in again to continue.")
             return login_redirect(request)
         if settings.BACKSTAGE_REQUIRE_2FA and request.session.get(VERIFIED_KEY) != request.user.pk:
             return HttpResponseRedirect(f"{reverse('backstage:verify')}?{urlencode({'next': request.get_full_path()})}")
@@ -189,6 +189,6 @@ class Gated(BackstageView):
         context = {
             "access": self.access,
             "nav": navigation.sidebar(self.access, self.nav_key),
-            "page_title": "Sem permissão",
+            "page_title": "No permission",
         }
         return render(request, "backstage/denied.html", context, status=403)

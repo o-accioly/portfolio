@@ -4,7 +4,7 @@ from django.apps import AppConfig
 class SkillsConfig(AppConfig):
     name = "apps.skills"
     label = "skills"
-    verbose_name = "Tecnologias"
+    verbose_name = "Technologies"
     default_auto_field = "django.db.models.BigAutoField"
 
     def ready(self) -> None:

@@ -35,7 +35,7 @@ class Filter:
     extra: dict[str, Any] = field(default_factory=dict)
 
 
-def boolean_filter(param: str, label: str, lookup: str, yes: str = "Sim", no: str = "Não") -> Filter:
+def boolean_filter(param: str, label: str, lookup: str, yes: str = "Yes", no: str = "No") -> Filter:
     return Filter(
         param=param,
         label=label,
@@ -59,7 +59,7 @@ def _url(params: QueryDict, **changes: str | None) -> str:
 class BackstageListView(Gated, ListView):
     paginate_by = 25
     search_fields: tuple[str, ...] = ()
-    search_label = "Buscar"
+    search_label = "Search"
     filters: tuple[Filter, ...] = ()
     #: `param -> (label, order_by expression)`.
     sorts: dict[str, tuple[str, str]] = {}
@@ -156,7 +156,7 @@ class BackstageListView(Gated, ListView):
                 for spec, _, label in active
             ]
             + (
-                [{"label": "Busca", "value": self.search_term(), "remove": _url(params, q=None)}]
+                [{"label": "Search", "value": self.search_term(), "remove": _url(params, q=None)}]
                 if self.search_term()
                 else []
             ),

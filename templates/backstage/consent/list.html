@@ -3,11 +3,11 @@
 <div class="bs-head">
   <div>
     <h1 class="bs-title">{{ page_title }}</h1>
-    <p class="bs-lede">Prova das escolhas de cookies (LGPD, art. 8º). Só um identificador anônimo: nunca IP, nome ou conta.</p>
+    <p class="bs-lede">Proof of cookie choices (LGPD, art. 8). Only an anonymous id: never an IP address, a name or an account.</p>
   </div>
   {% if can_export %}
   <form class="bs-actions" method="post" action="{% url 'backstage:consent' %}{% if request.GET %}?{{ request.GET.urlencode }}{% endif %}">{% csrf_token %}
-    <button class="key" type="submit">{% bs_icon "upload" 16 %}Exportar CSV</button>
+    <button class="key" type="submit">{% bs_icon "upload" 16 %}Export CSV</button>
   </form>
   {% endif %}
 </div>
@@ -15,5 +15,5 @@
   {% include "backstage/_c/toolbar.html" %}
   <div data-list-results>{% include "backstage/consent/_results.html" %}</div>
 </section>
-{% if can_export %}<p class="bs-help mt-2">O CSV segue os filtros acima (até {{ export_limit }} registros) e fica na auditoria.</p>{% endif %}
+{% if can_export %}<p class="bs-help mt-2">The CSV follows the filters above (up to {{ export_limit }} records) and is recorded in the audit log.</p>{% endif %}
 {% endblock %}

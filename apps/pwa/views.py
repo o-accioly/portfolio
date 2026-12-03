@@ -1,7 +1,7 @@
 """The installable app: web manifest, service worker, offline pages and the root icon files.
 
 All of it lives at the site root, outside the language prefix: the browser asks for one manifest
-and one worker per origin. The manifest speaks Portuguese (the source language) and carries the
+and one worker per origin. The manifest speaks English (the source language) and carries the
 other two in `translations`; its shortcuts point at unprefixed paths, which `LocaleMiddleware`
 sends to the visitor's own language.
 """
@@ -30,7 +30,7 @@ from .assets import LANGUAGES, STATIC_DIR, offline_urls, precache
 THEME_COLOR = "#0d2a30"
 BACKGROUND_COLOR = "#0b2026"
 LANGUAGE_TAGS = {"pt-br": "pt-BR", "en": "en", "es": "es"}
-SOURCE_LANGUAGE = "pt-br"
+SOURCE_LANGUAGE = "en"
 # Paths the worker never answers for: the APIs, the sockets, the honeypot and the probes. The real
 # admin address is not listed (this file is public); it needs no entry, because pages are only
 # kept under a language prefix and the admin lives outside every prefix.

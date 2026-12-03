@@ -21,6 +21,11 @@ environ.Env.read_env(BASE_DIR / ".env", overwrite=False)
 
 DEBUG = env.bool("DJANGO_DEBUG", default=False)
 SECRET_KEY = env.str("DJANGO_SECRET_KEY", default="")
+# Old keys still accepted for sessions and signatures while a new SECRET_KEY rolls out.
+SECRET_KEY_FALLBACKS = env.list("DJANGO_SECRET_KEY_FALLBACKS", default=[])
+# Keys that encrypt the backstage TOTP secrets: first = current, the rest only decrypt (rotation).
+# Separate from SECRET_KEY, so rotating one never resets the other (see README, "Backstage").
+BACKSTAGE_TOTP_KEYS = env.list("BACKSTAGE_TOTP_KEYS", default=[])
 ALLOWED_HOSTS = env.list("DJANGO_ALLOWED_HOSTS", default=["localhost", "127.0.0.1", "[::1]"])
 CSRF_TRUSTED_ORIGINS = env.list("DJANGO_CSRF_TRUSTED_ORIGINS", default=[])
 
@@ -196,24 +201,25 @@ PASSWORD_HASHERS = [
 ]
 
 # --- Languages -------------------------------------------------------------------------
-# Copy is written in Portuguese and translated to English and Spanish. `LocaleMiddleware`
+# English is the source and default language; copy is translated to Portuguese and Spanish.
+# `LocaleMiddleware`
 # picks the language from the URL prefix, then from the browser's Accept-Language header;
 # a browser that asks for none of the three gets English.
 
 LANGUAGE_CODE = "en"
 LANGUAGES = [
-    ("pt-br", "Português"),
     ("en", "English"),
+    ("pt-br", "Português"),
     ("es", "Español"),
 ]
 USE_I18N = True
 USE_TZ = True
 TIME_ZONE = "America/Sao_Paulo"
 
-# Translated model fields (`title_pt_br`, `title_en`, `title_es`). Portuguese is the source and
-# the fallback, so a field left blank in one language never renders empty.
-MODELTRANSLATION_DEFAULT_LANGUAGE = "pt-br"
-MODELTRANSLATION_FALLBACK_LANGUAGES = {"default": ("pt-br", "en")}
+# Translated model fields (`title_en`, `title_pt_br`, `title_es`). English is the source and the
+# fallback, so a field left blank in one language never renders empty.
+MODELTRANSLATION_DEFAULT_LANGUAGE = "en"
+MODELTRANSLATION_FALLBACK_LANGUAGES = {"default": ("en", "pt-br")}
 
 # --- Static files ----------------------------------------------------------------------
 # WhiteNoise serves hashed files with a year of cache and precompressed .br/.gz copies.
@@ -317,16 +323,16 @@ ANALYTICS_RETENTION_DAYS = env.int("ANALYTICS_RETENTION_DAYS", default=395)
 
 JAZZMIN_SETTINGS = {
     "site_title": "oAccioly Faz",
-    "site_header": "Portfólio",
+    "site_header": "Portfolio",
     "site_brand": "oAccioly Faz",
     "site_logo": "brand/mark.svg",
     "login_logo": "brand/mark.svg",
     "site_icon": "brand/favicon.svg",
-    "welcome_sign": "Painel do portfólio",
+    "welcome_sign": "Portfolio admin",
     "copyright": "OACCIOLY FAZ LTDA",
     "search_model": ["projects.Project", "skills.Skill"],
     "topmenu_links": [
-        {"name": "Ver o site", "url": "/", "new_window": True},
+        {"name": "View site", "url": "/", "new_window": True},
         {"model": "analytics.DailyStat"},
     ],
     "show_sidebar": True,

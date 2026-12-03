@@ -1,4 +1,4 @@
-"""Which model fields exist once per language (`<field>_pt_br`, `<field>_en`, `<field>_es`)."""
+"""Which model fields exist once per language (`<field>_en`, `<field>_pt_br`, `<field>_es`); English is required."""
 
 from modeltranslation.translator import TranslationOptions, register
 

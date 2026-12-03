@@ -1,5 +1,4 @@
-"""Portuguese copy: the source language. `en.py` and `es.py` mirror this structure key by key
-(`portfolio/tests/test_content.py` fails when they drift)."""
+"""Portuguese copy. Mirrors `en.py` (the source language) key by key."""
 
 CONTENT = {
     "meta": {

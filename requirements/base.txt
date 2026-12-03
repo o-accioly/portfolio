@@ -14,4 +14,6 @@ nh3>=0.3,<0.4
 # Backstage: uploads re-encoded by Pillow, TOTP second factor, enrolment QR as inline SVG.
 pillow>=12,<14
 pyotp>=2.9,<3
+# AES-GCM for the backstage TOTP secrets
+cryptography>=51,<52
 segno>=1.6,<2

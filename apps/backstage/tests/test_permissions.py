@@ -50,13 +50,13 @@ class ResolutionTests(BackstageTestCase):
 
 
 class RankGuardTests(BackstageTestCase):
-    """A team manager below the owner: an "Coordenação" role at rank 50 with team.manage."""
+    """A team manager below the owner: a "Coordination" role at rank 50 with team.manage."""
 
     @classmethod
     def setUpTestData(cls) -> None:
         super().setUpTestData()
         cls.coord_role = Role.objects.create(
-            name="Coordenação",
+            name="Coordination",
             slug="coordenacao",
             rank=50,
             permissions=["team.view", "team.manage", "projects.view", "analytics.view"],
@@ -112,7 +112,7 @@ class RankGuardTests(BackstageTestCase):
             reverse("backstage:member", args=[target.pk]),
             {"role": target.role_id, "is_active": "on", "extra_permissions": ["audit.view", "projects.view"]},
         )
-        self.assertContains(response, "não pode conceder")
+        self.assertContains(response, "cannot grant")
         target.refresh_from_db()
         self.assertEqual(target.extra_permissions, [])
 
@@ -146,12 +146,12 @@ class RankGuardTests(BackstageTestCase):
             reverse("backstage:role_add"),
             {"action": "save", "name": "Alto", "slug": "alto", "rank": 50, "permissions": ["projects.view"]},
         )
-        self.assertContains(response, "abaixo do seu")
+        self.assertContains(response, "below your own")
         response = self.client.post(
             reverse("backstage:role_add"),
             {"action": "save", "name": "Esperto", "slug": "esperto", "rank": 30, "permissions": ["projects.delete"]},
         )
-        self.assertContains(response, "não pode conceder")
+        self.assertContains(response, "cannot grant")
         self.assertFalse(Role.objects.filter(slug__in=["alto", "esperto"]).exists())
         response = self.client.post(
             reverse("backstage:role_add"),
@@ -171,10 +171,10 @@ class RankGuardTests(BackstageTestCase):
                 self.assertEqual(self.client.get(url).status_code, 200)  # readable with team.view
                 response = self.client.post(url, {"action": "save", "name": "x", "slug": slug, "rank": 1})
                 self.assertEqual(response.status_code, 404)
-        self.assertEqual(Role.objects.get(slug="owner").name, "Dono")
+        self.assertEqual(Role.objects.get(slug="owner").name, "Owner")
 
     def test_role_in_use_cannot_be_deleted(self) -> None:
-        role = Role.objects.create(name="Temporário", slug="temp", rank=5, permissions=["analytics.view"])
+        role = Role.objects.create(name="Temporary", slug="temp", rank=5, permissions=["analytics.view"])
         make_user("tempuser", "temp")
         self.sign_in("owner")
         url = reverse("backstage:role", args=[role.pk])

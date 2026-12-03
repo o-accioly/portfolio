@@ -199,7 +199,7 @@ class AggregateTests(AnalyticsTestCase):
         aggregates.count(("home:index", "en", "direct", "desktop", False))
         out = StringIO()
         call_command("analytics_flush", stdout=out)
-        self.assertIn("1 visita", out.getvalue())
+        self.assertIn("1 visit(s)", out.getvalue())
 
 
 class PurgeTests(AnalyticsTestCase):
@@ -282,6 +282,6 @@ class AnalyticsAdminTests(AnalyticsTestCase):
         self.seed(5)
         response = self.client.get(reverse("admin:analytics_dailystat_changelist"))
         self.assertContains(response, "<svg")
-        self.assertContains(response, "Últimos 30 dias")
+        self.assertContains(response, "Last 30 days")
         self.assertEqual(len(response.context["chart"]["bars"]), 30)
         self.assertEqual(self.client.get(reverse("admin:analytics_dailystat_add")).status_code, 403)

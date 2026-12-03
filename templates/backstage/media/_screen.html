@@ -1,0 +1,86 @@
+{% load backstage %}{% with screen=row.screen %}
+<article class="bs-panel bs-screen" id="screen-{{ screen.pk }}" aria-labelledby="screen-{{ screen.pk }}-title">
+  <div class="bs-panel-head">
+    <div>
+      <h3 class="bs-panel-title" id="screen-{{ screen.pk }}-title">{{ screen.caption|default:screen.key }}</h3>
+      <p class="bs-small bs-muted"><span class="bs-code">{{ screen.key }}</span> · {{ row.uploads }} file{{ row.uploads|pluralize }} uploaded</p>
+    </div>
+    {% if can_edit %}
+    <div class="bs-actions">
+      <form method="post">{% csrf_token %}<input type="hidden" name="action" value="move"><input type="hidden" name="screen" value="{{ screen.pk }}"><input type="hidden" name="direction" value="up"><button class="bs-iconkey" type="submit" aria-label="Move {{ screen.key }} up">{% bs_icon "up" 16 %}</button></form>
+      <form method="post">{% csrf_token %}<input type="hidden" name="action" value="move"><input type="hidden" name="screen" value="{{ screen.pk }}"><input type="hidden" name="direction" value="down"><button class="bs-iconkey" type="submit" aria-label="Move {{ screen.key }} down">{% bs_icon "down" 16 %}</button></form>
+    </div>
+    {% endif %}
+  </div>
+  <div class="bs-devices">
+    {% for device in row.devices %}
+    <div class="bs-device">
+      <div class="bs-device-head"><span class="legend">{{ device.key }}</span><span class="bs-small bs-muted">{{ device.size }}</span></div>
+      {% if device.preview %}
+      <a class="bs-frame" style="--ratio: {{ device.ratio }}" href="{{ device.preview.url }}" target="_blank" rel="noopener" aria-label="Open {{ device.preview.label|lower }} for {{ device.key }}">
+        <img src="{{ device.preview.url }}" alt="" loading="lazy" decoding="async"{% if device.preview.width %} width="{{ device.preview.width }}" height="{{ device.preview.height }}"{% endif %}>
+      </a>
+      {% elif device.video %}
+      <div class="bs-frame" style="--ratio: {{ device.ratio }}"><video src="{{ device.video.url }}" preload="none" muted playsinline controls aria-label="Video for {{ device.key }}"></video></div>
+      {% else %}
+      <div class="bs-frame" style="--ratio: {{ device.ratio }}" data-empty>No file</div>
+      {% endif %}
+      <ul class="bs-kinds">
+        {% for cell in device.cells %}
+        <li class="bs-kind" data-source="{{ cell.source }}">
+          <span class="lamp"{% if cell.source %} data-on="true"{% endif %}></span>
+          <span>{{ cell.label }}{% if cell.source == "upload" %} <span class="bs-muted">· {{ cell.bytes|bytesize }}</span>{% elif cell.source == "static" %} <span class="bs-muted">· static</span>{% endif %}</span>
+          {% if cell.source and cell.is_video %}<a class="bs-iconkey" href="{{ cell.url }}" target="_blank" rel="noopener" aria-label="Open {{ cell.label }} for {{ device.key }}">{% bs_icon "film" 15 %}</a>{% endif %}
+          {% if cell.source == "upload" and can_remove %}
+          <form method="post" data-confirm="Remove {{ cell.label|lower }} for {{ device.key }}? The static capture comes back, if there is one.">{% csrf_token %}
+            <input type="hidden" name="action" value="remove"><input type="hidden" name="asset" value="{{ cell.asset_pk }}">
+            <button class="bs-iconkey" data-tone="danger" type="submit" aria-label="Remove {{ cell.label|lower }} for {{ device.key }}">{% bs_icon "trash" 15 %}</button>
+          </form>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+  {% if can_upload %}
+  <details class="bs-disclose">
+    <summary>{% bs_icon "down" 16 %}Upload or replace a file</summary>
+    <form class="bs-upload" method="post" enctype="multipart/form-data" data-upload>
+      {% csrf_token %}
+      <input type="hidden" name="action" value="upload"><input type="hidden" name="screen" value="{{ screen.pk }}">
+      <div class="bs-field"><label class="bs-label" for="dev-{{ screen.pk }}">Device</label>
+        <select id="dev-{{ screen.pk }}" name="device">{% for device in row.devices %}<option value="{{ device.key }}"{% if device.key == "laptop" %} selected{% endif %}>{{ device.key }} · {{ device.size }}</option>{% endfor %}</select></div>
+      <div class="bs-field"><label class="bs-label" for="kind-{{ screen.pk }}">Kind</label>
+        <select id="kind-{{ screen.pk }}" name="kind">{% for kind in row.kinds %}<option value="{{ kind.value }}">{{ kind.label }}</option>{% endfor %}</select></div>
+      <div class="bs-field"><label class="bs-label" for="file-{{ screen.pk }}">File</label>
+        <input id="file-{{ screen.pk }}" type="file" name="file" required accept="image/png,image/jpeg,image/webp,video/webm,video/mp4" aria-describedby="file-{{ screen.pk }}-help" data-preview-input>
+        <p class="bs-help" id="file-{{ screen.pk }}-help">PNG, JPEG or WebP up to {{ limits.image }} MB (converted to WebP, metadata removed). WebM or MP4 up to {{ limits.video }} MB.</p></div>
+      <div class="bs-preview" data-preview hidden></div>
+      <button class="key key-primary justify-self-start" type="submit">{% bs_icon "upload" 16 %}Upload</button>
+    </form>
+  </details>
+  {% endif %}
+  {% if can_edit %}
+  <details class="bs-disclose"{% if row.caption_form.errors %} open{% endif %}>
+    <summary>{% bs_icon "down" 16 %}Caption in three languages</summary>
+    <form method="post" novalidate>
+      {% csrf_token %}<input type="hidden" name="action" value="caption"><input type="hidden" name="screen" value="{{ screen.pk }}">
+      {% include "backstage/_c/lang_tabs.html" with form=row.caption_form prefix=screen.pk %}
+      <div class="px-4 pb-4"><button class="key key-small" type="submit">Save the caption</button></div>
+    </form>
+  </details>
+  {% endif %}
+  {% if can_remove %}
+  <details class="bs-disclose">
+    <summary>{% bs_icon "down" 16 %}Delete this screen</summary>
+    <form class="bs-panel-body grid gap-3" method="post">
+      {% csrf_token %}<input type="hidden" name="action" value="delete_screen"><input type="hidden" name="screen" value="{{ screen.pk }}">
+      <p class="bs-muted">The screen leaves the site; the files uploaded for it are removed. Static captures stay on disk.</p>
+      <label class="bs-check"><input type="checkbox" name="confirm" value="1" required><span>Understood, delete the screen {{ screen.key }}</span></label>
+      <button class="key key-small key-danger justify-self-start" type="submit">{% bs_icon "trash" 16 %}Delete the screen</button>
+    </form>
+  </details>
+  {% endif %}
+</article>
+{% endwith %}

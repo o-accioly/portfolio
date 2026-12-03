@@ -2,11 +2,11 @@
 {% block content %}
 <div class="bs-head">
   <div>
-    <h1 class="bs-title">Projetos</h1>
-    <p class="bs-lede">Cada linha é uma faixa da mesa no site. A ordem aqui é a ordem lá.</p>
+    <h1 class="bs-title">{{ page_title }}</h1>
+    <p class="bs-lede">Each row is a channel of the desk on the site. The order here is the order there.</p>
   </div>
   <div class="bs-actions">
-    {% if can_add %}<a class="key key-primary" href="{% url 'backstage:project_add' %}">{% bs_icon "plus" 16 %}Novo projeto</a>{% endif %}
+    {% if can_add %}<a class="key key-primary" href="{% url 'backstage:project_add' %}">{% bs_icon "plus" 16 %}New project</a>{% endif %}
   </div>
 </div>
 <section class="bs-panel">

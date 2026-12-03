@@ -24,12 +24,12 @@ from .devices import DEVICES
 class LayerKind(OrderedModel):
     """A rack unit of the system diagram: interface, application, data, AI…"""
 
-    key = models.SlugField("chave", max_length=20, unique=True)
-    name = models.CharField("nome", max_length=60)
+    key = models.SlugField("key", max_length=20, unique=True)
+    name = models.CharField("name", max_length=60)
 
     class Meta(OrderedModel.Meta):
-        verbose_name = "tipo de camada"
-        verbose_name_plural = "tipos de camada"
+        verbose_name = "layer type"
+        verbose_name_plural = "layer types"
 
     def __str__(self) -> str:
         return self.name
@@ -57,43 +57,43 @@ class ProjectQuerySet(models.QuerySet["Project"]):
 class Project(OrderedModel, TimeStampedModel):
     slug = models.SlugField("slug", max_length=40, unique=True)
     code = models.CharField(
-        "código",
+        "code",
         max_length=2,
         unique=True,
-        validators=[RegexValidator(r"^[A-Z]{2}$", "Duas letras maiúsculas.")],
-        help_text="Legenda de duas letras na matriz de tecnologias.",
+        validators=[RegexValidator(r"^[A-Z]{2}$", "Two uppercase letters.")],
+        help_text="Two-letter label in the technology matrix.",
     )
-    name = models.CharField("nome", max_length=60)
-    kind = models.CharField("tipo de produto", max_length=60)
-    tagline = models.CharField("frase", max_length=200)
-    role = models.CharField("papel", max_length=120)
-    problem = models.TextField("o problema")
-    built = models.TextField("o que construí")
-    runs = models.TextField("onde roda")
+    name = models.CharField("name", max_length=60)
+    kind = models.CharField("product type", max_length=60)
+    tagline = models.CharField("tagline", max_length=200)
+    role = models.CharField("role", max_length=120)
+    problem = models.TextField("the problem")
+    built = models.TextField("what I built")
+    runs = models.TextField("where it runs")
     illustration = models.TextField(
-        "ilustração",
+        "illustration",
         blank=True,
-        help_text="Sem página pública: uma palavra por linha, desenhadas no monitor.",
+        help_text="No public page: one word per line, drawn on the monitor.",
     )
     since = models.PositiveSmallIntegerField(
-        "desde", null=True, blank=True, validators=[MinValueValidator(2000), MaxValueValidator(2100)]
+        "since", null=True, blank=True, validators=[MinValueValidator(2000), MaxValueValidator(2100)]
     )
-    url = models.URLField("site", blank=True)
-    repo = models.URLField("repositório", blank=True)
-    host = models.CharField("endereço exibido", max_length=80, blank=True)
+    url = models.URLField("website", blank=True)
+    repo = models.URLField("repository", blank=True)
+    host = models.CharField("displayed address", max_length=80, blank=True)
     demo_screens = models.BooleanField(
-        "telas de demonstração",
+        "demo screens",
         default=False,
-        help_text="O monitor mostra o produto rodando localmente com dados fictícios.",
+        help_text="The monitor shows the product running locally with sample data.",
     )
-    is_published = models.BooleanField("publicado", default=True)
-    skills = models.ManyToManyField(Skill, related_name="projects", blank=True, verbose_name="tecnologias")
+    is_published = models.BooleanField("published", default=True)
+    skills = models.ManyToManyField(Skill, related_name="projects", blank=True, verbose_name="technologies")
 
     objects = ProjectQuerySet.as_manager()
 
     class Meta(OrderedModel.Meta):
-        verbose_name = "projeto"
-        verbose_name_plural = "projetos"
+        verbose_name = "project"
+        verbose_name_plural = "projects"
         indexes = [models.Index(fields=["is_published", "position"], name="project_published_idx")]
         constraints = [
             models.CheckConstraint(
@@ -111,11 +111,11 @@ class Project(OrderedModel, TimeStampedModel):
 
 class ProjectHighlight(OrderedModel):
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="highlights")
-    text = models.CharField("destaque", max_length=200)
+    text = models.CharField("highlight", max_length=200)
 
     class Meta(OrderedModel.Meta):
-        verbose_name = "destaque"
-        verbose_name_plural = "destaques"
+        verbose_name = "highlight"
+        verbose_name_plural = "highlights"
 
     def __str__(self) -> str:
         return self.text
@@ -125,12 +125,12 @@ class ProjectFact(OrderedModel):
     """A row of the project's spec sheet ("Papel: Fundador")."""
 
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="facts")
-    label = models.CharField("rótulo", max_length=40)
-    value = models.CharField("valor", max_length=120)
+    label = models.CharField("label", max_length=40)
+    value = models.CharField("value", max_length=120)
 
     class Meta(OrderedModel.Meta):
-        verbose_name = "item da ficha"
-        verbose_name_plural = "ficha"
+        verbose_name = "spec sheet row"
+        verbose_name_plural = "spec sheet"
 
     def __str__(self) -> str:
         return f"{self.label}: {self.value}"
@@ -138,13 +138,13 @@ class ProjectFact(OrderedModel):
 
 class ProjectLayer(OrderedModel):
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="layers")
-    kind = models.ForeignKey(LayerKind, on_delete=models.PROTECT, related_name="+", verbose_name="camada")
-    parts = models.TextField("componentes", help_text="Um por linha.")
-    note = models.TextField("o que ela faz aqui", blank=True)
+    kind = models.ForeignKey(LayerKind, on_delete=models.PROTECT, related_name="+", verbose_name="layer")
+    parts = models.TextField("components", help_text="One per line.")
+    note = models.TextField("what it does here", blank=True)
 
     class Meta(OrderedModel.Meta):
-        verbose_name = "camada"
-        verbose_name_plural = "camadas"
+        verbose_name = "layer"
+        verbose_name_plural = "layers"
         constraints = [models.UniqueConstraint(fields=["project", "kind"], name="layer_unique_per_project")]
 
     def __str__(self) -> str:
@@ -159,17 +159,17 @@ class ProjectScreen(OrderedModel):
     """The caption of a captured page. The images themselves are files in `static/shots/<slug>/`."""
 
     class Section(models.TextChoices):
-        MONITOR = "monitor", "Página no monitor"
-        INSIDE = "inside", "Galeria por dentro"
+        MONITOR = "monitor", "Page on the monitor"
+        INSIDE = "inside", "Inside gallery"
 
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name="screens")
-    section = models.CharField("onde aparece", max_length=10, choices=Section, default=Section.MONITOR)
-    key = models.SlugField("arquivo", max_length=40, help_text="Nome da página no arquivo (`laptop-<nome>-full.webp`).")
-    caption = models.CharField("legenda", max_length=120)
+    section = models.CharField("where it appears", max_length=10, choices=Section, default=Section.MONITOR)
+    key = models.SlugField("file", max_length=40, help_text="Page name in the file name (`laptop-<name>-full.webp`).")
+    caption = models.CharField("caption", max_length=120)
 
     class Meta(OrderedModel.Meta):
-        verbose_name = "tela"
-        verbose_name_plural = "telas"
+        verbose_name = "screen"
+        verbose_name_plural = "screens"
         constraints = [
             models.UniqueConstraint(fields=["project", "section", "key"], name="screen_unique_per_project"),
         ]
@@ -188,11 +188,11 @@ def asset_upload_to(instance: ScreenAsset, filename: str) -> str:
 
 
 class AssetKind(models.TextChoices):
-    FULL = "full", "Página inteira"
-    COVER = "cover", "Primeira tela (capa)"
-    VIDEO_WEBM = "video_webm", "Vídeo WebM"
-    VIDEO_MP4 = "video_mp4", "Vídeo MP4"
-    POSTER = "poster", "Pôster do vídeo"
+    FULL = "full", "Full page"
+    COVER = "cover", "First screen (cover)"
+    VIDEO_WEBM = "video_webm", "WebM video"
+    VIDEO_MP4 = "video_mp4", "MP4 video"
+    POSTER = "poster", "Video poster"
 
 
 DEVICE_KEYS = [device.key for device in DEVICES]
@@ -212,18 +212,18 @@ class ScreenAsset(TimeStampedModel):
     #: Set by the upload pipeline before saving; read by `asset_upload_to`.
     extension = "bin"
 
-    screen = models.ForeignKey(ProjectScreen, on_delete=models.CASCADE, related_name="assets", verbose_name="tela")
-    device = models.CharField("formato", max_length=10, choices=[(key, key) for key in DEVICE_KEYS])
-    kind = models.CharField("tipo de arquivo", max_length=12, choices=AssetKind)
-    file = models.FileField("arquivo", upload_to=asset_upload_to, max_length=200)
-    width = models.PositiveIntegerField("largura", null=True, blank=True)
-    height = models.PositiveIntegerField("altura", null=True, blank=True)
-    bytes = models.PositiveIntegerField("tamanho (bytes)")
+    screen = models.ForeignKey(ProjectScreen, on_delete=models.CASCADE, related_name="assets", verbose_name="screen")
+    device = models.CharField("device", max_length=10, choices=[(key, key) for key in DEVICE_KEYS])
+    kind = models.CharField("file type", max_length=12, choices=AssetKind)
+    file = models.FileField("file", upload_to=asset_upload_to, max_length=200)
+    width = models.PositiveIntegerField("width", null=True, blank=True)
+    height = models.PositiveIntegerField("height", null=True, blank=True)
+    bytes = models.PositiveIntegerField("size (bytes)")
     sha256 = models.CharField("SHA-256", max_length=64)
 
     class Meta:
-        verbose_name = "arquivo de tela"
-        verbose_name_plural = "arquivos de tela"
+        verbose_name = "screen file"
+        verbose_name_plural = "screen files"
         ordering = ("screen", "device", "kind")
         constraints = [
             models.UniqueConstraint(fields=["screen", "device", "kind"], name="screen_asset_unique"),

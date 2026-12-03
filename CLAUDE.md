@@ -16,8 +16,9 @@ e o processo de tela em `.claude/rules/frontend.md` (carrega ao tocar template, 
 2. **Fato com fonte.** Número, data, cargo e tecnologia vêm do LinkedIn do autor, do README do projeto ou do
    site no ar. Não invente depoimento, cliente, métrica ou tecnologia que o projeto não usa. Fato novo que
    não dá para conferir vira pergunta ao autor.
-3. **Três idiomas, uma estrutura.** Texto de interface nasce em `apps/home/content/pt_br.py` (e, por
-   funcionalidade, em `content/features/<nome>.py`) e é espelhado em `en` e `es`, chave por chave:
+3. **Três idiomas, uma estrutura; o inglês é a fonte.** Texto de interface nasce em inglês em
+   `apps/home/content/en.py` (e, por funcionalidade, em `content/features/<nome>.py`) e é espelhado em
+   `pt_br` e `es`, chave por chave:
    `test_content.py` reprova estrutura diferente e placeholder perdido. Não há gettext (o ambiente não tem
    `msgfmt`); detecção de idioma e prefixos de URL continuam sendo do Django.
 4. **Dados no banco, interface no código.** Projetos, tecnologias, trajetória e perfil são models com campos
@@ -32,7 +33,8 @@ e o processo de tela em `.claude/rules/frontend.md` (carrega ao tocar template, 
 
 ## Idioma do código
 
-Código, identificadores, comentários e docstrings em inglês. Texto visível nasce em pt-BR. Documentação
+Código, identificadores, comentários e docstrings em inglês. **O inglês é o idioma-fonte e o padrão**:
+texto visível, seeds, admin e backstage nascem em inglês; português e espanhol são traduções. Documentação
 (`README.md`, este arquivo, `PRODUCT.md`, `DESIGN.md`) em português.
 
 ## Rodar e testar

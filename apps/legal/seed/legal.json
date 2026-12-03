@@ -18,7 +18,7 @@
       },
       "sections": [
         {
-          "anchor": "sobre",
+          "anchor": "about",
           "heading": {
             "pt-br": "Sobre este site",
             "en": "About this site",
@@ -31,7 +31,7 @@
           }
         },
         {
-          "anchor": "conteudo",
+          "anchor": "content",
           "heading": {
             "pt-br": "O conteúdo",
             "en": "The content",
@@ -44,7 +44,7 @@
           }
         },
         {
-          "anchor": "uso",
+          "anchor": "use",
           "heading": {
             "pt-br": "Uso permitido",
             "en": "Permitted use",
@@ -70,7 +70,7 @@
           }
         },
         {
-          "anchor": "garantias",
+          "anchor": "warranties",
           "heading": {
             "pt-br": "Sem garantias",
             "en": "No warranties",
@@ -83,7 +83,7 @@
           }
         },
         {
-          "anchor": "responsabilidade",
+          "anchor": "liability",
           "heading": {
             "pt-br": "Responsabilidade",
             "en": "Liability",
@@ -96,7 +96,7 @@
           }
         },
         {
-          "anchor": "lei",
+          "anchor": "governing-law",
           "heading": {
             "pt-br": "Lei aplicável e foro",
             "en": "Governing law and venue",
@@ -109,7 +109,7 @@
           }
         },
         {
-          "anchor": "contato",
+          "anchor": "contact",
           "heading": {
             "pt-br": "Contato e mudanças",
             "en": "Contact and changes",
@@ -140,7 +140,7 @@
       },
       "sections": [
         {
-          "anchor": "quem-cuida",
+          "anchor": "controller",
           "heading": {
             "pt-br": "Quem cuida dos seus dados",
             "en": "Who looks after your data",
@@ -153,7 +153,7 @@
           }
         },
         {
-          "anchor": "essencial",
+          "anchor": "essential",
           "heading": {
             "pt-br": "O essencial",
             "en": "The short version",
@@ -166,7 +166,7 @@
           }
         },
         {
-          "anchor": "o-que-tratamos",
+          "anchor": "what-we-process",
           "heading": {
             "pt-br": "O que tratamos, por quê e com que base legal",
             "en": "What we process, why, and on what legal basis",
@@ -179,7 +179,7 @@
           }
         },
         {
-          "anchor": "medicao",
+          "anchor": "measurement",
           "heading": {
             "pt-br": "Como funciona a medição",
             "en": "How measurement works",
@@ -192,7 +192,7 @@
           }
         },
         {
-          "anchor": "cursores",
+          "anchor": "cursors",
           "heading": {
             "pt-br": "Cursores ao vivo",
             "en": "Live cursors",
@@ -205,7 +205,7 @@
           }
         },
         {
-          "anchor": "compartilhamento",
+          "anchor": "sharing",
           "heading": {
             "pt-br": "Com quem os dados são compartilhados",
             "en": "Who the data is shared with",
@@ -218,7 +218,7 @@
           }
         },
         {
-          "anchor": "seguranca",
+          "anchor": "security",
           "heading": {
             "pt-br": "Segurança",
             "en": "Security",
@@ -231,7 +231,7 @@
           }
         },
         {
-          "anchor": "seus-direitos",
+          "anchor": "your-rights",
           "heading": {
             "pt-br": "Seus direitos",
             "en": "Your rights",
@@ -244,20 +244,20 @@
           }
         },
         {
-          "anchor": "como-exercer",
+          "anchor": "how-to-exercise",
           "heading": {
             "pt-br": "Como exercer seus direitos",
             "en": "How to exercise your rights",
             "es": "Cómo ejercer tus derechos"
           },
           "body": {
-            "pt-br": "<p>O jeito mais rápido de retirar o consentimento é o botão “Escolhas de privacidade”, no rodapé de todas as páginas: a medição para na hora e os registros ligados ao seu identificador são apagados.</p><p>Para os demais pedidos, escreva pelo [[contact]]. Como o site não sabe quem você é, talvez seja preciso informar o código da sua escolha, mostrado na <a href=\"../cookies/#sua-escolha\">política de cookies</a> enquanto o cookie existir, para localizarmos os registros. A resposta é gratuita e chega em até 15 dias (art. 19, II).</p>",
-            "en": "<p>The quickest way to withdraw consent is the “Privacy choices” button in the footer of every page: measurement stops at once and the records tied to your identifier are deleted.</p><p>For any other request, write through [[contact]]. Since the site does not know who you are, you may need to give the code of your choice, shown in the <a href=\"../cookies/#sua-escolha\">cookie policy</a> while the cookie exists, so we can find the records. The reply is free and arrives within 15 days (art. 19, II).</p>",
-            "es": "<p>La forma más rápida de retirar el consentimiento es el botón “Opciones de privacidad”, en el pie de todas las páginas: la medición se detiene en el acto y los registros ligados a tu identificador se borran.</p><p>Para las demás solicitudes, escribe por [[contact]]. Como el sitio no sabe quién eres, quizá tengas que indicar el código de tu elección, que aparece en la <a href=\"../cookies/#sua-escolha\">política de cookies</a> mientras exista la cookie, para que encontremos los registros. La respuesta es gratuita y llega en hasta 15 días (art. 19, II).</p>"
+            "pt-br": "<p>O jeito mais rápido de retirar o consentimento é o botão “Escolhas de privacidade”, no rodapé de todas as páginas: a medição para na hora e os registros ligados ao seu identificador são apagados.</p><p>Para os demais pedidos, escreva pelo [[contact]]. Como o site não sabe quem você é, talvez seja preciso informar o código da sua escolha, mostrado na <a href=\"../cookies/#your-choice\">política de cookies</a> enquanto o cookie existir, para localizarmos os registros. A resposta é gratuita e chega em até 15 dias (art. 19, II).</p>",
+            "en": "<p>The quickest way to withdraw consent is the “Privacy choices” button in the footer of every page: measurement stops at once and the records tied to your identifier are deleted.</p><p>For any other request, write through [[contact]]. Since the site does not know who you are, you may need to give the code of your choice, shown in the <a href=\"../cookies/#your-choice\">cookie policy</a> while the cookie exists, so we can find the records. The reply is free and arrives within 15 days (art. 19, II).</p>",
+            "es": "<p>La forma más rápida de retirar el consentimiento es el botón “Opciones de privacidad”, en el pie de todas las páginas: la medición se detiene en el acto y los registros ligados a tu identificador se borran.</p><p>Para las demás solicitudes, escribe por [[contact]]. Como el sitio no sabe quién eres, quizá tengas que indicar el código de tu elección, que aparece en la <a href=\"../cookies/#your-choice\">política de cookies</a> mientras exista la cookie, para que encontremos los registros. La respuesta es gratuita y llega en hasta 15 días (art. 19, II).</p>"
           }
         },
         {
-          "anchor": "mudancas",
+          "anchor": "changes",
           "heading": {
             "pt-br": "Mudanças nesta política",
             "en": "Changes to this policy",
@@ -288,7 +288,7 @@
       },
       "sections": [
         {
-          "anchor": "o-que-sao",
+          "anchor": "what-they-are",
           "heading": {
             "pt-br": "O que são cookies e armazenamento local",
             "en": "What cookies and local storage are",
@@ -301,7 +301,7 @@
           }
         },
         {
-          "anchor": "lista",
+          "anchor": "list",
           "heading": {
             "pt-br": "O que o site grava",
             "en": "What the site stores",
@@ -314,20 +314,20 @@
           }
         },
         {
-          "anchor": "categorias",
+          "anchor": "categories",
           "heading": {
             "pt-br": "Categorias",
             "en": "Categories",
             "es": "Categorías"
           },
           "body": {
-            "pt-br": "<p><strong>Necessários.</strong> Sem eles o site não faz o que você pediu: lembrar a sua escolha de privacidade, o tema e os cursores que você escolheu, e guardar os arquivos do site para abrir sem internet. Não dependem de consentimento e não servem para medir nem identificar você.</p><p><strong>Medição.</strong> Desligada até você aceitar. Liga a medição de leitura descrita na <a href=\"../privacy/#medicao\">política de privacidade</a>: um identificador aleatório no cookie de consentimento e um identificador da visita, que dura até a aba fechar.</p><p>Os cookies do painel administrativo (sessão e proteção contra pedidos forjados) só existem para o autor, quando ele entra no painel. Visitantes nunca os recebem.</p>",
-            "en": "<p><strong>Necessary.</strong> Without them the site cannot do what you asked: remember your privacy choice, the theme and cursor setting you picked, and keep the site's files for offline use. They need no consent and are not used to measure or identify you.</p><p><strong>Measurement.</strong> Off until you accept. It turns on the reading measurement described in the <a href=\"../privacy/#medicao\">privacy policy</a>: a random identifier in the consent cookie and a visit identifier that lasts until the tab is closed.</p><p>The admin panel's cookies (session and protection against forged requests) only exist for the author, when he signs in to the panel. Visitors never receive them.</p>",
-            "es": "<p><strong>Necesarias.</strong> Sin ellas el sitio no hace lo que pediste: recordar tu elección de privacidad, el tema y los cursores que elegiste, y guardar los archivos del sitio para abrir sin conexión. No dependen de consentimiento y no sirven para medirte ni identificarte.</p><p><strong>Medición.</strong> Desactivada hasta que aceptes. Activa la medición de lectura descrita en la <a href=\"../privacy/#medicao\">política de privacidad</a>: un identificador aleatorio en la cookie de consentimiento y un identificador de la visita, que dura hasta cerrar la pestaña.</p><p>Las cookies del panel de administración (sesión y protección contra solicitudes falsificadas) solo existen para el autor, cuando entra al panel. Los visitantes nunca las reciben.</p>"
+            "pt-br": "<p><strong>Necessários.</strong> Sem eles o site não faz o que você pediu: lembrar a sua escolha de privacidade, o tema e os cursores que você escolheu, e guardar os arquivos do site para abrir sem internet. Não dependem de consentimento e não servem para medir nem identificar você.</p><p><strong>Medição.</strong> Desligada até você aceitar. Liga a medição de leitura descrita na <a href=\"../privacy/#measurement\">política de privacidade</a>: um identificador aleatório no cookie de consentimento e um identificador da visita, que dura até a aba fechar.</p><p>Os cookies do painel administrativo (sessão e proteção contra pedidos forjados) só existem para o autor, quando ele entra no painel. Visitantes nunca os recebem.</p>",
+            "en": "<p><strong>Necessary.</strong> Without them the site cannot do what you asked: remember your privacy choice, the theme and cursor setting you picked, and keep the site's files for offline use. They need no consent and are not used to measure or identify you.</p><p><strong>Measurement.</strong> Off until you accept. It turns on the reading measurement described in the <a href=\"../privacy/#measurement\">privacy policy</a>: a random identifier in the consent cookie and a visit identifier that lasts until the tab is closed.</p><p>The admin panel's cookies (session and protection against forged requests) only exist for the author, when he signs in to the panel. Visitors never receive them.</p>",
+            "es": "<p><strong>Necesarias.</strong> Sin ellas el sitio no hace lo que pediste: recordar tu elección de privacidad, el tema y los cursores que elegiste, y guardar los archivos del sitio para abrir sin conexión. No dependen de consentimiento y no sirven para medirte ni identificarte.</p><p><strong>Medición.</strong> Desactivada hasta que aceptes. Activa la medición de lectura descrita en la <a href=\"../privacy/#measurement\">política de privacidad</a>: un identificador aleatorio en la cookie de consentimiento y un identificador de la visita, que dura hasta cerrar la pestaña.</p><p>Las cookies del panel de administración (sesión y protección contra solicitudes falsificadas) solo existen para el autor, cuando entra al panel. Los visitantes nunca las reciben.</p>"
           }
         },
         {
-          "anchor": "idioma",
+          "anchor": "language",
           "heading": {
             "pt-br": "Idioma sem cookie",
             "en": "Language without a cookie",
@@ -340,7 +340,7 @@
           }
         },
         {
-          "anchor": "sua-escolha",
+          "anchor": "your-choice",
           "heading": {
             "pt-br": "Sua escolha",
             "en": "Your choice",
@@ -353,7 +353,7 @@
           }
         },
         {
-          "anchor": "renovacao",
+          "anchor": "renewal",
           "heading": {
             "pt-br": "Quando perguntamos de novo",
             "en": "When we ask again",

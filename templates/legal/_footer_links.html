@@ -6,6 +6,6 @@
     <li><a href="{% url 'legal:privacy' %}">{{ t.legal.nav.privacy }}</a></li>
     <li><a href="{% url 'legal:cookies' %}">{{ t.legal.nav.cookies }}</a></li>
     <li><a href="{% url 'legal:terms' %}">{{ t.legal.nav.terms }}</a></li>
-    <li><a class="legal-choices" href="{% url 'legal:cookies' %}#sua-escolha" data-consent-open><span class="lamp" data-bus="data" data-on="{% if consent.analytics %}true{% else %}false{% endif %}" data-consent-lamp></span>{{ t.consent.reopen }}</a></li>
+    <li><a class="legal-choices" href="{% url 'legal:cookies' %}#your-choice" data-consent-open><span class="lamp" data-bus="data" data-on="{% if consent.analytics %}true{% else %}false{% endif %}" data-consent-lamp></span>{{ t.consent.reopen }}</a></li>
   </ul>
 </nav>

@@ -71,7 +71,7 @@ construídos, hospedados e mantidos pela mesma pessoa, e o próprio repositório
   canonical, `hreflang`, Open Graph com imagem e JSON-LD que liga a pessoa, a empresa e o site pelo mesmo
   `@id`. `robots.txt` libera buscadores e assistentes de IA; `/llms.txt` e `/llms-full.txt` resumem o site
   em inglês para modelos de linguagem.
-- **Idioma automático:** português (origem), inglês e espanhol, escolhido pelo idioma do navegador, com
+- **Idioma automático:** inglês (fonte e padrão), português e espanhol, escolhido pelo idioma do navegador, com
   troca manual.
 - **Tema automático:** claro ou escuro conforme o sistema do visitante, com troca manual.
 - **Prints:** só páginas públicas são capturadas por script (`scripts/capture.py`). Telas atrás de login

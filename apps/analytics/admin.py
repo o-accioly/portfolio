@@ -116,10 +116,10 @@ class PageViewAdmin(ReadOnlyAdmin):
     show_full_result_count = False
     list_per_page = 100
 
-    @admin.display(description="leitura (s)", ordering="engaged_ms")
+    @admin.display(description="reading (s)", ordering="engaged_ms")
     def engaged_seconds(self, obj: PageView) -> str:
         return f"{obj.engaged_ms / 1000:.0f}"
 
-    @admin.display(description="visitante", ordering="visitor_id")
+    @admin.display(description="visitor", ordering="visitor_id")
     def visitor(self, obj: PageView) -> str:
         return obj.visitor_id[:8]

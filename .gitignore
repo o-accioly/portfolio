@@ -12,4 +12,4 @@ static/css/app.css
 .pytest_cache/
 *.sqlite3
 .mypy_cache/
-media/
+/media/

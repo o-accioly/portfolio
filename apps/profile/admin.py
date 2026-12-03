@@ -18,10 +18,10 @@ class ProfileAdmin(BaseAdmin, TabbedTranslationAdmin):
     """One row: the changelist jumps straight to it."""
 
     fieldsets = (
-        ("Autor", {"fields": ("name", "alias", "headline", "locality", "country", "school", "career_start_year")}),
+        ("Author", {"fields": ("name", "alias", "headline", "locality", "country", "school", "career_start_year")}),
         ("Links", {"fields": ("linkedin_url", "github_url")}),
-        ("Empresa", {"fields": ("brand_name", "company_legal_name", "company_cnpj", "company_city")}),
-        ("Registro", {"fields": ("updated_at",), "classes": ("collapse",)}),
+        ("Company", {"fields": ("brand_name", "company_legal_name", "company_cnpj", "company_city")}),
+        ("Record", {"fields": ("updated_at",), "classes": ("collapse",)}),
     )
     readonly_fields = ("updated_at",)
 
@@ -43,14 +43,14 @@ class CareerTrackAdmin(BaseAdmin, TabbedTranslationAdmin):
     list_select_related = ("group",)
     list_filter = ("group", ("end", admin.EmptyFieldListFilter))
     search_fields = ("name", "role")
-    search_help_text = "Busca pela empresa ou pelo papel."
+    search_help_text = "Search by company or role."
     autocomplete_fields = ("group",)
     date_hierarchy = "start"
 
-    @admin.display(description="em andamento", boolean=True, ordering="end")
+    @admin.display(description="ongoing", boolean=True, ordering="end")
     def running(self, obj: CareerTrack) -> bool:
         return obj.end is None
 
-    @admin.display(description="cor", ordering="group__position")
+    @admin.display(description="colour", ordering="group__position")
     def colour(self, obj: CareerTrack) -> str:
         return format_html('<span class="admin-swatch" data-bus="{}" aria-hidden="true"></span>', obj.group.key)

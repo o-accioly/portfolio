@@ -41,7 +41,7 @@ def formset_changes(prefix: str, formset: BaseFormSet) -> dict[str, list[Any]]:
 class AuditedFormMixin:
     audit_action = ""
     audit_create_action = ""
-    success_message = "Alterações salvas."
+    success_message = "Changes saved."
 
     def get_formsets(self) -> dict[str, BaseFormSet]:
         return {}
@@ -68,7 +68,7 @@ class AuditedFormMixin:
         creating = form.instance.pk is None
         if not creating and not form.has_changed() and not any(fs.has_changed() for fs in formsets.values()):
             # Nothing to write: no save (not even `updated_at`), so no audit entry either.
-            messages.info(self.request, "Nada mudou.")  # type: ignore[attr-defined]
+            messages.info(self.request, "Nothing changed.")  # type: ignore[attr-defined]
             return HttpResponseRedirect(self.get_success_url())  # type: ignore[attr-defined]
         fields = self.audited_fields(form)
         before = {} if creating else snapshot(type(form.instance).objects.get(pk=form.instance.pk), fields)

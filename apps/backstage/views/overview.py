@@ -25,7 +25,7 @@ class DashboardView(BackstageView, TemplateView):
     """Open to every member: each panel shows only when the member may see what it summarises."""
 
     template_name = "backstage/dashboard.html"
-    title = "Visão geral"
+    title = "Overview"
     nav_key = "dashboard"
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
@@ -51,10 +51,10 @@ class DashboardView(BackstageView, TemplateView):
         context["quick"] = [
             item
             for item in (
-                ("projects.add", "Novo projeto", reverse("backstage:project_add"), "plus"),
-                ("media.upload", "Enviar telas", reverse("backstage:media"), "upload"),
-                ("legal.edit", "Documentos legais", reverse("backstage:legal"), "scroll"),
-                ("team.manage", "Adicionar pessoa", reverse("backstage:member_add"), "users"),
+                ("projects.add", "New project", reverse("backstage:project_add"), "plus"),
+                ("media.upload", "Upload screens", reverse("backstage:media"), "upload"),
+                ("legal.edit", "Legal documents", reverse("backstage:legal"), "scroll"),
+                ("team.manage", "Add a person", reverse("backstage:member_add"), "users"),
             )
             if can(item[0])
         ]
@@ -76,34 +76,34 @@ class AuditListView(BackstageListView):
     module = "audit"
     template_name = "backstage/audit/list.html"
     partial_template_name = "backstage/audit/_results.html"
-    title = "Auditoria"
+    title = "Audit log"
     nav_key = "audit"
-    caption = "Tudo o que foi feito no backstage, do mais recente"
+    caption = "Everything done in the backstage, newest first"
     paginate_by = 50
     search_fields = ("target_repr", "actor_label", "request_id")
-    search_label = "Buscar por alvo, pessoa ou requisição"
+    search_label = "Search by target, person or request"
     filters = (
         Filter(
-            param="pessoa",
-            label="Pessoa",
+            param="person",
+            label="Person",
             choices=_actor_choices,
             apply=lambda qs, value: qs.filter(actor_id=int(value)),
         ),
         Filter(
-            param="acao",
-            label="Ação",
+            param="action",
+            label="Action",
             choices=lambda: sorted(ACTIONS.items(), key=lambda item: item[1]),
             apply=lambda qs, value: qs.filter(action=value),
         ),
         Filter(
-            param="periodo",
-            label="Período",
-            choices=lambda: [("1", "Hoje"), ("7", "7 dias"), ("30", "30 dias"), ("90", "90 dias")],
+            param="period",
+            label="Period",
+            choices=lambda: [("1", "Today"), ("7", "7 days"), ("30", "30 days"), ("90", "90 days")],
             apply=lambda qs, value: qs.filter(created_at__gte=_since(int(value))),
         ),
     )
-    sorts = {"quando": ("Quando", "created_at")}
-    default_sort = "-quando"
+    sorts = {"when": ("When", "created_at")}
+    default_sort = "-when"
 
     def base_queryset(self):
         return AuditLog.objects.select_related("actor")
@@ -123,7 +123,7 @@ class AuditDetailView(Gated, TemplateView):
         return ACTIONS.get(self.entry.action, self.entry.action)
 
     def get_crumbs(self) -> list[tuple[str, str]]:
-        return [("Auditoria", reverse("backstage:audit"))]
+        return [("Audit log", reverse("backstage:audit"))]
 
     def get(self, request, *args: Any, **kwargs: Any):
         self.entry = get_object_or_404(AuditLog.objects.select_related("actor"), pk=kwargs["pk"])

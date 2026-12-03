@@ -47,26 +47,26 @@ class TeamView(BackstageListView):
     module = "team"
     template_name = "backstage/team/list.html"
     partial_template_name = "backstage/team/_results.html"
-    title = "Equipe"
+    title = "Team"
     nav_key = "team"
-    caption = "Pessoas com acesso ao backstage"
+    caption = "People with access to the backstage"
     search_fields = ("user__username", "user__first_name", "user__email")
-    search_label = "Buscar por usuário, nome ou e-mail"
+    search_label = "Search by username, name or email"
     filters = (
-        boolean_filter("ativo", "Acesso", "is_active", yes="Ativo", no="Desativado"),
+        boolean_filter("active", "Access", "is_active", yes="Active", no="Deactivated"),
         Filter(
-            param="papel",
-            label="Papel",
+            param="role",
+            label="Role",
             choices=lambda: list(Role.objects.values_list("slug", "name")),
             apply=lambda qs, value: qs.filter(role__slug=value),
         ),
     )
     sorts = {
-        "usuario": ("Usuário", "user__username"),
-        "papel": ("Papel", "-role__rank"),
-        "desde": ("Desde", "created_at"),
+        "username": ("Username", "user__username"),
+        "role": ("Role", "-role__rank"),
+        "since": ("Since", "created_at"),
     }
-    default_sort = "papel"
+    default_sort = "role"
 
     def base_queryset(self):
         return Membership.objects.select_related("role", "user")
@@ -90,11 +90,11 @@ class MemberCreateView(Gated, FormView):
     write_action = "manage"
     template_name = "backstage/team/create.html"
     form_class = MemberCreateForm
-    title = "Adicionar pessoa"
+    title = "Add a person"
     nav_key = "team"
 
     def get_crumbs(self) -> list[tuple[str, str]]:
-        return [("Equipe", reverse("backstage:team"))]
+        return [("Team", reverse("backstage:team"))]
 
     def get_form_kwargs(self) -> dict[str, Any]:
         return {**super().get_form_kwargs(), "roles": assignable_roles(self.access)}
@@ -140,7 +140,7 @@ class MemberEditView(Gated, FormView):
         return self.membership.user.get_username()
 
     def get_crumbs(self) -> list[tuple[str, str]]:
-        return [("Equipe", reverse("backstage:team"))]
+        return [("Team", reverse("backstage:team"))]
 
     def get_form_kwargs(self) -> dict[str, Any]:
         self.membership = self.get_membership()
@@ -209,9 +209,9 @@ class MemberEditView(Gated, FormView):
                 record_audit(request, "member.reset_2fa", membership, changes={"totp": ["", ""]})
         messages.success(
             request,
-            "A pessoa vai configurar o autenticador de novo no próximo acesso."
+            "They will set up their authenticator again at their next sign-in."
             if removed
-            else "Não havia autenticador configurado.",
+            else "No authenticator was set up.",
         )
         return HttpResponseRedirect(reverse("backstage:member", args=[membership.pk]))
 
@@ -234,7 +234,7 @@ class MemberEditView(Gated, FormView):
         }
         changes = {k: [before[k], after[k]] for k in before if before[k] != after[k]}
         if not changes:
-            messages.info(self.request, "Nada mudou.")
+            messages.info(self.request, "Nothing changed.")
             return HttpResponseRedirect(reverse("backstage:member", args=[membership.pk]))
         with transaction.atomic():
             locked = Membership.objects.select_for_update().get(pk=membership.pk)
@@ -247,7 +247,7 @@ class MemberEditView(Gated, FormView):
             locked.save()
             action = "member.deactivate" if before["is_active"] and not data["is_active"] else "member.edit"
             record_audit(self.request, action, locked, changes=changes)
-        messages.success(self.request, "Acesso atualizado.")
+        messages.success(self.request, "Access updated.")
         return HttpResponseRedirect(reverse("backstage:member", args=[membership.pk]))
 
 
@@ -257,7 +257,7 @@ class MemberEditView(Gated, FormView):
 class RolesView(Gated, TemplateView):
     module = "team"
     template_name = "backstage/team/roles.html"
-    title = "Papéis"
+    title = "Roles"
     nav_key = "roles"
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
@@ -299,10 +299,10 @@ class RoleEditView(Gated, FormView):
         return get_object_or_404(Role, pk=self.kwargs["pk"])
 
     def get_title(self) -> str:
-        return self.role.name if self.role else "Novo papel"
+        return self.role.name if self.role else "New role"
 
     def get_crumbs(self) -> list[tuple[str, str]]:
-        return [("Papéis", reverse("backstage:roles"))]
+        return [("Roles", reverse("backstage:roles"))]
 
     def get_form_kwargs(self) -> dict[str, Any]:
         self.role = self.get_role()
@@ -350,7 +350,7 @@ class RoleEditView(Gated, FormView):
     def form_valid(self, form: RoleForm) -> HttpResponse:
         creating = self.role is None
         if not creating and not form.has_changed():
-            messages.info(self.request, "Nada mudou.")
+            messages.info(self.request, "Nothing changed.")
             return HttpResponseRedirect(reverse("backstage:role", args=[self.role.pk]))
         fields = ["name", "slug", "description", "rank", "permissions"]
         before = {} if creating else {f: getattr(Role.objects.get(pk=self.role.pk), f) for f in fields}
@@ -361,7 +361,7 @@ class RoleEditView(Gated, FormView):
             after = {f: getattr(role, f) for f in fields}
             changes = {f: [before.get(f), after[f]] for f in fields if before.get(f) != after[f]}
             record_audit(self.request, "role.add" if creating else "role.edit", role, changes=changes)
-        messages.success(self.request, "Papel salvo.")
+        messages.success(self.request, "Role saved.")
         return HttpResponseRedirect(reverse("backstage:role", args=[role.pk]))
 
     def delete(self, request: HttpRequest) -> HttpResponse:
@@ -373,9 +373,9 @@ class RoleEditView(Gated, FormView):
                 record_audit(request, "role.delete", role, changes={"name": [role.name, None]})
                 role.delete()
         except ProtectedError:
-            messages.error(request, "Este papel ainda tem pessoas. Mude o papel delas antes de apagar.")
+            messages.error(request, "This role still has people. Change their role before deleting it.")
             return HttpResponseRedirect(reverse("backstage:role", args=[role.pk]))
-        messages.success(request, "Papel apagado.")
+        messages.success(request, "Role deleted.")
         return HttpResponseRedirect(reverse("backstage:roles"))
 
 

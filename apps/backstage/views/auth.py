@@ -25,12 +25,11 @@ from django.db import transaction
 from django.http import Http404, HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse, reverse_lazy
-from django.utils import timezone
 from django.views.generic import FormView, TemplateView, View
 
 from apps.consent.services import client_ip
 
-from .. import security
+from .. import keys, security
 from ..access import access_for
 from ..audit import hash_ip, record_audit
 from ..forms import CodeForm, LoginForm, PasswordForm, RecoveryForm
@@ -41,8 +40,8 @@ PENDING_KEY = "backstage:pending"
 ENROL_KEY = "backstage:enrol"
 RECOVERY_SHOW_KEY = "backstage:recovery-show"
 PENDING_SECONDS = 5 * 60
-GENERIC_ERROR = "Usuário ou senha incorretos, ou acesso bloqueado por alguns minutos. Confira e tente de novo."
-UNAVAILABLE = "Não foi possível conferir o acesso agora. Tente de novo em instantes."
+GENERIC_ERROR = "Wrong username or password, or access locked for a few minutes. Check and try again."
+UNAVAILABLE = "Access could not be checked right now. Try again in a moment."
 # A valid scrypt hash of a random value: checked when the password is not, so every answer costs the same.
 _DUMMY_HASH = None
 
@@ -93,7 +92,7 @@ def _give_up(request: HttpRequest) -> HttpResponse:
     request.session.pop(PENDING_KEY, None)
     if request.user.is_authenticated:
         logout(request)
-    messages.error(request, "Muitos códigos incorretos. Espere alguns minutos e entre de novo.")
+    messages.error(request, "Too many wrong codes. Wait a few minutes and sign in again.")
     return HttpResponseRedirect(reverse("backstage:login"))
 
 
@@ -194,7 +193,7 @@ class VerifyView(ConsoleView, TemplateView):
             form = RecoveryForm(request.POST)
             if form.is_valid() and security.use_recovery_code(user, form.cleaned_data["recovery"]):
                 messages.warning(
-                    request, "Você usou um código de recuperação. Gere novos em Minha conta se restarem poucos."
+                    request, "You used a recovery code. Generate new ones in My account if only a few are left."
                 )
                 return _finish(request, user, self.pending, action="auth.recovery_used")
             return self._wrong(request, user, recovery_form=form)
@@ -215,7 +214,7 @@ class VerifyView(ConsoleView, TemplateView):
         if attempts >= security.CODE_ATTEMPTS:
             return _give_up(request)
         context = self.get_context_data(**forms)
-        context["error"] = "Código incorreto ou já usado. Confira o horário do aparelho e tente de novo."
+        context["error"] = "Wrong or already used code. Check the clock on your device and try again."
         return self.render_to_response(context)
 
 
@@ -235,21 +234,23 @@ class EnrolView(ConsoleView, TemplateView):
             return HttpResponseRedirect(reverse("backstage:verify"))
         return None
 
-    def _seed(self) -> str:
+    def _secret(self) -> bytes:
+        """The secret being set up, kept sealed in the session until the first good code."""
         stored = self.request.session.get(ENROL_KEY)
-        if isinstance(stored, dict) and stored.get("user") == self.person.pk and isinstance(stored.get("seed"), str):
-            return stored["seed"]
-        seed = security.new_seed()
-        self.request.session[ENROL_KEY] = {"user": self.person.pk, "seed": seed}
-        return seed
+        if isinstance(stored, dict) and stored.get("user") == self.person.pk and isinstance(stored.get("box"), str):
+            with suppress(keys.KeyUnavailable):
+                return security.open_box(self.person.pk, stored["box"])[0]
+        secret = security.new_secret()
+        self.request.session[ENROL_KEY] = {"user": self.person.pk, "box": security.seal(self.person.pk, secret)}
+        return secret
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
-        seed = self._seed()
-        uri = security.provisioning_uri(seed, self.person.get_username())
+        secret = self._secret()
+        uri = security.provisioning_uri(secret, self.person.get_username())
         context.update(
             qr=security.qr_svg(uri),
-            secret=security.grouped(security.secret_from_seed(seed)),
+            secret=security.grouped(security.secret_b32(secret)),
             username=self.person.get_username(),
         )
         context.setdefault("form", CodeForm())
@@ -257,24 +258,22 @@ class EnrolView(ConsoleView, TemplateView):
 
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         user = self.person
-        seed = self._seed()
+        secret = self._secret()
         form = CodeForm(request.POST)
         try:
             if security.code_attempts(user.pk) >= security.CODE_ATTEMPTS:
                 return _give_up(request)
         except security.ThrottleUnavailable:
             return render(request, self.template_name, {"error": UNAVAILABLE, **self.get_context_data()}, status=503)
-        step = security.matching_step(seed, form.cleaned_data["code"]) if form.is_valid() else None
+        step = security.matching_step(secret, form.cleaned_data["code"]) if form.is_valid() else None
         if step is None:
             with suppress(security.ThrottleUnavailable):
                 security.code_attempt(user.pk)
             context = self.get_context_data(form=form)
-            context["error"] = (
-                "Código incorreto. Confira se o aplicativo leu o QR e se o horário do aparelho está certo."
-            )
+            context["error"] = "Wrong code. Check that the app read the QR code and that your device's clock is right."
             return self.render_to_response(context)
         with transaction.atomic():
-            TotpDevice.objects.create(user=user, seed=seed, confirmed_at=timezone.now(), last_step=step)
+            security.create_device(user, secret, last_step=step)
             codes = security.new_recovery_codes(user)
             record_audit(request, "auth.2fa_enabled", user, actor=user, target_repr=user.get_username())
         request.session.pop(ENROL_KEY, None)
@@ -299,7 +298,7 @@ class RecoveryCodesView(BackstageView, TemplateView):
     """The recovery codes, shown once right after they are generated."""
 
     template_name = "backstage/auth/recovery.html"
-    title = "Códigos de recuperação"
+    title = "Recovery codes"
     allow_pending_password = True
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
@@ -319,7 +318,7 @@ class AccountView(BackstageView, FormView):
     """The member's own account: password, second factor and recovery codes."""
 
     template_name = "backstage/auth/account.html"
-    title = "Minha conta"
+    title = "My account"
     nav_key = "account"
     form_class = CodeForm
     success_url = reverse_lazy("backstage:recovery")
@@ -334,7 +333,7 @@ class AccountView(BackstageView, FormView):
         """New recovery codes, after a fresh authenticator code."""
         device = TotpDevice.objects.filter(user=self.request.user).first()
         if device is None or not security.verify_device(device, form.cleaned_data["code"]):
-            form.add_error("code", "Código incorreto ou já usado.")
+            form.add_error("code", "Wrong or already used code.")
             return self.form_invalid(form)
         with transaction.atomic():
             codes = security.new_recovery_codes(self.request.user)
@@ -349,7 +348,7 @@ class AccountView(BackstageView, FormView):
 
 class PasswordView(BackstageView, FormView):
     template_name = "backstage/auth/password.html"
-    title = "Trocar a senha"
+    title = "Change password"
     nav_key = "account"
     allow_pending_password = True
     form_class = PasswordForm
@@ -368,5 +367,5 @@ class PasswordView(BackstageView, FormView):
                 membership.save(update_fields=["must_change_password", "updated_at"])
             record_audit(self.request, "auth.password_changed", user, changes={"password": ["", ""]})
         update_session_auth_hash(self.request, user)
-        messages.success(self.request, "Senha trocada.")
+        messages.success(self.request, "Password changed.")
         return HttpResponseRedirect(_home())

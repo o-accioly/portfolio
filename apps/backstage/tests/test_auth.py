@@ -17,11 +17,12 @@ from apps.backstage.views.auth import GENERIC_ERROR, PENDING_KEY
 
 from .base import PASSWORD, BackstageTestCase, make_user
 
-LOGIN = "/backstage/entrar/"
+LOGIN = "/backstage/sign-in/"
 
 
 def code_for(device: TotpDevice, offset: int = 0) -> str:
-    return pyotp.TOTP(security.secret_from_seed(device.seed)).at(time.time() + offset * security.STEP_SECONDS)
+    secret = security.secret_b32(security.device_secret(device))
+    return pyotp.TOTP(secret).at(time.time() + offset * security.STEP_SECONDS)
 
 
 class LoginTests(BackstageTestCase):
@@ -175,22 +176,24 @@ class SecondFactorTests(BackstageTestCase):
         self.assertRedirects(response, reverse("backstage:enrol"), fetch_redirect_response=False)
         page = self.client.get(reverse("backstage:enrol"))
         self.assertContains(page, "<svg")
-        seed = self.client.session["backstage:enrol"]["seed"]
-        response = self.client.post(
-            reverse("backstage:enrol"), {"code": pyotp.TOTP(security.secret_from_seed(seed)).now()}
-        )
+        box = self.client.session["backstage:enrol"]["box"]
+        secret = security.secret_b32(security.open_box(user.pk, box)[0])
+        self.assertNotIn(secret, box)
+        response = self.client.post(reverse("backstage:enrol"), {"code": pyotp.TOTP(secret).now()})
         self.assertRedirects(response, reverse("backstage:recovery"), fetch_redirect_response=False)
         self.assertTrue(TotpDevice.objects.filter(user=user).exists())
         shown = self.client.get(reverse("backstage:recovery"))
         self.assertEqual(len(shown.context["codes"]), 8)
         self.assertEqual(self.client.get(reverse("backstage:recovery")).context["codes"], [])
         self.assertEqual(AuditLog.objects.filter(action="auth.2fa_enabled", target_id=str(user.pk)).count(), 1)
-        self.assertNotIn(seed, str(TotpDevice.objects.get(user=user).__dict__.get("secret", "")))
+        self.assertEqual(security.secret_b32(security.device_secret(TotpDevice.objects.get(user=user))), secret)
 
     def test_totp_secret_is_not_in_the_database(self) -> None:
         device = self.device()
-        secret = security.secret_from_seed(device.seed)
-        self.assertNotIn(secret, str(TotpDevice.objects.filter(pk=device.pk).values().first()))
+        secret = security.device_secret(device)
+        row = str(TotpDevice.objects.filter(pk=device.pk).values().first())
+        self.assertNotIn(security.secret_b32(secret), row)
+        self.assertNotIn(secret.hex(), row)
 
     def test_admin_session_still_needs_the_second_factor(self) -> None:
         self.client.force_login(self.users["editor"])
@@ -209,10 +212,10 @@ class SecondFactorTests(BackstageTestCase):
 
 class RedirectTests(BackstageTestCase):
     def test_next_inside_the_site_is_kept(self) -> None:
-        self.client.post(f"{LOGIN}?next=/backstage/projetos/", {"username": "editor", "password": PASSWORD})
+        self.client.post(f"{LOGIN}?next=/backstage/projects/", {"username": "editor", "password": PASSWORD})
         device = TotpDevice.objects.get(user=self.users["editor"])
         response = self.client.post(reverse("backstage:verify"), {"code": code_for(device)})
-        self.assertEqual(response["Location"], "/backstage/projetos/")
+        self.assertEqual(response["Location"], "/backstage/projects/")
 
     def test_next_to_another_site_is_dropped(self) -> None:
         for bad in ("https://evil.test/", "//evil.test/", "/\\evil.test", "javascript:alert(1)", "https:evil.test"):
@@ -245,13 +248,13 @@ class SessionTests(BackstageTestCase):
         self.assertRedirects(response, reverse("backstage:password"), fetch_redirect_response=False)
         response = self.client.post(
             reverse("backstage:password"),
-            {"current": PASSWORD, "new1": "uma frase longa e minha 2027", "new2": "uma frase longa e minha 2027"},
+            {"current": PASSWORD, "new1": "a long phrase of my own 2027", "new2": "a long phrase of my own 2027"},
         )
         self.assertEqual(response.status_code, 302)
         self.assertFalse(Membership.objects.get(user=user).must_change_password)
         self.assertEqual(self.client.get(reverse("backstage:projects")).status_code, 200)
         entry = AuditLog.objects.get(action="auth.password_changed")
-        self.assertNotIn("uma frase", str(entry.changes))
+        self.assertNotIn("a long phrase", str(entry.changes))
 
     def test_weak_new_password_is_refused(self) -> None:
         self.sign_in("editor")
@@ -264,9 +267,9 @@ class SessionTests(BackstageTestCase):
     def test_member_created_in_the_console_starts_with_a_temporary_password(self) -> None:
         self.sign_in("owner")
         self.client.post(
-            reverse("backstage:member_add"), {"username": "convidada", "role": Role.objects.get(slug="reviewer").pk}
+            reverse("backstage:member_add"), {"username": "guest", "role": Role.objects.get(slug="reviewer").pk}
         )
-        member = Membership.objects.get(user__username="convidada")
+        member = Membership.objects.get(user__username="guest")
         self.assertTrue(member.must_change_password)
         self.assertEqual(member.invited_by, self.users["owner"])
         self.assertFalse(TotpDevice.objects.filter(user=member.user).exists())

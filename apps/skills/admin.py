@@ -18,11 +18,11 @@ from .models import Skill, SkillGroup
 
 
 class UsageFilter(admin.SimpleListFilter):
-    title = "uso"
+    title = "usage"
     parameter_name = "usage"
 
     def lookups(self, request, model_admin):
-        return (("used", "Em algum projeto"), ("unused", "Sem projeto"))
+        return (("used", "In a project"), ("unused", "No project"))
 
     def queryset(self, request, queryset):
         if self.value() == "used":
@@ -46,22 +46,22 @@ class SkillGroupAdmin(BaseAdmin, TabbedTranslationAdmin):
     list_display_links = ("colour", "name")
     list_editable = ("position",)
     search_fields = ("name", "key", "service_title")
-    search_help_text = "Busca pelo nome, chave ou serviço."
+    search_help_text = "Search by name, key or service."
     inlines = (SkillInline,)
     fieldsets = (
         (None, {"fields": ("key", "name", "position")}),
-        ("O que eu faço", {"fields": ("service_title", "service_body")}),
-        ("Por que estas tecnologias", {"fields": ("why",)}),
+        ("What I do", {"fields": ("service_title", "service_body")}),
+        ("Why these technologies", {"fields": ("why",)}),
     )
 
     def get_queryset(self, request: HttpRequest) -> QuerySet[SkillGroup]:
         return super().get_queryset(request).annotate(skill_total_count=Count("skills"))
 
-    @admin.display(description="cor")
+    @admin.display(description="colour")
     def colour(self, obj: SkillGroup) -> str:
         return format_html('<span class="admin-swatch" data-bus="{}" aria-hidden="true"></span>{}', obj.key, obj.key)
 
-    @admin.display(description="tecnologias", ordering="skill_total_count")
+    @admin.display(description="technologies", ordering="skill_total_count")
     def skill_total(self, obj: SkillGroup) -> int:
         return obj.skill_total_count  # type: ignore[attr-defined]
 
@@ -73,19 +73,19 @@ class SkillAdmin(BaseAdmin, TabbedTranslationAdmin):
     list_filter = ("group", "is_build_tool", UsageFilter)
     list_select_related = ("group",)
     search_fields = ("name", "key", "group__name")
-    search_help_text = "Busca pelo nome, chave ou grupo."
+    search_help_text = "Search by name, key or group."
     autocomplete_fields = ("group",)
     ordering = ("group__position", "position")
 
     def get_queryset(self, request: HttpRequest) -> QuerySet[Skill]:
         return super().get_queryset(request).annotate(project_total_count=Count("projects"))
 
-    @admin.display(description="grupo", ordering="group__position")
+    @admin.display(description="group", ordering="group__position")
     def group_badge(self, obj: Skill) -> str:
         return format_html(
             '<span class="admin-swatch" data-bus="{}" aria-hidden="true"></span>{}', obj.group.key, obj.group.name
         )
 
-    @admin.display(description="projetos", ordering="project_total_count")
+    @admin.display(description="projects", ordering="project_total_count")
     def project_total(self, obj: Skill) -> int:
         return obj.project_total_count  # type: ignore[attr-defined]

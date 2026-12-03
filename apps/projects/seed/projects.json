@@ -4,8 +4,8 @@
    "key": "interface",
    "position": 0,
    "name": {
-    "pt-br": "Interface",
     "en": "Interface",
+    "pt-br": "Interface",
     "es": "Interfaz"
    }
   },
@@ -13,8 +13,8 @@
    "key": "app",
    "position": 1,
    "name": {
-    "pt-br": "Aplicação",
     "en": "Application",
+    "pt-br": "Aplicação",
     "es": "Aplicación"
    }
   },
@@ -22,8 +22,8 @@
    "key": "realtime",
    "position": 2,
    "name": {
-    "pt-br": "Tempo real",
     "en": "Real time",
+    "pt-br": "Tempo real",
     "es": "Tiempo real"
    }
   },
@@ -31,8 +31,8 @@
    "key": "runtime",
    "position": 3,
    "name": {
-    "pt-br": "Execução",
     "en": "Runtime",
+    "pt-br": "Execução",
     "es": "Ejecución"
    }
   },
@@ -40,8 +40,8 @@
    "key": "data",
    "position": 4,
    "name": {
-    "pt-br": "Dados e filas",
     "en": "Data and queues",
+    "pt-br": "Dados e filas",
     "es": "Datos y colas"
    }
   },
@@ -49,8 +49,8 @@
    "key": "ai",
    "position": 5,
    "name": {
-    "pt-br": "Inteligência artificial",
     "en": "Artificial intelligence",
+    "pt-br": "Inteligência artificial",
     "es": "Inteligencia artificial"
    }
   },
@@ -58,8 +58,8 @@
    "key": "integrations",
    "position": 6,
    "name": {
-    "pt-br": "Integrações",
     "en": "Integrations",
+    "pt-br": "Integrações",
     "es": "Integraciones"
    }
   },
@@ -67,8 +67,8 @@
    "key": "infra",
    "position": 7,
    "name": {
-    "pt-br": "Infraestrutura",
     "en": "Infrastructure",
+    "pt-br": "Infraestrutura",
     "es": "Infraestructura"
    }
   }
@@ -110,125 +110,125 @@
     "mercadolivre"
    ],
    "kind": {
-    "pt-br": "SaaS de varejo",
     "en": "Retail SaaS",
+    "pt-br": "SaaS de varejo",
     "es": "SaaS para comercio minorista"
    },
    "tagline": {
-    "pt-br": "A loja inteira num sistema só: estoque, PDV, loja virtual, CRM e nota fiscal.",
     "en": "The whole store in one system: inventory, POS, online store, CRM and invoicing.",
+    "pt-br": "A loja inteira num sistema só: estoque, PDV, loja virtual, CRM e nota fiscal.",
     "es": "La tienda entera en un solo sistema: inventario, punto de venta, tienda en línea, CRM y facturación electrónica."
    },
    "role": {
-    "pt-br": "Fundador e engenheiro",
     "en": "Founder and engineer",
+    "pt-br": "Fundador e engenheiro",
     "es": "Fundador e ingeniero"
    },
    "problem": {
-    "pt-br": "Loja com catálogo grande vive de integrar ERP com e-commerce, e a sincronia quebra sempre no mesmo lugar: cadastro duplicado, estoque divergente, atendimento lento. O primeiro sistema nasceu dentro de uma loja de instrumentos; quando outras lojas pediram o mesmo, refiz tudo para servir qualquer varejo.",
     "en": "A store with a large catalog lives on integrating its ERP with its e-commerce, and the sync always breaks in the same place: duplicate product records, mismatched stock, slow customer service. The first system was born inside a musical instrument store. When other stores asked for the same thing, I rebuilt it all to serve any retailer.",
+    "pt-br": "Loja com catálogo grande vive de integrar ERP com e-commerce, e a sincronia quebra sempre no mesmo lugar: cadastro duplicado, estoque divergente, atendimento lento. O primeiro sistema nasceu dentro de uma loja de instrumentos; quando outras lojas pediram o mesmo, refiz tudo para servir qualquer varejo.",
     "es": "Una tienda con catálogo grande vive integrando el ERP con el e-commerce, y la sincronización se rompe siempre en el mismo lugar: productos duplicados, inventario que no coincide, atención lenta. El primer sistema nació dentro de una tienda de instrumentos; cuando otras tiendas pidieron lo mismo, rehíce todo para que sirviera a cualquier comercio minorista."
    },
    "built": {
-    "pt-br": "Uma plataforma em Django que junta estoque, PDV, loja virtual, CRM e nota fiscal. A IA melhora o cadastro (descrição, ficha técnica, imagem), categoriza as notas de entrada e responde o primeiro contato no WhatsApp. O Sabo, assistente ligado aos dados da loja, consulta e age, e pede confirmação antes de qualquer operação sensível.",
     "en": "A Django platform that brings together inventory, POS, online store, CRM and invoicing. AI improves the product records (description, spec sheet, image), categorizes inbound invoices and answers the first contact on WhatsApp. Sabo, an assistant wired to the store's data, looks things up and takes action, and asks for confirmation before any sensitive operation.",
+    "pt-br": "Uma plataforma em Django que junta estoque, PDV, loja virtual, CRM e nota fiscal. A IA melhora o cadastro (descrição, ficha técnica, imagem), categoriza as notas de entrada e responde o primeiro contato no WhatsApp. O Sabo, assistente ligado aos dados da loja, consulta e age, e pede confirmação antes de qualquer operação sensível.",
     "es": "Una plataforma en Django que reúne inventario, punto de venta, tienda en línea, CRM y facturación electrónica. La IA mejora los datos de cada producto (descripción, ficha técnica, imagen), clasifica las facturas de compra y responde el primer contacto por WhatsApp. Sabo, el asistente conectado a los datos de la tienda, consulta y actúa, y pide confirmación antes de cualquier operación sensible."
    },
    "runs": {
-    "pt-br": "Cada loja é um tenant isolado por Row-Level Security no PostgreSQL, com teste de isolamento como etapa obrigatória do CI. Roda em bare metal com Docker; hoje atende 2 lojas e 20 usuários.",
     "en": "Each store is a tenant isolated by Row-Level Security in PostgreSQL, with an isolation test as a required CI step. It runs on bare metal with Docker. Today it serves 2 stores and 20 users.",
+    "pt-br": "Cada loja é um tenant isolado por Row-Level Security no PostgreSQL, com teste de isolamento como etapa obrigatória do CI. Roda em bare metal com Docker; hoje atende 2 lojas e 20 usuários.",
     "es": "Cada tienda es un tenant aislado con Row-Level Security en PostgreSQL, y la prueba de aislamiento es un paso obligatorio del CI. Corre en bare metal con Docker; hoy atiende 2 tiendas y 20 usuarios."
    },
    "illustration": {
-    "pt-br": "",
     "en": "",
+    "pt-br": "",
     "es": ""
    },
    "highlights": [
     {
-     "pt-br": "Estoque, PDV, loja virtual, CRM e nota fiscal num sistema só",
      "en": "Inventory, POS, online store, CRM and invoicing in a single system",
+     "pt-br": "Estoque, PDV, loja virtual, CRM e nota fiscal num sistema só",
      "es": "Inventario, punto de venta, tienda en línea, CRM y factura electrónica en un solo sistema"
     },
     {
-     "pt-br": "IA no cadastro, nas notas de entrada e no primeiro atendimento pelo WhatsApp",
      "en": "AI in product records, in inbound invoices and in the first contact on WhatsApp",
+     "pt-br": "IA no cadastro, nas notas de entrada e no primeiro atendimento pelo WhatsApp",
      "es": "IA en el registro de productos, en las facturas de compra y en el primer contacto por WhatsApp"
     },
     {
-     "pt-br": "Assistente Sabo que consulta e age, com confirmação antes de operação sensível",
      "en": "Sabo assistant that looks things up and takes action, with confirmation before sensitive operations",
+     "pt-br": "Assistente Sabo que consulta e age, com confirmação antes de operação sensível",
      "es": "Asistente Sabo que consulta y actúa, con confirmación antes de cada operación sensible"
     },
     {
-     "pt-br": "Cada loja isolada por Row-Level Security, com teste de isolamento no CI",
      "en": "Each store isolated by Row-Level Security, with an isolation test in CI",
+     "pt-br": "Cada loja isolada por Row-Level Security, com teste de isolamento no CI",
      "es": "Cada tienda aislada con Row-Level Security, con prueba de aislamiento en el CI"
     },
     {
-     "pt-br": "2 lojas e 20 usuários em produção",
      "en": "2 stores and 20 users in production",
+     "pt-br": "2 lojas e 20 usuários em produção",
      "es": "2 tiendas y 20 usuarios en producción"
     }
    ],
    "facts": [
     {
      "label": {
-      "pt-br": "Papel",
       "en": "Role",
+      "pt-br": "Papel",
       "es": "Rol"
      },
      "value": {
-      "pt-br": "Fundador e engenheiro",
       "en": "Founder and engineer",
+      "pt-br": "Fundador e engenheiro",
       "es": "Fundador e ingeniero"
      }
     },
     {
      "label": {
-      "pt-br": "Período",
       "en": "Period",
+      "pt-br": "Período",
       "es": "Período"
      },
      "value": {
-      "pt-br": "Desde junho de 2025",
       "en": "Since June 2025",
+      "pt-br": "Desde junho de 2025",
       "es": "Desde junio de 2025"
      }
     },
     {
      "label": {
-      "pt-br": "Em uso",
       "en": "In use",
+      "pt-br": "Em uso",
       "es": "En uso"
      },
      "value": {
-      "pt-br": "2 lojas, 20 usuários",
       "en": "2 stores, 20 users",
+      "pt-br": "2 lojas, 20 usuários",
       "es": "2 tiendas, 20 usuarios"
      }
     },
     {
      "label": {
-      "pt-br": "Isolamento",
       "en": "Isolation",
+      "pt-br": "Isolamento",
       "es": "Aislamiento"
      },
      "value": {
-      "pt-br": "Row-Level Security por loja",
       "en": "Row-Level Security per store",
+      "pt-br": "Row-Level Security por loja",
       "es": "Row-Level Security por tienda"
      }
     },
     {
      "label": {
-      "pt-br": "Onde roda",
       "en": "Where it runs",
+      "pt-br": "Onde roda",
       "es": "Dónde corre"
      },
      "value": {
-      "pt-br": "Bare metal, Docker",
       "en": "Bare metal, Docker",
+      "pt-br": "Bare metal, Docker",
       "es": "Bare metal, Docker"
      }
     }
@@ -237,78 +237,78 @@
     {
      "kind": "interface",
      "parts": {
-      "pt-br": "Marketing\nLoja white-label\nPainel\nMaestro\nHTMX\nAlpine.js\nTailwind v4",
       "en": "Marketing\nWhite-label store\nBack office\nMaestro\nHTMX\nAlpine.js\nTailwind v4",
+      "pt-br": "Marketing\nLoja white-label\nPainel\nMaestro\nHTMX\nAlpine.js\nTailwind v4",
       "es": "Marketing\nTienda white-label\nPanel\nMaestro\nHTMX\nAlpine.js\nTailwind v4"
      },
      "note": {
-      "pt-br": "Quatro superfícies para quatro públicos: o site, a loja com a marca do lojista, o painel de trabalho e o console da plataforma.",
       "en": "Four surfaces for four audiences: the site, the store under the retailer's own brand, the back-office panel and the platform console.",
+      "pt-br": "Quatro superfícies para quatro públicos: o site, a loja com a marca do lojista, o painel de trabalho e o console da plataforma.",
       "es": "Cuatro superficies para cuatro públicos: el sitio, la tienda con la marca del comerciante, el panel de trabajo y la consola de la plataforma."
      }
     },
     {
      "kind": "app",
      "parts": {
-      "pt-br": "Django\nMulti-tenant\nPermissões por papel\nCotas por plano",
       "en": "Django\nMulti-tenant\nRole-based permissions\nPlan quotas",
+      "pt-br": "Django\nMulti-tenant\nPermissões por papel\nCotas por plano",
       "es": "Django\nMulti-tenant\nPermisos por rol\nCuotas por plan"
      },
      "note": {
-      "pt-br": "Apps Django finos por responsabilidade. Toda tela nasce com a permissão do papel e a trava do plano.",
       "en": "Thin Django apps, one per responsibility. Every screen is born with the role's permission and the plan gate.",
+      "pt-br": "Apps Django finos por responsabilidade. Toda tela nasce com a permissão do papel e a trava do plano.",
       "es": "Apps Django delgadas, una por responsabilidad. Cada pantalla nace con el permiso del rol y el límite del plan."
      }
     },
     {
      "kind": "data",
      "parts": {
-      "pt-br": "PostgreSQL + RLS\nPgBouncer\nRedis\nCelery\nMinIO",
       "en": "PostgreSQL + RLS\nPgBouncer\nRedis\nCelery\nMinIO",
+      "pt-br": "PostgreSQL + RLS\nPgBouncer\nRedis\nCelery\nMinIO",
       "es": "PostgreSQL + RLS\nPgBouncer\nRedis\nCelery\nMinIO"
      },
      "note": {
-      "pt-br": "Um schema só; o banco garante que uma loja nunca lê a linha da outra.",
       "en": "A single schema. The database guarantees that one store never reads another's rows.",
+      "pt-br": "Um schema só; o banco garante que uma loja nunca lê a linha da outra.",
       "es": "Un solo esquema; la base de datos garantiza que una tienda nunca lea la fila de otra."
      }
     },
     {
      "kind": "ai",
      "parts": {
-      "pt-br": "Sabo\nCatálogo\nNotas de entrada\nAtendimento\nMCP",
       "en": "Sabo\nCatalog\nInbound invoices\nCustomer service\nMCP",
+      "pt-br": "Sabo\nCatálogo\nNotas de entrada\nAtendimento\nMCP",
       "es": "Sabo\nCatálogo\nFacturas de compra\nAtención\nMCP"
      },
      "note": {
-      "pt-br": "IA com ação: o assistente executa no sistema, sempre com confirmação nas operações que mexem em dinheiro ou estoque.",
       "en": "AI that acts: the assistant executes inside the system, always with confirmation on operations that touch money or stock.",
+      "pt-br": "IA com ação: o assistente executa no sistema, sempre com confirmação nas operações que mexem em dinheiro ou estoque.",
       "es": "IA que actúa: el asistente ejecuta en el sistema, siempre con confirmación en las operaciones que tocan dinero o inventario."
      }
     },
     {
      "kind": "integrations",
      "parts": {
-      "pt-br": "WhatsApp\nPagamentos\nNota fiscal\nMercado Livre\nFrete",
       "en": "WhatsApp\nPayments\nInvoicing\nMercado Livre\nShipping",
+      "pt-br": "WhatsApp\nPagamentos\nNota fiscal\nMercado Livre\nFrete",
       "es": "WhatsApp\nPagos\nFactura electrónica\nMercado Livre\nEnvíos"
      },
      "note": {
-      "pt-br": "O que a loja já usa, ligado num lugar só, para ninguém digitar duas vezes.",
       "en": "What the store already uses, connected in one place, so nobody types anything twice.",
+      "pt-br": "O que a loja já usa, ligado num lugar só, para ninguém digitar duas vezes.",
       "es": "Lo que la tienda ya usa, conectado en un solo lugar, para que nadie escriba lo mismo dos veces."
      }
     },
     {
      "kind": "infra",
      "parts": {
-      "pt-br": "Docker\nDokploy\nBare metal\nCI em runner próprio",
       "en": "Docker\nDokploy\nBare metal\nCI on a self-hosted runner",
+      "pt-br": "Docker\nDokploy\nBare metal\nCI em runner próprio",
       "es": "Docker\nDokploy\nBare metal\nCI en runner propio"
      },
      "note": {
-      "pt-br": "Deploy por contêiner em servidor próprio, com o CI rodando em runner da casa.",
       "en": "Container deploys on a self-owned server, with CI running on a self-hosted runner.",
+      "pt-br": "Deploy por contêiner em servidor próprio, com o CI rodando em runner da casa.",
       "es": "Despliegue por contenedores en servidor propio, con el CI corriendo en un runner de la casa."
      }
     }
@@ -318,8 +318,8 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "pt-br": "Página inicial do Diapasão",
       "en": "Diapasão home page",
+      "pt-br": "Página inicial do Diapasão",
       "es": "Página inicial de Diapasão"
      }
     },
@@ -327,8 +327,8 @@
      "section": "monitor",
      "key": "crm",
      "caption": {
-      "pt-br": "CRM",
       "en": "CRM",
+      "pt-br": "CRM",
       "es": "CRM"
      }
     },
@@ -336,8 +336,8 @@
      "section": "monitor",
      "key": "loja",
      "caption": {
-      "pt-br": "Loja virtual",
       "en": "Online store",
+      "pt-br": "Loja virtual",
       "es": "Tienda en línea"
      }
     },
@@ -345,8 +345,8 @@
      "section": "monitor",
      "key": "assistente",
      "caption": {
-      "pt-br": "Assistente de IA",
       "en": "AI assistant",
+      "pt-br": "Assistente de IA",
       "es": "Asistente de IA"
      }
     },
@@ -354,8 +354,8 @@
      "section": "inside",
      "key": "atendimento",
      "caption": {
-      "pt-br": "Atendimento no WhatsApp com o robô",
       "en": "WhatsApp customer service with the bot",
+      "pt-br": "Atendimento no WhatsApp com o robô",
       "es": "Atención por WhatsApp con el bot"
      }
     },
@@ -363,8 +363,8 @@
      "section": "inside",
      "key": "pdv",
      "caption": {
-      "pt-br": "Venda no balcão (PDV)",
       "en": "Counter sale (POS)",
+      "pt-br": "Venda no balcão (PDV)",
       "es": "Venta en mostrador (POS)"
      }
     },
@@ -372,8 +372,8 @@
      "section": "inside",
      "key": "produtos",
      "caption": {
-      "pt-br": "Cadastro de produto e estoque",
       "en": "Product records and inventory",
+      "pt-br": "Cadastro de produto e estoque",
       "es": "Registro de producto e inventario"
      }
     },
@@ -381,8 +381,8 @@
      "section": "inside",
      "key": "crm",
      "caption": {
-      "pt-br": "CRM em kanban",
       "en": "Kanban CRM",
+      "pt-br": "CRM em kanban",
       "es": "CRM en kanban"
      }
     },
@@ -390,8 +390,8 @@
      "section": "inside",
      "key": "fatura",
      "caption": {
-      "pt-br": "Fatura e nota fiscal",
       "en": "Invoice and fiscal note",
+      "pt-br": "Fatura e nota fiscal",
       "es": "Factura y factura electrónica"
      }
     },
@@ -399,8 +399,8 @@
      "section": "inside",
      "key": "mercadolivre",
      "caption": {
-      "pt-br": "Anúncios no Mercado Livre",
       "en": "Mercado Livre listings",
+      "pt-br": "Anúncios no Mercado Livre",
       "es": "Publicaciones en Mercado Livre"
      }
     }
@@ -428,125 +428,125 @@
     "whatsapp"
    ],
    "kind": {
-    "pt-br": "Site de agência de turismo",
     "en": "Tourism agency website",
+    "pt-br": "Site de agência de turismo",
     "es": "Sitio de agencia de turismo"
    },
    "tagline": {
-    "pt-br": "Roteiros, transfers e ingressos em Gramado e Canela, com o atendimento do Diapasão.",
     "en": "Itineraries, transfers and tickets in Gramado and Canela, with Diapasão's customer service behind it.",
+    "pt-br": "Roteiros, transfers e ingressos em Gramado e Canela, com o atendimento do Diapasão.",
     "es": "Itinerarios, traslados y entradas en Gramado y Canela, con la atención de Diapasão."
    },
    "role": {
-    "pt-br": "Desenvolvimento do site, sobre o Diapasão",
     "en": "Website development, on Diapasão",
+    "pt-br": "Desenvolvimento do site, sobre o Diapasão",
     "es": "Desarrollo del sitio, sobre Diapasão"
    },
    "problem": {
-    "pt-br": "Uma agência de turismo receptivo vende roteiros sob medida, transfers e ingressos, e o cliente fecha a viagem pelo WhatsApp. Faltava um site que mostrasse as atrações antes da conversa e levasse o pedido pronto para o atendimento.",
     "en": "An inbound tourism agency sells tailor-made itineraries, transfers and tickets, and travellers close the deal on WhatsApp. It lacked a website that showed the attractions before the conversation and handed the request, ready, to customer service.",
+    "pt-br": "Uma agência de turismo receptivo vende roteiros sob medida, transfers e ingressos, e o cliente fecha a viagem pelo WhatsApp. Faltava um site que mostrasse as atrações antes da conversa e levasse o pedido pronto para o atendimento.",
     "es": "Una agencia de turismo receptivo vende itinerarios a medida, traslados y entradas, y el viajero cierra el viaje por WhatsApp. Faltaba un sitio que mostrara las atracciones antes de la conversación y llevara el pedido listo a la atención."
    },
    "built": {
-    "pt-br": "Um site montado na vitrine do Diapasão: mapa interativo com 28 lugares de Gramado e Canela filtrados por tema, passeios como produtos com duração e preço, roteiros por assunto, transfers, pedidos de casamento e um blog. O visitante monta a mensagem no site e a conversa continua no atendimento do Diapasão.",
     "en": "A website built on Diapasão's storefront: an interactive map of 28 places in Gramado and Canela filtered by theme, tours as products with duration and price, themed itineraries, transfers, wedding proposals and a blog. Visitors compose their message on the site and the conversation carries on in Diapasão's customer service.",
+    "pt-br": "Um site montado na vitrine do Diapasão: mapa interativo com 28 lugares de Gramado e Canela filtrados por tema, passeios como produtos com duração e preço, roteiros por assunto, transfers, pedidos de casamento e um blog. O visitante monta a mensagem no site e a conversa continua no atendimento do Diapasão.",
     "es": "Un sitio montado en la vitrina de Diapasão: mapa interactivo con 28 lugares de Gramado y Canela filtrados por tema, paseos como productos con duración y precio, itinerarios por tema, traslados, pedidos de matrimonio y un blog. El visitante arma el mensaje en el sitio y la conversación sigue en la atención de Diapasão."
    },
    "runs": {
-    "pt-br": "No ar em explorandogramado.diapasao.com, na mesma plataforma que atende as lojas do Diapasão.",
     "en": "Live at explorandogramado.diapasao.com, on the same platform that serves Diapasão's stores.",
+    "pt-br": "No ar em explorandogramado.diapasao.com, na mesma plataforma que atende as lojas do Diapasão.",
     "es": "En línea en explorandogramado.diapasao.com, en la misma plataforma que atiende a las tiendas de Diapasão."
    },
    "illustration": {
-    "pt-br": "",
     "en": "",
+    "pt-br": "",
     "es": ""
    },
    "highlights": [
     {
-     "pt-br": "Mapa interativo com 28 atrações de Gramado e Canela, filtradas por tema",
      "en": "Interactive map of 28 attractions in Gramado and Canela, filtered by theme",
+     "pt-br": "Mapa interativo com 28 atrações de Gramado e Canela, filtradas por tema",
      "es": "Mapa interactivo con 28 atracciones de Gramado y Canela, filtradas por tema"
     },
     {
-     "pt-br": "Passeios como produtos, com duração, preço e transporte de ida e volta",
      "en": "Tours as products, with duration, price and return transport",
+     "pt-br": "Passeios como produtos, com duração, preço e transporte de ida e volta",
      "es": "Paseos como productos, con duración, precio y transporte de ida y vuelta"
     },
     {
-     "pt-br": "Roteiros por assunto, transfers, ingressos e pedidos de casamento",
      "en": "Themed itineraries, transfers, tickets and wedding proposals",
+     "pt-br": "Roteiros por assunto, transfers, ingressos e pedidos de casamento",
      "es": "Itinerarios por tema, traslados, entradas y pedidos de matrimonio"
     },
     {
-     "pt-br": "Pedido montado no site e continuado no atendimento do Diapasão pelo WhatsApp",
      "en": "Requests composed on the site and continued in Diapasão's WhatsApp customer service",
+     "pt-br": "Pedido montado no site e continuado no atendimento do Diapasão pelo WhatsApp",
      "es": "Pedido armado en el sitio y continuado en la atención de Diapasão por WhatsApp"
     },
     {
-     "pt-br": "Blog com dicas da serra",
      "en": "A blog with tips about the mountain region",
+     "pt-br": "Blog com dicas da serra",
      "es": "Blog con consejos de la sierra"
     }
    ],
    "facts": [
     {
      "label": {
-      "pt-br": "Papel",
       "en": "Role",
+      "pt-br": "Papel",
       "es": "Rol"
      },
      "value": {
-      "pt-br": "Desenvolvimento do site",
       "en": "Website development",
+      "pt-br": "Desenvolvimento do site",
       "es": "Desarrollo del sitio"
      }
     },
     {
      "label": {
-      "pt-br": "Cliente",
       "en": "Client",
+      "pt-br": "Cliente",
       "es": "Cliente"
      },
      "value": {
-      "pt-br": "Agência de turismo em Gramado, RS",
       "en": "Tourism agency in Gramado, Brazil",
+      "pt-br": "Agência de turismo em Gramado, RS",
       "es": "Agencia de turismo en Gramado, Brasil"
      }
     },
     {
      "label": {
-      "pt-br": "Plataforma",
       "en": "Platform",
+      "pt-br": "Plataforma",
       "es": "Plataforma"
      },
      "value": {
-      "pt-br": "Diapasão",
       "en": "Diapasão",
+      "pt-br": "Diapasão",
       "es": "Diapasão"
      }
     },
     {
      "label": {
-      "pt-br": "Atendimento",
       "en": "Customer service",
+      "pt-br": "Atendimento",
       "es": "Atención"
      },
      "value": {
-      "pt-br": "WhatsApp pelo Diapasão",
       "en": "WhatsApp through Diapasão",
+      "pt-br": "WhatsApp pelo Diapasão",
       "es": "WhatsApp a través de Diapasão"
      }
     },
     {
      "label": {
-      "pt-br": "Mapa",
       "en": "Map",
+      "pt-br": "Mapa",
       "es": "Mapa"
      },
      "value": {
-      "pt-br": "28 lugares, OpenStreetMap",
       "en": "28 places, OpenStreetMap",
+      "pt-br": "28 lugares, OpenStreetMap",
       "es": "28 lugares, OpenStreetMap"
      }
     }
@@ -555,52 +555,52 @@
     {
      "kind": "interface",
      "parts": {
-      "pt-br": "Site da agência\nMapa interativo\nBlocos de página\nTailwind",
       "en": "Agency website\nInteractive map\nPage blocks\nTailwind",
+      "pt-br": "Site da agência\nMapa interativo\nBlocos de página\nTailwind",
       "es": "Sitio de la agencia\nMapa interactivo\nBloques de página\nTailwind"
      },
      "note": {
-      "pt-br": "Páginas montadas por blocos, com o mapa como porta de entrada.",
       "en": "Pages assembled from blocks, with the map as the way in.",
+      "pt-br": "Páginas montadas por blocos, com o mapa como porta de entrada.",
       "es": "Páginas armadas con bloques, con el mapa como puerta de entrada."
      }
     },
     {
      "kind": "app",
      "parts": {
-      "pt-br": "Django\nVitrine do Diapasão\nFormulários",
       "en": "Django\nDiapasão storefront\nForms",
+      "pt-br": "Django\nVitrine do Diapasão\nFormulários",
       "es": "Django\nVitrina de Diapasão\nFormularios"
      },
      "note": {
-      "pt-br": "O site é uma vitrine do Diapasão: passeios são produtos do catálogo da agência.",
       "en": "The site is a Diapasão storefront: tours are products in the agency's catalogue.",
+      "pt-br": "O site é uma vitrine do Diapasão: passeios são produtos do catálogo da agência.",
       "es": "El sitio es una vitrina de Diapasão: los paseos son productos del catálogo de la agencia."
      }
     },
     {
      "kind": "integrations",
      "parts": {
-      "pt-br": "WhatsApp\nAtendimento do Diapasão\nOpenStreetMap",
       "en": "WhatsApp\nDiapasão customer service\nOpenStreetMap",
+      "pt-br": "WhatsApp\nAtendimento do Diapasão\nOpenStreetMap",
       "es": "WhatsApp\nAtención de Diapasão\nOpenStreetMap"
      },
      "note": {
-      "pt-br": "O pedido sai do site e chega ao atendimento, onde a agência responde.",
       "en": "The request leaves the site and lands in customer service, where the agency replies.",
+      "pt-br": "O pedido sai do site e chega ao atendimento, onde a agência responde.",
       "es": "El pedido sale del sitio y llega a la atención, donde la agencia responde."
      }
     },
     {
      "kind": "infra",
      "parts": {
-      "pt-br": "Docker\nDokploy",
       "en": "Docker\nDokploy",
+      "pt-br": "Docker\nDokploy",
       "es": "Docker\nDokploy"
      },
      "note": {
-      "pt-br": "Roda na mesma infraestrutura do Diapasão.",
       "en": "Runs on Diapasão's own infrastructure.",
+      "pt-br": "Roda na mesma infraestrutura do Diapasão.",
       "es": "Corre en la misma infraestructura de Diapasão."
      }
     }
@@ -610,8 +610,8 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "pt-br": "Página inicial com o mapa da Serra Gaúcha",
       "en": "Home page with the map of the Serra Gaúcha",
+      "pt-br": "Página inicial com o mapa da Serra Gaúcha",
       "es": "Página inicial con el mapa de la Serra Gaúcha"
      }
     },
@@ -619,8 +619,8 @@
      "section": "monitor",
      "key": "roteiros",
      "caption": {
-      "pt-br": "Roteiros por assunto",
       "en": "Themed itineraries",
+      "pt-br": "Roteiros por assunto",
       "es": "Itinerarios por tema"
      }
     },
@@ -628,8 +628,8 @@
      "section": "monitor",
      "key": "transfers",
      "caption": {
-      "pt-br": "Transfer privativo na serra",
       "en": "Private transfers in the mountains",
+      "pt-br": "Transfer privativo na serra",
       "es": "Traslado privado en la sierra"
      }
     },
@@ -637,8 +637,8 @@
      "section": "monitor",
      "key": "passeio",
      "caption": {
-      "pt-br": "Passeio Vinhos, queijos e chocolates",
       "en": "The Wines, cheeses and chocolates tour",
+      "pt-br": "Passeio Vinhos, queijos e chocolates",
       "es": "Paseo Vinos, quesos y chocolates"
      }
     },
@@ -646,8 +646,8 @@
      "section": "monitor",
      "key": "busca",
      "caption": {
-      "pt-br": "Busca de passeios pela Serra Gaúcha",
       "en": "Searching tours across the Serra Gaúcha",
+      "pt-br": "Busca de passeios pela Serra Gaúcha",
       "es": "Búsqueda de paseos por la Serra Gaúcha"
      }
     },
@@ -655,8 +655,8 @@
      "section": "inside",
      "key": "landing",
      "caption": {
-      "pt-br": "Filtros do mapa e rolagem da página inicial",
       "en": "Map filters and a scroll through the home page",
+      "pt-br": "Filtros do mapa e rolagem da página inicial",
       "es": "Filtros del mapa y recorrido por la página inicial"
      }
     }
@@ -693,125 +693,125 @@
     "n8n"
    ],
    "kind": {
-    "pt-br": "Plataforma de bem-estar",
     "en": "Wellness platform",
+    "pt-br": "Plataforma de bem-estar",
     "es": "Plataforma de bienestar"
    },
    "tagline": {
-    "pt-br": "Médicos, pacientes e marcas na mesma plataforma, com pagamento e assinatura digital.",
     "en": "Doctors, patients and brands on the same platform, with payments and digital signatures.",
+    "pt-br": "Médicos, pacientes e marcas na mesma plataforma, com pagamento e assinatura digital.",
     "es": "Médicos, pacientes y marcas en la misma plataforma, con pagos y firma digital."
    },
    "role": {
-    "pt-br": "Arquitetura e desenvolvimento · Kaya Mind",
     "en": "Architecture and development · Kaya Mind",
+    "pt-br": "Arquitetura e desenvolvimento · Kaya Mind",
     "es": "Arquitectura y desarrollo · Kaya Mind"
    },
    "problem": {
-    "pt-br": "Três públicos com necessidades diferentes precisavam conviver no mesmo produto: o médico que prescreve e assina, o paciente que acompanha e paga, a marca que participa. Cada um com a sua experiência e sem enxergar o dado do outro.",
     "en": "Three audiences with different needs had to live in the same product: the doctor who prescribes and signs, the patient who follows along and pays, the brand that takes part. Each with its own experience, and none able to see the others' data.",
+    "pt-br": "Três públicos com necessidades diferentes precisavam conviver no mesmo produto: o médico que prescreve e assina, o paciente que acompanha e paga, a marca que participa. Cada um com a sua experiência e sem enxergar o dado do outro.",
     "es": "Tres públicos con necesidades distintas tenían que convivir en el mismo producto: el médico que prescribe y firma, el paciente que hace seguimiento y paga, la marca que participa. Cada uno con su propia experiencia y sin ver los datos del otro."
    },
    "built": {
-    "pt-br": "Plataforma multi-tenant em Django com experiências dedicadas para médicos, pacientes e marcas. Pagamentos pela Pagar.me e assinatura digital com certificado A1 e A3 (VIDaaS, BirdID, Syn e pyHanko). Funciona como PWA, com passkeys, autenticação em dois fatores e login pelo Google.",
     "en": "A multi-tenant Django platform with dedicated experiences for doctors, patients and brands. Payments through Pagar.me and digital signatures with A1 and A3 certificates (VIDaaS, BirdID, Syn and pyHanko). It works as a PWA, with passkeys, two-factor authentication and Google sign-in.",
+    "pt-br": "Plataforma multi-tenant em Django com experiências dedicadas para médicos, pacientes e marcas. Pagamentos pela Pagar.me e assinatura digital com certificado A1 e A3 (VIDaaS, BirdID, Syn e pyHanko). Funciona como PWA, com passkeys, autenticação em dois fatores e login pelo Google.",
     "es": "Plataforma multi-tenant en Django con experiencias dedicadas para médicos, pacientes y marcas. Pagos con Pagar.me y firma digital con certificado A1 y A3 (VIDaaS, BirdID, Syn y pyHanko). Funciona como PWA, con passkeys, autenticación de dos factores e inicio de sesión con Google."
    },
    "runs": {
-    "pt-br": "Cerca de 4.000 usuários cadastrados. Roda em Docker sobre Linux, com deploy pelo Easypanel, CI/CD e avisos operacionais por n8n, Teams e ntfy.",
     "en": "About 4,000 registered users. It runs on Docker on Linux, deployed through Easypanel, with CI/CD and operational alerts via n8n, Teams and ntfy.",
+    "pt-br": "Cerca de 4.000 usuários cadastrados. Roda em Docker sobre Linux, com deploy pelo Easypanel, CI/CD e avisos operacionais por n8n, Teams e ntfy.",
     "es": "Cerca de 4.000 usuarios registrados. Corre en Docker sobre Linux, con despliegue por Easypanel, CI/CD y alertas operativas por n8n, Teams y ntfy."
    },
    "illustration": {
-    "pt-br": "",
     "en": "",
+    "pt-br": "",
     "es": ""
    },
    "highlights": [
     {
-     "pt-br": "Experiências separadas para médicos, pacientes e marcas",
      "en": "Separate experiences for doctors, patients and brands",
+     "pt-br": "Experiências separadas para médicos, pacientes e marcas",
      "es": "Experiencias separadas para médicos, pacientes y marcas"
     },
     {
-     "pt-br": "Pagamentos pela Pagar.me",
      "en": "Payments through Pagar.me",
+     "pt-br": "Pagamentos pela Pagar.me",
      "es": "Pagos con Pagar.me"
     },
     {
-     "pt-br": "Assinatura digital com certificado A1 e A3",
      "en": "Digital signature with A1 and A3 certificates",
+     "pt-br": "Assinatura digital com certificado A1 e A3",
      "es": "Firma digital con certificado A1 y A3"
     },
     {
-     "pt-br": "PWA com passkeys, segundo fator e login pelo Google",
      "en": "PWA with passkeys, second factor and Google sign-in",
+     "pt-br": "PWA com passkeys, segundo fator e login pelo Google",
      "es": "PWA con passkeys, segundo factor e inicio de sesión con Google"
     },
     {
-     "pt-br": "Cerca de 4.000 usuários cadastrados",
      "en": "About 4,000 registered users",
+     "pt-br": "Cerca de 4.000 usuários cadastrados",
      "es": "Cerca de 4.000 usuarios registrados"
     }
    ],
    "facts": [
     {
      "label": {
-      "pt-br": "Papel",
       "en": "Role",
+      "pt-br": "Papel",
       "es": "Rol"
      },
      "value": {
-      "pt-br": "Arquitetura e desenvolvimento",
       "en": "Architecture and development",
+      "pt-br": "Arquitetura e desenvolvimento",
       "es": "Arquitectura y desarrollo"
      }
     },
     {
      "label": {
-      "pt-br": "Empresa",
       "en": "Company",
+      "pt-br": "Empresa",
       "es": "Empresa"
      },
      "value": {
-      "pt-br": "Kaya Mind, desde 2022",
       "en": "Kaya Mind, since 2022",
+      "pt-br": "Kaya Mind, desde 2022",
       "es": "Kaya Mind, desde 2022"
      }
     },
     {
      "label": {
-      "pt-br": "Usuários",
       "en": "Users",
+      "pt-br": "Usuários",
       "es": "Usuarios"
      },
      "value": {
-      "pt-br": "Cerca de 4.000 cadastrados",
       "en": "About 4,000 registered",
+      "pt-br": "Cerca de 4.000 cadastrados",
       "es": "Cerca de 4.000 registrados"
      }
     },
     {
      "label": {
-      "pt-br": "Pagamentos",
       "en": "Payments",
+      "pt-br": "Pagamentos",
       "es": "Pagos"
      },
      "value": {
-      "pt-br": "Pagar.me",
       "en": "Pagar.me",
+      "pt-br": "Pagar.me",
       "es": "Pagar.me"
      }
     },
     {
      "label": {
-      "pt-br": "Assinatura",
       "en": "Signature",
+      "pt-br": "Assinatura",
       "es": "Firma"
      },
      "value": {
-      "pt-br": "Certificado A1 e A3",
       "en": "A1 and A3 certificates",
+      "pt-br": "Certificado A1 e A3",
       "es": "Certificado A1 y A3"
      }
     }
@@ -820,65 +820,65 @@
     {
      "kind": "interface",
      "parts": {
-      "pt-br": "Médicos\nPacientes\nMarcas\nPWA\nHTMX",
       "en": "Physicians\nPatients\nBrands\nPWA\nHTMX",
+      "pt-br": "Médicos\nPacientes\nMarcas\nPWA\nHTMX",
       "es": "Médicos\nPacientes\nMarcas\nPWA\nHTMX"
      },
      "note": {
-      "pt-br": "Uma experiência para cada público, instalável no celular.",
       "en": "One experience per audience, installable on the phone.",
+      "pt-br": "Uma experiência para cada público, instalável no celular.",
       "es": "Una experiencia para cada público, instalable en el celular."
      }
     },
     {
      "kind": "app",
      "parts": {
-      "pt-br": "Django\nMulti-tenant\nPasskeys\n2FA\nSSO Google",
       "en": "Django\nMulti-tenant\nPasskeys\n2FA\nSSO Google",
+      "pt-br": "Django\nMulti-tenant\nPasskeys\n2FA\nSSO Google",
       "es": "Django\nMulti-tenant\nPasskeys\n2FA\nSSO Google"
      },
      "note": {
-      "pt-br": "Autenticação forte desde o cadastro: passkey, segundo fator e SSO.",
       "en": "Strong authentication from sign-up: passkey, second factor and SSO.",
+      "pt-br": "Autenticação forte desde o cadastro: passkey, segundo fator e SSO.",
       "es": "Autenticación fuerte desde el registro: passkey, segundo factor y SSO."
      }
     },
     {
      "kind": "data",
      "parts": {
-      "pt-br": "PostgreSQL\nRedis\nCelery",
       "en": "PostgreSQL\nRedis\nCelery",
+      "pt-br": "PostgreSQL\nRedis\nCelery",
       "es": "PostgreSQL\nRedis\nCelery"
      },
      "note": {
-      "pt-br": "Banco relacional, cache e filas para o que não pode travar a tela.",
       "en": "Relational database, cache and queues for whatever can't block the screen.",
+      "pt-br": "Banco relacional, cache e filas para o que não pode travar a tela.",
       "es": "Base de datos relacional, caché y colas para lo que no puede bloquear la pantalla."
      }
     },
     {
      "kind": "integrations",
      "parts": {
-      "pt-br": "Pagar.me\nVIDaaS\nBirdID\nSyn\npyHanko\nn8n\nTeams\nntfy",
       "en": "Pagar.me\nVIDaaS\nBirdID\nSyn\npyHanko\nn8n\nTeams\nntfy",
+      "pt-br": "Pagar.me\nVIDaaS\nBirdID\nSyn\npyHanko\nn8n\nTeams\nntfy",
       "es": "Pagar.me\nVIDaaS\nBirdID\nSyn\npyHanko\nn8n\nTeams\nntfy"
      },
      "note": {
-      "pt-br": "Pagamento e assinatura com validade jurídica, dentro do fluxo.",
       "en": "Payments and legally valid signatures, inside the flow.",
+      "pt-br": "Pagamento e assinatura com validade jurídica, dentro do fluxo.",
       "es": "Pago y firma con validez legal, dentro del flujo."
      }
     },
     {
      "kind": "infra",
      "parts": {
-      "pt-br": "Docker\nLinux\nEasypanel\nCI/CD",
       "en": "Docker\nLinux\nEasypanel\nCI/CD",
+      "pt-br": "Docker\nLinux\nEasypanel\nCI/CD",
       "es": "Docker\nLinux\nEasypanel\nCI/CD"
      },
      "note": {
-      "pt-br": "Contêineres em Linux com deploy automatizado.",
       "en": "Linux containers with automated deploys.",
+      "pt-br": "Contêineres em Linux com deploy automatizado.",
       "es": "Contenedores en Linux con despliegue automatizado."
      }
     }
@@ -888,8 +888,8 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "pt-br": "Página inicial",
       "en": "Home page",
+      "pt-br": "Página inicial",
       "es": "Página inicial"
      }
     },
@@ -897,8 +897,8 @@
      "section": "monitor",
      "key": "funcionalidades",
      "caption": {
-      "pt-br": "Funcionalidades",
       "en": "Features",
+      "pt-br": "Funcionalidades",
       "es": "Funcionalidades"
      }
     },
@@ -906,8 +906,8 @@
      "section": "monitor",
      "key": "planos",
      "caption": {
-      "pt-br": "Planos",
       "en": "Plans",
+      "pt-br": "Planos",
       "es": "Planes"
      }
     }
@@ -936,108 +936,108 @@
     "n8n"
    ],
    "kind": {
-    "pt-br": "Dados do mercado de cannabis",
     "en": "Cannabis market data",
+    "pt-br": "Dados do mercado de cannabis",
     "es": "Datos del mercado de cannabis"
    },
    "tagline": {
-    "pt-br": "A empresa onde respondo pelo desenvolvimento dos produtos desde 2022.",
     "en": "The company where I've been responsible for product development since 2022.",
+    "pt-br": "A empresa onde respondo pelo desenvolvimento dos produtos desde 2022.",
     "es": "La empresa donde estoy a cargo del desarrollo de los productos desde 2022."
    },
    "role": {
-    "pt-br": "Cientista de dados e desenvolvedor Django",
     "en": "Data scientist and Django developer",
+    "pt-br": "Cientista de dados e desenvolvedor Django",
     "es": "Científico de datos y desarrollador Django"
    },
    "problem": {
-    "pt-br": "Uma startup de inteligência de mercado precisa de dado novo toda semana e de produto no ar ao mesmo tempo. Com time enxuto, a mesma pessoa cuida da extração, da arquitetura, do código e do deploy de vários projetos em paralelo.",
     "en": "A market intelligence startup needs fresh data every week and a product in production at the same time. With a lean team, the same person handles extraction, architecture, code and deploys for several projects in parallel.",
+    "pt-br": "Uma startup de inteligência de mercado precisa de dado novo toda semana e de produto no ar ao mesmo tempo. Com time enxuto, a mesma pessoa cuida da extração, da arquitetura, do código e do deploy de vários projetos em paralelo.",
     "es": "Una startup de inteligencia de mercado necesita datos nuevos cada semana y producto en producción al mismo tiempo. Con un equipo reducido, la misma persona se encarga de la extracción, la arquitectura, el código y el despliegue de varios proyectos en paralelo."
    },
    "built": {
-    "pt-br": "Os produtos da Kaya: o KayaDoc, o KayaEducation (um LMS white-label com trilhas de aprendizagem) e os ambientes de análise por marca. No início, cerca de 20 extratores de dados por mês; depois ensinei o método ao time, que passou a construir os próprios, e fiquei com as extrações mais difíceis.",
     "en": "Kaya's products: KayaDoc, KayaEducation (a white-label LMS with learning paths) and the per-brand analytics environments. Early on, about 20 data extractors a month. Later I taught the method to the team, who started building their own, and I kept the hardest extractions.",
+    "pt-br": "Os produtos da Kaya: o KayaDoc, o KayaEducation (um LMS white-label com trilhas de aprendizagem) e os ambientes de análise por marca. No início, cerca de 20 extratores de dados por mês; depois ensinei o método ao time, que passou a construir os próprios, e fiquei com as extrações mais difíceis.",
     "es": "Los productos de Kaya: KayaDoc, KayaEducation (un LMS white-label con rutas de aprendizaje) y los entornos de análisis por marca. Al principio, cerca de 20 extractores de datos por mes; después le enseñé el método al equipo, que empezó a construir los suyos, y me quedé con las extracciones más difíciles."
    },
    "runs": {
-    "pt-br": "Trabalho em tempo integral e remoto. Integrações e avisos automatizados com n8n, Microsoft Teams e ntfy; entrega acelerada por agentes (Claude Code e Codex), com CI/CD, testes e revisão de segurança.",
     "en": "I work full-time and remote. Integrations and automated alerts with n8n, Microsoft Teams and ntfy. Delivery is sped up by agents (Claude Code and Codex), with CI/CD, tests and security review.",
+    "pt-br": "Trabalho em tempo integral e remoto. Integrações e avisos automatizados com n8n, Microsoft Teams e ntfy; entrega acelerada por agentes (Claude Code e Codex), com CI/CD, testes e revisão de segurança.",
     "es": "Trabajo a tiempo completo y remoto. Integraciones y alertas automatizadas con n8n, Microsoft Teams y ntfy; entrega acelerada por agentes (Claude Code y Codex), con CI/CD, pruebas y revisión de seguridad."
    },
    "illustration": {
-    "pt-br": "",
     "en": "",
+    "pt-br": "",
     "es": ""
    },
    "highlights": [
     {
-     "pt-br": "Desenvolvimento dos produtos desde 2022, em tempo integral e remoto",
      "en": "Building the products since 2022, full-time and remote",
+     "pt-br": "Desenvolvimento dos produtos desde 2022, em tempo integral e remoto",
      "es": "Desarrollo de los productos desde 2022, a tiempo completo y remoto"
     },
     {
-     "pt-br": "KayaDoc, KayaEducation, Kaya Board e Sabo",
      "en": "KayaDoc, KayaEducation, Kaya Board and Sabo",
+     "pt-br": "KayaDoc, KayaEducation, Kaya Board e Sabo",
      "es": "KayaDoc, KayaEducation, Kaya Board y Sabo"
     },
     {
-     "pt-br": "Cerca de 20 extratores de dados por mês no início",
      "en": "About 20 data extractors a month at the start",
+     "pt-br": "Cerca de 20 extratores de dados por mês no início",
      "es": "Cerca de 20 extractores de datos por mes al principio"
     },
     {
-     "pt-br": "Método de extração ensinado ao time, que passou a construir os próprios",
      "en": "Extraction method taught to the team, which went on to build its own",
+     "pt-br": "Método de extração ensinado ao time, que passou a construir os próprios",
      "es": "Método de extracción enseñado al equipo, que empezó a construir los suyos"
     }
    ],
    "facts": [
     {
      "label": {
-      "pt-br": "Papel",
       "en": "Role",
+      "pt-br": "Papel",
       "es": "Rol"
      },
      "value": {
-      "pt-br": "Cientista de dados e desenvolvedor Django",
       "en": "Data scientist and Django developer",
+      "pt-br": "Cientista de dados e desenvolvedor Django",
       "es": "Científico de datos y desarrollador Django"
      }
     },
     {
      "label": {
-      "pt-br": "Período",
       "en": "Period",
+      "pt-br": "Período",
       "es": "Período"
      },
      "value": {
-      "pt-br": "Desde junho de 2022",
       "en": "Since June 2022",
+      "pt-br": "Desde junho de 2022",
       "es": "Desde junio de 2022"
      }
     },
     {
      "label": {
-      "pt-br": "Regime",
       "en": "Arrangement",
+      "pt-br": "Regime",
       "es": "Modalidad"
      },
      "value": {
-      "pt-br": "Tempo integral, remoto",
       "en": "Full-time, remote",
+      "pt-br": "Tempo integral, remoto",
       "es": "Tiempo completo, remoto"
      }
     },
     {
      "label": {
-      "pt-br": "Extratores",
       "en": "Extractors",
+      "pt-br": "Extratores",
       "es": "Extractores"
      },
      "value": {
-      "pt-br": "Cerca de 20 por mês no início",
       "en": "About 20 a month early on",
+      "pt-br": "Cerca de 20 por mês no início",
       "es": "Cerca de 20 por mes al principio"
      }
     }
@@ -1046,52 +1046,52 @@
     {
      "kind": "app",
      "parts": {
-      "pt-br": "KayaDoc\nKayaEducation\nKaya Board",
       "en": "KayaDoc\nKayaEducation\nKaya Board",
+      "pt-br": "KayaDoc\nKayaEducation\nKaya Board",
       "es": "KayaDoc\nKayaEducation\nKaya Board"
      },
      "note": {
-      "pt-br": "Três produtos Django mantidos em paralelo.",
       "en": "Three Django products maintained in parallel.",
+      "pt-br": "Três produtos Django mantidos em paralelo.",
       "es": "Tres productos Django mantenidos en paralelo."
      }
     },
     {
      "kind": "data",
      "parts": {
-      "pt-br": "Extratores\nETL\npandas",
       "en": "Extractors\nETL\npandas",
+      "pt-br": "Extratores\nETL\npandas",
       "es": "Extractores\nETL\npandas"
      },
      "note": {
-      "pt-br": "Coleta, limpeza e carga dos dados que alimentam as análises.",
       "en": "Collecting, cleaning and loading the data that feeds the analyses.",
+      "pt-br": "Coleta, limpeza e carga dos dados que alimentam as análises.",
       "es": "Recolección, limpieza y carga de los datos que alimentan los análisis."
      }
     },
     {
      "kind": "integrations",
      "parts": {
-      "pt-br": "n8n\nMicrosoft Teams\nntfy",
       "en": "n8n\nMicrosoft Teams\nntfy",
+      "pt-br": "n8n\nMicrosoft Teams\nntfy",
       "es": "n8n\nMicrosoft Teams\nntfy"
      },
      "note": {
-      "pt-br": "Automação entre os sistemas e o time.",
       "en": "Automation between the systems and the team.",
+      "pt-br": "Automação entre os sistemas e o time.",
       "es": "Automatización entre los sistemas y el equipo."
      }
     },
     {
      "kind": "infra",
      "parts": {
-      "pt-br": "Docker\nLinux\nEasypanel",
       "en": "Docker\nLinux\nEasypanel",
+      "pt-br": "Docker\nLinux\nEasypanel",
       "es": "Docker\nLinux\nEasypanel"
      },
      "note": {
-      "pt-br": "Contêineres em Linux.",
       "en": "Linux containers.",
+      "pt-br": "Contêineres em Linux.",
       "es": "Contenedores en Linux."
      }
     }
@@ -1101,8 +1101,8 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "pt-br": "Página inicial",
       "en": "Home page",
+      "pt-br": "Página inicial",
       "es": "Página inicial"
      }
     },
@@ -1110,8 +1110,8 @@
      "section": "monitor",
      "key": "relatorios",
      "caption": {
-      "pt-br": "Relatórios",
       "en": "Reports",
+      "pt-br": "Relatórios",
       "es": "Informes"
      }
     }
@@ -1139,113 +1139,113 @@
     "easypanel"
    ],
    "kind": {
-    "pt-br": "Inteligência de mercado",
     "en": "Market intelligence",
+    "pt-br": "Inteligência de mercado",
     "es": "Inteligencia de mercado"
    },
    "tagline": {
-    "pt-br": "Painéis interativos sobre o mercado de cannabis medicinal no Brasil, com acesso individual para cada pessoa da marca cliente.",
     "en": "Interactive dashboards on Brazil's medical cannabis market, with individual access for each person at the client brand.",
+    "pt-br": "Painéis interativos sobre o mercado de cannabis medicinal no Brasil, com acesso individual para cada pessoa da marca cliente.",
     "es": "Paneles interactivos sobre el mercado de cannabis medicinal en Brasil, con acceso individual para cada persona de la marca cliente."
    },
    "role": {
-    "pt-br": "Arquitetura e desenvolvimento · Kaya Mind",
     "en": "Architecture and development · Kaya Mind",
+    "pt-br": "Arquitetura e desenvolvimento · Kaya Mind",
     "es": "Arquitectura y desarrollo · Kaya Mind"
    },
    "problem": {
-    "pt-br": "As marcas clientes precisavam consultar os próprios números sem receber planilha e sem enxergar o concorrente.",
     "en": "Client brands needed to check their own numbers without being sent a spreadsheet and without seeing the competition.",
+    "pt-br": "As marcas clientes precisavam consultar os próprios números sem receber planilha e sem enxergar o concorrente.",
     "es": "Las marcas clientes necesitaban consultar sus propios números sin recibir una hoja de cálculo y sin ver los de la competencia."
    },
    "built": {
-    "pt-br": "Uma plataforma multi-tenant em Django com três painéis interativos (Panorama do Mercado, Acompanhamento de Preços e Profissionais da Saúde), filtrados por período, região, empresa e especialidade. Cada pessoa da empresa cliente tem o próprio acesso, e um backstage mostra à equipe quem está usando e como.",
     "en": "A multi-tenant Django platform with three interactive dashboards (Market Overview, Price Tracking and Healthcare Professionals), filtered by period, region, company and specialty. Each person at the client company has their own access, and a backstage shows the team who is using it and how.",
+    "pt-br": "Uma plataforma multi-tenant em Django com três painéis interativos (Panorama do Mercado, Acompanhamento de Preços e Profissionais da Saúde), filtrados por período, região, empresa e especialidade. Cada pessoa da empresa cliente tem o próprio acesso, e um backstage mostra à equipe quem está usando e como.",
     "es": "Una plataforma multi-tenant en Django con tres paneles interactivos (Panorama del Mercado, Seguimiento de Precios y Profesionales de la Salud), filtrados por período, región, empresa y especialidad. Cada persona de la empresa cliente tiene su propio acceso, y un backstage muestra al equipo quién la usa y cómo."
    },
    "runs": {
-    "pt-br": "Landing pública em kayabiz.com e acesso por login. Roda em Docker sobre Linux, com deploy pelo Easypanel.",
     "en": "Public landing page at kayabiz.com and access by login. It runs on Docker on Linux, deployed through Easypanel.",
+    "pt-br": "Landing pública em kayabiz.com e acesso por login. Roda em Docker sobre Linux, com deploy pelo Easypanel.",
     "es": "Landing pública en kayabiz.com y acceso con inicio de sesión. Corre en Docker sobre Linux, con despliegue por Easypanel."
    },
    "illustration": {
-    "pt-br": "",
     "en": "",
+    "pt-br": "",
     "es": ""
    },
    "highlights": [
     {
-     "pt-br": "Três painéis: Panorama do Mercado, Acompanhamento de Preços e Profissionais da Saúde",
      "en": "Three dashboards: Market Overview, Price Tracking and Healthcare Professionals",
+     "pt-br": "Três painéis: Panorama do Mercado, Acompanhamento de Preços e Profissionais da Saúde",
      "es": "Tres paneles: Panorama del Mercado, Seguimiento de Precios y Profesionales de la Salud"
     },
     {
-     "pt-br": "Filtros por período, região, empresa e especialidade",
      "en": "Filters by period, region, company and specialty",
+     "pt-br": "Filtros por período, região, empresa e especialidade",
      "es": "Filtros por período, región, empresa y especialidad"
     },
     {
-     "pt-br": "Acesso individual para cada pessoa da empresa cliente",
      "en": "Individual access for each person at the client company",
+     "pt-br": "Acesso individual para cada pessoa da empresa cliente",
      "es": "Acceso individual para cada persona de la empresa cliente"
     },
     {
-     "pt-br": "Backstage da equipe com uso em tempo real e linha do tempo de eventos",
      "en": "A team backstage with live usage and an event timeline",
+     "pt-br": "Backstage da equipe com uso em tempo real e linha do tempo de eventos",
      "es": "Backstage del equipo con uso en tiempo real y línea de tiempo de eventos"
     },
     {
-     "pt-br": "Landing pública com as perguntas que cada painel responde",
      "en": "A public landing page with the questions each dashboard answers",
+     "pt-br": "Landing pública com as perguntas que cada painel responde",
      "es": "Landing pública con las preguntas que responde cada panel"
     }
    ],
    "facts": [
     {
      "label": {
-      "pt-br": "Papel",
       "en": "Role",
+      "pt-br": "Papel",
       "es": "Rol"
      },
      "value": {
-      "pt-br": "Arquitetura e desenvolvimento",
       "en": "Architecture and development",
+      "pt-br": "Arquitetura e desenvolvimento",
       "es": "Arquitectura y desarrollo"
      }
     },
     {
      "label": {
-      "pt-br": "Empresa",
       "en": "Company",
+      "pt-br": "Empresa",
       "es": "Empresa"
      },
      "value": {
-      "pt-br": "Kaya Mind, desde 2022",
       "en": "Kaya Mind, since 2022",
+      "pt-br": "Kaya Mind, desde 2022",
       "es": "Kaya Mind, desde 2022"
      }
     },
     {
      "label": {
-      "pt-br": "Painéis",
       "en": "Dashboards",
+      "pt-br": "Painéis",
       "es": "Paneles"
      },
      "value": {
-      "pt-br": "Mercado, preços e profissionais da saúde",
       "en": "Market, prices and healthcare professionals",
+      "pt-br": "Mercado, preços e profissionais da saúde",
       "es": "Mercado, precios y profesionales de la salud"
      }
     },
     {
      "label": {
-      "pt-br": "Modelo",
       "en": "Model",
+      "pt-br": "Modelo",
       "es": "Modelo"
      },
      "value": {
-      "pt-br": "Um ambiente por marca",
       "en": "One environment per brand",
+      "pt-br": "Um ambiente por marca",
       "es": "Un entorno por marca"
      }
     }
@@ -1254,52 +1254,52 @@
     {
      "kind": "interface",
      "parts": {
-      "pt-br": "Ambiente por marca\nGráficos incorporados",
       "en": "One environment per brand\nEmbedded charts",
+      "pt-br": "Ambiente por marca\nGráficos incorporados",
       "es": "Un entorno por marca\nGráficos integrados"
      },
      "note": {
-      "pt-br": "Um ambiente para cada marca.",
       "en": "One environment per brand.",
+      "pt-br": "Um ambiente para cada marca.",
       "es": "Un entorno para cada marca."
      }
     },
     {
      "kind": "app",
      "parts": {
-      "pt-br": "Django\nMulti-tenant\nSSO Google",
       "en": "Django\nMulti-tenant\nSSO Google",
+      "pt-br": "Django\nMulti-tenant\nSSO Google",
       "es": "Django\nMulti-tenant\nSSO Google"
      },
      "note": {
-      "pt-br": "O Django decide quem vê qual relatório.",
       "en": "Django decides who sees which report.",
+      "pt-br": "O Django decide quem vê qual relatório.",
       "es": "Django decide quién ve qué informe."
      }
     },
     {
      "kind": "data",
      "parts": {
-      "pt-br": "PostgreSQL\nPower BI API",
       "en": "PostgreSQL\nPower BI API",
+      "pt-br": "PostgreSQL\nPower BI API",
       "es": "PostgreSQL\nPower BI API"
      },
      "note": {
-      "pt-br": "Relatórios incorporados pela API oficial.",
       "en": "Reports embedded through the official API.",
+      "pt-br": "Relatórios incorporados pela API oficial.",
       "es": "Informes incrustados con la API oficial."
      }
     },
     {
      "kind": "infra",
      "parts": {
-      "pt-br": "Docker\nLinux\nEasypanel",
       "en": "Docker\nLinux\nEasypanel",
+      "pt-br": "Docker\nLinux\nEasypanel",
       "es": "Docker\nLinux\nEasypanel"
      },
      "note": {
-      "pt-br": "Contêineres em Linux.",
       "en": "Linux containers.",
+      "pt-br": "Contêineres em Linux.",
       "es": "Contenedores en Linux."
      }
     }
@@ -1309,8 +1309,8 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "pt-br": "Landing pública do Kaya Board",
       "en": "Kaya Board public landing page",
+      "pt-br": "Landing pública do Kaya Board",
       "es": "Landing pública de Kaya Board"
      }
     },
@@ -1318,8 +1318,8 @@
      "section": "monitor",
      "key": "ambiente",
      "caption": {
-      "pt-br": "Página inicial de uma marca fictícia",
       "en": "Home page of a fictional brand",
+      "pt-br": "Página inicial de uma marca fictícia",
       "es": "Página inicial de una marca ficticia"
      }
     },
@@ -1327,8 +1327,8 @@
      "section": "monitor",
      "key": "pacientes",
      "caption": {
-      "pt-br": "Painel de pacientes autorizados, com dados de exemplo",
       "en": "Authorized patients dashboard, with sample data",
+      "pt-br": "Painel de pacientes autorizados, com dados de exemplo",
       "es": "Panel de pacientes autorizados, con datos de ejemplo"
      }
     },
@@ -1336,8 +1336,8 @@
      "section": "monitor",
      "key": "precos",
      "caption": {
-      "pt-br": "Preço médio por mês e via de acesso, com dados de exemplo",
       "en": "Average price by month and access route, with sample data",
+      "pt-br": "Preço médio por mês e via de acesso, com dados de exemplo",
       "es": "Precio medio por mes y vía de acceso, con datos de ejemplo"
      }
     },
@@ -1345,8 +1345,8 @@
      "section": "monitor",
      "key": "console",
      "caption": {
-      "pt-br": "Backstage: visão geral do uso",
       "en": "Backstage: usage overview",
+      "pt-br": "Backstage: visão geral do uso",
       "es": "Backstage: resumen de uso"
      }
     },
@@ -1354,8 +1354,8 @@
      "section": "monitor",
      "key": "eventos",
      "caption": {
-      "pt-br": "Timeline de eventos de uso",
       "en": "Usage event timeline",
+      "pt-br": "Timeline de eventos de uso",
       "es": "Línea de tiempo de eventos de uso"
      }
     },
@@ -1363,8 +1363,8 @@
      "section": "monitor",
      "key": "entrar",
      "caption": {
-      "pt-br": "Tela de login",
       "en": "Login screen",
+      "pt-br": "Tela de login",
       "es": "Pantalla de inicio de sesión"
      }
     },
@@ -1372,8 +1372,8 @@
      "section": "inside",
      "key": "landing",
      "caption": {
-      "pt-br": "Rolando a landing pública",
       "en": "Scrolling the public landing page",
+      "pt-br": "Rolando a landing pública",
       "es": "Recorriendo la landing pública"
      }
     },
@@ -1381,8 +1381,8 @@
      "section": "inside",
      "key": "painel",
      "caption": {
-      "pt-br": "Da página inicial ao mapa de pacientes por estado",
       "en": "From the home page to the patients-by-state map",
+      "pt-br": "Da página inicial ao mapa de pacientes por estado",
       "es": "De la página inicial al mapa de pacientes por estado"
      }
     },
@@ -1390,8 +1390,8 @@
      "section": "inside",
      "key": "filtro",
      "caption": {
-      "pt-br": "Filtro por empresa na tabela de indicadores",
       "en": "Filtering the indicators table by company",
+      "pt-br": "Filtro por empresa na tabela de indicadores",
       "es": "Filtro por empresa en la tabla de indicadores"
      }
     },
@@ -1399,8 +1399,8 @@
      "section": "inside",
      "key": "backstage",
      "caption": {
-      "pt-br": "Backstage: visão geral, quem está usando agora e eventos",
       "en": "Backstage: overview, who is online now and events",
+      "pt-br": "Backstage: visão geral, quem está usando agora e eventos",
       "es": "Backstage: resumen, quién está usando ahora y eventos"
      }
     }
@@ -1428,108 +1428,108 @@
     "linux"
    ],
    "kind": {
-    "pt-br": "LMS white-label",
     "en": "White-label LMS",
+    "pt-br": "LMS white-label",
     "es": "LMS white-label"
    },
    "tagline": {
-    "pt-br": "Plataforma de cursos com trilhas de aprendizagem e um ambiente próprio para cada marca.",
     "en": "A course platform with learning paths and a dedicated environment for each brand.",
+    "pt-br": "Plataforma de cursos com trilhas de aprendizagem e um ambiente próprio para cada marca.",
     "es": "Plataforma de cursos con rutas de aprendizaje y un entorno propio para cada marca."
    },
    "role": {
-    "pt-br": "Arquitetura e desenvolvimento · Kaya Mind",
     "en": "Architecture and development · Kaya Mind",
+    "pt-br": "Arquitetura e desenvolvimento · Kaya Mind",
     "es": "Arquitectura y desarrollo · Kaya Mind"
    },
    "problem": {
-    "pt-br": "Cada marca queria oferecer cursos com a própria identidade, sem montar uma plataforma de ensino do zero.",
     "en": "Each brand wanted to offer courses under its own identity without building a learning platform from scratch.",
+    "pt-br": "Cada marca queria oferecer cursos com a própria identidade, sem montar uma plataforma de ensino do zero.",
     "es": "Cada marca quería ofrecer cursos con su propia identidad, sin montar una plataforma de enseñanza desde cero."
    },
    "built": {
-    "pt-br": "Um LMS white-label em Django: trilhas de aprendizagem e ambientes educacionais que cada marca personaliza.",
     "en": "A white-label LMS in Django: learning paths and educational environments that each brand customizes.",
+    "pt-br": "Um LMS white-label em Django: trilhas de aprendizagem e ambientes educacionais que cada marca personaliza.",
     "es": "Un LMS white-label en Django: rutas de aprendizaje y entornos educativos que cada marca personaliza."
    },
    "runs": {
-    "pt-br": "No ar em kayaeducation.com.br, com acesso por login. Roda em Docker sobre Linux.",
     "en": "Live at kayaeducation.com.br, behind a login. It runs in Docker on Linux.",
+    "pt-br": "No ar em kayaeducation.com.br, com acesso por login. Roda em Docker sobre Linux.",
     "es": "En línea en kayaeducation.com.br, con acceso por inicio de sesión. Corre en Docker sobre Linux."
    },
    "illustration": {
-    "pt-br": "",
     "en": "",
+    "pt-br": "",
     "es": ""
    },
    "highlights": [
     {
-     "pt-br": "LMS white-label: cada marca com a própria identidade",
      "en": "White-label LMS: each brand with its own identity",
+     "pt-br": "LMS white-label: cada marca com a própria identidade",
      "es": "LMS white-label: cada marca con su propia identidad"
     },
     {
-     "pt-br": "Cursos organizados em trilhas de aprendizagem",
      "en": "Courses organized into learning paths",
+     "pt-br": "Cursos organizados em trilhas de aprendizagem",
      "es": "Cursos organizados en rutas de aprendizaje"
     },
     {
-     "pt-br": "Área do aluno e painel da marca",
      "en": "Student area and brand panel",
+     "pt-br": "Área do aluno e painel da marca",
      "es": "Área del alumno y panel de la marca"
     },
     {
-     "pt-br": "Django, HTMX e Tailwind",
      "en": "Django, HTMX and Tailwind",
+     "pt-br": "Django, HTMX e Tailwind",
      "es": "Django, HTMX y Tailwind"
     }
    ],
    "facts": [
     {
      "label": {
-      "pt-br": "Papel",
       "en": "Role",
+      "pt-br": "Papel",
       "es": "Rol"
      },
      "value": {
-      "pt-br": "Arquitetura e desenvolvimento",
       "en": "Architecture and development",
+      "pt-br": "Arquitetura e desenvolvimento",
       "es": "Arquitectura y desarrollo"
      }
     },
     {
      "label": {
-      "pt-br": "Empresa",
       "en": "Company",
+      "pt-br": "Empresa",
       "es": "Empresa"
      },
      "value": {
-      "pt-br": "Kaya Mind, desde 2022",
       "en": "Kaya Mind, since 2022",
+      "pt-br": "Kaya Mind, desde 2022",
       "es": "Kaya Mind, desde 2022"
      }
     },
     {
      "label": {
-      "pt-br": "Modelo",
       "en": "Model",
+      "pt-br": "Modelo",
       "es": "Modelo"
      },
      "value": {
-      "pt-br": "White-label, um ambiente por marca",
       "en": "White-label, one environment per brand",
+      "pt-br": "White-label, um ambiente por marca",
       "es": "White-label, un entorno por marca"
      }
     },
     {
      "label": {
-      "pt-br": "Conteúdo",
       "en": "Content",
+      "pt-br": "Conteúdo",
       "es": "Contenido"
      },
      "value": {
-      "pt-br": "Trilhas de aprendizagem",
       "en": "Learning paths",
+      "pt-br": "Trilhas de aprendizagem",
       "es": "Rutas de aprendizaje"
      }
     }
@@ -1538,52 +1538,52 @@
     {
      "kind": "interface",
      "parts": {
-      "pt-br": "Ambiente por marca\nTrilhas de aprendizagem\nHTMX\nTailwind",
       "en": "One environment per brand\nLearning paths\nHTMX\nTailwind",
+      "pt-br": "Ambiente por marca\nTrilhas de aprendizagem\nHTMX\nTailwind",
       "es": "Un entorno por marca\nRutas de aprendizaje\nHTMX\nTailwind"
      },
      "note": {
-      "pt-br": "Um ambiente de ensino com a identidade de cada marca.",
       "en": "A learning environment with each brand's identity.",
+      "pt-br": "Um ambiente de ensino com a identidade de cada marca.",
       "es": "Un entorno de enseñanza con la identidad de cada marca."
      }
     },
     {
      "kind": "app",
      "parts": {
-      "pt-br": "Django\nWhite-label",
       "en": "Django\nWhite-label",
+      "pt-br": "Django\nWhite-label",
       "es": "Django\nWhite-label"
      },
      "note": {
-      "pt-br": "Cursos organizados em trilhas.",
       "en": "Courses organized into paths.",
+      "pt-br": "Cursos organizados em trilhas.",
       "es": "Cursos organizados en rutas."
      }
     },
     {
      "kind": "data",
      "parts": {
-      "pt-br": "PostgreSQL\nRedis",
       "en": "PostgreSQL\nRedis",
+      "pt-br": "PostgreSQL\nRedis",
       "es": "PostgreSQL\nRedis"
      },
      "note": {
-      "pt-br": "Banco relacional e cache.",
       "en": "Relational database and cache.",
+      "pt-br": "Banco relacional e cache.",
       "es": "Base de datos relacional y caché."
      }
     },
     {
      "kind": "infra",
      "parts": {
-      "pt-br": "Docker\nLinux",
       "en": "Docker\nLinux",
+      "pt-br": "Docker\nLinux",
       "es": "Docker\nLinux"
      },
      "note": {
-      "pt-br": "Contêineres em Linux.",
       "en": "Linux containers.",
+      "pt-br": "Contêineres em Linux.",
       "es": "Contenedores en Linux."
      }
     }
@@ -1593,8 +1593,8 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "pt-br": "Área do aluno",
       "en": "Student area",
+      "pt-br": "Área do aluno",
       "es": "Área del alumno"
      }
     },
@@ -1602,8 +1602,8 @@
      "section": "monitor",
      "key": "aula",
      "caption": {
-      "pt-br": "Aula",
       "en": "Lesson",
+      "pt-br": "Aula",
       "es": "Clase"
      }
     },
@@ -1611,8 +1611,8 @@
      "section": "monitor",
      "key": "conteudo",
      "caption": {
-      "pt-br": "Conteúdo do curso",
       "en": "Course content",
+      "pt-br": "Conteúdo do curso",
       "es": "Contenido del curso"
      }
     },
@@ -1620,8 +1620,8 @@
      "section": "monitor",
      "key": "engajamento",
      "caption": {
-      "pt-br": "Engajamento",
       "en": "Engagement",
+      "pt-br": "Engajamento",
       "es": "Participación"
      }
     },
@@ -1629,8 +1629,8 @@
      "section": "monitor",
      "key": "entrar",
      "caption": {
-      "pt-br": "Tela de login",
       "en": "Login screen",
+      "pt-br": "Tela de login",
       "es": "Pantalla de inicio de sesión"
      }
     },
@@ -1638,8 +1638,8 @@
      "section": "monitor",
      "key": "painel",
      "caption": {
-      "pt-br": "Painel da marca",
       "en": "Brand panel",
+      "pt-br": "Painel da marca",
       "es": "Panel de la marca"
      }
     },
@@ -1647,8 +1647,8 @@
      "section": "monitor",
      "key": "trilha",
      "caption": {
-      "pt-br": "Trilha de aprendizagem",
       "en": "Learning path",
+      "pt-br": "Trilha de aprendizagem",
       "es": "Ruta de aprendizaje"
      }
     }
@@ -1684,125 +1684,125 @@
     "whatsapp"
    ],
    "kind": {
-    "pt-br": "Motor de WhatsApp",
     "en": "WhatsApp engine",
+    "pt-br": "Motor de WhatsApp",
     "es": "Motor de WhatsApp"
    },
    "tagline": {
-    "pt-br": "Conexão e entrega para WhatsApp com entrega observável: cada estado vem com a evidência.",
     "en": "Connection and delivery for WhatsApp, with observable delivery: every state comes with its evidence.",
+    "pt-br": "Conexão e entrega para WhatsApp com entrega observável: cada estado vem com a evidência.",
     "es": "Conexión y entrega para WhatsApp con entrega observable: cada estado llega con su evidencia."
    },
    "role": {
-    "pt-br": "Autor",
     "en": "Author",
+    "pt-br": "Autor",
     "es": "Autor"
    },
    "problem": {
-    "pt-br": "Uma conexão marcada como aberta não prova que a mensagem chegou. Quem opera atendimento por WhatsApp descobre a falha pelo cliente final.",
     "en": "A connection marked as open doesn't prove the message arrived. Whoever runs customer service over WhatsApp finds out about the failure from the end customer.",
+    "pt-br": "Uma conexão marcada como aberta não prova que a mensagem chegou. Quem opera atendimento por WhatsApp descobre a falha pelo cliente final.",
     "es": "Una conexión marcada como abierta no prueba que el mensaje llegó. Quien opera atención por WhatsApp se entera de la falla por el cliente final."
    },
    "built": {
-    "pt-br": "Um motor multi-tenant que separa aceito, enviado, confirmado pelo servidor, entregue e lido, cada estado com a sua evidência. A API responde 202 quando guardou e enfileirou; o resultado chega por webhook assinado. Envio com resultado ambíguo não é reenviado.",
     "en": "A multi-tenant engine that separates accepted, sent, confirmed by the server, delivered and read, each state with its own evidence. The API returns 202 once it has stored and queued the message. The result arrives by signed webhook. A send with an ambiguous result is not resent.",
+    "pt-br": "Um motor multi-tenant que separa aceito, enviado, confirmado pelo servidor, entregue e lido, cada estado com a sua evidência. A API responde 202 quando guardou e enfileirou; o resultado chega por webhook assinado. Envio com resultado ambíguo não é reenviado.",
     "es": "Un motor multi-tenant que separa aceptado, enviado, confirmado por el servidor, entregado y leído, cada estado con su evidencia. La API responde 202 cuando guardó y encoló el mensaje; el resultado llega por webhook firmado. Un envío con resultado ambiguo no se reenvía."
    },
    "runs": {
-    "pt-br": "Symfony em FrankenPHP, PostgreSQL e RabbitMQ, com runtimes em Node (Baileys) e Go (whatsmeow) atrás do mesmo contrato. Se um worker some, as contas passam para outro sem novo QR. O Diapasão é um dos consumidores.",
     "en": "Symfony on FrankenPHP, PostgreSQL and RabbitMQ, with runtimes in Node (Baileys) and Go (whatsmeow) behind the same contract. If a worker disappears, its accounts move to another one without a new QR code. Diapasão is one of the consumers.",
+    "pt-br": "Symfony em FrankenPHP, PostgreSQL e RabbitMQ, com runtimes em Node (Baileys) e Go (whatsmeow) atrás do mesmo contrato. Se um worker some, as contas passam para outro sem novo QR. O Diapasão é um dos consumidores.",
     "es": "Symfony sobre FrankenPHP, PostgreSQL y RabbitMQ, con runtimes en Node (Baileys) y Go (whatsmeow) detrás del mismo contrato. Si un worker desaparece, las cuentas pasan a otro sin un nuevo QR. Diapasão es uno de los consumidores."
    },
    "illustration": {
-    "pt-br": "Aceito\nEnviado\nConfirmado\nEntregue\nLido",
     "en": "Accepted\nSent\nConfirmed\nDelivered\nRead",
+    "pt-br": "Aceito\nEnviado\nConfirmado\nEntregue\nLido",
     "es": "Aceptado\nEnviado\nConfirmado\nEntregado\nLeído"
    },
    "highlights": [
     {
-     "pt-br": "Cinco estados de entrega, cada um com a sua evidência",
      "en": "Five delivery states, each with its own evidence",
+     "pt-br": "Cinco estados de entrega, cada um com a sua evidência",
      "es": "Cinco estados de entrega, cada uno con su evidencia"
     },
     {
-     "pt-br": "API que responde 202 e entrega o resultado por webhook assinado",
      "en": "API that answers 202 and delivers the result through a signed webhook",
+     "pt-br": "API que responde 202 e entrega o resultado por webhook assinado",
      "es": "API que responde 202 y entrega el resultado por webhook firmado"
     },
     {
-     "pt-br": "Runtimes em Node (Baileys) e Go (whatsmeow) atrás do mesmo contrato",
      "en": "Node (Baileys) and Go (whatsmeow) runtimes behind the same contract",
+     "pt-br": "Runtimes em Node (Baileys) e Go (whatsmeow) atrás do mesmo contrato",
      "es": "Runtimes en Node (Baileys) y Go (whatsmeow) detrás del mismo contrato"
     },
     {
-     "pt-br": "Contas passam para outro worker sem novo QR",
      "en": "Accounts move to another worker without a new QR code",
+     "pt-br": "Contas passam para outro worker sem novo QR",
      "es": "Las cuentas pasan a otro worker sin un nuevo QR"
     },
     {
-     "pt-br": "Usado pelo Diapasão",
      "en": "Used by Diapasão",
+     "pt-br": "Usado pelo Diapasão",
      "es": "Usado por Diapasão"
     }
    ],
    "facts": [
     {
      "label": {
-      "pt-br": "Papel",
       "en": "Role",
+      "pt-br": "Papel",
       "es": "Rol"
      },
      "value": {
-      "pt-br": "Autor",
       "en": "Author",
+      "pt-br": "Autor",
       "es": "Autor"
      }
     },
     {
      "label": {
-      "pt-br": "Período",
       "en": "Period",
+      "pt-br": "Período",
       "es": "Período"
      },
      "value": {
-      "pt-br": "2026",
       "en": "2026",
+      "pt-br": "2026",
       "es": "2026"
      }
     },
     {
      "label": {
-      "pt-br": "Modelo",
       "en": "Model",
+      "pt-br": "Modelo",
       "es": "Modelo"
      },
      "value": {
-      "pt-br": "SaaS multi-tenant",
       "en": "Multi-tenant SaaS",
+      "pt-br": "SaaS multi-tenant",
       "es": "SaaS multi-tenant"
      }
     },
     {
      "label": {
-      "pt-br": "Provedores",
       "en": "Providers",
+      "pt-br": "Provedores",
       "es": "Proveedores"
      },
      "value": {
-      "pt-br": "Baileys e whatsmeow",
       "en": "Baileys and whatsmeow",
+      "pt-br": "Baileys e whatsmeow",
       "es": "Baileys y whatsmeow"
      }
     },
     {
      "label": {
-      "pt-br": "Consumidor",
       "en": "Consumer",
+      "pt-br": "Consumidor",
       "es": "Consumidor"
      },
      "value": {
-      "pt-br": "Diapasão",
       "en": "Diapasão",
+      "pt-br": "Diapasão",
       "es": "Diapasão"
      }
     }
@@ -1811,65 +1811,65 @@
     {
      "kind": "interface",
      "parts": {
-      "pt-br": "Painel\nTwig\nTailwind\nFlowbite\nHTMX\nAlpine.js",
       "en": "Back office\nTwig\nTailwind\nFlowbite\nHTMX\nAlpine.js",
+      "pt-br": "Painel\nTwig\nTailwind\nFlowbite\nHTMX\nAlpine.js",
       "es": "Panel\nTwig\nTailwind\nFlowbite\nHTMX\nAlpine.js"
      },
      "note": {
-      "pt-br": "Painel para conectar número, acompanhar a saúde e diagnosticar falha.",
       "en": "A panel to connect a number, watch its health and diagnose failures.",
+      "pt-br": "Painel para conectar número, acompanhar a saúde e diagnosticar falha.",
       "es": "Panel para conectar un número, seguir su salud y diagnosticar fallas."
      }
     },
     {
      "kind": "app",
      "parts": {
-      "pt-br": "Symfony 8.1\nFrankenPHP worker\nAPI v1\nWebhooks assinados",
       "en": "Symfony 8.1\nFrankenPHP worker\nAPI v1\nSigned webhooks",
+      "pt-br": "Symfony 8.1\nFrankenPHP worker\nAPI v1\nWebhooks assinados",
       "es": "Symfony 8.1\nFrankenPHP worker\nAPI v1\nWebhooks firmados"
      },
      "note": {
-      "pt-br": "API e painel no mesmo Symfony, em modo worker.",
       "en": "API and panel in the same Symfony app, in worker mode.",
+      "pt-br": "API e painel no mesmo Symfony, em modo worker.",
       "es": "API y panel en el mismo Symfony, en modo worker."
      }
     },
     {
      "kind": "data",
      "parts": {
-      "pt-br": "PostgreSQL\nRabbitMQ\nJournal de eventos\nLease por número",
       "en": "PostgreSQL\nRabbitMQ\nEvent journal\nLease per number",
+      "pt-br": "PostgreSQL\nRabbitMQ\nJournal de eventos\nLease por número",
       "es": "PostgreSQL\nRabbitMQ\nJournal de eventos\nLease por número"
      },
      "note": {
-      "pt-br": "Fila com confirmação do broker e um journal de eventos.",
       "en": "A queue with broker confirmation and an event journal.",
+      "pt-br": "Fila com confirmação do broker e um journal de eventos.",
       "es": "Cola con confirmación del broker y un journal de eventos."
      }
     },
     {
      "kind": "integrations",
      "parts": {
-      "pt-br": "Baileys · Node 24\nwhatsmeow · Go",
       "en": "Baileys · Node 24\nwhatsmeow · Go",
+      "pt-br": "Baileys · Node 24\nwhatsmeow · Go",
       "es": "Baileys · Node 24\nwhatsmeow · Go"
      },
      "note": {
-      "pt-br": "Dois provedores, o mesmo contrato interno.",
       "en": "Two providers, the same internal contract.",
+      "pt-br": "Dois provedores, o mesmo contrato interno.",
       "es": "Dos proveedores, el mismo contrato interno."
      }
     },
     {
      "kind": "infra",
      "parts": {
-      "pt-br": "Docker Compose\nDokploy\nDeploy sem queda",
       "en": "Docker Compose\nDokploy\nZero-downtime deploy",
+      "pt-br": "Docker Compose\nDokploy\nDeploy sem queda",
       "es": "Docker Compose\nDokploy\nDeploy sin caída"
      },
      "note": {
-      "pt-br": "Stack em contêineres com deploy sem queda.",
       "en": "Containerized stack with zero-downtime deploys.",
+      "pt-br": "Stack em contêineres com deploy sem queda.",
       "es": "Stack en contenedores con despliegue sin caídas."
      }
     }
@@ -1879,8 +1879,8 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "pt-br": "Visão geral do painel",
       "en": "Panel overview",
+      "pt-br": "Visão geral do painel",
       "es": "Visión general del panel"
      }
     },
@@ -1888,8 +1888,8 @@
      "section": "monitor",
      "key": "conversas",
      "caption": {
-      "pt-br": "Conversas",
       "en": "Conversations",
+      "pt-br": "Conversas",
       "es": "Conversaciones"
      }
     },
@@ -1897,8 +1897,8 @@
      "section": "monitor",
      "key": "instancia",
      "caption": {
-      "pt-br": "Número conectado",
       "en": "Connected number",
+      "pt-br": "Número conectado",
       "es": "Número conectado"
      }
     },
@@ -1906,8 +1906,8 @@
      "section": "monitor",
      "key": "webhooks",
      "caption": {
-      "pt-br": "Webhooks",
       "en": "Webhooks",
+      "pt-br": "Webhooks",
       "es": "Webhooks"
      }
     }
@@ -1939,125 +1939,125 @@
     "dolibarr"
    ],
    "kind": {
-    "pt-br": "Loja de instrumentos",
     "en": "Musical instrument store",
+    "pt-br": "Loja de instrumentos",
     "es": "Tienda de instrumentos"
    },
    "tagline": {
-    "pt-br": "Loja física, loja virtual e atendimento ligados no mesmo fluxo.",
     "en": "Physical store, online store and customer service connected in the same flow.",
+    "pt-br": "Loja física, loja virtual e atendimento ligados no mesmo fluxo.",
     "es": "Tienda física, tienda en línea y atención al cliente conectadas en el mismo flujo."
    },
    "role": {
-    "pt-br": "Desenvolvedor full-stack",
     "en": "Full-stack developer",
+    "pt-br": "Desenvolvedor full-stack",
     "es": "Desarrollador full-stack"
    },
    "problem": {
-    "pt-br": "Uma loja de instrumentos com cadastro legado, fotos erradas e descrição sem ficha técnica, e um atendimento que perdia tempo com dúvidas simples.",
     "en": "A musical instrument store with legacy product records, wrong photos and descriptions with no spec sheet, and a customer service team losing time on simple questions.",
+    "pt-br": "Uma loja de instrumentos com cadastro legado, fotos erradas e descrição sem ficha técnica, e um atendimento que perdia tempo com dúvidas simples.",
     "es": "Una tienda de instrumentos con un catálogo heredado, fotos equivocadas y descripciones sin ficha técnica, y una atención al cliente que perdía tiempo con dudas simples."
    },
    "built": {
-    "pt-br": "A loja virtual em Django, a automação do atendimento com n8n e Chatwoot, a atualização de estoque e o enriquecimento de SEO dos produtos, além da integração com o Dolibarr para a gestão.",
     "en": "The online store in Django, customer service automation with n8n and Chatwoot, stock updates and SEO enrichment for the products, plus the integration with Dolibarr for management.",
+    "pt-br": "A loja virtual em Django, a automação do atendimento com n8n e Chatwoot, a atualização de estoque e o enriquecimento de SEO dos produtos, além da integração com o Dolibarr para a gestão.",
     "es": "La tienda en línea en Django, la automatización de la atención con n8n y Chatwoot, la actualización de inventario y el enriquecimiento de SEO de los productos, además de la integración con Dolibarr para la gestión."
    },
    "runs": {
-    "pt-br": "No ar em duettomusical.com.br. Foi daqui que saiu o Diapasão: o que funcionou nesta loja virou produto para outras.",
     "en": "Live at duettomusical.com.br. This is where Diapasão came from: what worked in this store became a product for others.",
+    "pt-br": "No ar em duettomusical.com.br. Foi daqui que saiu o Diapasão: o que funcionou nesta loja virou produto para outras.",
     "es": "En línea en duettomusical.com.br. De aquí salió Diapasão: lo que funcionó en esta tienda se convirtió en producto para otras."
    },
    "illustration": {
-    "pt-br": "",
     "en": "",
+    "pt-br": "",
     "es": ""
    },
    "highlights": [
     {
-     "pt-br": "Loja virtual em Django",
      "en": "Online store in Django",
+     "pt-br": "Loja virtual em Django",
      "es": "Tienda en línea en Django"
     },
     {
-     "pt-br": "Atendimento automatizado com n8n e Chatwoot",
      "en": "Automated customer service with n8n and Chatwoot",
+     "pt-br": "Atendimento automatizado com n8n e Chatwoot",
      "es": "Atención automatizada con n8n y Chatwoot"
     },
     {
-     "pt-br": "Estoque atualizado e SEO de produto enriquecido",
      "en": "Up-to-date inventory and enriched product SEO",
+     "pt-br": "Estoque atualizado e SEO de produto enriquecido",
      "es": "Inventario actualizado y SEO de producto enriquecido"
     },
     {
-     "pt-br": "Integração com o Dolibarr para a gestão",
      "en": "Integration with Dolibarr for management",
+     "pt-br": "Integração com o Dolibarr para a gestão",
      "es": "Integración con Dolibarr para la gestión"
     },
     {
-     "pt-br": "Onde nasceu o Diapasão",
      "en": "Where Diapasão was born",
+     "pt-br": "Onde nasceu o Diapasão",
      "es": "Donde nació Diapasão"
     }
    ],
    "facts": [
     {
      "label": {
-      "pt-br": "Papel",
       "en": "Role",
+      "pt-br": "Papel",
       "es": "Rol"
      },
      "value": {
-      "pt-br": "Desenvolvedor full-stack",
       "en": "Full-stack developer",
+      "pt-br": "Desenvolvedor full-stack",
       "es": "Desarrollador full-stack"
      }
     },
     {
      "label": {
-      "pt-br": "Período",
       "en": "Period",
+      "pt-br": "Período",
       "es": "Período"
      },
      "value": {
-      "pt-br": "Desde março de 2025",
       "en": "Since March 2025",
+      "pt-br": "Desde março de 2025",
       "es": "Desde marzo de 2025"
      }
     },
     {
      "label": {
-      "pt-br": "Loja",
       "en": "Store",
+      "pt-br": "Loja",
       "es": "Tienda"
      },
      "value": {
-      "pt-br": "Instrumentos, áudio e vídeo",
       "en": "Instruments, audio and video",
+      "pt-br": "Instrumentos, áudio e vídeo",
       "es": "Instrumentos, audio y video"
      }
     },
     {
      "label": {
-      "pt-br": "Atendimento",
       "en": "Customer service",
+      "pt-br": "Atendimento",
       "es": "Atención"
      },
      "value": {
-      "pt-br": "n8n e Chatwoot",
       "en": "n8n and Chatwoot",
+      "pt-br": "n8n e Chatwoot",
       "es": "n8n y Chatwoot"
      }
     },
     {
      "label": {
-      "pt-br": "Gestão",
       "en": "Management",
+      "pt-br": "Gestão",
       "es": "Gestión"
      },
      "value": {
-      "pt-br": "Dolibarr",
       "en": "Dolibarr",
+      "pt-br": "Dolibarr",
       "es": "Dolibarr"
      }
     }
@@ -2066,65 +2066,65 @@
     {
      "kind": "interface",
      "parts": {
-      "pt-br": "Loja virtual\nHTMX",
       "en": "Online store\nHTMX",
+      "pt-br": "Loja virtual\nHTMX",
       "es": "Tienda en línea\nHTMX"
      },
      "note": {
-      "pt-br": "A vitrine da loja.",
       "en": "The storefront.",
+      "pt-br": "A vitrine da loja.",
       "es": "La vitrina de la tienda."
      }
     },
     {
      "kind": "app",
      "parts": {
-      "pt-br": "Django\nSEO de produto\nCampanhas",
       "en": "Django\nProduct SEO\nCampaigns",
+      "pt-br": "Django\nSEO de produto\nCampanhas",
       "es": "Django\nSEO de producto\nCampañas"
      },
      "note": {
-      "pt-br": "Catálogo, campanhas e SEO de produto.",
       "en": "Catalog, campaigns and product SEO.",
+      "pt-br": "Catálogo, campanhas e SEO de produto.",
       "es": "Catálogo, campañas y SEO de producto."
      }
     },
     {
      "kind": "data",
      "parts": {
-      "pt-br": "Celery\nEstoque",
       "en": "Celery\nInventory",
+      "pt-br": "Celery\nEstoque",
       "es": "Celery\nInventario"
      },
      "note": {
-      "pt-br": "Tarefas em segundo plano para estoque e cadastro.",
       "en": "Background tasks for stock and product records.",
+      "pt-br": "Tarefas em segundo plano para estoque e cadastro.",
       "es": "Tareas en segundo plano para inventario y catálogo."
      }
     },
     {
      "kind": "integrations",
      "parts": {
-      "pt-br": "n8n\nChatwoot\nDolibarr",
       "en": "n8n\nChatwoot\nDolibarr",
+      "pt-br": "n8n\nChatwoot\nDolibarr",
       "es": "n8n\nChatwoot\nDolibarr"
      },
      "note": {
-      "pt-br": "Atendimento e gestão ligados à loja.",
       "en": "Customer service and management connected to the store.",
+      "pt-br": "Atendimento e gestão ligados à loja.",
       "es": "Atención y gestión conectadas a la tienda."
      }
     },
     {
      "kind": "infra",
      "parts": {
-      "pt-br": "Docker\nLinux",
       "en": "Docker\nLinux",
+      "pt-br": "Docker\nLinux",
       "es": "Docker\nLinux"
      },
      "note": {
-      "pt-br": "Contêineres em Linux.",
       "en": "Linux containers.",
+      "pt-br": "Contêineres em Linux.",
       "es": "Contenedores en Linux."
      }
     }
@@ -2134,8 +2134,8 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "pt-br": "Página inicial da loja",
       "en": "Store home page",
+      "pt-br": "Página inicial da loja",
       "es": "Página inicial de la tienda"
      }
     },
@@ -2143,8 +2143,8 @@
      "section": "monitor",
      "key": "categoria",
      "caption": {
-      "pt-br": "Categoria de mesas de som",
       "en": "Mixing console category",
+      "pt-br": "Categoria de mesas de som",
       "es": "Categoría de mesas de mezcla"
      }
     }
@@ -2174,108 +2174,108 @@
     "docker"
    ],
    "kind": {
-    "pt-br": "Gestora de recursos",
     "en": "Asset manager",
+    "pt-br": "Gestora de recursos",
     "es": "Gestora de activos"
    },
    "tagline": {
-    "pt-br": "O novo site de uma gestora independente de São Paulo, com o conteúdo nas mãos da equipe.",
     "en": "The new site of an independent asset manager in São Paulo, with the content in the team's hands.",
+    "pt-br": "O novo site de uma gestora independente de São Paulo, com o conteúdo nas mãos da equipe.",
     "es": "El nuevo sitio de una gestora independiente de São Paulo, con el contenido en manos del equipo."
    },
    "role": {
-    "pt-br": "Arquitetura e desenvolvimento",
     "en": "Architecture and development",
+    "pt-br": "Arquitetura e desenvolvimento",
     "es": "Arquitectura y desarrollo"
    },
    "problem": {
-    "pt-br": "A gestora tinha o site num construtor de páginas, sem espaço para o que ela precisa publicar: documentos, artigos e ferramentas para o investidor.",
     "en": "The firm's site lived in a page builder, with no room for what it needs to publish: documents, articles and tools for investors.",
+    "pt-br": "A gestora tinha o site num construtor de páginas, sem espaço para o que ela precisa publicar: documentos, artigos e ferramentas para o investidor.",
     "es": "La gestora tenía su sitio en un constructor de páginas, sin espacio para lo que necesita publicar: documentos, artículos y herramientas para el inversor."
    },
    "built": {
-    "pt-br": "Site e plataforma em Django com Wagtail como CMS: a equipe publica documentos e artigos sem depender de desenvolvedor. Blog, área de documentos, calculadora e páginas institucionais.",
     "en": "A site and platform in Django with Wagtail as the CMS: the team publishes documents and articles without a developer. Blog, document area, calculator and company pages.",
+    "pt-br": "Site e plataforma em Django com Wagtail como CMS: a equipe publica documentos e artigos sem depender de desenvolvedor. Blog, área de documentos, calculadora e páginas institucionais.",
     "es": "Sitio y plataforma en Django con Wagtail como CMS: el equipo publica documentos y artículos sin depender de un desarrollador. Blog, área de documentos, calculadora y páginas institucionales."
    },
    "runs": {
-    "pt-br": "No ar em optimumcapital.com.br, em contêineres Docker, com Celery e Redis para as tarefas em segundo plano.",
     "en": "Live at optimumcapital.com.br, in Docker containers, with Celery and Redis for background jobs.",
+    "pt-br": "No ar em optimumcapital.com.br, em contêineres Docker, com Celery e Redis para as tarefas em segundo plano.",
     "es": "En línea en optimumcapital.com.br, en contenedores Docker, con Celery y Redis para las tareas en segundo plano."
    },
    "illustration": {
-    "pt-br": "",
     "en": "",
+    "pt-br": "",
     "es": ""
    },
    "highlights": [
     {
-     "pt-br": "Site e plataforma em Django com Wagtail",
      "en": "Site and platform in Django with Wagtail",
+     "pt-br": "Site e plataforma em Django com Wagtail",
      "es": "Sitio y plataforma en Django con Wagtail"
     },
     {
-     "pt-br": "A equipe publica documentos e artigos sem depender de desenvolvedor",
      "en": "The team publishes documents and articles without depending on a developer",
+     "pt-br": "A equipe publica documentos e artigos sem depender de desenvolvedor",
      "es": "El equipo publica documentos y artículos sin depender de un desarrollador"
     },
     {
-     "pt-br": "Blog, área de documentos e calculadora para o investidor",
      "en": "Blog, document area and a calculator for investors",
+     "pt-br": "Blog, área de documentos e calculadora para o investidor",
      "es": "Blog, área de documentos y calculadora para el inversor"
     },
     {
-     "pt-br": "Celery e Redis para as tarefas em segundo plano",
      "en": "Celery and Redis for background tasks",
+     "pt-br": "Celery e Redis para as tarefas em segundo plano",
      "es": "Celery y Redis para las tareas en segundo plano"
     }
    ],
    "facts": [
     {
      "label": {
-      "pt-br": "Papel",
       "en": "Role",
+      "pt-br": "Papel",
       "es": "Rol"
      },
      "value": {
-      "pt-br": "Arquitetura e desenvolvimento",
       "en": "Architecture and development",
+      "pt-br": "Arquitetura e desenvolvimento",
       "es": "Arquitectura y desarrollo"
      }
     },
     {
      "label": {
-      "pt-br": "Período",
       "en": "Period",
+      "pt-br": "Período",
       "es": "Período"
      },
      "value": {
-      "pt-br": "Desde março de 2026",
       "en": "Since March 2026",
+      "pt-br": "Desde março de 2026",
       "es": "Desde marzo de 2026"
      }
     },
     {
      "label": {
-      "pt-br": "Cliente",
       "en": "Client",
+      "pt-br": "Cliente",
       "es": "Cliente"
      },
      "value": {
-      "pt-br": "Optimum Capital, São Paulo",
       "en": "Optimum Capital, São Paulo",
+      "pt-br": "Optimum Capital, São Paulo",
       "es": "Optimum Capital, São Paulo"
      }
     },
     {
      "label": {
-      "pt-br": "CMS",
       "en": "CMS",
+      "pt-br": "CMS",
       "es": "CMS"
      },
      "value": {
-      "pt-br": "Wagtail",
       "en": "Wagtail",
+      "pt-br": "Wagtail",
       "es": "Wagtail"
      }
     }
@@ -2284,52 +2284,52 @@
     {
      "kind": "interface",
      "parts": {
-      "pt-br": "Site institucional\nBlog\nDocumentos\nCalculadora\nTailwind\nHTMX\nFlowbite",
       "en": "Company site\nBlog\nDocuments\nCalculator\nTailwind\nHTMX\nFlowbite",
+      "pt-br": "Site institucional\nBlog\nDocumentos\nCalculadora\nTailwind\nHTMX\nFlowbite",
       "es": "Sitio institucional\nBlog\nDocumentos\nCalculadora\nTailwind\nHTMX\nFlowbite"
      },
      "note": {
-      "pt-br": "Páginas institucionais, blog, documentos e calculadora.",
       "en": "Company pages, blog, documents and calculator.",
+      "pt-br": "Páginas institucionais, blog, documentos e calculadora.",
       "es": "Páginas institucionales, blog, documentos y calculadora."
      }
     },
     {
      "kind": "app",
      "parts": {
-      "pt-br": "Django\nWagtail",
       "en": "Django\nWagtail",
+      "pt-br": "Django\nWagtail",
       "es": "Django\nWagtail"
      },
      "note": {
-      "pt-br": "Django com um CMS para a equipe editar sozinha.",
       "en": "Django with a CMS the team edits by itself.",
+      "pt-br": "Django com um CMS para a equipe editar sozinha.",
       "es": "Django con un CMS que el equipo edita por su cuenta."
      }
     },
     {
      "kind": "data",
      "parts": {
-      "pt-br": "Celery\nRedis",
       "en": "Celery\nRedis",
+      "pt-br": "Celery\nRedis",
       "es": "Celery\nRedis"
      },
      "note": {
-      "pt-br": "Fila e cache para o que roda fora da requisição.",
       "en": "Queue and cache for what runs outside the request.",
+      "pt-br": "Fila e cache para o que roda fora da requisição.",
       "es": "Cola y caché para lo que corre fuera de la petición."
      }
     },
     {
      "kind": "infra",
      "parts": {
-      "pt-br": "Docker",
       "en": "Docker",
+      "pt-br": "Docker",
       "es": "Docker"
      },
      "note": {
-      "pt-br": "Contêineres Docker.",
       "en": "Docker containers.",
+      "pt-br": "Contêineres Docker.",
       "es": "Contenedores Docker."
      }
     }
@@ -2339,8 +2339,8 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "pt-br": "Página inicial",
       "en": "Home page",
+      "pt-br": "Página inicial",
       "es": "Página inicial"
      }
     },
@@ -2348,8 +2348,8 @@
      "section": "monitor",
      "key": "quem-somos",
      "caption": {
-      "pt-br": "Quem somos",
       "en": "About us",
+      "pt-br": "Quem somos",
       "es": "Quiénes somos"
      }
     },
@@ -2357,8 +2357,8 @@
      "section": "monitor",
      "key": "calculadora",
      "caption": {
-      "pt-br": "Calculadora",
       "en": "Calculator",
+      "pt-br": "Calculadora",
       "es": "Calculadora"
      }
     }
@@ -2393,125 +2393,125 @@
     "docker"
    ],
    "kind": {
-    "pt-br": "Extração web com agente de IA",
     "en": "Web extraction with an AI agent",
+    "pt-br": "Extração web com agente de IA",
     "es": "Extracción web con agente de IA"
    },
    "tagline": {
-    "pt-br": "Extratores de dados criados numa conversa com um agente e executados sem IA no caminho crítico.",
     "en": "Data extractors created in a conversation with an agent and run with no AI on the critical path.",
+    "pt-br": "Extratores de dados criados numa conversa com um agente e executados sem IA no caminho crítico.",
     "es": "Extractores de datos creados en una conversación con un agente y ejecutados sin IA en el camino crítico."
    },
    "role": {
-    "pt-br": "Autor",
     "en": "Author",
+    "pt-br": "Autor",
     "es": "Autor"
    },
    "problem": {
-    "pt-br": "Extrator de dados quebra sempre que o site de origem muda, e escrever cada um à mão não escala.",
     "en": "A data extractor breaks every time the source site changes, and writing each one by hand does not scale.",
+    "pt-br": "Extrator de dados quebra sempre que o site de origem muda, e escrever cada um à mão não escala.",
     "es": "Un extractor de datos se rompe cada vez que cambia el sitio de origen, y escribir cada uno a mano no escala."
    },
    "built": {
-    "pt-br": "Uma plataforma onde o extrator nasce de uma conversa com um agente Claude, num terminal dentro do navegador: o agente sonda o site e gera uma configuração determinística. A execução roda em Playwright, sem modelo de linguagem, barata e previsível. A qualidade é medida a cada execução; quando cai, o sistema tenta se corrigir até três vezes antes de chamar uma pessoa.",
     "en": "A platform where an extractor starts as a conversation with a Claude agent, in a terminal inside the browser: the agent probes the site and generates a deterministic config. Execution runs on Playwright with no language model, cheap and predictable. Quality is measured on every run. When it drops, the system tries to fix itself up to three times before calling a person.",
+    "pt-br": "Uma plataforma onde o extrator nasce de uma conversa com um agente Claude, num terminal dentro do navegador: o agente sonda o site e gera uma configuração determinística. A execução roda em Playwright, sem modelo de linguagem, barata e previsível. A qualidade é medida a cada execução; quando cai, o sistema tenta se corrigir até três vezes antes de chamar uma pessoa.",
     "es": "Una plataforma donde el extractor nace de una conversación con un agente Claude, en una terminal dentro del navegador: el agente sondea el sitio y genera una configuración determinística. La ejecución corre en Playwright, sin modelo de lenguaje, barata y predecible. La calidad se mide en cada ejecución. Cuando cae, el sistema intenta corregirse hasta tres veces antes de llamar a una persona."
    },
    "runs": {
-    "pt-br": "Django com Channels para o terminal por WebSocket, Postgres com JSONB, Celery e Redis para o agendamento e um pool de navegadores em contêineres. Configuração é dado, nunca código: nada gerado por modelo é executado em produção. Tudo é versionado e passa por canário antes de ser promovido.",
     "en": "Django with Channels for the WebSocket terminal, Postgres with JSONB, Celery and Redis for scheduling, and a pool of browsers in containers. Config is data, never code: nothing generated by a model is executed in production. Everything is versioned and goes through a canary before promotion.",
+    "pt-br": "Django com Channels para o terminal por WebSocket, Postgres com JSONB, Celery e Redis para o agendamento e um pool de navegadores em contêineres. Configuração é dado, nunca código: nada gerado por modelo é executado em produção. Tudo é versionado e passa por canário antes de ser promovido.",
     "es": "Django con Channels para la terminal por WebSocket, Postgres con JSONB, Celery y Redis para la programación y un pool de navegadores en contenedores. La configuración es dato, nunca código: nada generado por un modelo se ejecuta en producción. Todo se versiona y pasa por canario antes de promoverse."
    },
    "illustration": {
-    "pt-br": "Descoberta com agente\nExecução determinística\nChecagem de qualidade\nCorreção automática\nVersão e canário",
     "en": "Agent discovery\nDeterministic runs\nQuality checks\nAuto-fix\nVersions and canary",
+    "pt-br": "Descoberta com agente\nExecução determinística\nChecagem de qualidade\nCorreção automática\nVersão e canário",
     "es": "Descubrimiento con agente\nEjecución determinística\nControl de calidad\nCorrección automática\nVersión y canario"
    },
    "highlights": [
     {
-     "pt-br": "Extrator criado numa conversa com um agente Claude, num terminal dentro do navegador",
      "en": "Extractor created in a conversation with a Claude agent, in a terminal inside the browser",
+     "pt-br": "Extrator criado numa conversa com um agente Claude, num terminal dentro do navegador",
      "es": "Extractor creado en una conversación con un agente Claude, en una terminal dentro del navegador"
     },
     {
-     "pt-br": "Execução determinística em Playwright, sem modelo de linguagem no caminho crítico",
      "en": "Deterministic execution in Playwright, with no language model in the critical path",
+     "pt-br": "Execução determinística em Playwright, sem modelo de linguagem no caminho crítico",
      "es": "Ejecución determinística en Playwright, sin modelo de lenguaje en el camino crítico"
     },
     {
-     "pt-br": "Qualidade medida a cada execução",
      "en": "Quality measured on every run",
+     "pt-br": "Qualidade medida a cada execução",
      "es": "Calidad medida en cada ejecución"
     },
     {
-     "pt-br": "Até 3 tentativas de correção automática antes de chamar uma pessoa",
      "en": "Up to 3 automatic repair attempts before calling a person",
+     "pt-br": "Até 3 tentativas de correção automática antes de chamar uma pessoa",
      "es": "Hasta 3 intentos de corrección automática antes de llamar a una persona"
     },
     {
-     "pt-br": "Configuração versionada, com canário antes de promover",
      "en": "Versioned configuration, with a canary before promotion",
+     "pt-br": "Configuração versionada, com canário antes de promover",
      "es": "Configuración versionada, con canario antes de promover"
     }
    ],
    "facts": [
     {
      "label": {
-      "pt-br": "Papel",
       "en": "Role",
+      "pt-br": "Papel",
       "es": "Rol"
      },
      "value": {
-      "pt-br": "Autor",
       "en": "Author",
+      "pt-br": "Autor",
       "es": "Autor"
      }
     },
     {
      "label": {
-      "pt-br": "Período",
       "en": "Period",
+      "pt-br": "Período",
       "es": "Período"
      },
      "value": {
-      "pt-br": "Desde maio de 2026",
       "en": "Since May 2026",
+      "pt-br": "Desde maio de 2026",
       "es": "Desde mayo de 2026"
      }
     },
     {
      "label": {
-      "pt-br": "Execução",
       "en": "Execution",
+      "pt-br": "Execução",
       "es": "Ejecución"
      },
      "value": {
-      "pt-br": "Determinística, sem LLM",
       "en": "Deterministic, no LLM",
+      "pt-br": "Determinística, sem LLM",
       "es": "Determinística, sin LLM"
      }
     },
     {
      "label": {
-      "pt-br": "Correção",
       "en": "Fixing",
+      "pt-br": "Correção",
       "es": "Corrección"
      },
      "value": {
-      "pt-br": "Até 3 tentativas automáticas",
       "en": "Up to 3 automatic attempts",
+      "pt-br": "Até 3 tentativas automáticas",
       "es": "Hasta 3 intentos automáticos"
      }
     },
     {
      "label": {
-      "pt-br": "Código",
       "en": "Code",
+      "pt-br": "Código",
       "es": "Código"
      },
      "value": {
-      "pt-br": "Repositório privado",
       "en": "Private repository",
+      "pt-br": "Repositório privado",
       "es": "Repositorio privado"
      }
     }
@@ -2520,78 +2520,78 @@
     {
      "kind": "interface",
      "parts": {
-      "pt-br": "Painel\nTerminal no navegador\nHTMX\nAlpine.js\nTailwind",
       "en": "Back office\nIn-browser terminal\nHTMX\nAlpine.js\nTailwind",
+      "pt-br": "Painel\nTerminal no navegador\nHTMX\nAlpine.js\nTailwind",
       "es": "Panel\nTerminal en el navegador\nHTMX\nAlpine.js\nTailwind"
      },
      "note": {
-      "pt-br": "Painel de extratores, execuções e bloqueios, com um terminal embutido.",
       "en": "A dashboard of extractors, runs and blockers, with an embedded terminal.",
+      "pt-br": "Painel de extratores, execuções e bloqueios, com um terminal embutido.",
       "es": "Panel de extractores, ejecuciones y bloqueos, con una terminal integrada."
      }
     },
     {
      "kind": "app",
      "parts": {
-      "pt-br": "Django\nChannels\nProjetos e papéis",
       "en": "Django\nChannels\nProjects and roles",
+      "pt-br": "Django\nChannels\nProjetos e papéis",
       "es": "Django\nChannels\nProyectos y roles"
      },
      "note": {
-      "pt-br": "Projetos com membros e papéis.",
       "en": "Projects with members and roles.",
+      "pt-br": "Projetos com membros e papéis.",
       "es": "Proyectos con miembros y roles."
      }
     },
     {
      "kind": "ai",
      "parts": {
-      "pt-br": "Claude Code\nClaude Agent SDK\nCorreção automática",
       "en": "Claude Code\nClaude Agent SDK\nAuto-fix",
+      "pt-br": "Claude Code\nClaude Agent SDK\nCorreção automática",
       "es": "Claude Code\nClaude Agent SDK\nCorrección automática"
      },
      "note": {
-      "pt-br": "O agente cria e conserta; nunca roda em produção.",
       "en": "The agent creates and repairs. It never runs in production.",
+      "pt-br": "O agente cria e conserta; nunca roda em produção.",
       "es": "El agente crea y repara. Nunca corre en producción."
      }
     },
     {
      "kind": "runtime",
      "parts": {
-      "pt-br": "Playwright\nCamoufox\nConfiguração em JSONB",
       "en": "Playwright\nCamoufox\nConfig as JSONB",
+      "pt-br": "Playwright\nCamoufox\nConfiguração em JSONB",
       "es": "Playwright\nCamoufox\nConfiguración en JSONB"
      },
      "note": {
-      "pt-br": "Um executor fixo e testado consome a configuração.",
       "en": "A fixed, tested executor consumes the config.",
+      "pt-br": "Um executor fixo e testado consome a configuração.",
       "es": "Un ejecutor fijo y probado consume la configuración."
      }
     },
     {
      "kind": "data",
      "parts": {
-      "pt-br": "Postgres + JSONB\nCelery\nRedis",
       "en": "Postgres + JSONB\nCelery\nRedis",
+      "pt-br": "Postgres + JSONB\nCelery\nRedis",
       "es": "Postgres + JSONB\nCelery\nRedis"
      },
      "note": {
-      "pt-br": "Estado central, agendamento e dados extraídos com idempotência.",
       "en": "Central state, scheduling and extracted data with idempotency.",
+      "pt-br": "Estado central, agendamento e dados extraídos com idempotência.",
       "es": "Estado central, programación y datos extraídos con idempotencia."
      }
     },
     {
      "kind": "infra",
      "parts": {
-      "pt-br": "Docker\nPool de navegadores",
       "en": "Docker\nBrowser pool",
+      "pt-br": "Docker\nPool de navegadores",
       "es": "Docker\nPool de navegadores"
      },
      "note": {
-      "pt-br": "Navegadores de longa duração em contêineres.",
       "en": "Long-lived browsers in containers.",
+      "pt-br": "Navegadores de longa duração em contêineres.",
       "es": "Navegadores de larga duración en contenedores."
      }
     }
@@ -2601,8 +2601,8 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "pt-br": "Visão geral",
       "en": "Overview",
+      "pt-br": "Visão geral",
       "es": "Visión general"
      }
     },
@@ -2610,8 +2610,8 @@
      "section": "monitor",
      "key": "painel",
      "caption": {
-      "pt-br": "Painel do projeto",
       "en": "Project panel",
+      "pt-br": "Painel do projeto",
       "es": "Panel del proyecto"
      }
     },
@@ -2619,8 +2619,8 @@
      "section": "monitor",
      "key": "extrator",
      "caption": {
-      "pt-br": "Extrator",
       "en": "Extractor",
+      "pt-br": "Extrator",
       "es": "Extractor"
      }
     },
@@ -2628,8 +2628,8 @@
      "section": "monitor",
      "key": "execucoes",
      "caption": {
-      "pt-br": "Execuções",
       "en": "Runs",
+      "pt-br": "Execuções",
       "es": "Ejecuciones"
      }
     },
@@ -2637,8 +2637,8 @@
      "section": "monitor",
      "key": "dados",
      "caption": {
-      "pt-br": "Dados extraídos",
       "en": "Extracted data",
+      "pt-br": "Dados extraídos",
       "es": "Datos extraídos"
      }
     }
@@ -2668,125 +2668,125 @@
     "docker"
    ],
    "kind": {
-    "pt-br": "Agente analista de mercado",
     "en": "Market analyst agent",
+    "pt-br": "Agente analista de mercado",
     "es": "Agente analista de mercado"
    },
    "tagline": {
-    "pt-br": "Perguntas de mercado em português, respondidas com números rastreáveis até a consulta.",
     "en": "Market questions asked in plain Portuguese, answered with numbers traceable to the query.",
+    "pt-br": "Perguntas de mercado em português, respondidas com números rastreáveis até a consulta.",
     "es": "Preguntas de mercado en portugués, respondidas con números rastreables hasta la consulta."
    },
    "role": {
-    "pt-br": "Arquitetura e desenvolvimento · Kaya Mind",
     "en": "Architecture and development · Kaya Mind",
+    "pt-br": "Arquitetura e desenvolvimento · Kaya Mind",
     "es": "Arquitectura y desarrollo · Kaya Mind"
    },
    "problem": {
-    "pt-br": "Gestor de marca precisa de número de mercado para decidir preço, lançamento e território, e não pode esperar um analista montar cada resposta.",
     "en": "A brand manager needs market numbers to decide on price, launch and territory, and cannot wait for an analyst to assemble each answer.",
+    "pt-br": "Gestor de marca precisa de número de mercado para decidir preço, lançamento e território, e não pode esperar um analista montar cada resposta.",
     "es": "Quien gestiona una marca necesita números de mercado para decidir precio, lanzamiento y territorio, y no puede esperar a que un analista arme cada respuesta."
    },
    "built": {
-    "pt-br": "Um agente que responde sobre o mercado de cannabis medicinal a partir dos dados de importação e de dispensação em farmácias. Ele consulta o banco por ferramentas somente de leitura, explica o resultado e só pergunta de volta quando a dúvida é real. O chat escreve a resposta enquanto ela é gerada, aceita imagem, PDF, planilha e áudio, e tem conversa por voz. A equipe ajusta persona, modelo e base de conhecimento pelo painel, sem deploy, e vê raciocínio, consulta e custo de cada pergunta.",
     "en": "An agent that answers questions about the medical cannabis market from import and pharmacy dispensing data. It queries the database through read-only tools, explains the result and only asks back when the doubt is real. The chat writes the answer as it is generated, takes images, PDFs, spreadsheets and audio, and has a voice conversation mode. The team tunes persona, model and knowledge base from the back office, with no deploy, and sees the reasoning, query and cost of every question.",
+    "pt-br": "Um agente que responde sobre o mercado de cannabis medicinal a partir dos dados de importação e de dispensação em farmácias. Ele consulta o banco por ferramentas somente de leitura, explica o resultado e só pergunta de volta quando a dúvida é real. O chat escreve a resposta enquanto ela é gerada, aceita imagem, PDF, planilha e áudio, e tem conversa por voz. A equipe ajusta persona, modelo e base de conhecimento pelo painel, sem deploy, e vê raciocínio, consulta e custo de cada pergunta.",
     "es": "Un agente que responde sobre el mercado de cannabis medicinal a partir de los datos de importación y de dispensación en farmacias. Consulta la base con herramientas de solo lectura, explica el resultado y solo vuelve a preguntar cuando la duda es real. El chat escribe la respuesta mientras se genera, acepta imagen, PDF, hoja de cálculo y audio, y tiene conversación por voz. El equipo ajusta persona, modelo y base de conocimiento desde el panel, sin deploy, y ve el razonamiento, la consulta y el costo de cada pregunta."
    },
    "runs": {
-    "pt-br": "Três peças num monorepo: o núcleo do agente, que roda no Claude Agent SDK ou na Responses API da OpenAI conforme o modelo escolhido; uma API de chat em FastAPI com streaming por SSE; e um painel em Django. O turno vai até o fim mesmo se o cliente desconectar, e cada pessoa tem cota própria de perguntas e de custo. Versão 1.0 publicada em outubro de 2026.",
     "en": "Three parts in a monorepo: the agent core, running on the Claude Agent SDK or the OpenAI Responses API depending on the chosen model; a FastAPI chat API streaming over SSE; and a Django back office. A turn runs to the end even if the client disconnects, and each person has their own quota of questions and cost. Version 1.0 shipped in October 2026.",
+    "pt-br": "Três peças num monorepo: o núcleo do agente, que roda no Claude Agent SDK ou na Responses API da OpenAI conforme o modelo escolhido; uma API de chat em FastAPI com streaming por SSE; e um painel em Django. O turno vai até o fim mesmo se o cliente desconectar, e cada pessoa tem cota própria de perguntas e de custo. Versão 1.0 publicada em outubro de 2026.",
     "es": "Tres piezas en un monorepo: el núcleo del agente, que corre en el Claude Agent SDK o en la Responses API de OpenAI según el modelo elegido; una API de chat en FastAPI con streaming por SSE; y un panel en Django. El turno llega hasta el final aunque el cliente se desconecte, y cada persona tiene su propia cuota de preguntas y de costo. Versión 1.0 publicada en octubre de 2026."
    },
    "illustration": {
-    "pt-br": "Pergunta\nSQL só leitura\nStreaming\nVoz e anexos\nCusto medido",
     "en": "Question\nRead-only SQL\nStreaming\nVoice and files\nMeasured cost",
+    "pt-br": "Pergunta\nSQL só leitura\nStreaming\nVoz e anexos\nCusto medido",
     "es": "Pregunta\nSQL solo lectura\nStreaming\nVoz y adjuntos\nCosto medido"
    },
    "highlights": [
     {
-     "pt-br": "Perguntas de mercado em português, com números rastreáveis até a consulta",
      "en": "Market questions in plain Portuguese, with numbers traceable back to the query",
+     "pt-br": "Perguntas de mercado em português, com números rastreáveis até a consulta",
      "es": "Preguntas de mercado en portugués, con números rastreables hasta la consulta"
     },
     {
-     "pt-br": "Ferramentas de banco somente de leitura",
      "en": "Read-only database tools",
+     "pt-br": "Ferramentas de banco somente de leitura",
      "es": "Herramientas de base de datos de solo lectura"
     },
     {
-     "pt-br": "Resposta ao vivo, anexos e conversa por voz",
      "en": "Live answers, attachments and voice conversation",
+     "pt-br": "Resposta ao vivo, anexos e conversa por voz",
      "es": "Respuesta en vivo, adjuntos y conversación por voz"
     },
     {
-     "pt-br": "Roda no Claude Agent SDK ou na Responses API da OpenAI",
      "en": "Runs on the Claude Agent SDK or on OpenAI's Responses API",
+     "pt-br": "Roda no Claude Agent SDK ou na Responses API da OpenAI",
      "es": "Corre en el Claude Agent SDK o en la Responses API de OpenAI"
     },
     {
-     "pt-br": "Cota e custo medidos por pessoa; versão 1.0 em outubro de 2026",
      "en": "Quota and cost measured per person; version 1.0 in October 2026",
+     "pt-br": "Cota e custo medidos por pessoa; versão 1.0 em outubro de 2026",
      "es": "Cuota y costo medidos por persona; versión 1.0 en octubre de 2026"
     }
    ],
    "facts": [
     {
      "label": {
-      "pt-br": "Papel",
       "en": "Role",
+      "pt-br": "Papel",
       "es": "Rol"
      },
      "value": {
-      "pt-br": "Arquitetura e desenvolvimento",
       "en": "Architecture and development",
+      "pt-br": "Arquitetura e desenvolvimento",
       "es": "Arquitectura y desarrollo"
      }
     },
     {
      "label": {
-      "pt-br": "Empresa",
       "en": "Company",
+      "pt-br": "Empresa",
       "es": "Empresa"
      },
      "value": {
-      "pt-br": "Kaya Mind",
       "en": "Kaya Mind",
+      "pt-br": "Kaya Mind",
       "es": "Kaya Mind"
      }
     },
     {
      "label": {
-      "pt-br": "Versão 1.0",
       "en": "Version 1.0",
+      "pt-br": "Versão 1.0",
       "es": "Versión 1.0"
      },
      "value": {
-      "pt-br": "Outubro de 2026",
       "en": "October 2026",
+      "pt-br": "Outubro de 2026",
       "es": "Octubre de 2026"
      }
     },
     {
      "label": {
-      "pt-br": "Modelos",
       "en": "Models",
+      "pt-br": "Modelos",
       "es": "Modelos"
      },
      "value": {
-      "pt-br": "Claude e OpenAI",
       "en": "Claude and OpenAI",
+      "pt-br": "Claude e OpenAI",
       "es": "Claude y OpenAI"
      }
     },
     {
      "label": {
-      "pt-br": "Código",
       "en": "Code",
+      "pt-br": "Código",
       "es": "Código"
      },
      "value": {
-      "pt-br": "Repositório privado",
       "en": "Private repository",
+      "pt-br": "Repositório privado",
       "es": "Repositorio privado"
      }
     }
@@ -2795,65 +2795,65 @@
     {
      "kind": "interface",
      "parts": {
-      "pt-br": "Chat com streaming\nAnexos\nModo voz\nPWA",
       "en": "Streaming chat\nAttachments\nVoice mode\nPWA",
+      "pt-br": "Chat com streaming\nAnexos\nModo voz\nPWA",
       "es": "Chat con streaming\nAdjuntos\nModo voz\nPWA"
      },
      "note": {
-      "pt-br": "Chat com resposta ao vivo, anexos e voz; o painel instala como aplicativo.",
       "en": "Chat with live answers, attachments and voice; the back office installs as an app.",
+      "pt-br": "Chat com resposta ao vivo, anexos e voz; o painel instala como aplicativo.",
       "es": "Chat con respuesta en vivo, adjuntos y voz; el panel se instala como aplicación."
      }
     },
     {
      "kind": "app",
      "parts": {
-      "pt-br": "FastAPI\nSSE\nDjango\nCotas por pessoa",
       "en": "FastAPI\nSSE\nDjango\nPer-person quotas",
+      "pt-br": "FastAPI\nSSE\nDjango\nCotas por pessoa",
       "es": "FastAPI\nSSE\nDjango\nCuotas por persona"
      },
      "note": {
-      "pt-br": "A API conduz o turno e grava cada evento; o Django é dono do schema.",
       "en": "The API drives the turn and records every event; Django owns the schema.",
+      "pt-br": "A API conduz o turno e grava cada evento; o Django é dono do schema.",
       "es": "La API conduce el turno y registra cada evento; Django es dueño del esquema."
      }
     },
     {
      "kind": "ai",
      "parts": {
-      "pt-br": "Claude Agent SDK\nOpenAI Responses API\nBase de conhecimento\nLangfuse",
       "en": "Claude Agent SDK\nOpenAI Responses API\nKnowledge base\nLangfuse",
+      "pt-br": "Claude Agent SDK\nOpenAI Responses API\nBase de conhecimento\nLangfuse",
       "es": "Claude Agent SDK\nOpenAI Responses API\nBase de conocimiento\nLangfuse"
      },
      "note": {
-      "pt-br": "O agente consulta, explica e tem cada turno observado.",
       "en": "The agent queries, explains and has every turn observed.",
+      "pt-br": "O agente consulta, explica e tem cada turno observado.",
       "es": "El agente consulta, explica y tiene cada turno observado."
      }
     },
     {
      "kind": "data",
      "parts": {
-      "pt-br": "MariaDB\nSQL somente leitura\npgvector",
       "en": "MariaDB\nRead-only SQL\npgvector",
+      "pt-br": "MariaDB\nSQL somente leitura\npgvector",
       "es": "MariaDB\nSQL de solo lectura\npgvector"
      },
      "note": {
-      "pt-br": "O banco de mercado só aceita leitura; a busca semântica tem índice próprio.",
       "en": "The market database is read-only; semantic search has its own index.",
+      "pt-br": "O banco de mercado só aceita leitura; a busca semântica tem índice próprio.",
       "es": "La base de mercado solo admite lectura; la búsqueda semántica tiene su propio índice."
      }
     },
     {
      "kind": "infra",
      "parts": {
-      "pt-br": "Docker Compose",
       "en": "Docker Compose",
+      "pt-br": "Docker Compose",
       "es": "Docker Compose"
      },
      "note": {
-      "pt-br": "Contêineres Docker.",
       "en": "Docker containers.",
+      "pt-br": "Contêineres Docker.",
       "es": "Contenedores Docker."
      }
     }
@@ -2863,8 +2863,8 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "pt-br": "Chat com o agente",
       "en": "Chat with the agent",
+      "pt-br": "Chat com o agente",
       "es": "Chat con el agente"
      }
     },
@@ -2872,8 +2872,8 @@
      "section": "monitor",
      "key": "consultas",
      "caption": {
-      "pt-br": "Modo avançado, com o SQL",
       "en": "Advanced mode, with the SQL",
+      "pt-br": "Modo avançado, com o SQL",
       "es": "Modo avanzado, con el SQL"
      }
     },
@@ -2881,8 +2881,8 @@
      "section": "monitor",
      "key": "custo",
      "caption": {
-      "pt-br": "Uso e custo",
       "en": "Usage and cost",
+      "pt-br": "Uso e custo",
       "es": "Uso y costo"
      }
     }
@@ -2913,108 +2913,108 @@
     "docker"
    ],
    "kind": {
-    "pt-br": "Reuniões e atas",
     "en": "Meetings and minutes",
+    "pt-br": "Reuniões e atas",
     "es": "Reuniones y actas"
    },
    "tagline": {
-    "pt-br": "Atas, dailies e reuniões operacionais com edição colaborativa em tempo real.",
     "en": "Minutes, dailies and operational meetings with real-time collaborative editing.",
+    "pt-br": "Atas, dailies e reuniões operacionais com edição colaborativa em tempo real.",
     "es": "Actas, dailies y reuniones operativas con edición colaborativa en tiempo real."
    },
    "role": {
-    "pt-br": "Autor",
     "en": "Author",
+    "pt-br": "Autor",
     "es": "Autor"
    },
    "problem": {
-    "pt-br": "Ata de reunião se perde em documento solto, e uma ferramenta de gestão completa é pesada demais para registrar uma daily.",
     "en": "Meeting minutes get lost in loose documents, and a full project management tool is too heavy for recording a daily.",
+    "pt-br": "Ata de reunião se perde em documento solto, e uma ferramenta de gestão completa é pesada demais para registrar uma daily.",
     "es": "El acta de una reunión se pierde en un documento suelto, y una herramienta de gestión completa es demasiado pesada para registrar una daily."
    },
    "built": {
-    "pt-br": "Uma alternativa leve para atas, dailies e reuniões operacionais: participantes, pautas, decisões e as tarefas que saem de cada reunião, com várias pessoas editando o mesmo texto ao mesmo tempo.",
     "en": "A lightweight alternative for minutes, dailies and operational meetings: attendees, agendas, decisions and the tasks that come out of each meeting, with several people editing the same text at once.",
+    "pt-br": "Uma alternativa leve para atas, dailies e reuniões operacionais: participantes, pautas, decisões e as tarefas que saem de cada reunião, com várias pessoas editando o mesmo texto ao mesmo tempo.",
     "es": "Una alternativa ligera para actas, dailies y reuniones operativas: participantes, temas, decisiones y las tareas que salen de cada reunión, con varias personas editando el mismo texto a la vez."
    },
    "runs": {
-    "pt-br": "Em desenvolvimento. Monorepo com API em Django REST Framework, frontend em Next.js e um serviço de colaboração com Hocuspocus e Yjs; Celery, Redis e PostgreSQL por trás.",
     "en": "In development. A monorepo with a Django REST Framework API, a Next.js frontend and a collaboration service on Hocuspocus and Yjs, with Celery, Redis and PostgreSQL behind them.",
+    "pt-br": "Em desenvolvimento. Monorepo com API em Django REST Framework, frontend em Next.js e um serviço de colaboração com Hocuspocus e Yjs; Celery, Redis e PostgreSQL por trás.",
     "es": "En desarrollo. Monorepo con API en Django REST Framework, frontend en Next.js y un servicio de colaboración con Hocuspocus y Yjs, con Celery, Redis y PostgreSQL por detrás."
    },
    "illustration": {
-    "pt-br": "Atas\nDailies\nPautas e decisões\nTarefas\nEdição em tempo real",
     "en": "Minutes\nDailies\nAgendas and decisions\nTasks\nReal-time editing",
+    "pt-br": "Atas\nDailies\nPautas e decisões\nTarefas\nEdição em tempo real",
     "es": "Actas\nDailies\nTemas y decisiones\nTareas\nEdición en tiempo real"
    },
    "highlights": [
     {
-     "pt-br": "Atas, dailies e reuniões operacionais",
      "en": "Minutes, dailies and operational meetings",
+     "pt-br": "Atas, dailies e reuniões operacionais",
      "es": "Actas, dailies y reuniones operativas"
     },
     {
-     "pt-br": "Pautas, decisões e as tarefas que saem de cada reunião",
      "en": "Agendas, decisions and the tasks that come out of each meeting",
+     "pt-br": "Pautas, decisões e as tarefas que saem de cada reunião",
      "es": "Temas, decisiones y las tareas que salen de cada reunión"
     },
     {
-     "pt-br": "Edição colaborativa em tempo real com Hocuspocus e Yjs",
      "en": "Real-time collaborative editing with Hocuspocus and Yjs",
+     "pt-br": "Edição colaborativa em tempo real com Hocuspocus e Yjs",
      "es": "Edición colaborativa en tiempo real con Hocuspocus y Yjs"
     },
     {
-     "pt-br": "Next.js na interface, Django REST Framework na API",
      "en": "Next.js on the interface, Django REST Framework on the API",
+     "pt-br": "Next.js na interface, Django REST Framework na API",
      "es": "Next.js en la interfaz, Django REST Framework en la API"
     }
    ],
    "facts": [
     {
      "label": {
-      "pt-br": "Papel",
       "en": "Role",
+      "pt-br": "Papel",
       "es": "Rol"
      },
      "value": {
-      "pt-br": "Autor",
       "en": "Author",
+      "pt-br": "Autor",
       "es": "Autor"
      }
     },
     {
      "label": {
-      "pt-br": "Status",
       "en": "Status",
+      "pt-br": "Status",
       "es": "Estado"
      },
      "value": {
-      "pt-br": "Em desenvolvimento",
       "en": "In development",
+      "pt-br": "Em desenvolvimento",
       "es": "En desarrollo"
      }
     },
     {
      "label": {
-      "pt-br": "Tempo real",
       "en": "Real time",
+      "pt-br": "Tempo real",
       "es": "Tiempo real"
      },
      "value": {
-      "pt-br": "Hocuspocus e Yjs",
       "en": "Hocuspocus and Yjs",
+      "pt-br": "Hocuspocus e Yjs",
       "es": "Hocuspocus y Yjs"
      }
     },
     {
      "label": {
-      "pt-br": "Código",
       "en": "Code",
+      "pt-br": "Código",
       "es": "Código"
      },
      "value": {
-      "pt-br": "Repositório privado",
       "en": "Private repository",
+      "pt-br": "Repositório privado",
       "es": "Repositorio privado"
      }
     }
@@ -3023,65 +3023,65 @@
     {
      "kind": "interface",
      "parts": {
-      "pt-br": "Next.js 15\nReact 19\nTailwind v4",
       "en": "Next.js 15\nReact 19\nTailwind v4",
+      "pt-br": "Next.js 15\nReact 19\nTailwind v4",
       "es": "Next.js 15\nReact 19\nTailwind v4"
      },
      "note": {
-      "pt-br": "Aplicação web em Next.js.",
       "en": "A Next.js web app.",
+      "pt-br": "Aplicação web em Next.js.",
       "es": "Aplicación web en Next.js."
      }
     },
     {
      "kind": "app",
      "parts": {
-      "pt-br": "Django\nDRF\nJWT",
       "en": "Django\nDRF\nJWT",
+      "pt-br": "Django\nDRF\nJWT",
       "es": "Django\nDRF\nJWT"
      },
      "note": {
-      "pt-br": "API REST com autenticação por JWT.",
       "en": "A REST API with JWT authentication.",
+      "pt-br": "API REST com autenticação por JWT.",
       "es": "API REST con autenticación por JWT."
      }
     },
     {
      "kind": "realtime",
      "parts": {
-      "pt-br": "Hocuspocus\nYjs",
       "en": "Hocuspocus\nYjs",
+      "pt-br": "Hocuspocus\nYjs",
       "es": "Hocuspocus\nYjs"
      },
      "note": {
-      "pt-br": "Um serviço próprio sincroniza o texto entre os participantes.",
       "en": "A dedicated service syncs the text between participants.",
+      "pt-br": "Um serviço próprio sincroniza o texto entre os participantes.",
       "es": "Un servicio propio sincroniza el texto entre los participantes."
      }
     },
     {
      "kind": "data",
      "parts": {
-      "pt-br": "PostgreSQL\nCelery\nRedis",
       "en": "PostgreSQL\nCelery\nRedis",
+      "pt-br": "PostgreSQL\nCelery\nRedis",
       "es": "PostgreSQL\nCelery\nRedis"
      },
      "note": {
-      "pt-br": "Banco relacional, fila e cache.",
       "en": "Relational database, queue and cache.",
+      "pt-br": "Banco relacional, fila e cache.",
       "es": "Base de datos relacional, cola y caché."
      }
     },
     {
      "kind": "infra",
      "parts": {
-      "pt-br": "Docker",
       "en": "Docker",
+      "pt-br": "Docker",
       "es": "Docker"
      },
      "note": {
-      "pt-br": "Contêineres Docker.",
       "en": "Docker containers.",
+      "pt-br": "Contêineres Docker.",
       "es": "Contenedores Docker."
      }
     }
@@ -3091,8 +3091,8 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "pt-br": "Início",
       "en": "Home",
+      "pt-br": "Início",
       "es": "Inicio"
      }
     },
@@ -3100,8 +3100,8 @@
      "section": "monitor",
      "key": "operacional",
      "caption": {
-      "pt-br": "Reunião operacional",
       "en": "Operational meeting",
+      "pt-br": "Reunião operacional",
       "es": "Reunión operativa"
      }
     },
@@ -3109,8 +3109,8 @@
      "section": "monitor",
      "key": "daily",
      "caption": {
-      "pt-br": "Daily",
       "en": "Daily",
+      "pt-br": "Daily",
       "es": "Daily"
      }
     },
@@ -3118,8 +3118,8 @@
      "section": "monitor",
      "key": "ata",
      "caption": {
-      "pt-br": "Ata",
       "en": "Minutes",
+      "pt-br": "Ata",
       "es": "Acta"
      }
     }

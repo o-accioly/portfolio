@@ -24,7 +24,7 @@ from ..mixins import Gated
 
 
 def _group_choices() -> list[tuple[str, str]]:
-    return [(group.key, group.name_pt_br) for group in SkillGroup.objects.order_by("position")]
+    return [(group.key, group.name) for group in SkillGroup.objects.order_by("position")]
 
 
 class ProjectListView(BackstageListView):
@@ -32,28 +32,28 @@ class ProjectListView(BackstageListView):
     action_permissions = {"publish": "projects.publish", "unpublish": "projects.publish"}
     template_name = "backstage/projects/list.html"
     partial_template_name = "backstage/projects/_results.html"
-    title = "Projetos"
+    title = "Projects"
     nav_key = "projects"
-    caption = "Projetos do portfólio"
-    search_fields = ("name", "slug", "code", "kind_pt_br", "tagline_pt_br")
-    search_label = "Buscar por nome, código ou frase"
+    caption = "Portfolio projects"
+    search_fields = ("name", "slug", "code", "kind_en", "tagline_en")
+    search_label = "Search by name, code or tagline"
     filters = (
-        boolean_filter("publicado", "No ar", "is_published", yes="No ar", no="Fora do ar"),
-        boolean_filter("demo", "Telas", "demo_screens", yes="Demonstração", no="Produto no ar"),
+        boolean_filter("published", "Live", "is_published", yes="Live", no="Offline"),
+        boolean_filter("demo", "Screens", "demo_screens", yes="Demo", no="Live product"),
         Filter(
-            param="barramento",
-            label="Barramento",
+            param="bus",
+            label="Bus",
             choices=_group_choices,
             apply=lambda qs, value: qs.filter(skills__group__key=value).distinct(),
         ),
     )
     sorts = {
-        "posicao": ("Posição", "position"),
-        "nome": ("Nome", "name"),
-        "desde": ("Desde", "since"),
-        "atualizado": ("Atualizado", "updated_at"),
+        "position": ("Position", "position"),
+        "name": ("Name", "name"),
+        "since": ("Since", "since"),
+        "updated": ("Updated", "updated_at"),
     }
-    default_sort = "posicao"
+    default_sort = "position"
 
     def base_queryset(self):
         return Project.objects.annotate(
@@ -74,7 +74,7 @@ class ProjectListView(BackstageListView):
         form = BulkPublishForm(request.POST)
         back = reverse("backstage:projects") + (f"?{request.GET.urlencode()}" if request.GET else "")
         if not form.is_valid():
-            messages.error(request, "Escolha ao menos um projeto e uma ação.")
+            messages.error(request, "Choose at least one project and an action.")
             return HttpResponseRedirect(back)
         publish = form.cleaned_data["action"] == "publish"
         changed = 0
@@ -91,11 +91,11 @@ class ProjectListView(BackstageListView):
                     changes={"is_published": [not publish, publish]},
                 )
                 changed += 1
-        verb = "no ar" if publish else "fora do ar"
+        state = "live" if publish else "offline"
         if changed:
-            messages.success(request, f"{changed} projeto(s) agora {verb}.")
+            messages.success(request, f"{changed} project(s) now {state}.")
         else:
-            messages.info(request, f"Os projetos escolhidos já estavam {verb}.")
+            messages.info(request, f"The chosen projects were already {state}.")
         return HttpResponseRedirect(back)
 
 
@@ -124,17 +124,17 @@ class _ProjectFormView(AuditedFormMixin, Gated):
         return reverse("backstage:project", args=[self.object.pk])
 
     def get_crumbs(self) -> list[tuple[str, str]]:
-        return [("Projetos", reverse("backstage:projects"))]
+        return [("Projects", reverse("backstage:projects"))]
 
 
 class ProjectCreateView(_ProjectFormView, CreateView):
     read_action = "add"
     write_action = "add"
     form_class = ProjectCreateForm
-    title = "Novo projeto"
+    title = "New project"
     audit_create_action = "project.add"
     audit_action = "project.add"
-    success_message = "Projeto criado fora do ar. Publique quando estiver pronto."
+    success_message = "Project created offline. Take it live when it is ready."
 
     def before_save(self, form) -> None:
         form.instance.is_published = False
@@ -150,7 +150,7 @@ class ProjectEditView(_ProjectFormView, UpdateView):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
-        with override("pt-br"):
+        with override("en"):
             public = reverse("projects:detail", args=[self.object.slug])
         context.update(
             public_url=public,
@@ -182,7 +182,7 @@ class ProjectPublishView(Gated, TemplateView):
                     project,
                     changes={"is_published": [not publish, publish]},
                 )
-        messages.success(request, "Projeto no ar." if publish else "Projeto fora do ar.")
+        messages.success(request, "Project live." if publish else "Project offline.")
         return HttpResponseRedirect(reverse("backstage:project", args=[pk]))
 
 
@@ -201,7 +201,7 @@ class ProjectDeleteView(Gated, TemplateView):
         )
 
     def get_title(self) -> str:
-        return f"Apagar {self.object.name}?"
+        return f"Delete {self.object.name}?"
 
     def get(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         self.object = self.get_object()
@@ -212,9 +212,9 @@ class ProjectDeleteView(Gated, TemplateView):
         context.update(
             object=self.object,
             consequences=[
-                "O projeto sai do site e da lista na mesma hora.",
-                f"Destaques, ficha, camadas e {self.object.screen_total} tela(s) são apagados junto.",
-                "Arquivos enviados pelo backstage são removidos do disco. Os prints estáticos ficam.",
+                "The project leaves the site and the list at once.",
+                f"Highlights, facts, layers and {self.object.screen_total} screen(s) are deleted with it.",
+                "Files uploaded through the backstage are removed from disk. Static captures stay.",
             ],
             cancel_url=reverse("backstage:project", args=[self.object.pk]),
             confirm_word=self.object.slug,
@@ -222,15 +222,15 @@ class ProjectDeleteView(Gated, TemplateView):
         return context
 
     def get_crumbs(self) -> list[tuple[str, str]]:
-        return [("Projetos", reverse("backstage:projects"))]
+        return [("Projects", reverse("backstage:projects"))]
 
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         self.object = self.get_object()
         if request.POST.get("confirm", "").strip() != self.object.slug:
-            messages.error(request, "Digite o slug do projeto para confirmar.")
+            messages.error(request, "Type the project's slug to confirm.")
             return HttpResponseRedirect(reverse("backstage:project_delete", args=[self.object.pk]))
         with transaction.atomic():
             record_audit(request, "project.delete", self.object, changes={"slug": [self.object.slug, None]})
             self.object.delete()
-        messages.success(request, "Projeto apagado.")
+        messages.success(request, "Project deleted.")
         return HttpResponseRedirect(reverse("backstage:projects"))

@@ -100,7 +100,7 @@ consentimento, analytics, cursores ao vivo e o PWA. O CI roda também `ruff`, `b
 | `config/asgi.py` | HTTP para o Django, WebSocket para o Channels (cursores ao vivo) |
 | `apps/core/` | Models abstratos, contexto global, saúde, CSP do admin, versão, catraca de notas e guarda de release |
 | `apps/home/` | Páginas públicas (início, autor, tecnologias, 404), moldura comum, SEO, sitemap e `llms.txt` |
-| `apps/home/content/` | Texto de interface em português (origem), inglês e espanhol, com a mesma estrutura |
+| `apps/home/content/` | Texto de interface em inglês (fonte), português e espanhol, com a mesma estrutura |
 | `apps/projects/` | Projetos, destaques, ficha, camadas e telas; o monitor e o seed `projects.json` |
 | `apps/skills/` | Tecnologias e grupos (os barramentos da mesa); seed `skills.json` |
 | `apps/profile/` | Autor, empresa e trajetória; seed `profile.json` |
@@ -179,6 +179,23 @@ Refaça depois de trocar a capa de um projeto, o texto da primeira tela ou a lis
 - **Compliance.** Termos, privacidade e cookies versionados; consentimento com prova registrada e renovação
   quando a política muda; analytics que só identifica a visita com consentimento e apaga tudo quando ele é
   retirado.
+
+## Backstage
+
+O console da equipe fica em `/backstage/` (em inglês, como o resto do projeto). O acesso é por papel
+(`module.action`, com hierarquia), toda escrita vai para a auditoria e o 2FA é obrigatório.
+
+Os segredos do 2FA ficam cifrados (AES-GCM) com as chaves de `BACKSTAGE_TOTP_KEYS`, separadas do
+`DJANGO_SECRET_KEY`: trocar uma nunca derruba a outra. Para girar a chave do 2FA:
+
+1. Gere uma chave nova: `python -c "import secrets; print(secrets.token_urlsafe(32))"`.
+2. Coloque-a **primeiro** em `BACKSTAGE_TOTP_KEYS` (a antiga continua depois dela) e faça o deploy.
+3. Recifre tudo com a chave nova: `manage.py backstage_rewrap_totp`.
+4. Tire a chave antiga da lista e faça o deploy.
+
+Para girar o `DJANGO_SECRET_KEY` (vazamento, saída de alguém com acesso ao servidor), mova o valor atual
+para `DJANGO_SECRET_KEY_FALLBACKS`, defina o novo e faça o deploy; sessões e assinaturas antigas continuam
+válidas até você esvaziar a lista.
 
 ## Release
 

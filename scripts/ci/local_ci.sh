@@ -125,6 +125,7 @@ stage_check_deploy() {
     DJANGO_SECRET_KEY="local-ci-only-$$-not-a-real-secret-value-0123456789abcdef" \
     DJANGO_ALLOWED_HOSTS=example.test \
     DJANGO_CSRF_TRUSTED_ORIGINS=https://example.test \
+    BACKSTAGE_TOTP_KEYS="$("$PYTHON" -c 'import secrets; print(secrets.token_urlsafe(32))')" \
     DJANGO_SECURE_SSL_REDIRECT=1 \
     DJANGO_HSTS_SECONDS=31536000 \
     "$PYTHON" manage.py check --deploy --fail-level WARNING

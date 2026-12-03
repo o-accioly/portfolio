@@ -1,22 +1,22 @@
 {% extends "backstage/base.html" %}
 {% block content %}
-{% include "backstage/_c/page_head.html" with lede="Termos, privacidade e cookies, nos três idiomas. Publicar uma versão nova muda a data em vigor." %}
+{% include "backstage/_c/page_head.html" with lede="Terms, privacy and cookies, in three languages. Publishing a new version changes the effective date." %}
 <section class="bs-panel">
   <div class="bs-table-wrap">
     <table class="bs-table bs-stack">
-      <caption class="sr-only">Documentos legais</caption>
-      <thead><tr><th scope="col" class="legend">Documento</th><th scope="col" class="legend">Situação</th><th scope="col" class="legend">Versão</th><th scope="col" class="legend">Em vigor desde</th><th scope="col" class="legend bs-num">Tópicos</th></tr></thead>
+      <caption class="sr-only">Legal documents</caption>
+      <thead><tr><th scope="col" class="legend">Document</th><th scope="col" class="legend">Status</th><th scope="col" class="legend">Version</th><th scope="col" class="legend">Effective from</th><th scope="col" class="legend bs-num">Sections</th></tr></thead>
       <tbody>
         {% for doc in documents %}
         <tr>
-          <th scope="row"><a class="bs-row-title" href="{% url 'backstage:legal_document' doc.pk %}">{{ doc.get_kind_display }}</a><p class="bs-small bs-muted">{{ doc.title_pt_br }}</p></th>
-          <td data-label="Situação"><span class="bs-status"><span class="lamp"{% if doc.is_published %} data-on="true"{% endif %}></span>{% if doc.is_published %}Publicado{% else %}Rascunho{% endif %}</span></td>
-          <td data-label="Versão"><span class="bs-code">{{ doc.version }}</span></td>
-          <td data-label="Em vigor desde">{{ doc.effective_date|date:"d/m/Y" }}</td>
-          <td class="bs-num" data-label="Tópicos">{{ doc.section_total }}</td>
+          <th scope="row"><a class="bs-row-title" href="{% url 'backstage:legal_document' doc.pk %}">{{ doc.get_kind_display }}</a><p class="bs-small bs-muted">{{ doc.title }}</p></th>
+          <td data-label="Status"><span class="bs-status"><span class="lamp"{% if doc.is_published %} data-on="true"{% endif %}></span>{% if doc.is_published %}Published{% else %}Draft{% endif %}</span></td>
+          <td data-label="Version"><span class="bs-code">{{ doc.version }}</span></td>
+          <td data-label="Effective from">{{ doc.effective_date|date:"M j, Y" }}</td>
+          <td class="bs-num" data-label="Sections">{{ doc.section_total }}</td>
         </tr>
         {% empty %}
-        <tr><td colspan="5">{% include "backstage/_c/empty.html" with empty_title="Nenhum documento." empty_text="Os documentos chegam pela migração de dados do app legal." %}</td></tr>
+        <tr><td colspan="5">{% include "backstage/_c/empty.html" with empty_title="No documents." empty_text="The documents come from the legal app's data migration." %}</td></tr>
         {% endfor %}
       </tbody>
     </table>

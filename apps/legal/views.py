@@ -20,8 +20,8 @@ from apps.profile import selectors as profile_selectors
 from . import selectors
 
 # Sections of the cookie policy that carry a block rendered from code.
-STORAGE_ANCHOR = "lista"
-CHOICES_ANCHOR = "sua-escolha"
+STORAGE_ANCHOR = "list"
+CHOICES_ANCHOR = "your-choice"
 
 
 def _page(request: HttpRequest, kind: str) -> HttpResponse:

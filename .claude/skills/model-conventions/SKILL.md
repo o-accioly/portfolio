@@ -17,14 +17,14 @@ Os apps moram em `apps/<nome>/`; os nomes mudam com a organização do projeto, 
   camada que ninguém contorna. Toda restrição e todo índice com `name=` explícito e estável.
 - Índice composto no filtro e na ordem que a lista usa (`is_published, position`); FK usada em filtro de
   lista que cresce tem índice.
-- Identificador em inglês; `verbose_name` e `help_text` em pt-BR.
+- Identificador, `verbose_name`, `help_text` e rótulos de escolha em inglês (o idioma-fonte do projeto).
 - `on_delete` pensado: `PROTECT` para o que não pode sumir em cascata (papel em uso, documento legal
   aceito), `CASCADE` só para o que é parte do pai.
 
 ## 2. Texto em três idiomas
 
 Campo que o visitante lê é registrado no `translation.py` do app (django-modeltranslation) e preenchido em
-**pt-BR, en e es**. O seed carrega os três; o teste de integridade do seed reprova idioma vazio. Texto de
+**en (fonte, obrigatório), pt-BR e es**. O seed carrega os três; o teste de integridade do seed reprova idioma vazio. Texto de
 interface (rótulo, botão) não é model: fica em `content/`.
 
 ## 3. Seed versionado

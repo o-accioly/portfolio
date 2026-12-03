@@ -43,20 +43,20 @@ class ProjectListTests(BackstageTestCase):
         response = self.client.get(reverse("backstage:projects"), {"q": first.name})
         self.assertIn(first.name, self.names(response))
         Project.objects.filter(pk=first.pk).update(is_published=False)
-        response = self.client.get(reverse("backstage:projects"), {"publicado": "0"})
+        response = self.client.get(reverse("backstage:projects"), {"published": "0"})
         self.assertEqual(self.names(response), [first.name])
-        self.assertEqual(response.context["chips"][0]["value"], "Fora do ar")
-        response = self.client.get(reverse("backstage:projects"), {"o": "-nome"})
+        self.assertEqual(response.context["chips"][0]["value"], "Offline")
+        response = self.client.get(reverse("backstage:projects"), {"o": "-name"})
         self.assertEqual(self.names(response), sorted(self.names(response), reverse=True, key=str))
 
     def test_bad_parameters_are_ignored_not_trusted(self) -> None:
         response = self.client.get(
             reverse("backstage:projects"),
-            {"publicado": "maybe", "o": "password", "page": "999", "barramento": "x' OR 1=1"},
+            {"published": "maybe", "o": "password", "page": "999", "bus": "x' OR 1=1"},
         )
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.context["chips"], [])
-        self.assertEqual(response.context["sort"], "posicao")
+        self.assertEqual(response.context["sort"], "position")
 
     def test_partial_returns_only_the_results(self) -> None:
         response = self.client.get(reverse("backstage:projects"), {"q": "a"}, headers={"HX-Request": "true"})
@@ -171,12 +171,12 @@ class ProjectEditorTests(BackstageTestCase):
             "code": "NV",
             "slug": "novo",
             "position": 99,
-            "kind_pt_br": "x",
-            "tagline_pt_br": "x",
-            "role_pt_br": "x",
-            "problem_pt_br": "x",
-            "built_pt_br": "x",
-            "runs_pt_br": "x",
+            "kind_en": "x",
+            "tagline_en": "x",
+            "role_en": "x",
+            "problem_en": "x",
+            "built_en": "x",
+            "runs_en": "x",
             "skills": [Skill.objects.first().pk],
         }
         for prefix in ("highlights", "facts", "layers"):
@@ -245,7 +245,7 @@ class MediaPageTests(BackstageTestCase):
         self.assertEqual(response.status_code, 404)
         self.assertFalse(ScreenAsset.objects.exists())
         response = self.client.post(
-            self.url, {"action": "caption", "screen": foreign.pk, f"cap-{foreign.pk}-caption_pt_br": "x"}
+            self.url, {"action": "caption", "screen": foreign.pk, f"cap-{foreign.pk}-caption_en": "x"}
         )
         self.assertEqual(response.status_code, 404)
         response = self.client.post(self.url, {"action": "upload", "screen": "abc"})
@@ -305,16 +305,16 @@ class MediaPageTests(BackstageTestCase):
                 "action": "add_screen",
                 "new-section": "inside",
                 "new-key": "painel-novo",
-                "new-caption_pt_br": "Painel novo",
+                "new-caption_en": "New panel",
             },
         )
         self.assertEqual(response.status_code, 302)
         screen = ProjectScreen.objects.get(project=self.project, key="painel-novo")
         self.client.post(
-            self.url, {"action": "caption", "screen": screen.pk, f"cap-{screen.pk}-caption_pt_br": "Outro nome"}
+            self.url, {"action": "caption", "screen": screen.pk, f"cap-{screen.pk}-caption_en": "Another name"}
         )
         screen.refresh_from_db()
-        self.assertEqual(screen.caption_pt_br, "Outro nome")
+        self.assertEqual(screen.caption_en, "Another name")
         second = self.project.screens.filter(section="monitor").order_by("position", "pk")[1]
         self.client.post(self.url, {"action": "move", "screen": second.pk, "direction": "up"})
         self.assertEqual(self.project.screens.filter(section="monitor").order_by("position", "pk").first(), second)
@@ -371,7 +371,7 @@ class ConsentExportTests(BackstageTestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn("attachment", response["Content-Disposition"])
         rows = list(csv.reader(io.StringIO(response.content.decode("utf-8-sig"))))
-        self.assertEqual(rows[0][0], "registrado_em")
+        self.assertEqual(rows[0][0], "recorded_at")
         for row in rows[1:]:
             self.assertFalse(row[1].startswith(("=", "+", "-", "@")), row)
         self.assertNotIn("ip", rows[0])

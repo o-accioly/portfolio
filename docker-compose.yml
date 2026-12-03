@@ -43,6 +43,8 @@ services:
       DJANGO_ALLOWED_HOSTS: ${DJANGO_ALLOWED_HOSTS:-oacciolyfaz.com,www.oacciolyfaz.com}
       DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:-https://oacciolyfaz.com,https://www.oacciolyfaz.com}
       DJANGO_ADMIN_URL: ${DJANGO_ADMIN_URL:?set DJANGO_ADMIN_URL}
+      DJANGO_SECRET_KEY_FALLBACKS: ${DJANGO_SECRET_KEY_FALLBACKS:-}
+      BACKSTAGE_TOTP_KEYS: ${BACKSTAGE_TOTP_KEYS:?set BACKSTAGE_TOTP_KEYS}
       DATABASE_URL: postgres://${POSTGRES_USER:-portfolio}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-portfolio}
       REDIS_URL: redis://redis:6379
       SITE_URL: ${SITE_URL:-https://oacciolyfaz.com}

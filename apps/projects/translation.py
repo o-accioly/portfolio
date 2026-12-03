@@ -1,4 +1,4 @@
-"""Which model fields exist once per language (`<field>_pt_br`, `<field>_en`, `<field>_es`)."""
+"""Which model fields exist once per language (`<field>_en`, `<field>_pt_br`, `<field>_es`); English is required."""
 
 from modeltranslation.translator import TranslationOptions, register
 
@@ -8,13 +8,13 @@ from .models import LayerKind, Project, ProjectFact, ProjectHighlight, ProjectLa
 @register(LayerKind)
 class LayerKindTranslation(TranslationOptions):
     fields = ("name",)
-    required_languages = ("pt-br",)
+    required_languages = ("en",)
 
 
 @register(Project)
 class ProjectTranslation(TranslationOptions):
     fields = ("kind", "tagline", "role", "problem", "built", "runs", "illustration")
-    required_languages = ("pt-br",)
+    required_languages = ("en",)
 
 
 @register(ProjectHighlight)

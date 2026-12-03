@@ -16,22 +16,22 @@ USER_AGENT_LENGTH = 160
 
 class ConsentRecord(models.Model):
     class Action(models.TextChoices):
-        ACCEPT = "accept", "Aceitou"
-        REJECT = "reject", "Recusou"
-        CUSTOM = "custom", "Personalizou"
-        WITHDRAW = "withdraw", "Retirou o consentimento"
+        ACCEPT = "accept", "Accepted"
+        REJECT = "reject", "Rejected"
+        CUSTOM = "custom", "Customised"
+        WITHDRAW = "withdraw", "Withdrew consent"
 
-    anon_id = models.CharField("identificador anônimo", max_length=32)
-    action = models.CharField("ação", max_length=10, choices=Action.choices)
-    categories = models.JSONField("categorias", default=dict)
-    policy_version = models.CharField("versão da política", max_length=20)
-    ip_hash = models.CharField("hash do IP", max_length=64, blank=True)
-    user_agent = models.CharField("navegador", max_length=USER_AGENT_LENGTH, blank=True)
-    created_at = models.DateTimeField("registrado em", auto_now_add=True)
+    anon_id = models.CharField("anonymous id", max_length=32)
+    action = models.CharField("action", max_length=10, choices=Action.choices)
+    categories = models.JSONField("categories", default=dict)
+    policy_version = models.CharField("policy version", max_length=20)
+    ip_hash = models.CharField("IP hash", max_length=64, blank=True)
+    user_agent = models.CharField("browser", max_length=USER_AGENT_LENGTH, blank=True)
+    created_at = models.DateTimeField("recorded at", auto_now_add=True)
 
     class Meta:
-        verbose_name = "registro de consentimento"
-        verbose_name_plural = "registros de consentimento"
+        verbose_name = "consent record"
+        verbose_name_plural = "consent records"
         ordering = ("-created_at",)
         indexes = [
             models.Index(fields=["-created_at"], name="consent_created_idx"),

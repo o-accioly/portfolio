@@ -2,7 +2,7 @@
 
 `load()` is idempotent (update or create by kind and anchor) and takes a model getter, so the data
 migration runs it against historical models. Historical models skip `LegalSection.save()`, so the
-bodies are sanitised here too. Translated values are `{"pt-br": ..., "en": ..., "es": ...}`.
+bodies are sanitised here too. Translated values are `{"en": ..., "pt-br": ..., "es": ...}`; English is the source.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from typing import Any
 from apps.legal.sanitize import clean_html
 
 SEED_PATH = Path(__file__).with_name("legal.json")
-LANGUAGES = ("pt-br", "en", "es")
+LANGUAGES = ("en", "pt-br", "es")
 
 GetModel = Callable[[str], Any]
 
@@ -28,7 +28,7 @@ def _translated(values: dict[str, Any], *fields: str, html: bool = False) -> dic
         for language in LANGUAGES:
             text = by_language.get(language, "")
             out[f"{field}_{language.replace('-', '_')}"] = clean_html(text) if html else text
-        out[field] = out[f"{field}_pt_br"]
+        out[field] = out[f"{field}_en"]
     return out
 
 

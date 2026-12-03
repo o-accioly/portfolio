@@ -29,38 +29,38 @@ from apps.consent.services import client_ip
 from .models import AuditLog
 
 ACTIONS: dict[str, str] = {
-    "auth.login": "Entrou",
-    "auth.logout": "Saiu",
-    "auth.locked": "Acesso bloqueado por tentativas",
-    "auth.2fa_enabled": "Ativou a verificação em duas etapas",
-    "auth.2fa_failed": "Errou o código de verificação",
-    "auth.recovery_used": "Entrou com um código de recuperação",
-    "auth.recovery_renewed": "Gerou novos códigos de recuperação",
-    "auth.password_changed": "Trocou a senha",
-    "project.add": "Criou projeto",
-    "project.edit": "Editou projeto",
-    "project.publish": "Publicou projeto",
-    "project.unpublish": "Tirou projeto do ar",
-    "project.delete": "Apagou projeto",
-    "screen.add": "Criou tela",
-    "screen.edit": "Editou tela",
-    "screen.reorder": "Reordenou telas",
-    "screen.delete": "Apagou tela",
-    "media.upload": "Enviou arquivo",
-    "media.delete": "Removeu arquivo",
-    "skill.edit": "Editou tecnologia",
-    "skillgroup.edit": "Editou barramento",
-    "profile.edit": "Editou perfil",
-    "legal.edit": "Editou documento legal",
-    "legal.publish": "Publicou documento legal",
-    "consent.export": "Exportou consentimentos",
-    "member.add": "Adicionou membro",
-    "member.edit": "Editou membro",
-    "member.deactivate": "Desativou membro",
-    "member.reset_2fa": "Zerou a verificação em duas etapas",
-    "role.add": "Criou papel",
-    "role.edit": "Editou papel",
-    "role.delete": "Apagou papel",
+    "auth.login": "Signed in",
+    "auth.logout": "Signed out",
+    "auth.locked": "Access locked after failed attempts",
+    "auth.2fa_enabled": "Turned on two-step verification",
+    "auth.2fa_failed": "Entered a wrong verification code",
+    "auth.recovery_used": "Signed in with a recovery code",
+    "auth.recovery_renewed": "Generated new recovery codes",
+    "auth.password_changed": "Changed their password",
+    "project.add": "Created a project",
+    "project.edit": "Edited a project",
+    "project.publish": "Published a project",
+    "project.unpublish": "Took a project offline",
+    "project.delete": "Deleted a project",
+    "screen.add": "Created a screen",
+    "screen.edit": "Edited a screen",
+    "screen.reorder": "Reordered screens",
+    "screen.delete": "Deleted a screen",
+    "media.upload": "Uploaded a file",
+    "media.delete": "Removed a file",
+    "skill.edit": "Edited a technology",
+    "skillgroup.edit": "Edited a bus",
+    "profile.edit": "Edited the profile",
+    "legal.edit": "Edited a legal document",
+    "legal.publish": "Published a legal document",
+    "consent.export": "Exported consent records",
+    "member.add": "Added a member",
+    "member.edit": "Edited a member",
+    "member.deactivate": "Deactivated a member",
+    "member.reset_2fa": "Reset two-step verification",
+    "role.add": "Created a role",
+    "role.edit": "Edited a role",
+    "role.delete": "Deleted a role",
 }
 
 #: Field names whose values never reach an entry, in any form.
@@ -71,7 +71,12 @@ REPR_LENGTH = 200
 
 
 def hash_ip(ip: str) -> str:
-    """Keyed SHA-256 of the IP, with a context of its own (the consent records use another)."""
+    """Keyed SHA-256 of the IP, with a context of its own (the consent records use another).
+
+    Keyed by the `SECRET_KEY` on purpose: the hash only groups entries (and throttle counters) from
+    the same address. A key rotation makes later hashes differ from earlier ones, which is the point
+    after a leak, and nothing breaks: no stored value is ever recomputed or compared across it.
+    """
     if not ip:
         return ""
     return hmac.new(settings.SECRET_KEY.encode(), f"backstage-ip:{ip}".encode(), hashlib.sha256).hexdigest()

@@ -17,10 +17,10 @@ class SeedTests(TestCase):
     def test_every_translated_value_fills_the_three_languages(self) -> None:
         def walk(value, path):
             if isinstance(value, dict) and set(value) == LANGUAGES:
-                source = value["pt-br"]
+                source = value[seed.SOURCE_LANGUAGE]
                 for language in LANGUAGES:
                     with self.subTest(path=path, language=language):
-                        # Blank in Portuguese may stay blank (optional field); otherwise all three.
+                        # Blank in English may stay blank (optional field); otherwise all three.
                         self.assertEqual(bool(value[language].strip()), bool(source.strip()))
                         self.assertEqual(set(PLACEHOLDER.findall(value[language])), set(PLACEHOLDER.findall(source)))
             elif isinstance(value, dict):

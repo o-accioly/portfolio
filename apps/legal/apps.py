@@ -4,7 +4,7 @@ from django.apps import AppConfig
 class LegalConfig(AppConfig):
     name = "apps.legal"
     label = "legal"
-    verbose_name = "Documentos legais"
+    verbose_name = "Legal documents"
     default_auto_field = "django.db.models.BigAutoField"
 
     def ready(self) -> None:

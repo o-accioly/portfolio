@@ -11,7 +11,7 @@
 
 const LIGHT_KEY = "studio-light";
 const LIGHT_ORDER = ["auto", "light", "dark"];
-const LIGHT_LABEL = { auto: "Auto", light: "Clara", dark: "Escura" };
+const LIGHT_LABEL = { auto: "Auto", light: "Light", dark: "Dark" };
 
 function initMenu() {
   const shell = document.querySelector("[data-shell]");
@@ -48,7 +48,7 @@ function initLight() {
     if (mode === "auto") delete root.dataset.theme;
     else root.dataset.theme = mode;
     button.querySelector("[data-light-text]").textContent = LIGHT_LABEL[mode];
-    button.setAttribute("aria-label", `Luz: ${LIGHT_LABEL[mode].toLowerCase()}`);
+    button.setAttribute("aria-label", `Light: ${LIGHT_LABEL[mode].toLowerCase()}`);
   };
   apply();
   button.addEventListener("click", () => {
@@ -160,7 +160,7 @@ async function loadResults(url, { push = true } = {}) {
       signal: listController.signal,
     });
     if (!response.ok) {
-      if (!toastFromHeader(response)) toast("Não foi possível atualizar a lista.", "error");
+      if (!toastFromHeader(response)) toast("The list could not be updated.", "error");
       return true;
     }
     // Same-origin HTML rendered by our own templates (autoescaped); parsed, never executed.
@@ -233,7 +233,7 @@ function initBulk(root = document) {
         if (chosen) bar.dataset.active = "";
         else delete bar.dataset.active;
       }
-      if (count) count.textContent = chosen ? `${chosen} selecionado${chosen > 1 ? "s" : ""}` : "Nenhum projeto selecionado";
+      if (count) count.textContent = chosen ? `${chosen} selected` : "No project selected";
       if (all) {
         all.checked = chosen > 0 && chosen === items().length;
         all.indeterminate = chosen > 0 && chosen < items().length;
@@ -282,14 +282,14 @@ function initUploadPreview() {
     if (!file) return;
     const note = document.createElement("p");
     note.className = "bs-help";
-    note.textContent = `${file.name} · ${(file.size / 1048576).toFixed(1).replace(".", ",")} MB`;
+    note.textContent = `${file.name} · ${(file.size / 1048576).toFixed(1)} MB`;
     box.append(note);
     box.hidden = false;
     if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 15 * 1048576) return;
     const reader = new FileReader();
     reader.addEventListener("load", () => {
       const image = document.createElement("img");
-      image.alt = "Prévia do arquivo escolhido";
+      image.alt = "Preview of the chosen file";
       image.src = String(reader.result);
       box.prepend(image);
     });

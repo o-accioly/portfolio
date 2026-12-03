@@ -29,45 +29,45 @@ class Group(TypedDict):
 
 NAVIGATION: list[Group] = [
     {
-        "label": "Mesa",
+        "label": "Desk",
         "entries": [
-            {"key": "dashboard", "label": "Visão geral", "route": "backstage:dashboard", "icon": "gauge", "perm": None},
+            {"key": "dashboard", "label": "Overview", "route": "backstage:dashboard", "icon": "gauge", "perm": None},
         ],
     },
     {
-        "label": "Conteúdo",
+        "label": "Content",
         "entries": [
             {
                 "key": "projects",
-                "label": "Projetos",
+                "label": "Projects",
                 "route": "backstage:projects",
                 "icon": "sliders",
                 "perm": "projects.view",
             },
             {
                 "key": "media",
-                "label": "Telas e mídia",
+                "label": "Screens and media",
                 "route": "backstage:media",
                 "icon": "image",
                 "perm": "media.view",
             },
             {
                 "key": "skills",
-                "label": "Tecnologias",
+                "label": "Technologies",
                 "route": "backstage:skills",
                 "icon": "chip",
                 "perm": "skills.view",
             },
             {
                 "key": "profile",
-                "label": "Perfil",
+                "label": "Profile",
                 "route": "backstage:profile",
                 "icon": "badge",
                 "perm": "profile.view",
             },
             {
                 "key": "legal",
-                "label": "Documentos legais",
+                "label": "Legal documents",
                 "route": "backstage:legal",
                 "icon": "scroll",
                 "perm": "legal.view",
@@ -75,18 +75,18 @@ NAVIGATION: list[Group] = [
         ],
     },
     {
-        "label": "Público",
+        "label": "Visitors",
         "entries": [
             {
                 "key": "analytics",
-                "label": "Audiência",
+                "label": "Audience",
                 "route": "backstage:analytics",
                 "icon": "chart",
                 "perm": "analytics.view",
             },
             {
                 "key": "consent",
-                "label": "Consentimentos",
+                "label": "Consent records",
                 "route": "backstage:consent",
                 "icon": "check",
                 "perm": "consent.view",
@@ -94,11 +94,11 @@ NAVIGATION: list[Group] = [
         ],
     },
     {
-        "label": "Acesso",
+        "label": "Access",
         "entries": [
-            {"key": "team", "label": "Equipe", "route": "backstage:team", "icon": "users", "perm": "team.view"},
-            {"key": "roles", "label": "Papéis", "route": "backstage:roles", "icon": "key", "perm": "team.view"},
-            {"key": "audit", "label": "Auditoria", "route": "backstage:audit", "icon": "list", "perm": "audit.view"},
+            {"key": "team", "label": "Team", "route": "backstage:team", "icon": "users", "perm": "team.view"},
+            {"key": "roles", "label": "Roles", "route": "backstage:roles", "icon": "key", "perm": "team.view"},
+            {"key": "audit", "label": "Audit log", "route": "backstage:audit", "icon": "list", "perm": "audit.view"},
         ],
     },
 ]

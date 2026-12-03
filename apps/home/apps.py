@@ -6,5 +6,5 @@ class HomeConfig(AppConfig):
 
     name = "apps.home"
     label = "home"
-    verbose_name = "Páginas"
+    verbose_name = "Pages"
     default_auto_field = "django.db.models.BigAutoField"

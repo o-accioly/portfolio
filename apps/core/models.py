@@ -9,8 +9,8 @@ from django.db import models
 class TimeStampedModel(models.Model):
     """When a row was created and last changed. Feeds `lastmod` and cache invalidation."""
 
-    created_at = models.DateTimeField("criado em", auto_now_add=True)
-    updated_at = models.DateTimeField("atualizado em", auto_now=True)
+    created_at = models.DateTimeField("created at", auto_now_add=True)
+    updated_at = models.DateTimeField("updated at", auto_now=True)
 
     class Meta:
         abstract = True
@@ -19,7 +19,7 @@ class TimeStampedModel(models.Model):
 class OrderedModel(models.Model):
     """A hand-picked position, editable inline in the admin list."""
 
-    position = models.PositiveSmallIntegerField("posição", default=0, db_index=True)
+    position = models.PositiveSmallIntegerField("position", default=0, db_index=True)
 
     class Meta:
         abstract = True
@@ -47,7 +47,7 @@ class SingletonModel(models.Model):
         return obj
 
 
-KEY_VALIDATOR = RegexValidator(r"^[a-z0-9_-]+$", "Use letras minúsculas, números, - ou _.")
+KEY_VALIDATOR = RegexValidator(r"^[a-z0-9_-]+$", "Use lowercase letters, digits, - or _.")
 
 
 def lines(text: str) -> list[str]:

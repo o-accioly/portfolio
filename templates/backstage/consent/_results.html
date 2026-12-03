@@ -4,20 +4,20 @@
   <table class="bs-table bs-stack">
     <caption class="sr-only">{{ caption }}</caption>
     <thead><tr>
-      {% include "backstage/_c/sort_th.html" with key="quando" %}
-      <th scope="col" class="legend">Identificador</th>
-      {% include "backstage/_c/sort_th.html" with key="acao" %}
-      <th scope="col" class="legend">Medição</th>
-      <th scope="col" class="legend">Versão</th>
+      {% include "backstage/_c/sort_th.html" with key="when" %}
+      <th scope="col" class="legend">Identifier</th>
+      {% include "backstage/_c/sort_th.html" with key="action" %}
+      <th scope="col" class="legend">Analytics</th>
+      <th scope="col" class="legend">Version</th>
     </tr></thead>
     <tbody>
       {% for record in object_list %}
       <tr>
-        <td data-label="Quando"><time datetime="{{ record.created_at|date:'c' }}">{{ record.created_at|date:"d/m/Y H:i" }}</time></td>
+        <td data-label="When"><time datetime="{{ record.created_at|date:'c' }}">{{ record.created_at|date:"M j, Y H:i" }}</time></td>
         <th scope="row" class="font-normal"><span class="bs-code">{{ record.anon_id|slice:":8" }}…</span></th>
-        <td data-label="Ação">{{ record.get_action_display }}</td>
-        <td data-label="Medição"><span class="bs-status"><span class="lamp"{% if record.analytics %} data-on="true"{% endif %}></span>{% if record.analytics %}aceita{% else %}recusada{% endif %}</span></td>
-        <td data-label="Versão"><span class="bs-code">{{ record.policy_version }}</span></td>
+        <td data-label="Action">{{ record.get_action_display }}</td>
+        <td data-label="Analytics"><span class="bs-status"><span class="lamp"{% if record.analytics %} data-on="true"{% endif %}></span>{% if record.analytics %}accepted{% else %}declined{% endif %}</span></td>
+        <td data-label="Version"><span class="bs-code">{{ record.policy_version }}</span></td>
       </tr>
       {% endfor %}
     </tbody>
@@ -25,5 +25,5 @@
 </div>
 {% include "backstage/_c/pager.html" %}
 {% else %}
-{% include "backstage/_c/empty.html" with empty_title="Nenhum registro de consentimento." empty_text="Cada escolha no aviso de cookies do site vira uma linha aqui." %}
+{% include "backstage/_c/empty.html" with empty_title="No consent records." empty_text="Each choice made in the site's cookie notice becomes a line here." %}
 {% endif %}

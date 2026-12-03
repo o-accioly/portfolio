@@ -70,13 +70,13 @@ def _extension(upload: UploadedFile) -> str:
 def _read(upload: UploadedFile, limit: int) -> bytes:
     """The whole upload, refusing it as soon as it passes `limit` (the declared size is not trusted)."""
     if upload.size is not None and upload.size > limit:
-        raise ValidationError(f"Arquivo grande demais: o limite é {limit // MB} MB.", code="too_large")
+        raise ValidationError(f"File too large: the limit is {limit // MB} MB.", code="too_large")
     upload.seek(0)
     data = upload.read(limit + 1)
     if len(data) > limit:
-        raise ValidationError(f"Arquivo grande demais: o limite é {limit // MB} MB.", code="too_large")
+        raise ValidationError(f"File too large: the limit is {limit // MB} MB.", code="too_large")
     if not data:
-        raise ValidationError("O arquivo está vazio.", code="empty")
+        raise ValidationError("The file is empty.", code="empty")
     return data
 
 
@@ -113,15 +113,15 @@ def process_image(upload: UploadedFile, kind: str) -> ProcessedFile:
     data = _read(upload, IMAGE_MAX_BYTES)
     detected = image_format(data[:16])
     if detected is None:
-        raise ValidationError("Envie uma imagem PNG, JPEG ou WebP.", code="type")
+        raise ValidationError("Upload a PNG, JPEG or WebP image.", code="type")
     if _extension(upload) not in IMAGE_FORMATS[detected]:
-        raise ValidationError("A extensão do arquivo não corresponde ao conteúdo.", code="mismatch")
+        raise ValidationError("The file extension does not match its content.", code="mismatch")
     try:
         with warnings.catch_warnings():
             warnings.simplefilter("error", Image.DecompressionBombWarning)
             with Image.open(io.BytesIO(data), formats=[detected]) as probe:
                 if probe.width * probe.height > INPUT_MAX_PIXELS:
-                    raise ValidationError("Imagem grande demais em pixels.", code="pixels")
+                    raise ValidationError("Image too large in pixels.", code="pixels")
                 probe.verify()
             # verify() leaves the image unusable: open again to decode it.
             with Image.open(io.BytesIO(data), formats=[detected]) as image:
@@ -133,7 +133,7 @@ def process_image(upload: UploadedFile, kind: str) -> ProcessedFile:
     except ValidationError:
         raise
     except (UnidentifiedImageError, Image.DecompressionBombError, Image.DecompressionBombWarning, OSError, ValueError):
-        raise ValidationError("Não foi possível ler esta imagem.", code="invalid") from None
+        raise ValidationError("Could not read this image.", code="invalid") from None
 
     # A fresh image from raw pixels carries no metadata at all (EXIF, GPS, XMP, ICC, comments).
     clean = Image.frombytes(mode, pixels.size, pixels.tobytes())
@@ -150,9 +150,9 @@ def process_video(upload: UploadedFile, kind: str) -> ProcessedFile:
     detected = video_format(data[:64])
     expected = {AssetKind.VIDEO_WEBM: "webm", AssetKind.VIDEO_MP4: "mp4"}[AssetKind(kind)]
     if detected != expected:
-        raise ValidationError(f"Envie um vídeo {expected.upper()}.", code="type")
+        raise ValidationError(f"Upload a {expected.upper()} video.", code="type")
     if _extension(upload) != expected:
-        raise ValidationError("A extensão do arquivo não corresponde ao conteúdo.", code="mismatch")
+        raise ValidationError("The file extension does not match its content.", code="mismatch")
     return ProcessedFile(content=data, extension=expected, width=None, height=None)
 
 
@@ -162,4 +162,4 @@ def process(upload: UploadedFile, kind: str) -> ProcessedFile:
         return process_video(upload, kind)
     if kind in {AssetKind.FULL, AssetKind.COVER, AssetKind.POSTER}:
         return process_image(upload, kind)
-    raise ValidationError("Tipo de arquivo desconhecido.", code="kind")
+    raise ValidationError("Unknown file type.", code="kind")

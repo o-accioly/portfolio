@@ -11,11 +11,10 @@ import time
 from django.contrib.auth import get_user_model
 from django.core.cache import cache, caches
 from django.test import TestCase
-from django.utils import timezone
 
 from apps.backstage import security
 from apps.backstage.mixins import LAST_SEEN_KEY, VERIFIED_KEY
-from apps.backstage.models import AuditLog, Membership, Role, TotpDevice
+from apps.backstage.models import AuditLog, Membership, Role
 
 User = get_user_model()
 # A test-only value, never a real credential.
@@ -37,7 +36,7 @@ def make_user(username: str, role: str | None = "", *, superuser: bool = False, 
     if role:
         Membership.objects.create(user=user, role=Role.objects.get(slug=role), **membership)
     if totp:
-        TotpDevice.objects.create(user=user, seed=security.new_seed(), confirmed_at=timezone.now())
+        security.create_device(user, security.new_secret())
     return user
 
 

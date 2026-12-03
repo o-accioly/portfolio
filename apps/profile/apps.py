@@ -4,7 +4,7 @@ from django.apps import AppConfig
 class ProfileConfig(AppConfig):
     name = "apps.profile"
     label = "profile"
-    verbose_name = "Autor e trajetória"
+    verbose_name = "Author and career"
     default_auto_field = "django.db.models.BigAutoField"
 
     def ready(self) -> None:

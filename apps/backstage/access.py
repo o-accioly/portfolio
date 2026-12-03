@@ -35,7 +35,7 @@ class Access:
 
     @property
     def role_name(self) -> str:
-        return "Dono (superusuário)" if self.membership is None else self.membership.role.name
+        return "Owner (superuser)" if self.membership is None else self.membership.role.name
 
     def can(self, codename: str) -> bool:
         return codename in self.permissions

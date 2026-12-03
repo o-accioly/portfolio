@@ -1,4 +1,4 @@
-"""Forms of the backstage. Translated fields are edited per language column (`_pt_br`, `_en`, `_es`):
+"""Forms of the backstage. Translated fields are edited per language column (`_en`, `_pt_br`, `_es`):
 the bare field of a modeltranslation model follows the *active* language and is never written here.
 """
 
@@ -20,7 +20,7 @@ from apps.skills.models import Skill, SkillGroup
 from . import permissions as perms
 from .models import Role
 
-LANGUAGES = (("pt_br", "Português"), ("en", "English"), ("es", "Español"))
+LANGUAGES = (("en", "English"), ("pt_br", "Portuguese"), ("es", "Spanish"))
 
 
 def lang_fields(*names: str) -> list[str]:
@@ -28,15 +28,15 @@ def lang_fields(*names: str) -> list[str]:
 
 
 class TranslatedMixin:
-    """Groups a form's per-language fields for the language tabs; pt-BR is required."""
+    """Groups a form's per-language fields for the language tabs; English (the source) is required."""
 
     translated: tuple[str, ...] = ()
 
     def _require_source(self) -> None:
-        """The Portuguese column is required wherever the model field itself is."""
+        """The English column is required wherever the model field itself is."""
         model = self._meta.model  # type: ignore[attr-defined]
         for name in self.translated:
-            field = self.fields.get(f"{name}_pt_br")  # type: ignore[attr-defined]
+            field = self.fields.get(f"{name}_en")  # type: ignore[attr-defined]
             if field is not None and not model._meta.get_field(name).blank:
                 field.required = True
 
@@ -63,13 +63,13 @@ class SkillChoiceField(forms.ModelMultipleChoiceField):
     widget = forms.CheckboxSelectMultiple
 
     def label_from_instance(self, obj: Skill) -> str:
-        return obj.name_pt_br or obj.name
+        return obj.name
 
 
 class ProjectForm(TranslatedMixin, forms.ModelForm):
     translated = ("kind", "tagline", "role", "problem", "built", "runs", "illustration")
 
-    skills = SkillChoiceField(queryset=Skill.objects.with_group(), required=False, label="Tecnologias")
+    skills = SkillChoiceField(queryset=Skill.objects.with_group(), required=False, label="Technologies")
 
     class Meta:
         model = Project
@@ -97,19 +97,15 @@ class ProjectForm(TranslatedMixin, forms.ModelForm):
         if self.instance.pk:
             # The slug is in public URLs and in the static capture folder: fixed after creation.
             self.fields["slug"].disabled = True
-            self.fields["slug"].help_text = "Fixo depois de criado: está nos endereços e na pasta das capturas."
+            self.fields["slug"].help_text = "Fixed once created: it is in the URLs and in the captures folder."
 
     def skill_groups(self) -> list[dict[str, Any]]:
         """The skills picker, one fieldset per bus."""
         chosen = {str(v) for v in (self["skills"].value() or [])}
         groups: dict[int, dict[str, Any]] = {}
         for skill in self.fields["skills"].queryset:
-            group = groups.setdefault(
-                skill.group_id, {"key": skill.group.key, "label": skill.group.name_pt_br, "skills": []}
-            )
-            group["skills"].append(
-                {"pk": skill.pk, "label": skill.name_pt_br or skill.name, "checked": str(skill.pk) in chosen}
-            )
+            group = groups.setdefault(skill.group_id, {"key": skill.group.key, "label": skill.group.name, "skills": []})
+            group["skills"].append({"pk": skill.pk, "label": skill.name, "checked": str(skill.pk) in chosen})
         return list(groups.values())
 
 
@@ -133,9 +129,9 @@ LayerFormSet = _inline(
 
 
 class BulkPublishForm(forms.Form):
-    action = forms.ChoiceField(choices=[("publish", "Publicar"), ("unpublish", "Tirar do ar")])
+    action = forms.ChoiceField(choices=[("publish", "Go live"), ("unpublish", "Take offline")])
     ids = forms.ModelMultipleChoiceField(
-        queryset=Project.objects.all(), error_messages={"required": "Escolha ao menos um projeto."}
+        queryset=Project.objects.all(), error_messages={"required": "Choose at least one project."}
     )
 
 
@@ -164,7 +160,7 @@ class ScreenForm(TranslatedMixin, forms.ModelForm):
                 project=self.project, section=data["section"], key=data["key"]
             ).exists()
             if taken:
-                self.add_error("key", "Já existe uma tela com este nome nesta seção.")
+                self.add_error("key", "There is already a screen with this name in this section.")
         return data
 
 
@@ -181,10 +177,10 @@ class CaptionForm(TranslatedMixin, forms.ModelForm):
 
 
 class UploadForm(forms.Form):
-    device = forms.ChoiceField(choices=[(d.key, d.key) for d in DEVICES], label="Formato")
-    kind = forms.ChoiceField(choices=AssetKind.choices, label="Tipo")
+    device = forms.ChoiceField(choices=[(d.key, d.key) for d in DEVICES], label="Device")
+    kind = forms.ChoiceField(choices=AssetKind.choices, label="Kind")
     file = forms.FileField(
-        label="Arquivo",
+        label="File",
         widget=forms.ClearableFileInput(attrs={"accept": "image/png,image/jpeg,image/webp,video/webm,video/mp4"}),
     )
 
@@ -265,9 +261,9 @@ LegalSectionFormSet = inlineformset_factory(
 
 
 class LegalPublishForm(forms.Form):
-    version = forms.CharField(max_length=20, label="Versão", help_text="Por exemplo, a data de hoje: 2026-12-03.")
-    effective_date = forms.DateField(label="Em vigor desde", widget=forms.DateInput(attrs={"type": "date"}))
-    is_published = forms.BooleanField(required=False, initial=True, label="Publicado")
+    version = forms.CharField(max_length=20, label="Version", help_text="For example, today's date: 2026-12-03.")
+    effective_date = forms.DateField(label="Effective from", widget=forms.DateInput(attrs={"type": "date"}))
+    is_published = forms.BooleanField(required=False, initial=True, label="Published")
 
 
 # ---- team and roles -----------------------------------------------------------------------------
@@ -281,7 +277,7 @@ class PermissionsField(forms.MultipleChoiceField):
 
 
 class RoleForm(forms.ModelForm):
-    permissions = PermissionsField(label="Permissões")
+    permissions = PermissionsField(label="Permissions")
 
     class Meta:
         model = Role
@@ -290,12 +286,14 @@ class RoleForm(forms.ModelForm):
     def __init__(self, *args: Any, actor, **kwargs: Any) -> None:
         self.actor = actor
         super().__init__(*args, **kwargs)
-        self.fields["rank"].help_text = f"De 1 a {min(actor.rank - 1, perms.OWNER_RANK)}: sempre abaixo do seu nível."
+        self.fields[
+            "rank"
+        ].help_text = f"From 1 to {min(actor.rank - 1, perms.OWNER_RANK)}: always below your own rank."
 
     def clean_rank(self) -> int:
         rank = self.cleaned_data["rank"]
         if rank >= self.actor.rank or rank < 1:
-            raise ValidationError("O nível precisa ficar abaixo do seu.")
+            raise ValidationError("The rank must be below your own.")
         return rank
 
     def clean_permissions(self) -> list[str]:
@@ -304,7 +302,7 @@ class RoleForm(forms.ModelForm):
         current = set(self.instance.permissions or []) if self.instance.pk else set()
         beyond = sorted(chosen - held - current)
         if beyond:
-            raise ValidationError(f"Você não pode conceder o que não tem: {', '.join(beyond)}.")
+            raise ValidationError(f"You cannot grant what you do not have: {', '.join(beyond)}.")
         # Codenames the viewer does not hold are locked in the matrix (not posted): they stay as they were.
         return perms.clean_codenames((chosen & held) | (current - held))
 
@@ -313,11 +311,11 @@ User = get_user_model()
 
 
 class MemberCreateForm(forms.Form):
-    username = forms.CharField(max_length=150, label="Usuário", help_text="Letras, números e @ . + - _")
-    first_name = forms.CharField(max_length=150, required=False, label="Nome")
-    email = forms.EmailField(required=False, label="E-mail")
-    role = forms.ModelChoiceField(queryset=Role.objects.none(), label="Papel")
-    notes = forms.CharField(max_length=200, required=False, label="Observação")
+    username = forms.CharField(max_length=150, label="Username", help_text="Letters, numbers and @ . + - _")
+    first_name = forms.CharField(max_length=150, required=False, label="Name")
+    email = forms.EmailField(required=False, label="Email")
+    role = forms.ModelChoiceField(queryset=Role.objects.none(), label="Role")
+    notes = forms.CharField(max_length=200, required=False, label="Notes")
 
     def __init__(self, *args: Any, roles, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
@@ -329,16 +327,16 @@ class MemberCreateForm(forms.Form):
         for check in validator:
             check(username)
         if User.objects.filter(username__iexact=username).exists():
-            raise ValidationError("Este usuário já existe.")
+            raise ValidationError("This username is taken.")
         return username
 
 
 class MemberForm(forms.Form):
-    role = forms.ModelChoiceField(queryset=Role.objects.none(), label="Papel")
-    is_active = forms.BooleanField(required=False, label="Acesso ativo")
-    extra_permissions = PermissionsField(label="Permissões a mais")
-    revoked_permissions = PermissionsField(label="Permissões retiradas")
-    notes = forms.CharField(max_length=200, required=False, label="Observação")
+    role = forms.ModelChoiceField(queryset=Role.objects.none(), label="Role")
+    is_active = forms.BooleanField(required=False, label="Access active")
+    extra_permissions = PermissionsField(label="Extra permissions")
+    revoked_permissions = PermissionsField(label="Revoked permissions")
+    notes = forms.CharField(max_length=200, required=False, label="Notes")
 
     def __init__(self, *args: Any, actor, roles, current_extra: list[str] | None = None, **kwargs: Any) -> None:
         self.actor = actor
@@ -351,7 +349,7 @@ class MemberForm(forms.Form):
         held = set(self.actor.permissions)
         beyond = sorted(chosen - held - self.current_extra)
         if beyond:
-            raise ValidationError(f"Você não pode conceder o que não tem: {', '.join(beyond)}.")
+            raise ValidationError(f"You cannot grant what you do not have: {', '.join(beyond)}.")
         # Grants the viewer cannot hand out are shown locked (and not posted): keep them as they were.
         return perms.clean_codenames((chosen & held) | (self.current_extra - held))
 
@@ -365,25 +363,25 @@ class MemberForm(forms.Form):
 class LoginForm(forms.Form):
     username = forms.CharField(
         max_length=150,
-        label="Usuário",
+        label="Username",
         widget=forms.TextInput(attrs={"autocomplete": "username", "autocapitalize": "none", "spellcheck": "false"}),
     )
     password = forms.CharField(
         max_length=128,
-        label="Senha",
+        label="Password",
         strip=False,
         widget=forms.PasswordInput(attrs={"autocomplete": "current-password"}),
     )
     # Honeypot: hidden from people, filled in by naive bots. Any value fails the sign-in.
     website = forms.CharField(
-        required=False, label="Site", widget=forms.TextInput(attrs={"autocomplete": "off", "tabindex": "-1"})
+        required=False, label="Website", widget=forms.TextInput(attrs={"autocomplete": "off", "tabindex": "-1"})
     )
 
 
 class CodeForm(forms.Form):
     code = forms.CharField(
         max_length=11,
-        label="Código",
+        label="Code",
         widget=forms.TextInput(
             attrs={"autocomplete": "one-time-code", "inputmode": "numeric", "pattern": "[0-9 ]*", "spellcheck": "false"}
         ),
@@ -393,41 +391,41 @@ class CodeForm(forms.Form):
 class RecoveryForm(forms.Form):
     recovery = forms.CharField(
         max_length=11,
-        label="Código de recuperação",
+        label="Recovery code",
         widget=forms.TextInput(attrs={"autocomplete": "off", "spellcheck": "false"}),
     )
 
 
 class PasswordForm(forms.Form):
     current = forms.CharField(
-        label="Senha atual", strip=False, widget=forms.PasswordInput(attrs={"autocomplete": "current-password"})
+        label="Current password", strip=False, widget=forms.PasswordInput(attrs={"autocomplete": "current-password"})
     )
     new1 = forms.CharField(
-        label="Nova senha", strip=False, widget=forms.PasswordInput(attrs={"autocomplete": "new-password"})
+        label="New password", strip=False, widget=forms.PasswordInput(attrs={"autocomplete": "new-password"})
     )
     new2 = forms.CharField(
-        label="Repita a nova senha", strip=False, widget=forms.PasswordInput(attrs={"autocomplete": "new-password"})
+        label="Repeat the new password", strip=False, widget=forms.PasswordInput(attrs={"autocomplete": "new-password"})
     )
 
     def __init__(self, *args: Any, user, **kwargs: Any) -> None:
         self.user = user
         super().__init__(*args, **kwargs)
-        self.fields["new1"].help_text = "No mínimo 12 caracteres, sem ser comum nem parecida com o usuário."
+        self.fields["new1"].help_text = "At least 12 characters, not a common one and not like the username."
 
     def clean_current(self) -> str:
         value = self.cleaned_data["current"]
         if not self.user.check_password(value):
-            raise ValidationError("Senha atual incorreta.")
+            raise ValidationError("Wrong current password.")
         return value
 
     def clean(self) -> dict[str, Any]:
         data = super().clean()
         new1, new2 = data.get("new1"), data.get("new2")
         if new1 and new2 and new1 != new2:
-            self.add_error("new2", "As duas senhas não são iguais.")
+            self.add_error("new2", "The two passwords do not match.")
         elif new1:
             if new1 == data.get("current"):
-                self.add_error("new1", "Escolha uma senha diferente da atual.")
+                self.add_error("new1", "Choose a password different from the current one.")
             else:
                 try:
                     password_validation.validate_password(new1, self.user)

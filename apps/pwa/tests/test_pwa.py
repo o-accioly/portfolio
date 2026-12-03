@@ -31,7 +31,7 @@ class ManifestTests(TestCase):
         self.assertEqual(data["scope"], "/")
         self.assertEqual(data["start_url"], "/?source=pwa")
         self.assertEqual(data["display"], "standalone")
-        self.assertEqual(data["lang"], "pt-BR")
+        self.assertEqual(data["lang"], "en")
 
     def test_icons_cover_any_and_maskable_and_exist(self) -> None:
         data = json.loads(self.client.get("/manifest.webmanifest").content)

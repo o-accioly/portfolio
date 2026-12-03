@@ -28,81 +28,81 @@ class Module(TypedDict):
 
 
 ACTION_LABELS: dict[str, str] = {
-    "view": "Ver",
-    "add": "Criar",
-    "edit": "Editar",
-    "publish": "Publicar",
-    "delete": "Apagar",
-    "upload": "Enviar",
-    "export": "Exportar",
-    "manage": "Gerenciar",
+    "view": "View",
+    "add": "Create",
+    "edit": "Edit",
+    "publish": "Publish",
+    "delete": "Delete",
+    "upload": "Upload",
+    "export": "Export",
+    "manage": "Manage",
 }
 
 MODULES: dict[str, Module] = {
     "projects": {
-        "label": "Projetos",
+        "label": "Projects",
         "actions": ("view", "add", "edit", "publish", "delete"),
         "help": {
-            "view": "Abre a lista e a ficha de cada projeto.",
-            "add": "Cria projetos novos (nascem fora do ar).",
-            "edit": "Muda texto, ficha, camadas, tecnologias e legendas das telas.",
-            "publish": "Põe um projeto no ar ou tira do ar.",
-            "delete": "Apaga um projeto com tudo o que é dele.",
+            "view": "Opens the list and each project's page.",
+            "add": "Creates new projects (they start offline).",
+            "edit": "Changes text, facts, layers, technologies and screen captions.",
+            "publish": "Takes a project live or offline.",
+            "delete": "Deletes a project with everything that belongs to it.",
         },
     },
     "media": {
-        "label": "Telas e mídia",
+        "label": "Screens and media",
         "actions": ("view", "upload", "delete"),
         "help": {
-            "view": "Vê as telas de cada projeto e os arquivos enviados.",
-            "upload": "Envia ou troca imagens e vídeos das telas.",
-            "delete": "Remove arquivos enviados e telas (volta o print estático, se houver).",
+            "view": "Sees each project's screens and the uploaded files.",
+            "upload": "Uploads or replaces the screens' images and videos.",
+            "delete": "Removes uploaded files and screens (the static capture comes back, if any).",
         },
     },
     "skills": {
-        "label": "Tecnologias",
+        "label": "Technologies",
         "actions": ("view", "edit"),
-        "help": {"view": "Vê barramentos e tecnologias.", "edit": "Muda nomes, textos e ordem."},
+        "help": {"view": "Sees buses and technologies.", "edit": "Changes names, texts and order."},
     },
     "profile": {
-        "label": "Perfil",
+        "label": "Profile",
         "actions": ("view", "edit"),
-        "help": {"view": "Vê o perfil e a trajetória.", "edit": "Muda o perfil do autor e da empresa."},
+        "help": {"view": "Sees the profile and the career.", "edit": "Changes the author's and the company's profile."},
     },
     "legal": {
-        "label": "Documentos legais",
+        "label": "Legal documents",
         "actions": ("view", "edit", "publish"),
         "help": {
-            "view": "Lê termos, privacidade e cookies.",
-            "edit": "Muda o texto dos tópicos e o resumo.",
-            "publish": "Publica uma nova versão (muda a data em vigor).",
+            "view": "Reads the terms, privacy and cookie policies.",
+            "edit": "Changes the sections' text and the summary.",
+            "publish": "Publishes a new version (changes the effective date).",
         },
     },
     "analytics": {
-        "label": "Audiência",
+        "label": "Audience",
         "actions": ("view",),
-        "help": {"view": "Vê as contagens diárias, sem nada que identifique quem visitou."},
+        "help": {"view": "Sees the daily counts, with nothing that identifies a visitor."},
     },
     "consent": {
-        "label": "Consentimentos",
+        "label": "Consent records",
         "actions": ("view", "export"),
         "help": {
-            "view": "Vê os registros de consentimento (identificador anônimo, nunca IP).",
-            "export": "Baixa os registros em CSV, como prova para a LGPD.",
+            "view": "Sees the consent records (anonymous id, never an IP address).",
+            "export": "Downloads the records as CSV, as proof under the LGPD.",
         },
     },
     "team": {
-        "label": "Equipe",
+        "label": "Team",
         "actions": ("view", "manage"),
         "help": {
-            "view": "Vê quem tem acesso e com qual papel.",
-            "manage": "Convida, muda papel e permissões, desativa membros e edita papéis abaixo do seu.",
+            "view": "Sees who has access and with which role.",
+            "manage": "Adds people, changes roles and permissions, deactivates members and edits roles below their own.",
         },
     },
     "audit": {
-        "label": "Auditoria",
+        "label": "Audit log",
         "actions": ("view",),
-        "help": {"view": "Lê o registro de tudo o que foi feito no backstage."},
+        "help": {"view": "Reads the record of everything done in the backstage."},
     },
 }
 
@@ -131,16 +131,16 @@ class SystemRole(TypedDict):
 SYSTEM_ROLES: tuple[SystemRole, ...] = (
     {
         "slug": "owner",
-        "name": "Dono",
+        "name": "Owner",
         "rank": OWNER_RANK,
-        "description": "Tudo, inclusive equipe, papéis e auditoria.",
+        "description": "Everything, including team, roles and the audit log.",
         "permissions": list(ALL_PERMISSIONS),
     },
     {
         "slug": "editor",
         "name": "Editor",
         "rank": 60,
-        "description": "Cuida do conteúdo e das telas e publica; não apaga nem mexe na equipe.",
+        "description": "Looks after content and screens and publishes; does not delete or touch the team.",
         "permissions": [
             *codenames("projects", "view", "add", "edit", "publish"),
             *codenames("media", "view", "upload"),
@@ -151,9 +151,9 @@ SYSTEM_ROLES: tuple[SystemRole, ...] = (
     },
     {
         "slug": "reviewer",
-        "name": "Revisor",
+        "name": "Reviewer",
         "rank": 20,
-        "description": "Lê tudo para revisar; não muda nada, não exporta e não vê a equipe.",
+        "description": "Reads everything to review it; changes nothing, exports nothing, does not see the team.",
         "permissions": [
             *codenames("projects", "view"),
             *codenames("media", "view"),
@@ -167,9 +167,9 @@ SYSTEM_ROLES: tuple[SystemRole, ...] = (
     },
     {
         "slug": "analyst",
-        "name": "Analista",
+        "name": "Analyst",
         "rank": 10,
-        "description": "Só a audiência e os consentimentos, para leitura.",
+        "description": "Audience and consent records only, read-only.",
         "permissions": [*codenames("analytics", "view"), *codenames("consent", "view")],
     },
 )

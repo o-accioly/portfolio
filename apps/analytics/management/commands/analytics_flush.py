@@ -10,8 +10,8 @@ from apps.analytics import aggregates
 
 
 class Command(BaseCommand):
-    help = "Grava no banco as contagens agregadas de visitas que estão no Redis."
+    help = "Write the aggregated visit counts held in Redis to the database."
 
     def handle(self, *args, **options) -> None:
         moved = aggregates.flush()
-        self.stdout.write(self.style.SUCCESS(f"{moved} visita(s) gravada(s) nas estatísticas diárias."))
+        self.stdout.write(self.style.SUCCESS(f"{moved} visit(s) saved to the daily stats."))

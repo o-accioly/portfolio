@@ -61,7 +61,7 @@ def bs_icon(name: str, size: int = 18) -> SafeString:
 
 @register.filter
 def bytesize(value: Any) -> str:
-    """`1536` -> `1,5 KB` (pt-BR decimal comma), for file sizes."""
+    """`1536` -> `1.5 KB`, for file sizes."""
     try:
         size = float(value or 0)
     except (TypeError, ValueError):
@@ -69,7 +69,7 @@ def bytesize(value: Any) -> str:
     for unit in ("B", "KB", "MB", "GB"):
         if size < 1024 or unit == "GB":
             text = f"{size:.0f}" if unit == "B" else f"{size:.1f}"
-            return f"{text.replace('.', ',')} {unit}"
+            return f"{text} {unit}"
         size /= 1024
     return "—"
 
@@ -98,9 +98,9 @@ def pretty(value: Any) -> str:
     if value is None or value == "":
         return "—"
     if value is True:
-        return "sim"
+        return "yes"
     if value is False:
-        return "não"
+        return "no"
     if isinstance(value, list):
         return ", ".join(str(item) for item in value) or "—"
     if isinstance(value, dict):

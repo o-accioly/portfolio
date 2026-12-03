@@ -1,0 +1,8 @@
+{% extends "backstage/base.html" %}
+{% block content %}
+{% include "backstage/_c/page_head.html" with lede="Each project's captures, by device. A file uploaded here replaces the static capture of the same screen." %}
+<section class="bs-panel">
+  {% include "backstage/_c/toolbar.html" %}
+  <div data-list-results>{% include "backstage/media/_results.html" %}</div>
+</section>
+{% endblock %}

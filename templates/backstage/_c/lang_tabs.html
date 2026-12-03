@@ -1,9 +1,9 @@
-{# Per-language fields of `form` as tabs (pt-BR first). Without JavaScript the three panels stack. #}
+{# Per-language fields of `form` as tabs (English first). Without JavaScript the three panels stack. #}
 <div data-tabs>
-  <div class="bs-tabs" role="tablist" aria-label="Idioma do texto">
+  <div class="bs-tabs" role="tablist" aria-label="Text language">
     {% for group in form.language_groups %}
     <button class="key key-small bs-tab" type="button" role="tab" id="tab-{{ prefix }}-{{ group.code }}" aria-controls="lang-{{ prefix }}-{{ group.code }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% if not forloop.first %} tabindex="-1"{% endif %}{% if group.invalid %} data-missing{% endif %}>
-      <span class="lamp"></span>{{ group.label }}<span class="bs-tab-flag" aria-label="com erro">•</span>
+      <span class="lamp"></span>{{ group.label }}<span class="bs-tab-flag" aria-label="has errors">•</span>
     </button>
     {% endfor %}
   </div>

@@ -1,12 +1,13 @@
 """Who may do what in the backstage, how they prove it, and the record of what they did.
 
 - `Role`: a named set of codenames from the catalog (`permissions.py`) with a `rank`. System roles
-  (Dono, Editor, Revisor, Analista) are created by a data migration and are read-only in the console.
+  (Owner, Editor, Reviewer, Analyst) are created by a data migration and are read-only in the console.
 - `Membership`: a user's access. One role, plus codenames granted (`extra_permissions`) or taken
   away (`revoked_permissions`) for that person only. A Django superuser is the owner and needs none.
-- `TotpDevice` and `RecoveryCode`: the second factor. The TOTP secret is never stored: the row keeps
-  a random seed and the secret is derived from it with the `SECRET_KEY`, so a database dump alone
-  does not hand out the codes. Recovery codes are stored as keyed hashes and work once.
+- `TotpDevice` and `RecoveryCode`: the second factor. The TOTP secret is stored only sealed with
+  the backstage's own key (`BACKSTAGE_TOTP_KEYS`, see `keys.py`), so a database dump alone does not
+  hand out the codes and rotating the `SECRET_KEY` does not touch them. Recovery codes are stored as
+  hashes keyed by that secret and work once.
 - `AuditLog`: append-only. The model refuses updates and deletes, and a database trigger (migration
   0002) refuses them too, except clearing `actor` when that user account is deleted.
 
@@ -30,25 +31,25 @@ CATALOG_LIST = list(perms.ALL_PERMISSIONS)
 
 def _check_codenames(value, field: str) -> None:
     if not isinstance(value, list):
-        raise ValidationError({field: "Lista de permissões inválida."})
+        raise ValidationError({field: "Invalid permission list."})
     unknown = perms.unknown_codenames(value)
     if unknown:
-        raise ValidationError({field: f"Permissões desconhecidas: {', '.join(unknown)}."})
+        raise ValidationError({field: f"Unknown permissions: {', '.join(unknown)}."})
 
 
 class Role(TimeStampedModel):
-    name = models.CharField("nome", max_length=60, unique=True)
-    slug = models.SlugField("identificador", max_length=40, unique=True)
-    description = models.CharField("descrição", max_length=200, blank=True)
-    permissions = models.JSONField("permissões", default=list, blank=True)
+    name = models.CharField("name", max_length=60, unique=True)
+    slug = models.SlugField("slug", max_length=40, unique=True)
+    description = models.CharField("description", max_length=200, blank=True)
+    permissions = models.JSONField("permissions", default=list, blank=True)
     rank = models.PositiveSmallIntegerField(
-        "nível", default=10, help_text="Quem tem nível maior gerencia quem tem nível menor (de 1 a 100)."
+        "rank", default=10, help_text="A higher rank manages lower ranks (1 to 100)."
     )
-    is_system = models.BooleanField("papel do sistema", default=False, editable=False)
+    is_system = models.BooleanField("system role", default=False, editable=False)
 
     class Meta:
-        verbose_name = "papel"
-        verbose_name_plural = "papéis"
+        verbose_name = "role"
+        verbose_name_plural = "roles"
         ordering = ("-rank", "name")
         constraints = [
             models.CheckConstraint(
@@ -75,32 +76,32 @@ class MembershipQuerySet(models.QuerySet["Membership"]):
 
 class Membership(TimeStampedModel):
     user = models.OneToOneField(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="backstage_membership", verbose_name="pessoa"
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="backstage_membership", verbose_name="person"
     )
-    role = models.ForeignKey(Role, on_delete=models.PROTECT, related_name="memberships", verbose_name="papel")
-    is_active = models.BooleanField("ativo", default=True)
-    extra_permissions = models.JSONField("permissões a mais", default=list, blank=True)
-    revoked_permissions = models.JSONField("permissões retiradas", default=list, blank=True)
+    role = models.ForeignKey(Role, on_delete=models.PROTECT, related_name="memberships", verbose_name="role")
+    is_active = models.BooleanField("active", default=True)
+    extra_permissions = models.JSONField("extra permissions", default=list, blank=True)
+    revoked_permissions = models.JSONField("revoked permissions", default=list, blank=True)
     must_change_password = models.BooleanField(
-        "trocar a senha no próximo acesso",
+        "change password at next sign-in",
         default=False,
-        help_text="Ligado quando a senha foi criada por outra pessoa.",
+        help_text="On when someone else set the password.",
     )
-    notes = models.CharField("observação", max_length=200, blank=True)
+    notes = models.CharField("notes", max_length=200, blank=True)
     invited_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
         related_name="+",
-        verbose_name="convidado por",
+        verbose_name="invited by",
     )
 
     objects = MembershipQuerySet.as_manager()
 
     class Meta:
-        verbose_name = "membro"
-        verbose_name_plural = "membros"
+        verbose_name = "member"
+        verbose_name_plural = "members"
         ordering = ("-role__rank", "user__username")
         constraints = [
             models.CheckConstraint(
@@ -140,15 +141,21 @@ class Membership(TimeStampedModel):
 
 class TotpDevice(models.Model):
     user = models.OneToOneField(
-        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="backstage_totp", verbose_name="pessoa"
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="backstage_totp", verbose_name="person"
     )
-    seed = models.CharField("semente", max_length=64, help_text="O segredo é derivado dela com a SECRET_KEY.")
-    confirmed_at = models.DateTimeField("ativado em")
-    last_step = models.BigIntegerField("último código usado", default=0, help_text="Impede reusar um código.")
+    wrapped_secret = models.CharField(
+        "sealed secret",
+        max_length=128,
+        help_text="The authenticator secret, sealed with the current BACKSTAGE_TOTP_KEYS key (AES-GCM).",
+    )
+    confirmed_at = models.DateTimeField("enabled at")
+    last_step = models.BigIntegerField(
+        "last code step used", default=0, help_text="Stops a code from being used twice."
+    )
 
     class Meta:
-        verbose_name = "verificação em duas etapas"
-        verbose_name_plural = "verificações em duas etapas"
+        verbose_name = "two-step verification"
+        verbose_name_plural = "two-step verifications"
 
     def __str__(self) -> str:
         return f"2FA · {self.user}"
@@ -159,16 +166,16 @@ class RecoveryCode(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="backstage_recovery_codes"
     )
     code_hash = models.CharField("hash", max_length=64, unique=True)
-    used_at = models.DateTimeField("usado em", null=True, blank=True)
-    created_at = models.DateTimeField("criado em", auto_now_add=True)
+    used_at = models.DateTimeField("used at", null=True, blank=True)
+    created_at = models.DateTimeField("created at", auto_now_add=True)
 
     class Meta:
-        verbose_name = "código de recuperação"
-        verbose_name_plural = "códigos de recuperação"
+        verbose_name = "recovery code"
+        verbose_name_plural = "recovery codes"
         indexes = [models.Index(fields=["user", "used_at"], name="backstage_recovery_user_idx")]
 
     def __str__(self) -> str:
-        return f"Código de recuperação · {self.user}"
+        return f"Recovery code · {self.user}"
 
 
 class AuditLogQuerySet(models.QuerySet["AuditLog"]):
@@ -188,24 +195,24 @@ class AuditLog(models.Model):
         null=True,
         blank=True,
         related_name="+",
-        verbose_name="quem",
+        verbose_name="who",
     )
-    actor_label = models.CharField("quem (no momento)", max_length=150, blank=True)
-    action = models.CharField("ação", max_length=40)
-    target_type = models.CharField("tipo do alvo", max_length=60, blank=True)
-    target_id = models.CharField("id do alvo", max_length=40, blank=True)
-    target_repr = models.CharField("alvo", max_length=200, blank=True)
-    changes = models.JSONField("mudanças", default=dict, blank=True)
-    ip_hash = models.CharField("hash do IP", max_length=64, blank=True)
-    user_agent = models.CharField("navegador", max_length=160, blank=True)
-    request_id = models.CharField("requisição", max_length=32, blank=True)
-    created_at = models.DateTimeField("quando", auto_now_add=True)
+    actor_label = models.CharField("who (at the time)", max_length=150, blank=True)
+    action = models.CharField("action", max_length=40)
+    target_type = models.CharField("target type", max_length=60, blank=True)
+    target_id = models.CharField("target id", max_length=40, blank=True)
+    target_repr = models.CharField("target", max_length=200, blank=True)
+    changes = models.JSONField("changes", default=dict, blank=True)
+    ip_hash = models.CharField("IP hash", max_length=64, blank=True)
+    user_agent = models.CharField("browser", max_length=160, blank=True)
+    request_id = models.CharField("request", max_length=32, blank=True)
+    created_at = models.DateTimeField("when", auto_now_add=True)
 
     objects = AuditLogQuerySet.as_manager()
 
     class Meta:
-        verbose_name = "registro de auditoria"
-        verbose_name_plural = "auditoria"
+        verbose_name = "audit entry"
+        verbose_name_plural = "audit log"
         ordering = ("-created_at", "-pk")
         indexes = [
             models.Index(fields=["-created_at"], name="backstage_audit_created_idx"),

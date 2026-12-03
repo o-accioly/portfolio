@@ -27,11 +27,11 @@ class RoleAdmin(ReadOnlyAdmin):
     def get_queryset(self, request: HttpRequest) -> QuerySet[Role]:
         return super().get_queryset(request).annotate(member_count=Count("memberships"))
 
-    @admin.display(description="permissões")
+    @admin.display(description="permissions")
     def permission_total(self, obj: Role) -> int:
         return len(obj.permissions or [])
 
-    @admin.display(description="pessoas", ordering="member_count")
+    @admin.display(description="people", ordering="member_count")
     def member_total(self, obj: Role) -> int:
         return obj.member_count  # type: ignore[attr-defined]
 
@@ -51,6 +51,6 @@ class AuditLogAdmin(ReadOnlyAdmin):
     list_filter = ("action", "target_type")
     date_hierarchy = "created_at"
     search_fields = ("actor_label", "target_repr", "^request_id")
-    search_help_text = "Busca por quem, pelo alvo ou pelo início do id da requisição."
+    search_help_text = "Search by who, by target or by the start of the request id."
     show_full_result_count = False
     list_per_page = 50

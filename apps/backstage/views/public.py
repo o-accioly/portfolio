@@ -53,13 +53,13 @@ def daily_series(days: int) -> list[dict[str, Any]]:
 class AnalyticsView(Gated, TemplateView):
     module = "analytics"
     template_name = "backstage/analytics.html"
-    title = "Audiência"
+    title = "Audience"
     nav_key = "analytics"
     PERIODS = {"7": 7, "30": 30, "90": 90}
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
-        period = self.request.GET.get("dias") if self.request.GET.get("dias") in self.PERIODS else "30"
+        period = self.request.GET.get("days") if self.request.GET.get("days") in self.PERIODS else "30"
         days = self.PERIODS[period]
         start = timezone.localdate() - timedelta(days=days - 1)
         human = DailyStat.objects.filter(day__gte=start, is_bot=False)
@@ -71,7 +71,7 @@ class AnalyticsView(Gated, TemplateView):
         bots = DailyStat.objects.filter(day__gte=start, is_bot=True).aggregate(n=Sum("views"))["n"] or 0
         context.update(
             period=period,
-            periods=[{"value": k, "label": f"{v} dias", "current": k == period} for k, v in self.PERIODS.items()],
+            periods=[{"value": k, "label": f"{v} days", "current": k == period} for k, v in self.PERIODS.items()],
             series=daily_series(days),
             total=total,
             bots=bots,
@@ -88,22 +88,22 @@ class ConsentListView(BackstageListView):
     write_action = "export"
     template_name = "backstage/consent/list.html"
     partial_template_name = "backstage/consent/_results.html"
-    title = "Consentimentos"
+    title = "Consent records"
     nav_key = "consent"
-    caption = "Registros de consentimento, do mais recente"
+    caption = "Consent records, newest first"
     search_fields = ("anon_id", "policy_version")
-    search_label = "Buscar por identificador anônimo ou versão"
+    search_label = "Search by anonymous id or version"
     paginate_by = 50
     filters = (
         Filter(
-            param="acao",
-            label="Ação",
+            param="action",
+            label="Action",
             choices=lambda: list(ConsentRecord.Action.choices),
             apply=lambda qs, value: qs.filter(action=value),
         ),
         Filter(
-            param="versao",
-            label="Versão da política",
+            param="version",
+            label="Policy version",
             choices=lambda: [
                 (v, v)
                 for v in ConsentRecord.objects.order_by("-policy_version")
@@ -113,8 +113,8 @@ class ConsentListView(BackstageListView):
             apply=lambda qs, value: qs.filter(policy_version=value),
         ),
     )
-    sorts = {"quando": ("Quando", "created_at"), "acao": ("Ação", "action")}
-    default_sort = "-quando"
+    sorts = {"when": ("When", "created_at"), "action": ("Action", "action")}
+    default_sort = "-when"
 
     def base_queryset(self):
         return ConsentRecord.objects.only(
@@ -134,22 +134,22 @@ class ConsentListView(BackstageListView):
             record_audit(
                 request,
                 "consent.export",
-                target_repr=f"{len(rows)} registro(s)",
+                target_repr=f"{len(rows)} record(s)",
                 changes={"filters": [None, {k: v for k, v in request.GET.items() if k != "page"}]},
             )
         response = HttpResponse(content_type="text/csv; charset=utf-8")
         stamp = timezone.localtime().strftime("%Y%m%d-%H%M")
-        response["Content-Disposition"] = f'attachment; filename="consentimentos-{stamp}.csv"'
-        response.write("﻿")  # spreadsheet software reads the accents right with a BOM
+        response["Content-Disposition"] = f'attachment; filename="consent-records-{stamp}.csv"'
+        response.write("﻿")  # spreadsheet software reads UTF-8 right with a BOM
         writer = csv.writer(response)
-        writer.writerow(["registrado_em", "identificador_anonimo", "acao", "medicao", "versao_politica"])
+        writer.writerow(["recorded_at", "anonymous_id", "action", "analytics", "policy_version"])
         for record in rows:
             writer.writerow(
                 [
                     csv_cell(timezone.localtime(record.created_at).isoformat()),
                     csv_cell(record.anon_id),
                     csv_cell(record.action),
-                    csv_cell("sim" if record.analytics else "não"),
+                    csv_cell("yes" if record.analytics else "no"),
                     csv_cell(record.policy_version),
                 ]
             )
