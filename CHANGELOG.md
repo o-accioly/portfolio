@@ -4,6 +4,13 @@ Mudanças visíveis do site, por versão. Gerado pelo towncrier a partir de `cha
 
 <!-- towncrier release notes start -->
 
+## [2.0.1] — 2026-12-03
+
+### Correções
+
+- O site volta a ficar no ar sem interrupção nas atualizações: cada versão nova é testada inteira antes de ser publicada.
+
+
 ## [2.0.0] — 2026-12-03
 
 ### Novidades

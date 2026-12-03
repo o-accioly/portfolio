@@ -1,0 +1,11 @@
+# CI-only override (job `compose-smoke` in .github/workflows/ci.yml): runs the production compose
+# with the images this run just built instead of the released GHCR digests. Nothing else changes,
+# so a broken production compose (config the server refuses, a healthcheck that never passes, a
+# service that cannot start) fails the pull request instead of the deploy.
+services:
+  migrate:
+    image: portfolio-ci:runtime
+  web:
+    image: portfolio-ci:runtime
+  media_worker:
+    image: portfolio-ci:worker
