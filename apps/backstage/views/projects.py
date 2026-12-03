@@ -1,4 +1,5 @@
-"""Projects: the list (search, filters, sort, bulk publish), the editor and the delete confirmation."""
+"""Projects: the list (search, filters, sort, bulk publish), the editor, the delete confirmation and the
+old addresses that redirect to them."""
 
 from __future__ import annotations
 
@@ -7,20 +8,28 @@ from typing import Any
 from django.contrib import messages
 from django.db import transaction
 from django.db.models import Count, Q
-from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
+from django.http import Http404, HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils.translation import override
 from django.views.generic import CreateView, TemplateView, UpdateView
 
-from apps.projects.models import Project
+from apps.projects.models import Project, SlugRedirect
 from apps.skills.models import SkillGroup
 
 from ..audit import record_audit
 from ..editing import AuditedFormMixin
-from ..forms import BulkPublishForm, FactFormSet, HighlightFormSet, LayerFormSet, ProjectCreateForm, ProjectForm
+from ..forms import (
+    BulkPublishForm,
+    FactFormSet,
+    HighlightFormSet,
+    LayerFormSet,
+    ProjectCreateForm,
+    ProjectForm,
+    RedirectDeleteForm,
+)
 from ..listing import BackstageListView, Filter, boolean_filter
-from ..mixins import Gated
+from ..mixins import Gated, safe_next
 
 
 def _group_choices() -> list[tuple[str, str]]:
@@ -61,13 +70,6 @@ class ProjectListView(BackstageListView):
             screen_count=Count("screens", filter=Q(screens__section="monitor"), distinct=True),
             asset_count=Count("screens__assets", distinct=True),
         )
-
-    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
-        context = super().get_context_data(**kwargs)
-        context["can_publish"] = self.can("projects.publish")
-        context["can_add"] = self.can("projects.add")
-        context["can_media"] = self.can("media.view")
-        return context
 
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         """Bulk publish / unpublish: one audit entry per project changed."""
@@ -123,9 +125,6 @@ class _ProjectFormView(AuditedFormMixin, Gated):
     def get_success_url(self) -> str:
         return reverse("backstage:project", args=[self.object.pk])
 
-    def get_crumbs(self) -> list[tuple[str, str]]:
-        return [("Projects", reverse("backstage:projects"))]
-
 
 class ProjectCreateView(_ProjectFormView, CreateView):
     read_action = "add"
@@ -154,9 +153,7 @@ class ProjectEditView(_ProjectFormView, UpdateView):
             public = reverse("projects:detail", args=[self.object.slug])
         context.update(
             public_url=public,
-            can_publish=self.can("projects.publish"),
-            can_delete=self.can("projects.delete"),
-            can_media=self.can("media.view"),
+            redirects=list(self.object.slug_redirects.order_by("old_slug")),
         )
         return context
 
@@ -221,9 +218,6 @@ class ProjectDeleteView(Gated, TemplateView):
         )
         return context
 
-    def get_crumbs(self) -> list[tuple[str, str]]:
-        return [("Projects", reverse("backstage:projects"))]
-
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         self.object = self.get_object()
         if request.POST.get("confirm", "").strip() != self.object.slug:
@@ -234,3 +228,78 @@ class ProjectDeleteView(Gated, TemplateView):
             self.object.delete()
         messages.success(request, "Project deleted.")
         return HttpResponseRedirect(reverse("backstage:projects"))
+
+
+def _project_choices() -> list[tuple[str, str]]:
+    return [
+        (str(pk), name)
+        for pk, name in Project.objects.filter(slug_redirects__isnull=False)
+        .distinct()
+        .order_by("position")
+        .values_list("pk", "name")
+    ]
+
+
+class RedirectListView(BackstageListView):
+    """Old project addresses still answering with a 301. Reading needs `projects.view`; removing one
+    breaks every link that still points at it, so it needs the destructive `projects.delete`."""
+
+    module = "projects"
+    action_permissions = {"delete": "projects.delete"}
+    template_name = "backstage/redirects/list.html"
+    partial_template_name = "backstage/redirects/_results.html"
+    title = "Old addresses"
+    nav_key = "redirects"
+    caption = "Old project addresses and where they lead"
+    search_fields = ("old_slug", "project__slug", "project__name")
+    search_label = "Search by old or current address"
+    filters = (
+        Filter(
+            param="project",
+            label="Project",
+            choices=_project_choices,
+            apply=lambda qs, value: qs.filter(project_id=int(value)),
+        ),
+    )
+    sorts = {
+        "old": ("Old address", "old_slug"),
+        "project": ("Project", "project__name"),
+        "since": ("Since", "created_at"),
+    }
+    default_sort = "-since"
+
+    def base_queryset(self):
+        return SlugRedirect.objects.select_related("project")
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        """Remove the chosen redirects: one audit entry each, in one transaction."""
+        form = RedirectDeleteForm(request.POST)
+        back = reverse("backstage:redirects") + (f"?{request.GET.urlencode()}" if request.GET else "")
+        if not form.is_valid():
+            if request.POST.getlist("ids"):
+                raise Http404  # an id that does not exist (or never did): nothing to confirm
+            messages.error(request, "Choose at least one address.")
+            return HttpResponseRedirect(back)
+        removed = []
+        with transaction.atomic():
+            for item in (
+                SlugRedirect.objects.select_for_update()
+                .select_related("project")
+                .filter(pk__in=[r.pk for r in form.cleaned_data["ids"]])
+            ):
+                record_audit(
+                    request,
+                    "redirect.delete",
+                    item,
+                    changes={"old_slug": [item.old_slug, None], "project": [item.project.slug, None]},
+                )
+                removed.append(item.old_slug)
+                item.delete()
+        messages.success(request, f"{len(removed)} old address(es) removed: they now answer 404.")
+        return HttpResponseRedirect(safe_back(request, back))
+
+
+def safe_back(request: HttpRequest, default: str) -> str:
+    """The `next` field when it points back into the console, else `default`."""
+    target = safe_next(request, request.POST.get("next"), default)
+    return target if target.startswith("/backstage/") else default

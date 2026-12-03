@@ -13,7 +13,7 @@
 </div>
 <form method="post" class="grid gap-4" novalidate>
   {% csrf_token %}
-  {% include "backstage/_c/field.html" with field=form.code %}
+  {% include "backstage/components/field.html" with field=form.code %}
   <button class="key key-primary w-full" type="submit">Confirm and sign in</button>
 </form>
 {% endblock %}

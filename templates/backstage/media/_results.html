@@ -1,29 +1,8 @@
-{% load backstage %}{% include "backstage/_c/chips.html" %}
+{% include "backstage/components/chips.html" %}
 {% if object_list %}
-<div class="bs-table-wrap">
-  <table class="bs-table bs-stack">
-    <caption class="sr-only">{{ caption }}</caption>
-    <thead><tr>
-      {% include "backstage/_c/sort_th.html" with key="name" %}
-      <th scope="col" class="legend bs-num">Pages on the monitor</th>
-      <th scope="col" class="legend bs-num">Inside</th>
-      {% include "backstage/_c/sort_th.html" with key="files" numeric=True %}
-      <th scope="col" class="legend bs-num">Uploaded size</th>
-    </tr></thead>
-    <tbody>
-      {% for project in object_list %}
-      <tr>
-        <th scope="row"><a class="bs-row-title" href="{% url 'backstage:project_media' project.pk %}">{{ project.name }}</a></th>
-        <td class="bs-num" data-label="Pages on the monitor">{{ project.monitor_total }}</td>
-        <td class="bs-num" data-label="Inside">{{ project.inside_total }}</td>
-        <td class="bs-num" data-label="Files">{{ project.asset_total }}</td>
-        <td class="bs-num" data-label="Uploaded size">{{ project.asset_bytes|bytesize }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
-{% include "backstage/_c/pager.html" %}
+{% include "backstage/components/table.html" with head_template="backstage/media/_head.html" rows_template="backstage/media/_rows.html" %}
 {% else %}
-{% include "backstage/_c/empty.html" with empty_title="No projects." empty_text="Create a project to look after its screens." %}
+{% url 'backstage:project_add' as add_url %}
+{% if perms_backstage.projects.add %}{% include "backstage/components/empty.html" with icon="image" title="No projects." message="Create a project to look after its screens." cta_url=add_url cta_label="New project" cta_icon="plus" %}
+{% else %}{% include "backstage/components/empty.html" with icon="image" title="No projects." message="Screens belong to a project; someone with “Projects · Create” adds them." variant="nodata" %}{% endif %}
 {% endif %}

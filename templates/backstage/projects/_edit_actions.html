@@ -1,0 +1,8 @@
+{% load backstage %}{% if object.is_published %}<a class="key key-small" href="{{ public_url }}" target="_blank" rel="noopener">{% bs_icon "external" 16 %}View on the site</a>{% endif %}
+{% if perms_backstage.media.view %}<a class="key key-small" href="{% url 'backstage:project_media' object.pk %}">{% bs_icon "image" 16 %}Screens</a>{% endif %}
+{% if perms_backstage.projects.publish %}
+<form method="post" action="{% url 'backstage:project_publish' object.pk %}"{% if object.is_published %} data-bs-confirm="Take {{ object.name }} offline? Its page leaves the site at once." data-bs-confirm-title="Take offline" data-bs-confirm-ok="Take offline"{% endif %}>{% csrf_token %}
+  {% if object.is_published %}<input type="hidden" name="state" value="off"><button class="key key-small" type="submit"><span class="lamp" data-on="true"></span>Take offline</button>
+  {% else %}<input type="hidden" name="state" value="on"><button class="key key-primary key-small" type="submit"><span class="lamp"></span>Go live</button>{% endif %}
+</form>
+{% endif %}

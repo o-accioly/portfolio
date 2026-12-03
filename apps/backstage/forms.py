@@ -4,17 +4,27 @@ the bare field of a modeltranslation model follows the *active* language and is 
 
 from __future__ import annotations
 
+from datetime import date
 from typing import Any
 
 from django import forms
 from django.contrib.auth import get_user_model, password_validation
 from django.core.exceptions import ValidationError
 from django.forms import inlineformset_factory
+from django.utils import timezone
 
 from apps.legal.models import LegalDocument, LegalSection
-from apps.profile.models import Profile
+from apps.profile.models import CareerTrack, Profile
 from apps.projects.devices import DEVICES
-from apps.projects.models import AssetKind, Project, ProjectFact, ProjectHighlight, ProjectLayer, ProjectScreen
+from apps.projects.models import (
+    AssetKind,
+    Project,
+    ProjectFact,
+    ProjectHighlight,
+    ProjectLayer,
+    ProjectScreen,
+    SlugRedirect,
+)
 from apps.skills.models import Skill, SkillGroup
 
 from . import permissions as perms
@@ -201,6 +211,17 @@ class SkillForm(TranslatedMixin, forms.ModelForm):
         self.fields["key"].disabled = True
 
 
+class SkillCreateForm(SkillForm):
+    """A new technology: the key is chosen once (it names the skill in the seed and the CSS)."""
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self.fields["key"].disabled = False
+        self.fields["key"].help_text = "Lower case, fixed once created: it names the technology in the seed."
+        self.fields["group"].queryset = SkillGroup.objects.order_by("position")
+        self.fields["group"].empty_label = None
+
+
 class SkillGroupForm(TranslatedMixin, forms.ModelForm):
     translated = ("name", "service_title", "service_body", "why")
 
@@ -236,6 +257,32 @@ class ProfileForm(TranslatedMixin, forms.ModelForm):
         ]
 
 
+class CareerTrackForm(TranslatedMixin, forms.ModelForm):
+    translated = ("role",)
+
+    class Meta:
+        model = CareerTrack
+        fields = ["key", "name", "group", "start", "end", "position", *lang_fields("role")]
+        widgets = {"start": forms.DateInput(attrs={"type": "date"}), "end": forms.DateInput(attrs={"type": "date"})}
+
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self._require_source()
+        self.fields["group"].queryset = SkillGroup.objects.order_by("position")
+        self.fields["group"].empty_label = None
+        self.fields["group"].label_from_instance = lambda group: group.name  # type: ignore[attr-defined]
+        if self.instance.pk:
+            self.fields["key"].disabled = True
+            self.fields["key"].help_text = "Fixed once created: it names the track in the seed."
+
+    def clean(self) -> dict[str, Any]:
+        data = super().clean()
+        start, end = data.get("start"), data.get("end")
+        if start and end and end < start:
+            self.add_error("end", "The end comes after the start.")
+        return data
+
+
 class LegalDocumentForm(TranslatedMixin, forms.ModelForm):
     translated = ("title", "summary")
 
@@ -260,10 +307,48 @@ LegalSectionFormSet = inlineformset_factory(
 )
 
 
+def next_version(current: str, today: date | None = None) -> str:
+    """The version to suggest for the next publication: today's date, with `.2`, `.3`… on the same day."""
+    stamp = (today or timezone.localdate()).isoformat()
+    if not current.startswith(stamp):
+        return stamp
+    _, _, suffix = current.partition(f"{stamp}.")
+    return f"{stamp}.{int(suffix) + 1 if suffix.isdigit() else 2}"
+
+
 class LegalPublishForm(forms.Form):
-    version = forms.CharField(max_length=20, label="Version", help_text="For example, today's date: 2026-12-03.")
+    """A publication: a new effective date always comes with a new version, so each text has one name."""
+
+    version = forms.CharField(
+        max_length=20, label="Version", help_text="Suggested: today's date. A new effective date needs a new version."
+    )
     effective_date = forms.DateField(label="Effective from", widget=forms.DateInput(attrs={"type": "date"}))
     is_published = forms.BooleanField(required=False, initial=True, label="Published")
+
+    def __init__(self, *args: Any, document: LegalDocument | None = None, **kwargs: Any) -> None:
+        self.document = document
+        super().__init__(*args, **kwargs)
+
+    def clean_version(self) -> str:
+        version = self.cleaned_data["version"].strip()
+        if not version or any(ch.isspace() for ch in version):
+            raise ValidationError("Use a version without spaces, like 2026-12-03.")
+        return version
+
+    def clean(self) -> dict[str, Any]:
+        data = super().clean()
+        doc = self.document
+        if doc is None or "version" not in data or "effective_date" not in data:
+            return data
+        if data["version"] == doc.version and data["effective_date"] != doc.effective_date:
+            self.add_error("version", f"A new effective date needs a new version (now {doc.version}).")
+        return data
+
+
+class RedirectDeleteForm(forms.Form):
+    ids = forms.ModelMultipleChoiceField(
+        queryset=SlugRedirect.objects.all(), error_messages={"required": "Choose at least one address."}
+    )
 
 
 # ---- team and roles -----------------------------------------------------------------------------

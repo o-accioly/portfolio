@@ -1,19 +1,9 @@
 {% extends "backstage/base.html" %}{% load backstage %}
 {% block content %}
-<div class="bs-head">
-  <div>
-    <h1 class="bs-title">{{ page_title }}</h1>
-    <p class="bs-lede">Proof of cookie choices (LGPD, art. 8). Only an anonymous id: never an IP address, a name or an account.</p>
-  </div>
-  {% if can_export %}
-  <form class="bs-actions" method="post" action="{% url 'backstage:consent' %}{% if request.GET %}?{{ request.GET.urlencode }}{% endif %}">{% csrf_token %}
-    <button class="key" type="submit">{% bs_icon "upload" 16 %}Export CSV</button>
-  </form>
-  {% endif %}
-</div>
+{% include "backstage/components/page_head.html" with lede="Proof of cookie choices (LGPD, art. 8). Only an anonymous id: never an IP address, a name or an account." actions_template="backstage/consent/_actions.html" %}
 <section class="bs-panel">
-  {% include "backstage/_c/toolbar.html" %}
+  {% include "backstage/components/filter_bar.html" %}
   <div data-list-results>{% include "backstage/consent/_results.html" %}</div>
 </section>
-{% if can_export %}<p class="bs-help mt-2">The CSV follows the filters above (up to {{ export_limit }} records) and is recorded in the audit log.</p>{% endif %}
+{% if perms_backstage.consent.export %}<p class="bs-help mt-2">The CSV follows the filters above (up to {{ export_limit }} records) and is recorded in the audit log.</p>{% endif %}
 {% endblock %}

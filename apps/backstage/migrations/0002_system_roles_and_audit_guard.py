@@ -34,10 +34,23 @@ DROP FUNCTION IF EXISTS backstage_auditlog_append_only();
 """
 
 
+def catalog_at_this_point(Role) -> set[str]:
+    """The codenames the database accepts at this migration: the frozen list of 0001's constraint.
+
+    `SYSTEM_ROLES` is read live, so a codename added to the catalog later (with its own migration,
+    which grants it) must not reach a fresh database here, before the constraint knows it.
+    """
+    for constraint in Role._meta.constraints:
+        if constraint.name == "backstage_role_permissions_in_catalog":
+            return set(dict(constraint.condition.children)["permissions__contained_by"])
+    raise LookupError("backstage_role_permissions_in_catalog")
+
+
 def create_roles(apps, schema_editor):
     from apps.backstage.permissions import SYSTEM_ROLES
 
     Role = apps.get_model("backstage", "Role")
+    allowed = catalog_at_this_point(Role)
     for role in SYSTEM_ROLES:
         Role.objects.update_or_create(
             slug=role["slug"],
@@ -45,7 +58,7 @@ def create_roles(apps, schema_editor):
                 "name": role["name"],
                 "rank": role["rank"],
                 "description": role["description"],
-                "permissions": role["permissions"],
+                "permissions": [code for code in role["permissions"] if code in allowed],
                 "is_system": True,
             },
         )

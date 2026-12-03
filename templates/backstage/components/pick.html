@@ -1,0 +1,2 @@
+{# The selection checkbox of a row (`all` for the header). Params: value, label, all. #}
+{% if all %}<th scope="col" class="bs-pick"><label class="bs-check"><input type="checkbox" data-bulk-all><span class="sr-only">Select all on this page</span></label></th>{% else %}<td class="bs-pick"><label class="bs-check"><input type="checkbox" name="ids" value="{{ value }}" data-bulk-item><span class="sr-only">Select {{ label }}</span></label></td>{% endif %}

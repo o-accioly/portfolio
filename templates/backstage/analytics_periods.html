@@ -1,0 +1,1 @@
+<nav class="bs-seg" aria-label="Period">{% for p in periods %}<a class="key key-small" href="?days={{ p.value }}"{% if p.current %} aria-current="true"{% endif %}><span class="lamp"{% if p.current %} data-on="true"{% endif %}></span>{{ p.label }}</a>{% endfor %}</nav>

@@ -1,0 +1,1 @@
+{% if object.is_published %}{% include "backstage/components/badge.html" with on=True label="Published" %}{% else %}{% include "backstage/components/badge.html" with on=True tone="danger" label="Draft" %}{% endif %}<span class="bs-small bs-muted">version <span class="bs-code">{{ object.version }}</span> · effective from {{ object.effective_date|date:"M j, Y" }}</span>

@@ -12,7 +12,9 @@ from django.urls import reverse
 
 from apps.backstage.audit import record_audit
 from apps.backstage.models import AuditLog, Membership, Role
+from apps.consent.models import ConsentRecord
 from apps.legal.models import LegalDocument
+from apps.profile.models import CareerTrack
 from apps.projects.models import Project
 from apps.skills.models import Skill, SkillGroup
 
@@ -29,15 +31,21 @@ SCREENS: dict[str, str | None] = {
     "backstage:project": "projects.view",
     "backstage:project_delete": "projects.delete",
     "backstage:project_media": "media.view",
+    "backstage:redirects": "projects.view",
     "backstage:media": "media.view",
     "backstage:skills": "skills.view",
+    "backstage:skill_add": "skills.add",
     "backstage:skill": "skills.view",
     "backstage:skill_group": "skills.view",
     "backstage:profile": "profile.view",
+    "backstage:career": "profile.view",
+    "backstage:career_add": "profile.edit",
+    "backstage:career_track": "profile.view",
     "backstage:legal": "legal.view",
     "backstage:legal_document": "legal.view",
     "backstage:analytics": "analytics.view",
     "backstage:consent": "consent.view",
+    "backstage:consent_record": "consent.view",
     "backstage:team": "team.view",
     "backstage:member_add": "team.manage",
     "backstage:member": "team.manage",
@@ -57,6 +65,9 @@ class AccessMatrixTests(BackstageTestCase):
         # A member everyone with team.manage (owner role, superuser) may manage.
         cls.target = Membership.objects.get(user__username="analyst")
         entry = record_audit(None, "project.edit", Project.objects.first(), actor=cls.users["owner"])
+        record = ConsentRecord.objects.create(
+            anon_id="a" * 32, action="accept", categories={"analytics": True}, policy_version="2026-12-03"
+        )
         cls.kwargs = {
             "backstage:project": [Project.objects.first().pk],
             "backstage:project_delete": [Project.objects.first().pk],
@@ -67,6 +78,8 @@ class AccessMatrixTests(BackstageTestCase):
             "backstage:member": [cls.target.pk],
             "backstage:role": [Role.objects.get(slug="editor").pk],
             "backstage:audit_entry": [entry.pk],
+            "backstage:career_track": [CareerTrack.objects.first().pk],
+            "backstage:consent_record": [record.pk],
         }
 
     def url(self, name: str) -> str:
@@ -153,6 +166,8 @@ class AccessMatrixTests(BackstageTestCase):
             "backstage:project_media",
             "backstage:legal_document",
             "backstage:audit_entry",
+            "backstage:career_track",
+            "backstage:consent_record",
         ):
             with self.subTest(route=name):
                 self.assertEqual(self.client.get(reverse(name, args=[999999])).status_code, 404)

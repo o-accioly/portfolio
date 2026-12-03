@@ -1,0 +1,6 @@
+{% load backstage %}{# One number with its context (never alone). Params: stat = {label, value, scope, hint, icon, url}. #}
+{% if stat.url %}<a class="bs-kpi" href="{{ stat.url }}">{% else %}<div class="bs-kpi">{% endif %}
+  <span class="bs-kpi-top"><span class="legend">{{ stat.label }}</span>{% if stat.icon %}{% bs_icon stat.icon 16 %}{% endif %}</span>
+  <span class="bs-kpi-value">{{ stat.value }}{% if stat.scope %} <span class="bs-kpi-scope">{{ stat.scope }}</span>{% endif %}</span>
+  {% if stat.hint %}<span class="bs-kpi-hint">{{ stat.hint }}</span>{% endif %}
+{% if stat.url %}</a>{% else %}</div>{% endif %}

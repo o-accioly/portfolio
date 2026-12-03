@@ -1,0 +1,9 @@
+{% load backstage %}{# Page header: title (+ count), one sentence, then the actions (secondary first, primary last). Params: lede, count, count_label, actions_template, status_template. #}
+<header class="bs-head">
+  <div class="bs-head-text">
+    <h1 class="bs-title">{{ page_title }}{% if count is not None and count != "" %} <span class="bs-count-badge" aria-label="{{ count }} {{ count_label|default:'in total' }}">{{ count }}</span>{% endif %}</h1>
+    {% if status_template %}<div class="bs-head-status">{% include status_template %}</div>{% endif %}
+    {% if lede %}<p class="bs-lede">{{ lede }}</p>{% endif %}
+  </div>
+  {% if actions_template %}<div class="bs-actions">{% include actions_template %}</div>{% elif actions %}<div class="bs-actions">{{ actions }}</div>{% endif %}
+</header>

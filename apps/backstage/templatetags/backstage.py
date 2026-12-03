@@ -45,6 +45,15 @@ ICONS: dict[str, str] = {
     "lamp": '<path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.4 1 2.5h6c0-1.1.3-1.8 1-2.5A6 6 0 0 0 12 3z"/>',
     "arrow-left": '<path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>',
     "eye": '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    "route": '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',
+    "redirect": '<path d="M4 7h11a5 5 0 0 1 0 10H8"/><path d="m11 13-4 4 4 4"/>',
+    "chevron": '<path d="m9 6 6 6-6 6"/>',
+    "arrow-right": '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
+    "alert": '<path d="M12 4 2.5 20h19z"/><path d="M12 10v4M12 17h.01"/>',
+    "pencil": '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+    "command": '<path d="M9 6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/>',
+    "inbox": '<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5 5h14l2 8v6H3v-6z"/>',
+    "sparkle": '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
 }
 
 
@@ -106,3 +115,21 @@ def pretty(value: Any) -> str:
     if isinstance(value, dict):
         return "; ".join(f"{k}: {pretty(v)}" for k, v in value.items()) or "—"
     return str(value)
+
+
+@register.filter
+def page_window(page_obj: Any) -> list[Any]:
+    """Page numbers around the current one, with `…` for the gaps: `1 … 4 5 6 … 12`."""
+    try:
+        return list(page_obj.paginator.get_elided_page_range(page_obj.number, on_each_side=1, on_ends=1))
+    except AttributeError:
+        return []
+
+
+@register.filter
+def page_span(page_obj: Any) -> str:
+    """`26–50 of 340`: the rows shown and the total."""
+    try:
+        return f"{page_obj.start_index()}–{page_obj.end_index()} of {page_obj.paginator.count}"
+    except AttributeError:
+        return ""

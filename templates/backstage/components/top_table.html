@@ -1,6 +1,7 @@
-{% load backstage %}<section class="bs-panel">
+{% load backstage %}{# The most viewed values of one dimension. Params: rows, field, title. #}
+<section class="bs-panel" aria-label="{{ title }}">
   <table class="bs-table">
-    <caption class="bs-panel-head bs-panel-title">{{ title }}</caption>
+    <caption class="sr-only">{{ title }}, most viewed first</caption>
     <thead><tr><th scope="col" class="legend">{{ title }}</th><th scope="col" class="legend bs-num">Views</th></tr></thead>
     <tbody>{% for row in rows %}<tr><th scope="row" class="font-normal bs-code">{{ row|lookup:field }}</th><td class="bs-num">{{ row.total }}</td></tr>{% empty %}<tr><td colspan="2" class="bs-muted">Nothing in this period.</td></tr>{% endfor %}</tbody>
   </table>

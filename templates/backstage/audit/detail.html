@@ -1,6 +1,6 @@
 {% extends "backstage/base.html" %}{% load backstage %}
 {% block content %}
-{% include "backstage/_c/page_head.html" %}
+{% include "backstage/components/page_head.html" %}
 <div class="bs-split">
   <section class="bs-panel" aria-labelledby="diff-title">
     <div class="bs-panel-head"><h2 class="bs-panel-title" id="diff-title">What changed</h2></div>
@@ -18,7 +18,7 @@
   </section>
   <section class="bs-panel" aria-labelledby="meta-title">
     <div class="bs-panel-head"><h2 class="bs-panel-title" id="meta-title">Entry</h2>{% bs_icon "shield" %}</div>
-    <dl class="bs-panel-body grid gap-3">
+    <dl class="bs-panel-body bs-facts">
       <div><dt class="legend bs-muted">When</dt><dd>{{ entry.created_at|date:"M j, Y H:i:s" }}</dd></div>
       <div><dt class="legend bs-muted">Person</dt><dd>{{ entry.actor_label|default:"—" }}{% if entry.actor_label and not entry.actor %} <span class="bs-tag">account removed</span>{% endif %}</dd></div>
       <div><dt class="legend bs-muted">Action</dt><dd class="bs-code">{{ entry.action }}</dd></div>

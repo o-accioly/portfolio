@@ -1,0 +1,1 @@
+{% load backstage %}{% if perms_backstage.skills.add %}<a class="key key-primary" href="{% url 'backstage:skill_add' %}" data-shortcut-new aria-keyshortcuts="N">{% bs_icon "plus" 16 %}New technology</a>{% endif %}

@@ -1,0 +1,11 @@
+{% for member in object_list %}{% url 'backstage:member' member.pk as open_url %}
+<tr{% if member.pk in manageable %} data-rowlink="{{ open_url }}"{% endif %}>
+  <th scope="row">{% if member.pk in manageable %}<a class="bs-row-title" href="{{ open_url }}">{{ member.user.get_username }}</a>{% else %}<span class="bs-row-title">{{ member.user.get_username }}</span>{% if member.user_id == request.user.pk %} <span class="bs-tag">you</span>{% endif %}{% endif %}<p class="bs-small bs-muted">{{ member.user.get_full_name }}</p></th>
+  <td data-label="Role">{{ member.role.name }} <span class="bs-muted bs-small">· rank {{ member.role.rank }}</span></td>
+  <td data-label="Access">{% if member.is_active %}{% include "backstage/components/badge.html" with on=True label="Active" %}{% else %}{% include "backstage/components/badge.html" with on=False label="Deactivated" %}{% endif %}{% if member.must_change_password %} <span class="bs-tag">temporary password</span>{% endif %}</td>
+  <td data-label="2FA">{% if member.user_id in with_2fa %}{% include "backstage/components/badge.html" with on=True label="On" %}{% else %}{% include "backstage/components/badge.html" with on=True tone="danger" label="Pending" %}{% endif %}</td>
+  <td data-label="Adjustments">{% if member.extra_permissions %}<span class="bs-tag">+{{ member.extra_permissions|length }}</span> {% endif %}{% if member.revoked_permissions %}<span class="bs-tag">−{{ member.revoked_permissions|length }}</span>{% endif %}{% if not member.extra_permissions and not member.revoked_permissions %}<span class="bs-muted">—</span>{% endif %}</td>
+  <td data-label="Since">{{ member.created_at|date:"M j, Y" }}</td>
+  {% if member.pk in manageable %}{% include "backstage/components/open_cell.html" with url=open_url label=member.user.get_username %}{% else %}<td class="bs-open"></td>{% endif %}
+</tr>
+{% endfor %}

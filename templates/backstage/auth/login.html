@@ -8,8 +8,8 @@
 <form method="post" class="grid gap-4" novalidate>
   {% csrf_token %}
   {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
-  {% include "backstage/_c/field.html" with field=form.username %}
-  {% include "backstage/_c/field.html" with field=form.password %}
+  {% include "backstage/components/field.html" with field=form.username %}
+  {% include "backstage/components/field.html" with field=form.password %}
   <div class="bs-honeypot" aria-hidden="true">{{ form.website.label_tag }}{{ form.website }}</div>
   <button class="key key-primary w-full" type="submit">Continue</button>
 </form>

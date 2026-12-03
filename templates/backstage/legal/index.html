@@ -1,25 +1,11 @@
-{% extends "backstage/base.html" %}
+{% extends "backstage/base.html" %}{% load backstage %}
 {% block content %}
-{% include "backstage/_c/page_head.html" with lede="Terms, privacy and cookies, in three languages. Publishing a new version changes the effective date." %}
+{% include "backstage/components/page_head.html" with lede="Terms, privacy and cookies, in three languages. A new effective date always comes with a new version number, shown on the page." %}
 <section class="bs-panel">
-  <div class="bs-table-wrap">
-    <table class="bs-table bs-stack">
-      <caption class="sr-only">Legal documents</caption>
-      <thead><tr><th scope="col" class="legend">Document</th><th scope="col" class="legend">Status</th><th scope="col" class="legend">Version</th><th scope="col" class="legend">Effective from</th><th scope="col" class="legend bs-num">Sections</th></tr></thead>
-      <tbody>
-        {% for doc in documents %}
-        <tr>
-          <th scope="row"><a class="bs-row-title" href="{% url 'backstage:legal_document' doc.pk %}">{{ doc.get_kind_display }}</a><p class="bs-small bs-muted">{{ doc.title }}</p></th>
-          <td data-label="Status"><span class="bs-status"><span class="lamp"{% if doc.is_published %} data-on="true"{% endif %}></span>{% if doc.is_published %}Published{% else %}Draft{% endif %}</span></td>
-          <td data-label="Version"><span class="bs-code">{{ doc.version }}</span></td>
-          <td data-label="Effective from">{{ doc.effective_date|date:"M j, Y" }}</td>
-          <td class="bs-num" data-label="Sections">{{ doc.section_total }}</td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="5">{% include "backstage/_c/empty.html" with empty_title="No documents." empty_text="The documents come from the legal app's data migration." %}</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
+  {% if documents %}
+  {% include "backstage/components/table.html" with caption="Legal documents" head_template="backstage/legal/_head.html" rows_template="backstage/legal/_rows.html" %}
+  {% else %}
+  {% include "backstage/components/empty.html" with icon="scroll" title="No documents." message="The documents come from the legal app's data migration: run migrate on this database." variant="nodata" %}
+  {% endif %}
 </section>
 {% endblock %}

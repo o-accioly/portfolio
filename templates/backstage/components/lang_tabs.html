@@ -11,7 +11,7 @@
   <div class="bs-langpanel" role="tabpanel" id="lang-{{ prefix }}-{{ group.code }}" aria-labelledby="tab-{{ prefix }}-{{ group.code }}" data-tabpanel>
     <p class="bs-langpanel-title legend">{{ group.label }}</p>
     <div class="bs-form-grid">
-      {% for field in group.fields %}{% include "backstage/_c/field.html" with field=field wide=True %}{% endfor %}
+      {% for field in group.fields %}{% include "backstage/components/field.html" with field=field wide=True %}{% endfor %}
     </div>
   </div>
   {% endfor %}

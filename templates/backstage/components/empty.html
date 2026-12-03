@@ -1,0 +1,17 @@
+{% load backstage %}{# What happened, then what to do. Params: icon, title, message, cta_url, cta_label, cta_icon, variant (start | ok | nodata), compact. #}
+{# Inside a filtered list (`filtered` and `clear_url` from BackstageListView) it always says so and offers to clear. #}
+{% if filtered and clear_url %}
+<div class="bs-empty" data-variant="nodata">
+  <span class="bs-empty-icon">{% bs_icon "search" 22 %}</span>
+  <p class="bs-empty-title">Nothing matches these filters.</p>
+  <p class="bs-muted">Check the spelling, or remove a filter to see more.</p>
+  <a class="key key-small" href="{{ clear_url }}" data-list-link>{% bs_icon "x" 14 %}Clear the filters</a>
+</div>
+{% else %}
+<div class="bs-empty{% if compact %} bs-empty-compact{% endif %}" data-variant="{{ variant|default:'start' }}">
+  <span class="bs-empty-icon">{% bs_icon icon|default:"inbox" 22 %}</span>
+  <p class="bs-empty-title">{{ title }}</p>
+  {% if message %}<p class="bs-muted">{{ message }}</p>{% endif %}
+  {% if cta_url %}<a class="key key-primary key-small" href="{{ cta_url }}">{% if cta_icon %}{% bs_icon cta_icon 14 %}{% endif %}{{ cta_label }}</a>{% endif %}
+</div>
+{% endif %}

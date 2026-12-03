@@ -1,23 +1,43 @@
 {% extends "backstage/base.html" %}{% load backstage %}
 {% block content %}
-{% include "backstage/_c/page_head.html" with lede="What is live, what is new and who changed what." %}
+{% include "backstage/components/page_head.html" with lede="Numbers first, then what you can do, then what needs you. Every block shows only what your role can open." status_template="backstage/dashboard/_role.html" %}
 <div class="bs-grid">
-  {% if projects or media or week %}
-  <dl class="bs-readout" aria-label="Summary">
-    {% if projects %}<div><dt class="legend bs-muted">Live projects</dt><dd class="bs-readout-value">{{ projects.published }} <span class="bs-muted bs-small">of {{ projects.total }}</span></dd></div>{% endif %}
-    {% if media %}<div><dt class="legend bs-muted">Uploaded files</dt><dd class="bs-readout-value">{{ media.count }} <span class="bs-muted bs-small">{{ media.bytes|bytesize }}</span></dd></div>{% endif %}
-    {% if week %}<div><dt class="legend bs-muted">Views in 7 days</dt><dd class="bs-readout-value">{{ week.total }} <span class="bs-muted bs-small">without bots</span></dd></div>{% endif %}
-    <div><dt class="legend bs-muted">Your role</dt><dd class="bs-readout-value">{{ access.role_name }}</dd></div>
-  </dl>
+  {% if stats %}<div class="bs-kpis" role="list" aria-label="Summary">{% for stat in stats %}<div role="listitem">{% include "backstage/components/stat.html" %}</div>{% endfor %}</div>{% endif %}
+
+  {% if shortcuts %}
+  <section aria-labelledby="quick-title">
+    <h2 class="legend bs-section-label" id="quick-title">Quick actions</h2>
+    {% include "backstage/components/shortcuts.html" %}
+  </section>
   {% endif %}
 
+  {% include "backstage/components/alert.html" with items=attention %}
+
   <div class="bs-split">
+    {% if recent is not None %}
+    <section class="bs-panel" aria-labelledby="recent-title">
+      {% url 'backstage:audit' as audit_url %}{% include "backstage/components/section_head.html" with title="Latest actions" id="recent-title" action_url=audit_url action_label="Audit log" %}
+      {% if recent %}
+      <ol class="bs-feed">
+        {% for entry in recent %}
+        <li>
+          <span class="lamp" data-on="true"></span>
+          <a class="bs-row-title" href="{% url 'backstage:audit_entry' entry.pk %}">{{ action_labels|lookup:entry.action|default:entry.action }}{% if entry.target_repr %} · <span class="font-normal">{{ entry.target_repr }}</span>{% endif %}</a>
+          <span class="bs-small bs-muted">{{ entry.actor_label|default:"—" }} · <time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|timesince }} ago</time></span>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      {% include "backstage/components/empty.html" with icon="list" title="Nothing recorded yet." message="Every change made here shows up in this list, with who made it and what changed." variant="nodata" compact=True %}
+      {% endif %}
+    </section>
+    {% endif %}
     <div class="bs-grid">
       {% if week %}
       <section class="bs-panel" aria-labelledby="week-title">
-        <div class="bs-panel-head"><h2 class="bs-panel-title" id="week-title">Last 7 days</h2><a class="bs-link bs-small" href="{% url 'backstage:analytics' %}">See the audience</a></div>
-        <div class="well" style="--days: 7">
-          <div class="bs-bars" role="img" aria-label="Views per day over the last 7 days">
+        {% url 'backstage:analytics' as audience_url %}{% include "backstage/components/section_head.html" with title="Last 7 days" id="week-title" hint="People only" action_url=audience_url action_label="Audience" %}
+        <div class="well bs-chart" style="--days: 7">
+          <div class="bs-bars" role="img" aria-label="Views per day over the last 7 days, {{ week.total }} in total">
             {% for item in week.series %}<div class="bs-bar" title="{{ item.day|date:'M j' }}: {{ item.views }}"><span class="bs-bar-fill" style="--h: {{ item.height }}"></span></div>{% endfor %}
           </div>
           <div class="bs-bar-days legend" aria-hidden="true">{% for item in week.series %}<span>{{ item.day|date:"D"|slice:":3" }}</span>{% endfor %}</div>
@@ -25,40 +45,12 @@
         <table class="sr-only"><caption>Views per day</caption><thead><tr><th scope="col">Day</th><th scope="col">Views</th></tr></thead><tbody>{% for item in week.series %}<tr><td>{{ item.day|date:"M j" }}</td><td>{{ item.views }}</td></tr>{% endfor %}</tbody></table>
       </section>
       {% endif %}
-      {% if recent is not None %}
-      <section class="bs-panel" aria-labelledby="recent-title">
-        <div class="bs-panel-head"><h2 class="bs-panel-title" id="recent-title">Latest actions</h2><a class="bs-link bs-small" href="{% url 'backstage:audit' %}">See the audit log</a></div>
-        {% if recent %}
-        <ol class="bs-feed">
-          {% for entry in recent %}
-          <li>
-            <span class="lamp" data-on="true"></span>
-            <a class="bs-row-title" href="{% url 'backstage:audit_entry' entry.pk %}">{{ action_labels|lookup:entry.action|default:entry.action }}{% if entry.target_repr %} · <span class="font-normal">{{ entry.target_repr }}</span>{% endif %}</a>
-            <span class="bs-small bs-muted">{{ entry.actor_label|default:"—" }} · <time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|timesince }}</time></span>
-          </li>
-          {% endfor %}
-        </ol>
-        {% else %}
-        <div class="bs-empty"><p class="bs-empty-title">Nothing recorded yet.</p><p class="bs-muted">Every change made here shows up in this list, with who made it and what changed.</p></div>
-        {% endif %}
-      </section>
-      {% endif %}
-    </div>
-    <div class="bs-grid">
-      {% if quick %}
-      <section class="bs-panel" aria-labelledby="quick-title">
-        <div class="bs-panel-head"><h2 class="bs-panel-title" id="quick-title">Shortcuts</h2></div>
-        <div class="bs-panel-body bs-quick">
-          {% for code, label, url, icon in quick %}<a class="key" href="{{ url }}">{% bs_icon icon 16 %}{{ label }}</a>{% endfor %}
-        </div>
-      </section>
-      {% endif %}
-      {% if media %}
+      {% if recent_uploads is not None %}
       <section class="bs-panel" aria-labelledby="uploads-title">
-        <div class="bs-panel-head"><h2 class="bs-panel-title" id="uploads-title">Recent uploads</h2><a class="bs-link bs-small" href="{% url 'backstage:media' %}">Screens and media</a></div>
-        {% if media.recent %}
+        {% url 'backstage:media' as media_url %}{% include "backstage/components/section_head.html" with title="Recent uploads" id="uploads-title" action_url=media_url action_label="Screens" %}
+        {% if recent_uploads %}
         <ul class="bs-feed">
-          {% for asset in media.recent %}
+          {% for asset in recent_uploads %}
           <li>
             {% if asset.is_video %}{% bs_icon "film" 16 %}{% else %}{% bs_icon "image" 16 %}{% endif %}
             <a class="bs-row-title" href="{% url 'backstage:project_media' asset.screen.project_id %}#screen-{{ asset.screen_id }}">{{ asset.screen.project.name }} · {{ asset.screen.key }}</a>
@@ -67,7 +59,7 @@
           {% endfor %}
         </ul>
         {% else %}
-        <div class="bs-empty"><p class="bs-empty-title">No files uploaded.</p><p class="bs-muted">Screens use the static captures until someone uploads a file through the backstage.</p></div>
+        {% url 'backstage:media' as media_url %}{% include "backstage/components/empty.html" with icon="image" title="No files uploaded." message="Screens use the static captures until someone uploads a file here." variant="nodata" compact=True %}
         {% endif %}
       </section>
       {% endif %}

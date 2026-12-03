@@ -5,7 +5,7 @@
       <h3 class="bs-panel-title" id="screen-{{ screen.pk }}-title">{{ screen.caption|default:screen.key }}</h3>
       <p class="bs-small bs-muted"><span class="bs-code">{{ screen.key }}</span> · {{ row.uploads }} file{{ row.uploads|pluralize }} uploaded</p>
     </div>
-    {% if can_edit %}
+    {% if perms_backstage.projects.edit %}
     <div class="bs-actions">
       <form method="post">{% csrf_token %}<input type="hidden" name="action" value="move"><input type="hidden" name="screen" value="{{ screen.pk }}"><input type="hidden" name="direction" value="up"><button class="bs-iconkey" type="submit" aria-label="Move {{ screen.key }} up">{% bs_icon "up" 16 %}</button></form>
       <form method="post">{% csrf_token %}<input type="hidden" name="action" value="move"><input type="hidden" name="screen" value="{{ screen.pk }}"><input type="hidden" name="direction" value="down"><button class="bs-iconkey" type="submit" aria-label="Move {{ screen.key }} down">{% bs_icon "down" 16 %}</button></form>
@@ -25,21 +25,15 @@
       {% else %}
       <div class="bs-frame" style="--ratio: {{ device.ratio }}" data-empty>No file</div>
       {% endif %}
-      {% if device.job %}
-      {# The video uploaded last for this device, while the worker has not published it. #}
-      <p class="bs-small" role="status" data-job="{{ device.job.status }}">
-        <span class="bs-status"{% if device.job.status == "failed" %} data-tone="danger"{% endif %}><span class="lamp" data-on="true"></span>{% if device.job.status == "failed" %}Video conversion failed{% elif device.job.status == "running" %}Converting the video (attempt {{ device.job.attempts }} of 3){% else %}Video waiting to be converted{% endif %}</span>
-        {% if device.job.status == "failed" and device.job.error %}<span class="bs-error block">{{ device.job.error }}</span>{% elif device.job.status == "pending" and device.job.error %}<span class="bs-muted block">Retrying after: {{ device.job.error }}</span>{% endif %}
-      </p>
-      {% endif %}
+      {% if device.job %}{% include "backstage/media/_job.html" with job=device.job %}{% endif %}
       <ul class="bs-kinds">
         {% for cell in device.cells %}
         <li class="bs-kind" data-source="{{ cell.source }}">
           <span class="lamp"{% if cell.source %} data-on="true"{% endif %}></span>
           <span>{{ cell.label }}{% if cell.source == "upload" %} <span class="bs-muted">· {{ cell.bytes|bytesize }}</span>{% elif cell.source == "static" %} <span class="bs-muted">· static</span>{% endif %}</span>
           {% if cell.source and cell.is_video %}<a class="bs-iconkey" href="{{ cell.url }}" target="_blank" rel="noopener" aria-label="Open {{ cell.label }} for {{ device.key }}">{% bs_icon "film" 15 %}</a>{% endif %}
-          {% if cell.source == "upload" and can_remove %}
-          <form method="post" data-confirm="Remove {{ cell.label|lower }} for {{ device.key }}? The static capture comes back, if there is one.">{% csrf_token %}
+          {% if cell.source == "upload" and perms_backstage.media.delete %}
+          <form method="post" data-bs-confirm="Remove {{ cell.label|lower }} for {{ device.key }}? The static capture comes back, if there is one." data-bs-confirm-title="Remove a file" data-bs-confirm-ok="Remove">{% csrf_token %}
             <input type="hidden" name="action" value="remove"><input type="hidden" name="asset" value="{{ cell.asset_pk }}">
             <button class="bs-iconkey" data-tone="danger" type="submit" aria-label="Remove {{ cell.label|lower }} for {{ device.key }}">{% bs_icon "trash" 15 %}</button>
           </form>
@@ -50,7 +44,7 @@
     </div>
     {% endfor %}
   </div>
-  {% if can_upload %}
+  {% if perms_backstage.media.upload %}
   <details class="bs-disclose">
     <summary>{% bs_icon "down" 16 %}Upload or replace a file</summary>
     <form class="bs-upload" method="post" enctype="multipart/form-data" data-upload>
@@ -68,24 +62,24 @@
     </form>
   </details>
   {% endif %}
-  {% if can_edit %}
+  {% if perms_backstage.projects.edit %}
   <details class="bs-disclose"{% if row.caption_form.errors %} open{% endif %}>
     <summary>{% bs_icon "down" 16 %}Caption in three languages</summary>
     <form method="post" novalidate>
       {% csrf_token %}<input type="hidden" name="action" value="caption"><input type="hidden" name="screen" value="{{ screen.pk }}">
-      {% include "backstage/_c/lang_tabs.html" with form=row.caption_form prefix=screen.pk %}
+      {% include "backstage/components/lang_tabs.html" with form=row.caption_form prefix=screen.pk %}
       <div class="px-4 pb-4"><button class="key key-small" type="submit">Save the caption</button></div>
     </form>
   </details>
   {% endif %}
-  {% if can_remove %}
-  <details class="bs-disclose">
-    <summary>{% bs_icon "down" 16 %}Delete this screen</summary>
-    <form class="bs-panel-body grid gap-3" method="post">
+  {% if perms_backstage.media.delete %}
+  <details class="bs-disclose bs-danger-fold">
+    <summary>{% bs_icon "down" 16 %}<span class="lamp lamp-danger" data-on="true"></span>Delete this screen</summary>
+    <form class="bs-danger-body" method="post" data-bs-confirm="Delete the screen {{ screen.key }}? It leaves the site and its uploaded files are removed. This cannot be undone." data-bs-confirm-title="Delete a screen" data-bs-confirm-ok="Delete">
       {% csrf_token %}<input type="hidden" name="action" value="delete_screen"><input type="hidden" name="screen" value="{{ screen.pk }}">
       <p class="bs-muted">The screen leaves the site; the files uploaded for it are removed. Static captures stay on disk.</p>
       <label class="bs-check"><input type="checkbox" name="confirm" value="1" required><span>Understood, delete the screen {{ screen.key }}</span></label>
-      <button class="key key-small key-danger justify-self-start" type="submit">{% bs_icon "trash" 16 %}Delete the screen</button>
+      <button class="key key-small key-danger" type="submit">{% bs_icon "trash" 14 %}Delete the screen</button>
     </form>
   </details>
   {% endif %}

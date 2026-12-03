@@ -1,20 +1,21 @@
 {% extends "backstage/base.html" %}
 {% block content %}
-{% include "backstage/_c/page_head.html" %}
-<form method="post" novalidate>
+{% include "backstage/components/page_head.html" with lede=lede %}
+<form method="post" novalidate data-bs-track>
   {% csrf_token %}
-  {% include "backstage/_c/form_errors.html" %}
+  {% include "backstage/components/form_errors.html" %}
   <fieldset class="bs-grid"{% if not can_edit %} disabled{% endif %}>
     {% if form.plain_fields %}
-    <section class="bs-panel"><div class="bs-panel-body bs-form-grid">{% for field in form.plain_fields %}{% include "backstage/_c/field.html" with field=field %}{% endfor %}</div></section>
+    <section class="bs-panel" aria-labelledby="plain-title">
+      {% include "backstage/components/section_head.html" with title="Settings" id="plain-title" hint="The same in all three languages." %}
+      <div class="bs-panel-body bs-form-grid">{% for field in form.plain_fields %}{% include "backstage/components/field.html" with field=field %}{% endfor %}</div>
+    </section>
     {% endif %}
-    <section class="bs-panel" aria-label="Text by language">{% include "backstage/_c/lang_tabs.html" with prefix="obj" %}</section>
+    <section class="bs-panel" aria-labelledby="lang-title">
+      {% include "backstage/components/section_head.html" with title="Text by language" id="lang-title" hint="English is required; the others fall back to it." %}
+      {% include "backstage/components/lang_tabs.html" with prefix="obj" %}
+    </section>
   </fieldset>
-  {% if can_edit %}
-  <div class="bs-form-actions">
-    <a class="key key-small" href="{{ cancel_url }}">Cancel</a>
-    <button class="key key-primary" type="submit">Save changes</button>
-  </div>
-  {% endif %}
+  {% if can_edit %}{% include "backstage/components/actionbar.html" %}{% endif %}
 </form>
 {% endblock %}

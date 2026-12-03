@@ -1,8 +1,8 @@
 {% extends "backstage/base.html" %}
 {% block content %}
-{% include "backstage/_c/page_head.html" with lede="Every write in the backstage leaves a line: who, when, what, and the before and after. Nobody can edit or delete these lines." %}
+{% include "backstage/components/page_head.html" with lede="Every write in the backstage leaves a line: who, when, what, and the before and after. Nobody can edit or delete these lines." %}
 <section class="bs-panel">
-  {% include "backstage/_c/toolbar.html" %}
+  {% include "backstage/components/filter_bar.html" %}
   <div data-list-results>{% include "backstage/audit/_results.html" %}</div>
 </section>
 {% endblock %}

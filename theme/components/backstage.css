@@ -1147,6 +1147,747 @@
 
   /* ------------------------------------------------------------ narrow screens */
 
+  /* ============================================================ the component layer
+     Diapasão's backstage anatomy (page head with count and actions, KPIs with context, quick
+     actions, attention strip, list → detail with row links, floating bulk bar, sticky action bar,
+     danger zone, confirmation dialog, command palette) in the desk's own materials: panels cut
+     by grooves, the well, keys, lamps. One class per part, reused by every screen through
+     `templates/backstage/components/`. */
+
+  /* ------------------------------------------------------------ page head and top bar */
+
+  .bs-head-text {
+    min-width: 0;
+  }
+  .bs-head-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.9rem;
+    margin-top: 0.5rem;
+  }
+  .bs-count-badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.9rem;
+    height: 1.6rem;
+    margin-left: 0.35rem;
+    padding: 0 0.45rem;
+    border: 1px solid var(--groove-a);
+    border-radius: 3px;
+    background: var(--face-down);
+    color: var(--ink-soft);
+    font-family: var(--font-sans, inherit);
+    font-size: 0.8125rem;
+    font-stretch: 100%;
+    font-weight: 600;
+    letter-spacing: 0;
+    vertical-align: 0.3em;
+    box-shadow: inset 0 1px 0 var(--groove-a);
+  }
+  .bs-top-keys {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
+  }
+  .bs-crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem 0.3rem;
+    min-width: 0;
+    font-size: 0.875rem;
+  }
+  .bs-crumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+  .bs-crumbs [aria-current="page"] {
+    color: var(--ink);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 22ch;
+  }
+  .bs-crumb-sep {
+    display: inline-flex;
+    opacity: 0.6;
+  }
+  .bs-kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.4rem;
+    height: 1.35rem;
+    padding: 0 0.3rem;
+    border: 1px solid var(--groove-a);
+    border-bottom-width: 2px;
+    border-radius: 3px;
+    background: var(--face-down);
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    white-space: nowrap;
+  }
+  .bs-palette-key .bs-kbd {
+    margin-left: 0.15rem;
+  }
+
+  /* ------------------------------------------------------------ KPIs: a number never stands alone */
+
+  .bs-kpis {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+  }
+  .bs-kpi {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    height: 100%;
+    padding: 0.9rem 1rem 1rem;
+    border: 1px solid var(--groove-a);
+    border-radius: 3px;
+    background: var(--face-up);
+    box-shadow: inset 0 1px 0 var(--groove-b);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .bs-kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: var(--ink-soft);
+  }
+  .bs-kpi-value {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-stretch: 112%;
+    font-weight: 720;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .bs-kpi-scope {
+    font-family: var(--font-sans, inherit);
+    font-size: 0.8125rem;
+    font-stretch: 100%;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--ink-soft);
+  }
+  .bs-kpi-hint {
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+  }
+  a.bs-kpi {
+    transition: background-color 160ms, border-color 160ms;
+  }
+  a.bs-kpi:hover {
+    background: color-mix(in oklab, var(--face-up) 82%, var(--ink) 8%);
+  }
+  a.bs-kpi:hover .bs-kpi-top {
+    color: var(--ink);
+  }
+  a.bs-kpi:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  /* ------------------------------------------------------------ quick actions: keys with a line of context */
+
+  .bs-section-label {
+    margin-bottom: 0.5rem;
+    color: var(--ink-soft);
+  }
+  .bs-navcards {
+    display: grid;
+    gap: 0.6rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  }
+  .bs-navcard {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.75rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+    border: 1px solid var(--groove-a);
+    border-radius: 5px;
+    background: var(--face-up);
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow:
+      0 2px 3px -1px var(--groove-a),
+      inset 0 1px 0 var(--groove-b);
+    transition:
+      transform 140ms var(--ease-out),
+      box-shadow 140ms var(--ease-out),
+      background-color 200ms;
+  }
+  .bs-navcard:hover {
+    background: color-mix(in oklab, var(--face-up) 82%, var(--ink) 10%);
+  }
+  .bs-navcard:active {
+    transform: translateY(1px);
+    box-shadow: inset 0 1px 2px var(--groove-a);
+  }
+  .bs-navcard:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .bs-navcard-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 3px;
+    background: var(--well);
+    color: var(--cap-yellow);
+    box-shadow: inset 0 0 0 1px var(--well-groove);
+  }
+  .bs-navcard-label {
+    display: block;
+    font-weight: 650;
+  }
+  .bs-navcard-desc {
+    display: block;
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+    line-height: 1.35;
+  }
+
+  /* ------------------------------------------------------------ attention strip (only when something is wrong) */
+
+  .bs-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid color-mix(in oklab, var(--cap-yellow) 55%, var(--groove-a));
+    border-radius: 3px;
+    background: color-mix(in oklab, var(--cap-yellow) 12%, var(--face-up));
+  }
+  .bs-alert-icon {
+    display: inline-flex;
+    padding-top: 0.1rem;
+    color: color-mix(in oklab, var(--cap-yellow) 45%, var(--ink));
+  }
+  .bs-alert-title {
+    font-weight: 650;
+  }
+  .bs-alert ul {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 0.25rem;
+  }
+
+  /* ------------------------------------------------------------ panel head link, facts list */
+
+  .bs-head-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-left: auto;
+    padding: 0.4rem 0.3rem;
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .bs-head-link:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--cap-red);
+  }
+  .bs-panel-head > .bs-small + .bs-head-link {
+    margin-left: auto;
+  }
+  .bs-facts {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .bs-facts dd {
+    overflow-wrap: anywhere;
+  }
+  .bs-sticky {
+    position: sticky;
+    top: 4.5rem;
+  }
+
+  /* ------------------------------------------------------------ chips, pager, segmented keys */
+
+  a.bs-chip {
+    color: var(--ink);
+    text-decoration: none;
+    padding-right: 0.45rem;
+  }
+  a.bs-chip:hover {
+    background: var(--face-down);
+  }
+  a.bs-chip .bs-icon {
+    color: var(--ink-soft);
+  }
+  .bs-pager-keys li {
+    display: flex;
+  }
+  .bs-pager-keys .key {
+    min-width: 2.75rem;
+  }
+  .bs-pager-keys .key[aria-current="page"] {
+    background: var(--face-down);
+    box-shadow: inset 0 1px 2px var(--groove-a);
+  }
+  .bs-pager-keys .key[aria-current="page"] .lamp {
+    --cap: var(--cap-yellow);
+  }
+  .bs-pager-keys .key[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .bs-pager-gap {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    color: var(--ink-soft);
+  }
+  .bs-seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .bs-seg .key > .lamp {
+    --cap: var(--cap-yellow);
+  }
+
+  /* ------------------------------------------------------------ empty states: what happened, then what to do */
+
+  .bs-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 0.25rem;
+    border-radius: 3px;
+    background: var(--well);
+    color: var(--cap-yellow);
+    box-shadow: inset 0 0 0 1px var(--well-groove);
+  }
+  .bs-empty[data-variant="ok"] .bs-empty-icon,
+  .bs-empty[data-variant="nodata"] .bs-empty-icon {
+    color: var(--well-soft);
+  }
+  .bs-empty > .bs-muted {
+    max-width: 52ch;
+  }
+  .bs-empty > .key {
+    margin-top: 0.35rem;
+  }
+  .bs-empty-compact {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.85rem;
+    padding: 1.1rem 1rem;
+  }
+  .bs-empty-compact .bs-empty-icon {
+    grid-row: span 2;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0;
+  }
+  .bs-empty-compact .bs-empty-title {
+    font-size: 0.9375rem;
+  }
+
+  /* ------------------------------------------------------------ forms: required mark, action bar, danger zone */
+
+  .bs-req {
+    color: color-mix(in oklab, var(--cap-red) 80%, var(--ink));
+  }
+  .bs-actionbar.well {
+    position: sticky;
+    bottom: 0.75rem;
+    z-index: 25;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 1rem;
+    padding: 0.55rem 0.6rem 0.55rem 1rem;
+    border-radius: 5px;
+    box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.6);
+  }
+  .bs-actionbar-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: auto;
+    color: var(--well-ink);
+    font-size: 0.875rem;
+  }
+  .bs-actionbar-note .lamp {
+    --cap: var(--cap-yellow);
+  }
+  .bs-danger {
+    margin-top: 1rem;
+    border: 1px solid color-mix(in oklab, var(--cap-red) 40%, var(--groove-a));
+    border-radius: 3px;
+    background: var(--face-up);
+  }
+  .bs-danger summary .lamp {
+    margin-right: 0.15rem;
+  }
+  .bs-danger-body {
+    display: grid;
+    justify-items: start;
+    gap: 0.75rem;
+    padding: 0 1rem 1rem;
+  }
+  .bs-danger-body > .bs-muted {
+    max-width: 62ch;
+  }
+  .bs-confirm {
+    max-width: 42rem;
+  }
+  .bs-confirm-keys {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  /* ------------------------------------------------------------ rows that open a page */
+
+  .js tr[data-rowlink] {
+    cursor: pointer;
+  }
+  .bs-table .bs-open {
+    width: 2.75rem;
+    padding-block: 0.25rem;
+    text-align: right;
+  }
+  .bs-openkey {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    color: var(--ink-soft);
+  }
+  tr:hover .bs-openkey,
+  .bs-openkey:focus-visible {
+    border-color: var(--groove-a);
+    background: var(--face-up);
+    color: var(--ink);
+  }
+
+  /* ------------------------------------------------------------ bulk bar: the selection's own strip */
+
+  .bs-bulk-div {
+    width: 1px;
+    align-self: stretch;
+    background: var(--well-groove);
+  }
+  .bs-bulk-count {
+    color: var(--well-ink);
+  }
+
+  /* ------------------------------------------------------------ confirmation dialog */
+
+  .bs-modal {
+    width: min(28rem, calc(100vw - 2rem));
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    color: var(--well-ink);
+    box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.75);
+  }
+  .bs-modal::backdrop {
+    background: rgb(4 12 14 / 0.55);
+  }
+  .bs-modal-body {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.25rem;
+  }
+  .bs-modal-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    font-size: 1.0625rem;
+  }
+  .bs-modal-title .lamp[data-tone="primary"] {
+    --cap: var(--cap-yellow);
+  }
+  .bs-modal-text {
+    color: var(--well-soft);
+  }
+  .bs-modal-keys {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+  .bs-modal .key.key-danger {
+    background: color-mix(in oklab, var(--cap-red) 85%, var(--well));
+    border-color: transparent;
+    color: var(--well-ink);
+  }
+  .bs-modal .key.key-danger[data-tone="primary"] {
+    background: var(--cap-yellow);
+    color: var(--marker);
+  }
+
+  /* ------------------------------------------------------------ command palette */
+
+  .bs-palette {
+    width: min(40rem, calc(100vw - 2rem));
+    max-height: min(34rem, calc(100svh - 4rem));
+    margin: 10vh auto auto;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    color: var(--well-ink);
+    box-shadow: 0 30px 70px -24px rgb(0 0 0 / 0.8);
+  }
+  .bs-palette[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .bs-palette::backdrop {
+    background: rgb(4 12 14 / 0.5);
+  }
+  .bs-palette-search {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--well-groove);
+    color: var(--well-soft);
+  }
+  .bs-palette-search input {
+    flex: 1;
+    min-width: 0;
+    min-height: 2.25rem;
+    border: 0;
+    background: transparent;
+    color: var(--well-ink);
+    font-size: 1rem;
+    outline: none;
+  }
+  .bs-palette-search input::placeholder {
+    color: var(--well-soft);
+  }
+  .bs-palette .bs-kbd {
+    border-color: var(--well-groove);
+    background: var(--well-up);
+    color: var(--well-soft);
+  }
+  .bs-palette-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.35rem 0.5rem 0.6rem;
+    overscroll-behavior: contain;
+    scrollbar-color: var(--well-soft) var(--well);
+    scrollbar-width: thin;
+  }
+  .bs-palette-label {
+    padding: 0.7rem 0.6rem 0.3rem;
+    color: var(--well-soft);
+  }
+  .bs-palette-item {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 2.75rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: 3px;
+    color: var(--well-ink);
+    text-decoration: none;
+  }
+  .bs-palette-item .bs-icon {
+    flex: none;
+    color: var(--well-soft);
+  }
+  .bs-palette-text {
+    font-weight: 600;
+  }
+  .bs-palette-sub {
+    margin-left: auto;
+    overflow: hidden;
+    color: var(--well-soft);
+    font-size: 0.8125rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bs-palette-item:hover,
+  .bs-palette-item[aria-selected="true"] {
+    background: var(--well-up);
+    box-shadow: inset 2px 0 0 var(--cap-yellow);
+  }
+  .bs-palette-item[aria-selected="true"] .bs-icon {
+    color: var(--cap-yellow);
+  }
+  .bs-palette-none {
+    padding: 1.25rem 0.6rem;
+    color: var(--well-soft);
+  }
+  .bs-palette-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    padding: 0.6rem 1rem;
+    border-top: 1px solid var(--well-groove);
+    color: var(--well-soft);
+    font-size: 0.75rem;
+  }
+  .bs-palette-foot span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  /* A video waiting for the media worker, under its device. */
+  .bs-job {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.8125rem;
+  }
+  .bs-danger-fold > summary .lamp {
+    margin-right: 0.15rem;
+  }
+
+  /* ------------------------------------------------------------ career lanes and charts */
+
+  .bs-chart {
+    border-radius: 0 0 3px 3px;
+  }
+  .bs-lanes {
+    display: grid;
+    gap: 0.45rem;
+    padding: 2.25rem 1rem 1rem;
+    border-radius: 0 0 3px 3px;
+  }
+  .bs-lanes-years {
+    position: relative;
+    height: 0;
+  }
+  .bs-lanes-years span {
+    position: absolute;
+    top: -1.6rem;
+    left: var(--left, 0%);
+    color: var(--well-soft);
+    translate: -50% 0;
+  }
+  /* The first and last years stay inside the well instead of hanging half outside it. */
+  .bs-lanes-years span:first-child {
+    translate: 0 0;
+  }
+  .bs-lanes-years span:last-child {
+    translate: -100% 0;
+  }
+  .bs-lane {
+    position: relative;
+    height: 1.6rem;
+    border-radius: 2px;
+    background: repeating-linear-gradient(
+      to right,
+      transparent 0 calc(10% - 1px),
+      var(--well-groove) calc(10% - 1px) 10%
+    );
+  }
+  .bs-lane-bar {
+    position: absolute;
+    inset-block: 0;
+    left: var(--left, 0%);
+    width: var(--width, 0%);
+    display: flex;
+    align-items: center;
+    min-width: 0.4rem;
+    padding: 0 0.5rem;
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--cap) 80%, transparent);
+    box-shadow: 0 0 10px -3px color-mix(in oklab, var(--cap) 70%, transparent);
+    color: var(--marker);
+    font-size: 0.75rem;
+    font-weight: 650;
+    overflow: hidden;
+  }
+  .bs-lane-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 56rem) {
+    .bs-kpis {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .bs-kpi {
+      padding: 0.75rem;
+    }
+    .bs-kpi-value {
+      font-size: 1.375rem;
+    }
+    /* Two keys a row on a phone: the label is enough, the line of context waits for a wider screen. */
+    .bs-navcards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .bs-navcard {
+      gap: 0.6rem;
+      min-height: 3.25rem;
+      padding: 0.5rem 0.6rem 0.5rem 0.5rem;
+    }
+    .bs-navcard-icon {
+      width: 2.1rem;
+      height: 2.1rem;
+    }
+    .bs-navcard-label {
+      font-size: 0.875rem;
+      line-height: 1.25;
+    }
+    .bs-navcard-desc {
+      display: none;
+    }
+    .bs-crumbs ol > li:not(:last-child) {
+      display: none;
+    }
+    .bs-crumbs ol > li:last-child .bs-crumb-sep {
+      display: none;
+    }
+    .bs-palette {
+      margin-top: 0.75rem;
+      max-height: calc(100svh - 1.5rem);
+    }
+    .bs-palette-sub {
+      display: none;
+    }
+    .bs-actionbar.well {
+      bottom: 0.5rem;
+    }
+    .bs-stack tbody .bs-open {
+      display: none;
+    }
+    .bs-sticky {
+      position: static;
+    }
+    .bs-head {
+      align-items: flex-start;
+    }
+  }
+
   @media (max-width: 70rem) {
     .bs-split {
       grid-template-columns: minmax(0, 1fr);

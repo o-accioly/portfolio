@@ -1,0 +1,10 @@
+{% for record in object_list %}{% url 'backstage:consent_record' record.pk as open_url %}
+<tr data-rowlink="{{ open_url }}">
+  <td data-label="When"><time datetime="{{ record.created_at|date:'c' }}">{{ record.created_at|date:"M j, Y H:i" }}</time></td>
+  <th scope="row" class="font-normal"><a class="bs-link bs-code" href="{{ open_url }}">{{ record.anon_id|slice:":8" }}…</a></th>
+  <td data-label="Action">{{ record.get_action_display }}</td>
+  <td data-label="Analytics">{% if record.analytics %}{% include "backstage/components/badge.html" with on=True label="accepted" %}{% else %}{% include "backstage/components/badge.html" with on=False label="declined" %}{% endif %}</td>
+  <td data-label="Version"><span class="bs-code">{{ record.policy_version }}</span></td>
+  {% include "backstage/components/open_cell.html" with url=open_url label="the record" %}
+</tr>
+{% endfor %}

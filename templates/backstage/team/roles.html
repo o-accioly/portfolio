@@ -5,7 +5,7 @@
     <h1 class="bs-title">{{ page_title }}</h1>
     <p class="bs-lede">Each role is a set of permissions with a rank. System roles are fixed; your own can be edited if they rank below you.</p>
   </div>
-  {% if can_manage %}<div class="bs-actions"><a class="key key-primary" href="{% url 'backstage:role_add' %}">{% bs_icon "plus" 16 %}New role</a></div>{% endif %}
+  {% if perms_backstage.team.manage %}<div class="bs-actions"><a class="key key-primary" href="{% url 'backstage:role_add' %}">{% bs_icon "plus" 16 %}New role</a></div>{% endif %}
 </div>
 <section class="bs-panel" aria-labelledby="overview-title">
   <div class="bs-panel-head"><h2 class="bs-panel-title" id="overview-title">Who can do what</h2><span class="bs-small bs-muted">One column per role, one row per permission.</span></div>

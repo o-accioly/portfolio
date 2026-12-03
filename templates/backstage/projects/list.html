@@ -1,16 +1,8 @@
 {% extends "backstage/base.html" %}{% load backstage %}
 {% block content %}
-<div class="bs-head">
-  <div>
-    <h1 class="bs-title">{{ page_title }}</h1>
-    <p class="bs-lede">Each row is a channel of the desk on the site. The order here is the order there.</p>
-  </div>
-  <div class="bs-actions">
-    {% if can_add %}<a class="key key-primary" href="{% url 'backstage:project_add' %}">{% bs_icon "plus" 16 %}New project</a>{% endif %}
-  </div>
-</div>
+{% include "backstage/components/page_head.html" with lede="Each row is a channel of the desk on the site. The order here is the order there." actions_template="backstage/projects/_head_actions.html" %}
 <section class="bs-panel">
-  {% include "backstage/_c/toolbar.html" %}
+  {% include "backstage/components/filter_bar.html" %}
   <div data-list-results>{% include "backstage/projects/_results.html" %}</div>
 </section>
 {% endblock %}

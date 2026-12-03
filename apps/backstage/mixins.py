@@ -34,7 +34,7 @@ from django.utils.decorators import method_decorator
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.cache import never_cache
 
-from . import navigation
+from . import navigation, palette
 from .access import Access, access_for
 
 SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
@@ -64,6 +64,16 @@ def login_redirect(request: HttpRequest) -> HttpResponseRedirect:
 
 def toast_header(message: str, level: str = "error") -> str:
     return json.dumps({"toast": {"level": level, "message": message}})
+
+
+def shell_context(access: Access, nav_key: str) -> dict[str, Any]:
+    """What the console's frame needs on every page: menu, permissions for templates, palette."""
+    return {
+        "access": access,
+        "perms_backstage": access.perms,
+        "nav": navigation.sidebar(access, nav_key),
+        "palette": palette.groups(access),
+    }
 
 
 @method_decorator(never_cache, name="dispatch")
@@ -132,20 +142,24 @@ class BackstageView(ConsoleView):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)  # type: ignore[misc]
-        context.update(
-            access=self.access,
-            nav=navigation.sidebar(self.access, self.nav_key),
-            page_title=self.get_title(),
-            crumbs=self.get_crumbs(),
-        )
+        context.update(shell_context(self.access, self.nav_key))
+        context.update(page_title=self.get_title(), crumbs=self.get_crumbs())
         return context
 
     def get_title(self) -> str:
         return self.title
 
     def get_crumbs(self) -> list[tuple[str, str]]:
-        """`[(label, url)]` above the title; the page itself is the title, not a crumb."""
-        return []
+        """`[(label, url)]` above the title; the page itself is the title, not a crumb.
+
+        By default the navigation entry the page belongs to (`nav_key`), unless the page *is* that
+        entry: a project's editor gets "Projects", the projects list gets nothing.
+        """
+        item = navigation.entry(self.nav_key)
+        match = getattr(self.request, "resolver_match", None)  # type: ignore[attr-defined]
+        if item is None or (match is not None and match.view_name == item["route"]):
+            return []
+        return [(item["label"], reverse(item["route"]))]
 
     def can(self, codename: str) -> bool:
         return self.access.can(codename)
@@ -186,9 +200,5 @@ class Gated(BackstageView):
             response = HttpResponse(DENIED, status=403, content_type="text/plain; charset=utf-8")
             response["HX-Trigger"] = toast_header(DENIED)
             return response
-        context = {
-            "access": self.access,
-            "nav": navigation.sidebar(self.access, self.nav_key),
-            "page_title": "No permission",
-        }
+        context = {**shell_context(self.access, self.nav_key), "page_title": "No permission"}
         return render(request, "backstage/denied.html", context, status=403)

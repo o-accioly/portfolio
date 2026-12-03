@@ -1,10 +1,10 @@
 {% extends "backstage/base.html" %}
 {% block content %}
-{% include "backstage/_c/page_head.html" with lede="The person gets a temporary password, shown once on the next page. At their first sign-in they change it and turn on the second factor." %}
+{% include "backstage/components/page_head.html" with lede="The person gets a temporary password, shown once on the next page. At their first sign-in they change it and turn on the second factor." %}
 <form class="bs-panel max-w-3xl" method="post" novalidate>
   {% csrf_token %}
-  {% include "backstage/_c/form_errors.html" %}
-  <div class="bs-panel-body bs-form-grid">{% for field in form %}{% include "backstage/_c/field.html" with field=field %}{% endfor %}</div>
+  {% include "backstage/components/form_errors.html" %}
+  <div class="bs-panel-body bs-form-grid">{% for field in form %}{% include "backstage/components/field.html" with field=field %}{% endfor %}</div>
   <div class="bs-panel-body groove flex flex-wrap gap-2 justify-end"><a class="key key-small" href="{% url 'backstage:team' %}">Cancel</a><button class="key key-primary" type="submit">Add</button></div>
 </form>
 {% endblock %}

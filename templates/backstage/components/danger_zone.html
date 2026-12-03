@@ -1,0 +1,11 @@
+{% load backstage %}{# The destructive action of a page, last and folded. Params: title, text, action (POST url, default: this page), action_value, button_label, confirm (question), confirm_title. #}
+<section class="bs-danger" aria-label="Danger zone">
+  <details class="bs-disclose">
+    <summary>{% bs_icon "down" 16 %}<span class="lamp lamp-danger" data-on="true"></span>{{ title }}</summary>
+    <form class="bs-danger-body" method="post"{% if action %} action="{{ action }}"{% endif %} data-bs-confirm="{{ confirm }}" data-bs-confirm-title="{{ confirm_title|default:title }}" data-bs-confirm-ok="{{ button_label }}">
+      {% csrf_token %}{% if action_value %}<input type="hidden" name="action" value="{{ action_value }}">{% endif %}
+      <p class="bs-muted">{{ text }}</p>
+      <button class="key key-small key-danger" type="submit">{% bs_icon "trash" 14 %}{{ button_label }}</button>
+    </form>
+  </details>
+</section>

@@ -8,14 +8,14 @@
 {% if error %}<div class="bs-auth-alert" role="alert">{% bs_icon "lock" 18 %}<p>{{ error }}</p></div>{% endif %}
 <form method="post" class="grid gap-4" novalidate>
   {% csrf_token %}
-  {% include "backstage/_c/field.html" with field=form.code %}
+  {% include "backstage/components/field.html" with field=form.code %}
   <button class="key key-primary w-full" type="submit">Sign in</button>
 </form>
 <details class="bs-disclose">
   <summary>{% bs_icon "down" 16 %}No device? Use a recovery code</summary>
   <form method="post" class="grid gap-4 mt-3" novalidate>
     {% csrf_token %}
-    {% include "backstage/_c/field.html" with field=recovery_form.recovery %}
+    {% include "backstage/components/field.html" with field=recovery_form.recovery %}
     <button class="key key-well w-full" type="submit">Sign in with the code</button>
   </form>
 </details>

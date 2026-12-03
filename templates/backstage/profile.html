@@ -1,29 +1,19 @@
-{% extends "backstage/base.html" %}
+{% extends "backstage/base.html" %}{% load backstage %}
 {% block content %}
-{% include "backstage/_c/page_head.html" with lede="Who signs the site: the author and the company. Shown in the footer, on the author page and in the data for search engines." %}
-<form method="post" novalidate>
+{% include "backstage/components/page_head.html" with lede="Who signs the site: the author and the company. Shown in the footer, on the author page and in the data for search engines." actions_template="backstage/profile_actions.html" %}
+<form method="post" novalidate data-bs-track>
   {% csrf_token %}
-  {% include "backstage/_c/form_errors.html" %}
+  {% include "backstage/components/form_errors.html" %}
   <fieldset class="bs-grid"{% if not can_edit %} disabled{% endif %}>
     <section class="bs-panel" aria-labelledby="who-title">
-      <div class="bs-panel-head"><h2 class="bs-panel-title" id="who-title">Author and company</h2></div>
-      <div class="bs-panel-body bs-form-grid">{% for field in form.plain_fields %}{% include "backstage/_c/field.html" with field=field %}{% endfor %}</div>
+      {% include "backstage/components/section_head.html" with title="Author and company" id="who-title" hint="The same in all three languages." %}
+      <div class="bs-panel-body bs-form-grid">{% for field in form.plain_fields %}{% include "backstage/components/field.html" with field=field %}{% endfor %}</div>
     </section>
     <section class="bs-panel" aria-labelledby="headline-title">
-      <div class="bs-panel-head"><h2 class="bs-panel-title" id="headline-title">Headline by language</h2></div>
-      {% include "backstage/_c/lang_tabs.html" with prefix="profile" %}
+      {% include "backstage/components/section_head.html" with title="Headline by language" id="headline-title" %}
+      {% include "backstage/components/lang_tabs.html" with prefix="profile" %}
     </section>
   </fieldset>
-  {% if can_edit %}<div class="bs-form-actions"><button class="key key-primary" type="submit">Save the profile</button></div>{% endif %}
+  {% if can_edit %}{% include "backstage/components/actionbar.html" with submit_label="Save the profile" %}{% endif %}
 </form>
-<section class="bs-panel mt-4" aria-labelledby="tracks-title">
-  <div class="bs-panel-head"><h2 class="bs-panel-title" id="tracks-title">Career</h2><span class="bs-small bs-muted">Read-only here; it changes through the versioned seed.</span></div>
-  <div class="bs-table-wrap">
-    <table class="bs-table bs-stack">
-      <caption class="sr-only">Career tracks</caption>
-      <thead><tr><th scope="col" class="legend">Track</th><th scope="col" class="legend">Role</th><th scope="col" class="legend">Period</th></tr></thead>
-      <tbody>{% for track in tracks %}<tr data-bus="{{ track.group.key }}"><th scope="row"><span class="bs-status"><span class="lamp" data-on="true"></span>{{ track.name }}</span></th><td data-label="Role">{{ track.role }}</td><td data-label="Period">{{ track.start|date:"M Y" }} – {% if track.end %}{{ track.end|date:"M Y" }}{% else %}now{% endif %}</td></tr>{% endfor %}</tbody>
-    </table>
-  </div>
-</section>
 {% endblock %}

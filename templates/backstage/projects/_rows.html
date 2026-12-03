@@ -1,0 +1,14 @@
+{% for project in object_list %}{% url 'backstage:project' project.pk as open_url %}
+<tr data-rowlink="{{ open_url }}">
+  {% if perms_backstage.projects.publish %}{% include "backstage/components/pick.html" with value=project.pk label=project.name %}{% endif %}
+  <td class="bs-thumb-cell"><span class="bs-tag bs-code">{{ project.code }}</span></td>
+  <th scope="row"><a class="bs-row-title" href="{{ open_url }}">{{ project.name }}</a><p class="bs-small bs-muted">{{ project.kind }}</p></th>
+  <td data-label="Status">{% if project.is_published %}{% include "backstage/components/badge.html" with on=True label="Live" %}{% else %}{% include "backstage/components/badge.html" with on=False label="Offline" %}{% endif %}{% if project.demo_screens %} <span class="bs-tag">demo</span>{% endif %}</td>
+  <td class="bs-num" data-label="Technologies">{{ project.skill_count }}</td>
+  <td class="bs-num" data-label="Screens">{% if perms_backstage.media.view %}<a class="bs-link" href="{% url 'backstage:project_media' project.pk %}">{{ project.screen_count }}</a>{% else %}{{ project.screen_count }}{% endif %}{% if project.asset_count %} <span class="bs-tag" title="uploaded files">+{{ project.asset_count }}</span>{% endif %}</td>
+  <td class="bs-num bs-hide-sm" data-label="Since">{{ project.since|default:"—" }}</td>
+  <td data-label="Updated"><time datetime="{{ project.updated_at|date:'c' }}">{{ project.updated_at|date:"M j, Y" }}</time></td>
+  <td class="bs-num bs-hide-sm" data-label="Position">{{ project.position }}</td>
+  {% include "backstage/components/open_cell.html" with url=open_url label=project.name %}
+</tr>
+{% endfor %}

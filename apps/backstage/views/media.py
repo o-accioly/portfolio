@@ -171,9 +171,6 @@ class MediaView(Gated, TemplateView):
     def get_title(self) -> str:
         return self.project.name
 
-    def get_crumbs(self) -> list[tuple[str, str]]:
-        return [("Screens and media", reverse("backstage:media"))]
-
     def _url(self, anchor: str = "") -> str:
         return reverse("backstage:project_media", args=[self.project.pk]) + (f"#{anchor}" if anchor else "")
 
@@ -248,6 +245,33 @@ class MediaView(Gated, TemplateView):
         context = super().get_context_data(**kwargs)
         rows = self.screens(kwargs.get("bound_captions"))
         totals = ScreenAsset.objects.filter(screen__project=self.project).aggregate(n=Count("pk"), weight=Sum("bytes"))
+        jobs = [
+            (row["screen"], device["key"], device["job"])
+            for row in rows
+            for device in row["devices"]
+            if device["job"] is not None
+        ]
+        failed = [
+            f"{screen.key} · {device}" for screen, device, job in jobs if job.status == TranscodeJob.Status.FAILED
+        ]
+        waiting = sum(1 for _, _, job in jobs if job.status != TranscodeJob.Status.FAILED)
+        context.update(
+            job_alerts=(
+                [{"text": f"{len(failed)} video conversion(s) failed: {', '.join(failed)}. Upload the file again."}]
+                if failed
+                else []
+            )
+            + (
+                [
+                    {
+                        "text": f"{waiting} video(s) waiting for the media worker or being converted. The page shows them once ready."
+                    }
+                ]
+                if waiting
+                else []
+            ),
+            max_attempts=TranscodeJob.MAX_ATTEMPTS,
+        )
         context.update(
             project=self.project,
             monitor=[row for row in rows if row["screen"].section == ProjectScreen.Section.MONITOR],
@@ -255,10 +279,6 @@ class MediaView(Gated, TemplateView):
             screen_form=kwargs.get("screen_form") or ScreenForm(project=self.project, prefix="new"),
             totals={"count": totals["n"] or 0, "bytes": totals["weight"] or 0},
             limits={"image": uploads.IMAGE_MAX_BYTES // uploads.MB, "video": uploads.VIDEO_MAX_BYTES // uploads.MB},
-            can_upload=self.can("media.upload"),
-            can_remove=self.can("media.delete"),
-            can_edit=self.can("projects.edit"),
-            can_open_project=self.can("projects.view"),
             public_url=self.public_url(),
         )
         return context

@@ -1,0 +1,8 @@
+{% load backstage %}{# Active filters as removable chips, "Clear all", and the result count (announced). #}
+<div class="bs-chips">
+  {% for chip in chips %}
+  <a class="bs-chip" href="{{ chip.remove }}" data-list-link aria-label="Remove the filter {{ chip.label }}: {{ chip.value }}"><span class="bs-muted">{{ chip.label }}</span> {{ chip.value }}{% bs_icon "x" 14 %}</a>
+  {% endfor %}
+  {% if chips %}<a class="bs-link bs-small" href="{{ clear_url }}" data-list-link>Clear all</a>{% endif %}
+  <span class="bs-count" aria-live="polite">{{ result_count }} result{{ result_count|pluralize }}</span>
+</div>

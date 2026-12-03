@@ -1,0 +1,7 @@
+{# The video uploaded last for this device, while the media worker has not published it. Param: job. #}
+<div class="bs-job" role="status" data-job="{{ job.status }}">
+  {% if job.status == "failed" %}{% include "backstage/components/badge.html" with on=True tone="danger" label="Conversion failed" %}
+  {% elif job.status == "running" %}<span class="bs-status"><span class="lamp" data-on="true"></span>Converting <span class="bs-muted bs-small">attempt {{ job.attempts }} of {{ max_attempts }}</span></span>
+  {% else %}{% include "backstage/components/badge.html" with on=False label="Waiting to convert" %}{% endif %}
+  {% if job.status == "failed" and job.error %}<p class="bs-error">{{ job.error }}</p>{% elif job.status == "pending" and job.error %}<p class="bs-help">Retrying (attempt {{ job.attempts }} of {{ max_attempts }}) after: {{ job.error }}</p>{% endif %}
+</div>

@@ -1,11 +1,6 @@
 {% extends "backstage/base.html" %}{% load backstage %}
 {% block content %}
-<div class="bs-head">
-  <div>
-    <h1 class="bs-title">{{ page_title }}</h1>
-    <p class="bs-lede">{{ member.user.get_full_name|default:"No name" }} · {{ member.role.name }} · {% if has_2fa %}2FA on{% else %}2FA pending{% endif %}{% if member.invited_by %} · added by {{ member.invited_by.get_username }}{% endif %}</p>
-  </div>
-</div>
+{% include "backstage/components/page_head.html" with status_template="backstage/team/_member_status.html" %}
 {% if temporary_password %}
 <section class="bs-panel mb-4" role="alert" aria-labelledby="temp-title">
   <div class="bs-panel-head"><h2 class="bs-panel-title" id="temp-title">Temporary password</h2>{% bs_icon "key" %}</div>
@@ -15,38 +10,35 @@
   </div>
 </section>
 {% endif %}
-<form method="post" novalidate>
+<form method="post" novalidate data-bs-track>
   {% csrf_token %}
-  {% include "backstage/_c/form_errors.html" %}
+  {% include "backstage/components/form_errors.html" %}
   <div class="bs-grid">
     <section class="bs-panel" aria-labelledby="access-title">
       <div class="bs-panel-head"><h2 class="bs-panel-title" id="access-title">Role and access</h2></div>
       <div class="bs-panel-body bs-form-grid">
-        {% include "backstage/_c/field.html" with field=form.role %}
-        {% include "backstage/_c/field.html" with field=form.is_active %}
-        {% include "backstage/_c/field.html" with field=form.notes wide=True %}
+        {% include "backstage/components/field.html" with field=form.role %}
+        {% include "backstage/components/field.html" with field=form.is_active %}
+        {% include "backstage/components/field.html" with field=form.notes wide=True %}
       </div>
     </section>
     <section class="bs-panel" aria-labelledby="extra-title">
       <div class="bs-panel-head"><h2 class="bs-panel-title" id="extra-title">Extra permissions</h2><span class="bs-small bs-muted">On top of the role. You can only grant what you have yourself.</span></div>
       {% for error in form.extra_permissions.errors %}<p class="bs-error px-4 pt-3">{{ error }}</p>{% endfor %}
-      {% include "backstage/_c/perm_matrix.html" with matrix=extra_matrix field_name="extra_permissions" caption="Extra permissions" %}
+      {% include "backstage/components/perm_matrix.html" with matrix=extra_matrix field_name="extra_permissions" caption="Extra permissions" %}
     </section>
     <section class="bs-panel" aria-labelledby="revoked-title">
       <div class="bs-panel-head"><h2 class="bs-panel-title" id="revoked-title">Revoked permissions</h2><span class="bs-small bs-muted">Taken from this person even if the role grants them.</span></div>
-      {% include "backstage/_c/perm_matrix.html" with matrix=revoked_matrix field_name="revoked_permissions" caption="Revoked permissions" %}
+      {% include "backstage/components/perm_matrix.html" with matrix=revoked_matrix field_name="revoked_permissions" caption="Revoked permissions" %}
     </section>
     <section class="bs-panel" aria-labelledby="effective-title">
       <div class="bs-panel-head"><h2 class="bs-panel-title" id="effective-title">Result today</h2><span class="bs-small bs-muted">(role ∪ extra) − revoked</span></div>
       <div class="bs-panel-body flex flex-wrap gap-1">{% for code in effective %}<span class="bs-tag bs-code">{{ code }}</span>{% empty %}<span class="bs-muted">No permissions.</span>{% endfor %}</div>
     </section>
   </div>
-  <div class="bs-form-actions"><a class="key key-small" href="{% url 'backstage:team' %}">Cancel</a><button class="key key-primary" type="submit">Save access</button></div>
+  {% url 'backstage:team' as team_url %}{% include "backstage/components/actionbar.html" with cancel_url=team_url submit_label="Save access" %}
 </form>
 {% if has_2fa %}
-<form class="bs-panel mt-4 max-w-2xl" method="post" data-confirm="Reset the second factor for {{ member.user.get_username }}? They set it up again at their next sign-in.">
-  {% csrf_token %}<input type="hidden" name="action" value="reset_2fa">
-  <div class="bs-panel-body flex flex-wrap items-center gap-3 justify-between"><p class="bs-muted">Lost the device and the codes? Reset the second factor.</p><button class="key key-small key-danger" type="submit">Reset 2FA</button></div>
-</form>
+{% include "backstage/components/danger_zone.html" with title="Reset the second factor" text="Lost the device and the codes? The person sets up 2FA again at their next sign-in. Until then they cannot open the backstage." action_value="reset_2fa" button_label="Reset 2FA" confirm="Reset the second factor? The person sets it up again at their next sign-in." %}
 {% endif %}
 {% endblock %}

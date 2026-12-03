@@ -1,11 +1,11 @@
 {% extends "backstage/base.html" %}{% load backstage %}
 {% block content %}
 <div class="bs-panel max-w-xl">
-  <div class="bs-empty">
-    {% bs_icon "lock" 22 %}
+  <div class="bs-empty" data-variant="nodata">
+    <span class="bs-empty-icon">{% bs_icon "lock" 22 %}</span>
     <h1 class="bs-title">No permission</h1>
     <p class="bs-muted">Your role does not include this action. If you need it, ask whoever manages the team.</p>
-    <a class="key key-small" href="{% url 'backstage:dashboard' %}">Back to the overview</a>
+    <a class="key key-small" href="{% url 'backstage:dashboard' %}">{% bs_icon "arrow-left" 14 %}Back to the overview</a>
   </div>
 </div>
 {% endblock %}

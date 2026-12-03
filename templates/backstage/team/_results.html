@@ -1,31 +1,8 @@
-{% load backstage %}{% include "backstage/_c/chips.html" %}
+{% include "backstage/components/chips.html" %}
 {% if object_list %}
-<div class="bs-table-wrap">
-  <table class="bs-table bs-stack">
-    <caption class="sr-only">{{ caption }}</caption>
-    <thead><tr>
-      {% include "backstage/_c/sort_th.html" with key="username" %}
-      {% include "backstage/_c/sort_th.html" with key="role" %}
-      <th scope="col" class="legend">Access</th>
-      <th scope="col" class="legend">2FA</th>
-      <th scope="col" class="legend">Adjustments</th>
-      {% include "backstage/_c/sort_th.html" with key="since" %}
-    </tr></thead>
-    <tbody>
-      {% for member in object_list %}
-      <tr>
-        <th scope="row">{% if member.pk in manageable %}<a class="bs-row-title" href="{% url 'backstage:member' member.pk %}">{{ member.user.get_username }}</a>{% else %}<span class="bs-row-title">{{ member.user.get_username }}</span>{% if member.user_id == request.user.pk %} <span class="bs-tag">you</span>{% endif %}{% endif %}<p class="bs-small bs-muted">{{ member.user.get_full_name }}</p></th>
-        <td data-label="Role">{{ member.role.name }} <span class="bs-muted bs-small">· rank {{ member.role.rank }}</span></td>
-        <td data-label="Access"><span class="bs-status"><span class="lamp"{% if member.is_active %} data-on="true"{% endif %}></span>{% if member.is_active %}Active{% else %}Deactivated{% endif %}</span>{% if member.must_change_password %} <span class="bs-tag">temporary password</span>{% endif %}</td>
-        <td data-label="2FA">{% if member.user_id in with_2fa %}On{% else %}<span class="bs-muted">Pending</span>{% endif %}</td>
-        <td data-label="Adjustments">{% if member.extra_permissions %}<span class="bs-tag">+{{ member.extra_permissions|length }}</span> {% endif %}{% if member.revoked_permissions %}<span class="bs-tag">−{{ member.revoked_permissions|length }}</span>{% endif %}{% if not member.extra_permissions and not member.revoked_permissions %}<span class="bs-muted">—</span>{% endif %}</td>
-        <td data-label="Since">{{ member.created_at|date:"M j, Y" }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
-{% include "backstage/_c/pager.html" %}
+{% include "backstage/components/table.html" with head_template="backstage/team/_head.html" rows_template="backstage/team/_rows.html" %}
 {% else %}
-{% include "backstage/_c/empty.html" with empty_title="Only the owners have access for now." empty_text="Add a person with a role: they get a temporary password and turn on the second factor at their first sign-in." %}
+{% url 'backstage:member_add' as add_url %}
+{% if perms_backstage.team.manage %}{% include "backstage/components/empty.html" with icon="users" title="Only the owners have access for now." message="Add a person with a role: they get a temporary password and turn on the second factor at their first sign-in." cta_url=add_url cta_label="Add a person" cta_icon="plus" %}
+{% else %}{% include "backstage/components/empty.html" with icon="users" title="Only the owners have access for now." variant="nodata" %}{% endif %}
 {% endif %}

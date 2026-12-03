@@ -1,0 +1,8 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% include "backstage/components/page_head.html" with lede="When a project's slug changes, its old address keeps answering with a permanent redirect (301), so links shared before still work." %}
+<section class="bs-panel">
+  {% include "backstage/components/filter_bar.html" %}
+  <div data-list-results>{% include "backstage/redirects/_results.html" %}</div>
+</section>
+{% endblock %}

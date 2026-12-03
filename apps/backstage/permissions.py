@@ -43,11 +43,11 @@ MODULES: dict[str, Module] = {
         "label": "Projects",
         "actions": ("view", "add", "edit", "publish", "delete"),
         "help": {
-            "view": "Opens the list and each project's page.",
+            "view": "Opens the list, each project's page and the old addresses that redirect.",
             "add": "Creates new projects (they start offline).",
             "edit": "Changes text, facts, layers, technologies and screen captions.",
             "publish": "Takes a project live or offline.",
-            "delete": "Deletes a project with everything that belongs to it.",
+            "delete": "Deletes a project with everything that belongs to it, or an old address that redirects.",
         },
     },
     "media": {
@@ -61,13 +61,20 @@ MODULES: dict[str, Module] = {
     },
     "skills": {
         "label": "Technologies",
-        "actions": ("view", "edit"),
-        "help": {"view": "Sees buses and technologies.", "edit": "Changes names, texts and order."},
+        "actions": ("view", "add", "edit"),
+        "help": {
+            "view": "Sees buses and technologies.",
+            "add": "Adds a technology to a bus.",
+            "edit": "Changes names, texts and order.",
+        },
     },
     "profile": {
         "label": "Profile",
         "actions": ("view", "edit"),
-        "help": {"view": "Sees the profile and the career.", "edit": "Changes the author's and the company's profile."},
+        "help": {
+            "view": "Sees the profile and the career.",
+            "edit": "Changes the author's and the company's profile, and adds, edits or removes career tracks.",
+        },
     },
     "legal": {
         "label": "Legal documents",
@@ -144,7 +151,7 @@ SYSTEM_ROLES: tuple[SystemRole, ...] = (
         "permissions": [
             *codenames("projects", "view", "add", "edit", "publish"),
             *codenames("media", "view", "upload"),
-            *codenames("skills", "view", "edit"),
+            *codenames("skills", "view", "add", "edit"),
             *codenames("profile", "view", "edit"),
             *codenames("legal", "view"),
         ],

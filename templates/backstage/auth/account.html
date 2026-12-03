@@ -1,6 +1,6 @@
 {% extends "backstage/base.html" %}{% load backstage %}
 {% block content %}
-{% include "backstage/_c/page_head.html" with lede="Your password, your second factor and your recovery codes." %}
+{% include "backstage/components/page_head.html" with lede="Your password, your second factor and your recovery codes." %}
 <div class="bs-split">
   <section class="bs-panel" aria-labelledby="security-title">
     <div class="bs-panel-head"><h2 class="bs-panel-title" id="security-title">Two-step verification</h2>
@@ -12,7 +12,7 @@
       <form method="post" class="grid gap-3 max-w-sm" novalidate>
         {% csrf_token %}
         <p class="bs-help">New codes replace the old ones. Confirm with a code from your authenticator.</p>
-        {% include "backstage/_c/field.html" with field=form.code %}
+        {% include "backstage/components/field.html" with field=form.code %}
         <button class="key justify-self-start" type="submit">Generate new codes</button>
       </form>
       {% endif %}

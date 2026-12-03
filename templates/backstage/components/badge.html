@@ -1,0 +1,2 @@
+{# A status as a lamp and a word. Params: on (lit), label, tone (danger | warn), note (smaller text after). #}
+<span class="bs-status"{% if tone %} data-tone="{{ tone }}"{% endif %}><span class="lamp{% if tone == 'danger' %} lamp-danger{% endif %}"{% if on %} data-on="true"{% endif %}></span>{{ label }}{% if note %} <span class="bs-muted bs-small">{{ note }}</span>{% endif %}</span>

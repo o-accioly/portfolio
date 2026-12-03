@@ -1,0 +1,10 @@
+{% load backstage %}{% for project in object_list %}{% url 'backstage:project_media' project.pk as open_url %}
+<tr data-rowlink="{{ open_url }}">
+  <th scope="row"><a class="bs-row-title" href="{{ open_url }}">{{ project.name }}</a></th>
+  <td class="bs-num" data-label="Pages on the monitor">{{ project.monitor_total }}</td>
+  <td class="bs-num" data-label="Inside">{{ project.inside_total }}</td>
+  <td class="bs-num" data-label="Files">{{ project.asset_total }}</td>
+  <td class="bs-num" data-label="Uploaded size">{{ project.asset_bytes|bytesize }}</td>
+  {% include "backstage/components/open_cell.html" with url=open_url label=project.name %}
+</tr>
+{% endfor %}

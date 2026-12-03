@@ -1,0 +1,8 @@
+<tr>
+  {% include "backstage/components/th_sort.html" with key="name" %}
+  <th scope="col" class="legend bs-num">Pages on the monitor</th>
+  <th scope="col" class="legend bs-num">Inside</th>
+  {% include "backstage/components/th_sort.html" with key="files" numeric=True %}
+  <th scope="col" class="legend bs-num">Uploaded size</th>
+  <th scope="col"><span class="sr-only">Open</span></th>
+</tr>

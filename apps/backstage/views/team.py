@@ -93,9 +93,6 @@ class MemberCreateView(Gated, FormView):
     title = "Add a person"
     nav_key = "team"
 
-    def get_crumbs(self) -> list[tuple[str, str]]:
-        return [("Team", reverse("backstage:team"))]
-
     def get_form_kwargs(self) -> dict[str, Any]:
         return {**super().get_form_kwargs(), "roles": assignable_roles(self.access)}
 
@@ -138,9 +135,6 @@ class MemberEditView(Gated, FormView):
 
     def get_title(self) -> str:
         return self.membership.user.get_username()
-
-    def get_crumbs(self) -> list[tuple[str, str]]:
-        return [("Team", reverse("backstage:team"))]
 
     def get_form_kwargs(self) -> dict[str, Any]:
         self.membership = self.get_membership()
@@ -300,9 +294,6 @@ class RoleEditView(Gated, FormView):
 
     def get_title(self) -> str:
         return self.role.name if self.role else "New role"
-
-    def get_crumbs(self) -> list[tuple[str, str]]:
-        return [("Roles", reverse("backstage:roles"))]
 
     def get_form_kwargs(self) -> dict[str, Any]:
         self.role = self.get_role()

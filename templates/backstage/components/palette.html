@@ -1,0 +1,24 @@
+{% load backstage %}{# Command palette: Ctrl/Cmd+K or "/". Every screen, action and record this member may open, filtered as you type (console.js). #}
+{# Without JavaScript it never opens; the menu and the lists reach the same pages. #}
+<dialog class="bs-palette well" data-palette aria-label="Go to">
+  <div class="bs-palette-search">
+    {% bs_icon "search" 18 %}
+    <label class="sr-only" for="palette-input">Search screens, actions and records</label>
+    <input id="palette-input" type="search" placeholder="Search screens, actions, projects…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" data-palette-input>
+    <kbd class="bs-kbd">Esc</kbd>
+  </div>
+  <div class="bs-palette-list" id="palette-list" role="listbox" aria-label="Results" data-palette-list>
+    {% for group in palette %}
+    <div class="bs-palette-group" role="group" aria-labelledby="pg-{{ forloop.counter }}" data-palette-group>
+      <p class="bs-palette-label legend" id="pg-{{ forloop.counter }}">{{ group.label }}</p>
+      {% for item in group.items %}
+      <a class="bs-palette-item" href="{{ item.url }}" role="option" id="po-{{ forloop.parentloop.counter }}-{{ forloop.counter }}" aria-selected="false" data-palette-item data-text="{{ item.label }} {{ item.sub }} {{ item.keywords }} {{ group.label }}">
+        {% bs_icon item.icon 16 %}<span class="bs-palette-text">{{ item.label }}</span>{% if item.sub %}<span class="bs-palette-sub">{{ item.sub }}</span>{% endif %}
+      </a>
+      {% endfor %}
+    </div>
+    {% endfor %}
+    <p class="bs-palette-none" data-palette-none hidden>Nothing here by that name. Try a project, a technology or a screen.</p>
+  </div>
+  <p class="bs-palette-foot"><span><kbd class="bs-kbd">↑</kbd><kbd class="bs-kbd">↓</kbd> move</span><span><kbd class="bs-kbd">Enter</kbd> open</span><span><kbd class="bs-kbd">/</kbd> or <kbd class="bs-kbd">Ctrl K</kbd> search</span><span><kbd class="bs-kbd">N</kbd> new, on a list</span></p>
+</dialog>

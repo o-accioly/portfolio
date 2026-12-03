@@ -1,29 +1,6 @@
-{% load backstage %}{% include "backstage/_c/chips.html" %}
+{% include "backstage/components/chips.html" %}
 {% if object_list %}
-<div class="bs-table-wrap">
-  <table class="bs-table bs-stack">
-    <caption class="sr-only">{{ caption }}</caption>
-    <thead><tr>
-      {% include "backstage/_c/sort_th.html" with key="when" %}
-      <th scope="col" class="legend">Person</th>
-      <th scope="col" class="legend">Action</th>
-      <th scope="col" class="legend">Target</th>
-      <th scope="col" class="legend bs-num">Fields</th>
-    </tr></thead>
-    <tbody>
-      {% for entry in object_list %}
-      <tr>
-        <td data-label="When"><time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:"M j, Y H:i:s" }}</time></td>
-        <td data-label="Person">{{ entry.actor_label|default:"—" }}</td>
-        <th scope="row"><a class="bs-row-title" href="{% url 'backstage:audit_entry' entry.pk %}">{{ action_labels|lookup:entry.action|default:entry.action }}</a><p class="bs-small bs-muted bs-code">{{ entry.action }}</p></th>
-        <td data-label="Target">{{ entry.target_repr|default:"—" }}</td>
-        <td class="bs-num" data-label="Fields">{{ entry.changes|length }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
-{% include "backstage/_c/pager.html" %}
+{% include "backstage/components/table.html" with head_template="backstage/audit/_head.html" rows_template="backstage/audit/_rows.html" %}
 {% else %}
-{% include "backstage/_c/empty.html" with empty_title="Nothing recorded yet." empty_text="Sign-ins, sign-outs and every change made here show up in this list." %}
+{% include "backstage/components/empty.html" with icon="list" title="Nothing recorded yet." message="Sign-ins, sign-outs and every change made here show up in this list." variant="nodata" %}
 {% endif %}

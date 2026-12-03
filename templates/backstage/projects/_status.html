@@ -1,0 +1,1 @@
+{% if object.is_published %}{% include "backstage/components/badge.html" with on=True label="Live" %}{% else %}{% include "backstage/components/badge.html" with on=False label="Offline" %}{% endif %}<span class="bs-small bs-muted">{{ object.code }} · /projects/{{ object.slug }}/ · updated {{ object.updated_at|date:"M j, Y H:i" }}</span>

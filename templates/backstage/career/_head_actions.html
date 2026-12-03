@@ -1,0 +1,2 @@
+{% load backstage %}<a class="key key-small" href="{% url 'backstage:profile' %}">{% bs_icon "badge" 16 %}Profile</a>
+{% if perms_backstage.profile.edit %}<a class="key key-primary" href="{% url 'backstage:career_add' %}" data-shortcut-new aria-keyshortcuts="N">{% bs_icon "plus" 16 %}New track</a>{% endif %}

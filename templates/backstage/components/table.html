@@ -1,0 +1,10 @@
+{# Every list's table: the scroll region, caption, head and rows from includes, then the pager. #}
+{# Params: caption, head_template, rows_template, flat (no cards on phones), extra_class. #}
+<div class="bs-table-wrap" role="region" aria-label="{{ caption }}" tabindex="0">
+  <table class="bs-table{% if not flat %} bs-stack{% endif %}{% if extra_class %} {{ extra_class }}{% endif %}">
+    <caption class="sr-only">{{ caption }}{% if result_count is not None %}, {{ result_count }} in total{% endif %}</caption>
+    <thead>{% include head_template %}</thead>
+    <tbody>{% include rows_template %}</tbody>
+  </table>
+</div>
+{% include "backstage/components/pager.html" %}

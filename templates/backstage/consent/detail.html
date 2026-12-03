@@ -1,0 +1,26 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% include "backstage/components/page_head.html" with lede="One choice made in the cookie notice, as recorded. Records are never edited." %}
+<div class="bs-split">
+  <section class="bs-panel" aria-labelledby="choice-title">
+    {% include "backstage/components/section_head.html" with title="The choice" id="choice-title" %}
+    <dl class="bs-panel-body bs-facts">
+      <div><dt class="legend bs-muted">Recorded</dt><dd><time datetime="{{ record.created_at|date:'c' }}">{{ record.created_at|date:"M j, Y H:i:s" }}</time></dd></div>
+      <div><dt class="legend bs-muted">Action</dt><dd>{{ record.get_action_display }}</dd></div>
+      <div><dt class="legend bs-muted">Policy version</dt><dd class="bs-code">{{ record.policy_version }}</dd></div>
+      <div><dt class="legend bs-muted">Anonymous id</dt><dd class="bs-code">{{ record.anon_id }}</dd></div>
+      <div><dt class="legend bs-muted">Browser</dt><dd class="bs-small">{{ record.user_agent|default:"—" }}</dd></div>
+    </dl>
+    <div class="bs-panel-head groove"><h3 class="bs-panel-title">Categories</h3></div>
+    <ul class="bs-feed">{% for name, value in categories %}<li>{% if value %}<span class="lamp" data-on="true"></span>{% else %}<span class="lamp"></span>{% endif %}<span class="bs-code">{{ name }}</span><span class="bs-small bs-muted">{% if value %}allowed{% else %}refused{% endif %}</span></li>{% empty %}<li><span></span><span class="bs-muted">Only the necessary cookies.</span><span></span></li>{% endfor %}</ul>
+  </section>
+  <section class="bs-panel" aria-labelledby="history-title">
+    {% include "backstage/components/section_head.html" with title="Same visitor, other choices" id="history-title" hint="Linked only by the anonymous id." %}
+    {% if history %}
+    <ol class="bs-feed">{% for other in history %}<li><span class="lamp" data-on="true"></span><a class="bs-row-title" href="{% url 'backstage:consent_record' other.pk %}">{{ other.get_action_display }}</a><span class="bs-small bs-muted">{{ other.created_at|date:"M j, Y H:i" }} · {{ other.policy_version }}</span></li>{% endfor %}</ol>
+    {% else %}
+    {% include "backstage/components/empty.html" with icon="check" title="The only choice from this visitor." message="A later change in the cookie notice would show up here." variant="ok" compact=True %}
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

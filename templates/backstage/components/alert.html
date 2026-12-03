@@ -1,0 +1,10 @@
+{% load backstage %}{# What needs attention, only when something does. Params: items = [{text, url, action}], title. #}
+{% if items %}
+<section class="bs-alert" aria-labelledby="attention-title">
+  <span class="bs-alert-icon">{% bs_icon "alert" 18 %}</span>
+  <div>
+    <h2 class="bs-alert-title" id="attention-title">{{ title|default:"Needs attention" }}</h2>
+    <ul>{% for item in items %}<li><span>{{ item.text }}</span>{% if item.url %} <a class="bs-link" href="{{ item.url }}">{{ item.action }}</a>{% endif %}</li>{% endfor %}</ul>
+  </div>
+</section>
+{% endif %}

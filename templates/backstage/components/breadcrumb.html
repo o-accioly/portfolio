@@ -1,0 +1,8 @@
+{% load backstage %}{# The trail above every page: Backstage › the menu entry the page belongs to › the page. #}
+<nav class="bs-crumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="{% url 'backstage:dashboard' %}">Backstage</a></li>
+    {% for label, url in crumbs %}<li><span class="bs-crumb-sep" aria-hidden="true">{% bs_icon "chevron" 14 %}</span><a href="{{ url }}">{{ label }}</a></li>{% endfor %}
+    {% if page_title %}<li><span class="bs-crumb-sep" aria-hidden="true">{% bs_icon "chevron" 14 %}</span><span aria-current="page">{{ page_title }}</span></li>{% endif %}
+  </ol>
+</nav>

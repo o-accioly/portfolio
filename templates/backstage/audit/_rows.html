@@ -1,0 +1,10 @@
+{% load backstage %}{% for entry in object_list %}{% url 'backstage:audit_entry' entry.pk as open_url %}
+<tr data-rowlink="{{ open_url }}">
+  <td data-label="When"><time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:"M j, Y H:i:s" }}</time></td>
+  <td data-label="Person">{{ entry.actor_label|default:"—" }}</td>
+  <th scope="row"><a class="bs-row-title" href="{{ open_url }}">{{ action_labels|lookup:entry.action|default:entry.action }}</a><p class="bs-small bs-muted bs-code">{{ entry.action }}</p></th>
+  <td data-label="Target">{{ entry.target_repr|default:"—" }}</td>
+  <td class="bs-num" data-label="Fields">{{ entry.changes|length }}</td>
+  {% include "backstage/components/open_cell.html" with url=open_url label="the entry" %}
+</tr>
+{% endfor %}

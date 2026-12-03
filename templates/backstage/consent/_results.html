@@ -1,29 +1,6 @@
-{% include "backstage/_c/chips.html" %}
+{% include "backstage/components/chips.html" %}
 {% if object_list %}
-<div class="bs-table-wrap">
-  <table class="bs-table bs-stack">
-    <caption class="sr-only">{{ caption }}</caption>
-    <thead><tr>
-      {% include "backstage/_c/sort_th.html" with key="when" %}
-      <th scope="col" class="legend">Identifier</th>
-      {% include "backstage/_c/sort_th.html" with key="action" %}
-      <th scope="col" class="legend">Analytics</th>
-      <th scope="col" class="legend">Version</th>
-    </tr></thead>
-    <tbody>
-      {% for record in object_list %}
-      <tr>
-        <td data-label="When"><time datetime="{{ record.created_at|date:'c' }}">{{ record.created_at|date:"M j, Y H:i" }}</time></td>
-        <th scope="row" class="font-normal"><span class="bs-code">{{ record.anon_id|slice:":8" }}…</span></th>
-        <td data-label="Action">{{ record.get_action_display }}</td>
-        <td data-label="Analytics"><span class="bs-status"><span class="lamp"{% if record.analytics %} data-on="true"{% endif %}></span>{% if record.analytics %}accepted{% else %}declined{% endif %}</span></td>
-        <td data-label="Version"><span class="bs-code">{{ record.policy_version }}</span></td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</div>
-{% include "backstage/_c/pager.html" %}
+{% include "backstage/components/table.html" with head_template="backstage/consent/_head.html" rows_template="backstage/consent/_rows.html" %}
 {% else %}
-{% include "backstage/_c/empty.html" with empty_title="No consent records." empty_text="Each choice made in the site's cookie notice becomes a line here." %}
+{% include "backstage/components/empty.html" with icon="check" title="No consent records." message="Each choice made in the site's cookie notice becomes a line here." variant="nodata" %}
 {% endif %}

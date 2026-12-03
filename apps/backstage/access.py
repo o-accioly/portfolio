@@ -46,6 +46,45 @@ class Access:
     def can_module(self, module: str) -> bool:
         return f"{module}.view" in self.permissions
 
+    @property
+    def perms(self) -> MemberPerms:
+        """`{% if perms_backstage.projects.publish %}` in templates (see `MemberPerms`)."""
+        return MemberPerms(self)
+
+
+class _ModulePerms:
+    """One module's actions as attributes: `.publish` is True when the person holds `<module>.publish`."""
+
+    __slots__ = ("_access", "_module")
+
+    def __init__(self, access: Access, module: str) -> None:
+        self._access = access
+        self._module = module
+
+    def __getattr__(self, action: str) -> bool:
+        if action.startswith("_"):
+            raise AttributeError(action)
+        return self._access.can(f"{self._module}.{action}")
+
+
+class MemberPerms:
+    """The template side of `Access.can`, the same shape as Diapasão's `perms_backstage`.
+
+    `perms_backstage.<module>.<action>` is True or False; an unknown module or action is False, never
+    an error, so a typo hides a control instead of showing one. Templates hide every control the
+    person could not use, and the view checks again: a hidden button never answers 403.
+    """
+
+    __slots__ = ("_access",)
+
+    def __init__(self, access: Access) -> None:
+        self._access = access
+
+    def __getattr__(self, module: str) -> _ModulePerms:
+        if module.startswith("_") or module not in perms.MODULES:
+            raise AttributeError(module)
+        return _ModulePerms(self._access, module)
+
 
 def access_for(user: Any) -> Access | None:
     if user is None or not user.is_authenticated or not user.is_active:

@@ -1,49 +1,12 @@
-{% load backstage %}{% include "backstage/_c/chips.html" %}
+{% load backstage %}{% include "backstage/components/chips.html" %}
 {% if object_list %}
 <form method="post" action="{% url 'backstage:projects' %}{% if request.GET %}?{{ request.GET.urlencode }}{% endif %}" data-bulk>
   {% csrf_token %}
-  <div class="bs-table-wrap">
-    <table class="bs-table bs-stack">
-      <caption class="sr-only">{{ caption }}, {{ result_count }} in total</caption>
-      <thead>
-        <tr>
-          {% if can_publish %}<th scope="col" class="bs-pick"><label class="bs-check"><input type="checkbox" data-bulk-all><span class="sr-only">Select all on this page</span></label></th>{% endif %}
-          <th scope="col" class="bs-thumb-cell"><span class="sr-only">Code</span></th>
-          {% include "backstage/_c/sort_th.html" with key="name" %}
-          <th scope="col" class="legend">Status</th>
-          <th scope="col" class="legend bs-num">Technologies</th>
-          <th scope="col" class="legend bs-num">Screens</th>
-          {% include "backstage/_c/sort_th.html" with key="since" numeric=True %}
-          {% include "backstage/_c/sort_th.html" with key="updated" %}
-          {% include "backstage/_c/sort_th.html" with key="position" numeric=True %}
-        </tr>
-      </thead>
-      <tbody>
-        {% for project in object_list %}
-        <tr>
-          {% if can_publish %}<td class="bs-pick"><label class="bs-check"><input type="checkbox" name="ids" value="{{ project.pk }}" data-bulk-item><span class="sr-only">Select {{ project.name }}</span></label></td>{% endif %}
-          <td class="bs-thumb-cell"><span class="bs-tag bs-code">{{ project.code }}</span></td>
-          <th scope="row"><a class="bs-row-title" href="{% url 'backstage:project' project.pk %}">{{ project.name }}</a><p class="bs-small bs-muted">{{ project.kind }}</p></th>
-          <td data-label="Status"><span class="bs-status"><span class="lamp"{% if project.is_published %} data-on="true"{% endif %}></span>{% if project.is_published %}Live{% else %}Offline{% endif %}</span>{% if project.demo_screens %} <span class="bs-tag">demo</span>{% endif %}</td>
-          <td class="bs-num" data-label="Technologies">{{ project.skill_count }}</td>
-          <td class="bs-num" data-label="Screens">{% if can_media %}<a class="bs-link" href="{% url 'backstage:project_media' project.pk %}">{{ project.screen_count }}</a>{% else %}{{ project.screen_count }}{% endif %}{% if project.asset_count %} <span class="bs-tag" title="uploaded files">+{{ project.asset_count }}</span>{% endif %}</td>
-          <td class="bs-num bs-hide-sm" data-label="Since">{{ project.since|default:"—" }}</td>
-          <td data-label="Updated"><time datetime="{{ project.updated_at|date:'c' }}">{{ project.updated_at|date:"M j, Y" }}</time></td>
-          <td class="bs-num bs-hide-sm" data-label="Position">{{ project.position }}</td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-  {% if can_publish %}
-  <div class="bs-bulk well" data-bulk-bar>
-    <p class="bs-bulk-count" aria-live="polite" data-bulk-count>No project selected</p>
-    <button class="key key-well key-small" type="submit" name="action" value="unpublish" data-bulk-submit>Take offline</button>
-    <button class="key key-primary key-small" type="submit" name="action" value="publish" data-bulk-submit>Go live</button>
-  </div>
-  {% endif %}
+  {% include "backstage/components/table.html" with head_template="backstage/projects/_head.html" rows_template="backstage/projects/_rows.html" %}
+  {% if perms_backstage.projects.publish %}{% include "backstage/components/bulk_bar.html" with noun="projects" actions_template="backstage/projects/_bulk.html" %}{% endif %}
 </form>
-{% include "backstage/_c/pager.html" %}
 {% else %}
-{% include "backstage/_c/empty.html" with empty_title="No projects yet." empty_text="Create the first one: it stays offline until you take it live." %}
+{% url 'backstage:project_add' as add_url %}
+{% if perms_backstage.projects.add %}{% include "backstage/components/empty.html" with icon="sliders" title="No projects yet." message="Create the first one: it stays offline until you take it live." cta_url=add_url cta_label="New project" cta_icon="plus" %}
+{% else %}{% include "backstage/components/empty.html" with icon="sliders" title="No projects yet." message="Someone with the “Projects · Create” permission adds them." variant="nodata" %}{% endif %}
 {% endif %}

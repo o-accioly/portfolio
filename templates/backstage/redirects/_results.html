@@ -1,0 +1,10 @@
+{% include "backstage/components/chips.html" %}
+{% if object_list %}
+<form method="post" action="{% url 'backstage:redirects' %}{% if request.GET %}?{{ request.GET.urlencode }}{% endif %}" data-bulk>
+  {% csrf_token %}<input type="hidden" name="action" value="delete">
+  {% include "backstage/components/table.html" with head_template="backstage/redirects/_head.html" rows_template="backstage/redirects/_rows.html" %}
+  {% if perms_backstage.projects.delete %}{% include "backstage/components/bulk_bar.html" with noun="addresses" actions_template="backstage/redirects/_bulk.html" %}{% endif %}
+</form>
+{% else %}
+{% include "backstage/components/empty.html" with icon="redirect" title="No old addresses." message="Every project still has its first slug. Renaming one adds a line here by itself." variant="ok" %}
+{% endif %}

@@ -16,8 +16,8 @@ from django.urls import reverse
 from PIL import Image
 
 from apps.backstage.models import AuditLog
-from apps.backstage.views.public import csv_cell
 from apps.consent.models import ConsentRecord
+from apps.core.text import csv_cell
 from apps.projects.models import Project, ProjectScreen, ScreenAsset
 from apps.skills.models import Skill
 

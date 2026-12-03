@@ -1,0 +1,10 @@
+{% for track in tracks %}{% url 'backstage:career_track' track.pk as open_url %}
+<tr data-rowlink="{{ open_url }}" data-bus="{{ track.group.key }}">
+  <th scope="row"><a class="bs-row-title" href="{{ open_url }}">{{ track.name }}</a><p class="bs-small bs-muted bs-code">{{ track.key }}</p></th>
+  <td data-label="Role">{{ track.role }}</td>
+  <td data-label="Period">{{ track.start|date:"M Y" }} – {% if track.end %}{{ track.end|date:"M Y" }}{% else %}{% include "backstage/components/badge.html" with on=True label="now" %}{% endif %}</td>
+  <td data-label="Colour"><span class="bs-status"><span class="lamp" data-on="true"></span>{{ track.group.name }}</span></td>
+  <td class="bs-num" data-label="Position">{{ track.position }}</td>
+  {% include "backstage/components/open_cell.html" with url=open_url label=track.name %}
+</tr>
+{% endfor %}
