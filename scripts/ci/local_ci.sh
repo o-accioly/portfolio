@@ -14,7 +14,7 @@
 # a stage that may fail for an environment reason checks for it first and says what to start.
 set -euo pipefail
 
-ALL_STAGES=(lint changelog security-code security-deps secrets migrations check-deploy tests)
+ALL_STAGES=(lint changelog security-code security-deps secrets deploy-script lockfile migrations check-deploy tests)
 # The pre-flight of /pr: cheap, no database, no network beyond git.
 PREFLIGHT=lint,changelog,secrets,migrations
 
@@ -28,8 +28,10 @@ Portfólio — as etapas do CI (.github/workflows/ci.yml), rodadas localmente.
   scripts/ci/local_ci.sh --from tests          desta etapa até o fim
   scripts/ci/local_ci.sh --list                lista as etapas
 
-Etapas: lint · changelog · security-code · security-deps · secrets · migrations · check-deploy · tests
+Etapas: lint · changelog · security-code · security-deps · secrets · deploy-script · lockfile ·
+        migrations · check-deploy · tests
 Para no primeiro vermelho. A base da comparação é CI_BASE (padrão origin/main).
+A etapa lockfile consulta o PyPI (pip-compile).
 A etapa tests precisa do Postgres de docker-compose.dev.yml; TEST_DB_NAME isola rodadas paralelas
 (o padrão já leva o nome da worktree).
 TXT
@@ -114,6 +116,14 @@ stage_secrets() {
   if ! git diff --cached --quiet; then
     "$PYTHON" scripts/ci/check_diff.py
   fi
+}
+
+stage_deploy_script() {
+  "$PYTHON" -m unittest discover -s scripts/deploy/tests -q
+}
+
+stage_lockfile() {
+  bash scripts/ci/check_lock.sh
 }
 
 stage_migrations() {

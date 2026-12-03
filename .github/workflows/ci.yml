@@ -1,19 +1,25 @@
-# Continuous integration: every pull request and every push to main.
-# Static checks run without services; the test job brings Postgres and Redis like production.
+# Continuous integration: every pull request, the merge queue and every push to main.
+#   static, tests  the gate of a pull request (no services / Postgres and Redis like production).
+#   image          builds both Docker targets (runtime, worker) and scans them with Trivy.
+#   publish        push to main only: builds them once more from the same cache, pushes them to GHCR
+#                  with provenance and SBOM, and attests both. A release (release.yml) never builds:
+#                  it promotes the digest published here for the tagged commit.
+# Every action is pinned to a full commit SHA; every job asks only for the permissions it uses.
 name: CI
 
 on:
   pull_request:
+  merge_group:
   push:
     branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A newer push to a pull request makes the older run useless; on main every commit is published.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   PYTHON_VERSION: "3.14"
@@ -23,12 +29,19 @@ jobs:
   static:
     name: Lint, types and security
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v5
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
@@ -41,25 +54,35 @@ jobs:
       - name: Release-note fragments
         env:
           BASE_REF: ${{ github.base_ref }}
+          MERGE_BASE: ${{ github.event.merge_group.base_sha }}
         run: |
           if [ -n "$BASE_REF" ]; then
             python -m apps.core.changelog_lint --base "origin/$BASE_REF"
+          elif [ -n "$MERGE_BASE" ]; then
+            python -m apps.core.changelog_lint --base "$MERGE_BASE"
           else
             python -m apps.core.changelog_lint
           fi
       - name: Public-repo guard (secrets, personal data, forbidden files, hard-coded values)
         env:
           BASE_REF: ${{ github.base_ref }}
+          MERGE_BASE: ${{ github.event.merge_group.base_sha }}
           BEFORE: ${{ github.event.before }}
         run: |
           python -m unittest discover -s scripts/ci/tests
           if [ -n "$BASE_REF" ]; then
             python scripts/ci/check_diff.py --base "origin/$BASE_REF"
+          elif [ -n "$MERGE_BASE" ]; then
+            python scripts/ci/check_diff.py --base "$MERGE_BASE"
           elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
             python scripts/ci/check_diff.py --base "$BEFORE"
           else
             python scripts/ci/check_diff.py --all
           fi
+      - name: Deploy script (Dokploy) tests
+        run: python -m unittest discover -s scripts/deploy/tests
+      - name: Production lock matches its inputs
+        run: bash scripts/ci/check_lock.sh
       - name: Bandit (SAST)
         run: bandit -c pyproject.toml -r apps config -q
       - name: pip-audit (known vulnerabilities)
@@ -68,6 +91,9 @@ jobs:
   tests:
     name: Tests and migrations
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
     services:
       postgres:
         image: postgres:18-alpine
@@ -86,10 +112,14 @@ jobs:
       DATABASE_URL: postgres://portfolio:portfolio@127.0.0.1:5432/portfolio
       REDIS_URL: redis://127.0.0.1:6379
     steps:
-      - uses: actions/checkout@v5
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
           cache: pip
@@ -113,19 +143,140 @@ jobs:
         run: python manage.py test apps --parallel auto
 
   image:
-    name: Docker image
+    name: Docker image (${{ matrix.target }})
     runs-on: ubuntu-latest
-    needs: [static, tests]
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [runtime, worker]
     steps:
-      - uses: actions/checkout@v5
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
-      - name: Build
-        run: docker build --target runtime -t portfolio:ci .
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+      - name: Build (loaded locally, not pushed)
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+        with:
+          context: .
+          target: ${{ matrix.target }}
+          load: true
+          push: false
+          provenance: false
+          sbom: false
+          tags: portfolio-ci:${{ matrix.target }}
+          build-args: GIT_SHA=${{ github.sha }}
+          cache-from: type=gha,scope=${{ matrix.target }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.target }}
       - name: Trivy (image vulnerabilities)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
         with:
-          image-ref: portfolio:ci
+          image-ref: portfolio-ci:${{ matrix.target }}
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: "1"
+
+  publish:
+    name: Publish ${{ matrix.target }} to GHCR
+    needs: [static, tests, image]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write       # push to ghcr.io/o-accioly/*
+      id-token: write       # keyless signing of the attestations (Sigstore)
+      attestations: write   # store the attestations in the repository
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: runtime
+            image: ghcr.io/o-accioly/portfolio
+          - target: worker
+            image: ghcr.io/o-accioly/portfolio-worker
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Tags and OCI labels
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6.2.0
+        with:
+          images: ${{ matrix.image }}
+          # sha-<40 hex> is what a release looks up; the short one and `main` are for people.
+          tags: |
+            type=sha,format=long
+            type=sha
+            type=raw,value=main,enable={{is_default_branch}}
+          labels: |
+            org.opencontainers.image.title=${{ matrix.target == 'worker' && 'portfolio-worker' || 'portfolio' }}
+      - name: Build and push
+        id: build
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
+        with:
+          context: .
+          target: ${{ matrix.target }}
+          push: true
+          # The build arguments end up in the provenance: GIT_SHA only, never a secret.
+          provenance: mode=max
+          sbom: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          annotations: ${{ steps.meta.outputs.annotations }}
+          build-args: GIT_SHA=${{ github.sha }}
+          cache-from: type=gha,scope=${{ matrix.target }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.target }}
+      - name: SBOM (SPDX) of the pushed digest
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56  # v0.24.4
+        with:
+          image: ${{ matrix.image }}@${{ steps.build.outputs.digest }}
+          registry-username: ${{ github.actor }}
+          registry-password: ${{ secrets.GITHUB_TOKEN }}
+          format: spdx-json
+          output-file: ${{ runner.temp }}/sbom-${{ matrix.target }}.spdx.json
+          artifact-name: sbom-${{ matrix.target }}.spdx.json
+      - name: Attest build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6  # v4.2.2
+        with:
+          subject-name: ${{ matrix.image }}
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+          # Storage records exist only for organization-owned repositories.
+          create-storage-record: false
+      - name: Attest the SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6  # v4.2.2
+        with:
+          subject-name: ${{ matrix.image }}
+          subject-digest: ${{ steps.build.outputs.digest }}
+          sbom-path: ${{ runner.temp }}/sbom-${{ matrix.target }}.spdx.json
+          push-to-registry: true
+          create-storage-record: false
+      - name: Summary
+        env:
+          IMAGE: ${{ matrix.image }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          {
+            echo "### $IMAGE"
+            echo
+            echo "- tag: \`sha-$GITHUB_SHA\`"
+            echo "- digest: \`$DIGEST\`"
+          } >> "$GITHUB_STEP_SUMMARY"

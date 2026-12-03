@@ -4,6 +4,11 @@
 # Uploaded screens live in the `media` volume: written by `web` and `media_worker`, served read-only
 # by `media` (Dokploy domain: same host, path /media, service media, port 80, path not stripped).
 # Uploaded videos are converted by `media_worker`, the only image with ffmpeg (Dockerfile `worker`).
+#
+# Nothing is built here: CI builds both images once per commit on main and publishes them to GHCR,
+# and the release workflow points WEB_DIGEST / WORKER_DIGEST (Dokploy's Environment tab) at the
+# digests of the tagged commit. A digest is immutable: what was scanned and attested is what runs.
+# To try the stack locally, build the images and pass their ids (README, "Publicar").
 services:
   db:
     image: postgres:18-alpine
@@ -33,10 +38,7 @@ services:
       retries: 10
 
   migrate:
-    build:
-      context: .
-      target: runtime
-    image: oaccioly/portfolio:latest
+    image: ghcr.io/o-accioly/portfolio@${WEB_DIGEST:?set WEB_DIGEST}
     command: ["python", "manage.py", "migrate", "--noinput"]
     environment: &app-env
       DJANGO_SETTINGS_MODULE: config.settings.production
@@ -79,7 +81,7 @@ services:
     restart: "no"
 
   web:
-    image: oaccioly/portfolio:latest
+    image: ghcr.io/o-accioly/portfolio@${WEB_DIGEST:?set WEB_DIGEST}
     restart: unless-stopped
     environment: *app-env
     volumes:
@@ -100,10 +102,7 @@ services:
   # Converts the videos uploaded in the backstage (queue in Postgres, `manage.py media_worker`). Same
   # code and environment as web, plus ffmpeg; it serves nothing. Stops after the job in hand.
   media_worker:
-    build:
-      context: .
-      target: worker
-    image: oaccioly/portfolio-worker:latest
+    image: ghcr.io/o-accioly/portfolio-worker@${WORKER_DIGEST:?set WORKER_DIGEST}
     restart: unless-stopped
     environment: *app-env
     volumes:

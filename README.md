@@ -208,41 +208,103 @@ válidas até você esvaziar a lista.
 
 ## Release
 
-As notas de versão saem de fragmentos de uma linha em `changelog.d/` (regras no README de lá). Para lançar
-a versão `X.Y.Z`:
+As notas de versão saem de fragmentos de uma linha em `changelog.d/` (regras no README de lá). A versão
+`X.Y.Z` nasce num PR de release (`towncrier build --version X.Y.Z` e `bump-my-version bump minor`; a skill
+`/release` faz o passo a passo) e vai ao ar quando a tag anotada `vX.Y.Z` é empurrada:
 
 ```bash
-.venv/bin/towncrier build --version X.Y.Z
+git tag -a vX.Y.Z -m vX.Y.Z origin/main && git push origin vX.Y.Z
 ```
 
-```bash
-.venv/bin/bump-my-version bump minor
-```
+**Constrói uma vez, promove o digest.** Nada é compilado no deploy:
 
-Commite, faça o merge na `main`, crie a tag anotada `vX.Y.Z` e rode o workflow **Release** com ela. A guarda
-(`python -m apps.core.release_guard`) confere que a tag está na `main`, que o `pyproject.toml` declara a
-mesma versão e que o `CHANGELOG.md` tem a seção; só então o Dokploy recompila o compose e o workflow espera
-`/health/` responder.
+1. **CI na `main`** (`.github/workflows/ci.yml`). Cada push na `main` passa por lint, testes, Trivy e só
+   então o job `publish` compila as duas imagens (`runtime` e `worker` do `Dockerfile`) e as publica no
+   GHCR, `ghcr.io/o-accioly/portfolio` e `ghcr.io/o-accioly/portfolio-worker`, com a tag `sha-<commit>`,
+   proveniência SLSA (`mode=max`), SBOM e atestados assinados (`actions/attest`). O commit vai para dentro
+   da imagem (`GIT_SHA`) e o `/health/` responde `{"status", "version", "commit"}`.
+2. **Tag `vX.Y.Z`** (`.github/workflows/release.yml`). A guarda (`apps.core.release_guard`) confere que a tag
+   está na `main`, que o `pyproject.toml` declara a mesma versão e que o `CHANGELOG.md` tem a seção. O job
+   `promote` espera as imagens `sha-<commit da tag>`, verifica a proveniência (`gh attestation verify`: feita
+   pelo `ci.yml`, na `main`, desse commit, em runner do GitHub), passa o Trivy nos digests e acrescenta a
+   tag `vX.Y.Z` ao **mesmo digest**, sem recompilar.
+3. **Deploy** (job `deploy`, ambiente `production`, `scripts/deploy/dokploy.py`). Guarda os digests que estão
+   no ar, troca só as linhas `WEB_DIGEST` e `WORKER_DIGEST` do ambiente do compose no Dokploy, pede o
+   deploy, espera a implantação terminar e espera o `/health/` responder com o commit da tag (até 10
+   minutos). O Dokploy baixa as imagens pelo digest: o que roda é exatamente o que foi testado e atestado.
+4. **Rollback automático.** Se a implantação falhar ou o commit novo não aparecer no `/health/`, o mesmo job
+   devolve os digests anteriores, refaz o deploy e espera o site saudável; a execução termina vermelha
+   do mesmo jeito. No sucesso, o job `mark` marca os digests com `production` (e os substituídos com
+   `production-previous`) e escreve tudo no resumo da execução.
+
+O script nunca imprime o ambiente do compose nem as respostas da API (elas trazem os segredos do site);
+os testes dele rodam no CI (`python -m unittest discover -s scripts/deploy/tests`).
+
+### Rollback à mão
+
+- **Para uma release anterior** (feita por este fluxo): rode o workflow a partir da tag antiga, que repete
+  a promoção e o deploy dela:
+
+  ```bash
+  gh workflow run release.yml --ref vX.Y.Z -f tag=vX.Y.Z
+  ```
+
+- **Direto no Dokploy**, se o GitHub estiver fora: no resumo da última release (ou em
+  `docker buildx imagetools inspect ghcr.io/o-accioly/portfolio:production-previous`) estão os digests
+  anteriores; ponha-os em `WEB_DIGEST` e `WORKER_DIGEST` na aba Environment do compose e clique em Deploy.
+  Confira em `/health/` que o `commit` voltou.
+
+Migração não volta sozinha: um rollback de código sobre um banco já migrado só é seguro com migrações
+compatíveis com a versão anterior (adicionar coluna anulável, não renomear nem apagar no mesmo ciclo).
+
+### Configuração única
+
+1. **GHCR.** Depois do primeiro push na `main` com este fluxo, os pacotes `portfolio` e `portfolio-worker`
+   aparecem em github.com/o-accioly?tab=packages, privados. Em cada um: *Package settings* → *Change
+   visibility* → **Public** (o Dokploy baixa sem credencial) e confira em *Manage Actions access* que o
+   repositório `portfolio` tem acesso de escrita.
+2. **Ambiente `production`** (Settings → Environments). Em *Deployment branches and tags*, só tags com o
+   padrão `v*.*.*`. Quatro **secrets** do ambiente (não variáveis: nem a URL do painel fica pública):
+   `DOKPLOY_URL` (origem do painel, `https://…`), `DOKPLOY_COMPOSE_ID`, `DOKPLOY_API_KEY` (Dokploy → Settings
+   → Profile → API) e `SITE_URL` (`https://oacciolyfaz.com`). As variáveis antigas `DEPLOY_ENABLED`,
+   `DOKPLOY_URL`, `DOKPLOY_COMPOSE_ID` e `SITE_URL` podem ser apagadas.
+3. **Regra de tag** (Settings → Rules → Rulesets, alvo tags `v*`): só o autor cria, ninguém apaga nem
+   reescreve.
+4. **Compose no Dokploy.** Fonte *Raw* com o conteúdo do `docker-compose.yml` (o deploy avisa no log quando
+   o compose do Dokploy difere do da tag: cole o novo antes de empurrar a tag) e *Autodeploy* desligado. Na
+   aba Environment, além dos segredos do site (ver "Publicar"), `WEB_DIGEST` e `WORKER_DIGEST` com os
+   digests da `main` no primeiro deploy (`docker buildx imagetools inspect
+   ghcr.io/o-accioly/portfolio:main`); dali em diante o workflow cuida deles.
 
 ## Publicar
 
-A imagem Docker é multi-estágio: compila o CSS e coleta os estáticos num estágio descartável e roda como
-usuário sem privilégio. O `docker-compose.yml` de produção sobe Postgres, Redis, um contêiner que só aplica
-as migrações e o `web`, que espera a migração terminar:
+O site no ar, em [oacciolyfaz.com](https://oacciolyfaz.com), roda no Dokploy como Docker Compose
+(`docker-compose.yml`): Postgres, Redis, um contêiner que só aplica as migrações (`migrate`), o `web`, que
+espera a migração terminar, o `media_worker`, que converte os vídeos (a única imagem com ffmpeg), e o
+`media`, um nginx só de leitura para as telas enviadas. O compose de produção **não compila nada**: `migrate`
+e `web` usam `ghcr.io/o-accioly/portfolio@${WEB_DIGEST}` e o `media_worker` usa
+`ghcr.io/o-accioly/portfolio-worker@${WORKER_DIGEST}`, publicados pelo CI (ver "Release").
+
+A imagem Docker é multiestágio: compila o CSS e coleta os estáticos num estágio descartável, instala as
+dependências do `requirements/production.lock.txt` conferindo o hash de cada arquivo e roda como usuário sem
+privilégio, sem `pip` dentro. Para compilar e testar localmente:
 
 ```bash
-docker compose up -d --build
+docker build --target runtime --build-arg GIT_SHA="$(git rev-parse HEAD)" -t portfolio:local .
+docker build --target worker -t portfolio-worker:local .
 ```
 
-Em produção, defina no Dokploy `DJANGO_SECRET_KEY`, `DJANGO_ADMIN_URL`, `POSTGRES_PASSWORD`,
-`DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS` e `SITE_URL` (ver `.env.example`). `CONTACT_EMAIL`,
-`REPO_URL` e `SENTRY_DSN` são opcionais.
+O compose de produção só aceita imagens publicadas: para subi-lo inteiro na máquina, passe em `WEB_DIGEST` e
+`WORKER_DIGEST` os digests de um commit da `main` (`docker buildx imagetools inspect
+ghcr.io/o-accioly/portfolio:main`). Para testar uma imagem local, rode-a com `docker run` contra o Postgres e
+o Redis de `docker-compose.dev.yml`, que no desenvolvimento do dia a dia sobe só esses dois serviços.
 
-O site no ar, em [oacciolyfaz.com](https://oacciolyfaz.com), roda no Dokploy como Docker Compose
-(`docker-compose.yml`), puxando este repositório. As variáveis ficam na aba Environment do Dokploy; os
-domínios `oacciolyfaz.com` e `www.oacciolyfaz.com` ficam na aba Domains (apontando para o serviço `web`,
-porta 8000), e o `www` usa o middleware `portfolio-www-to-root@docker`, declarado no compose, para
-redirecionar à raiz.
+Em produção, defina na aba Environment do Dokploy `DJANGO_SECRET_KEY`, `DJANGO_ADMIN_URL`,
+`BACKSTAGE_TOTP_KEYS`, `POSTGRES_PASSWORD`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`,
+`SITE_URL`, `WEB_DIGEST` e `WORKER_DIGEST` (ver `.env.example`). `CONTACT_EMAIL`, `REPO_URL` e `SENTRY_DSN`
+são opcionais. Os domínios `oacciolyfaz.com` e `www.oacciolyfaz.com` ficam na aba Domains (apontando para o
+serviço `web`, porta 8000), e o `www` usa o middleware `portfolio-www-to-root@docker`, declarado no
+compose, para redirecionar à raiz.
 
 ## Desenvolvimento com agentes
 

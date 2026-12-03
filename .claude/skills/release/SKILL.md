@@ -1,15 +1,15 @@
 ---
 name: release
-description: 'Corta versão do portfólio: junta os fragmentos no CHANGELOG.md, sobe a versão no pyproject.toml, leva o commit de release à main por PR com CI verde, cria a tag vX.Y.Z, passa a guarda (apps.core.release_guard) e dispara o workflow Release, que faz o deploy no Dokploy e espera /health/. Todo deploy passa por aqui. Use para "lançar versão", "subir pra produção" ou `/release`.'
+description: 'Corta versão do portfólio: junta os fragmentos no CHANGELOG.md, sobe a versão no pyproject.toml, leva o commit de release à main por PR com CI verde, cria e empurra a tag vX.Y.Z; o workflow Release promove as imagens que o CI já publicou para esse commit, faz o deploy no Dokploy por digest, espera /health/ reportar o commit e volta sozinho se falhar. Todo deploy passa por aqui. Use para "lançar versão", "subir pra produção" ou `/release`.'
 allowed-tools: Bash, Read, Grep, Glob
 ---
 
 # /release — versão nova, tag e deploy
 
 Objetivo: transformar os fragmentos acumulados em `changelog.d/` numa versão publicada pela tag `vX.Y.Z`
-em `main`. **Não existe deploy sem release.** Chamar `/release` é o pedido do autor para commitar, empurrar,
-taggear e implantar a versão preparada; mergear o PR de release continua sendo do autor, a menos que ele
-peça.
+em `main`. **Não existe deploy sem release.** Chamar `/release` é o pedido do autor para commitar, empurrar
+e taggear a versão preparada; empurrar a tag **é** o deploy (o workflow faz o resto). Mergear o PR de
+release continua sendo do autor, a menos que ele peça.
 
 ## Fatos (não reinventar)
 
@@ -21,8 +21,18 @@ peça.
 - A guarda `python -m apps.core.release_guard --tag vX.Y.Z` recusa tag fora do formato, fora de
   `origin/main`, com versão diferente no `pyproject.toml` ou sem seção no `CHANGELOG.md`, e imprime a tag
   anterior: o **alvo de rollback**.
-- O workflow `.github/workflows/release.yml` (dispatch com `tag`) roda a mesma guarda e, com
-  `vars.DEPLOY_ENABLED == 'true'`, pede ao Dokploy o deploy do compose e espera `/health/`.
+- **Constrói uma vez, promove o digest.** O `ci.yml` publica, a cada push na `main`, as imagens
+  `ghcr.io/o-accioly/portfolio` e `ghcr.io/o-accioly/portfolio-worker` com a tag `sha-<commit>`, proveniência
+  e SBOM atestados. O release nunca recompila.
+- O workflow `.github/workflows/release.yml` dispara **sozinho no push da tag** `v*.*.*`: guarda → `promote`
+  (espera `sha-<commit da tag>`, `gh attestation verify`, Trivy, tag `vX.Y.Z` no mesmo digest) → `deploy`
+  (ambiente `production`: troca `WEB_DIGEST`/`WORKER_DIGEST` no Dokploy via `scripts/deploy/dokploy.py`,
+  deploy, espera a implantação e o `/health/` com o commit da tag; falhou ⇒ devolve os digests anteriores e
+  reimplanta) → `mark` (tags `production` e `production-previous`).
+- A tag tem de ser empurrada **com a credencial do autor** (`gh auth switch --user o-accioly`): tag criada
+  pelo `GITHUB_TOKEN` não dispara workflow, e a regra de tags só deixa o autor criá-las.
+- `docker-compose.yml` mudou desde a release anterior? O compose do Dokploy é *Raw*: o autor cola o novo
+  antes do push da tag (o deploy avisa no log quando difere).
 
 ## Procedimento
 
@@ -71,19 +81,25 @@ git fetch origin main --tags --quiet
 git show origin/main:pyproject.toml | grep -m1 '^version'      # o merge trouxe X.Y.Z?
 git tag -a vX.Y.Z -m "vX.Y.Z" origin/main
 .venv/bin/python -m apps.core.release_guard --tag vX.Y.Z       # guarde o previous= (rollback)
-git push origin vX.Y.Z
+git diff --quiet <previous> vX.Y.Z -- docker-compose.yml || echo "compose mudou: autor cola no Dokploy"
+gh run list --workflow ci.yml --branch main --limit 1          # CI da main verde para esse commit?
+git push origin vX.Y.Z                                         # dispara o workflow Release
 ```
-Guarda vermelha ⇒ `git tag -d vX.Y.Z`, não publique, investigue.
+Guarda vermelha ⇒ `git tag -d vX.Y.Z`, não publique, investigue. Compose mudou ⇒ espere o autor confirmar
+que colou o novo no Dokploy antes do push.
 
-### 6. Deploy e comprovação
+### 6. Acompanhar e comprovar
 ```bash
-gh workflow run release.yml -f tag=vX.Y.Z
-gh run watch "$(gh run list --workflow release.yml --limit 1 --json databaseId --jq '.[0].databaseId')" --exit-status
+gh run watch "$(gh run list --workflow release.yml --event push --limit 1 --json databaseId --jq '.[0].databaseId')" --exit-status
+curl -fsS -A portfolio-release https://oacciolyfaz.com/health/      # version X.Y.Z, commit da tag
 ```
-- Job `deploy` pulado: `DEPLOY_ENABLED` não está ligado. Faça pelo Dokploy (skill `dokploy`, sempre o do
-  oAccioly), sem imprimir resposta da API (ela traz o ambiente com segredos).
-- Confira no ar: `/health/` responde, a versão servida é X.Y.Z, as páginas abrem nos três idiomas.
-- Falhou depois do deploy: rode o workflow com a tag anterior (`previous=` da guarda) e reporte.
+- `promote` esperando `sha-<commit>`: o CI da `main` ainda roda ou falhou para esse commit (espera até 25 min).
+- `deploy` vermelho: o workflow já tentou o rollback; leia o passo "Roll back" e confira o `/health/`.
+  Sem alvo de rollback (primeira release do fluxo): siga "Rollback à mão" no `README.md`.
+- Redeploy ou volta para uma release anterior: `gh workflow run release.yml --ref vA.B.C -f tag=vA.B.C`.
+- Nunca chame a API do Dokploy na mão sem o autor pedir (skill `dokploy`, sempre o do oAccioly), e nunca
+  imprima a resposta: ela traz o ambiente com os segredos.
+- Confira no ar: as páginas abrem nos três idiomas.
 
 ### 7. Reportar
 Versão anterior → nova, nível, quantos fragmentos, PR e CI de release, tag publicada, alvo de rollback,
