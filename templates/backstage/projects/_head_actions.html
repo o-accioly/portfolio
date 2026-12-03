@@ -1,0 +1,2 @@
+{% load backstage %}{% if perms_backstage.projects.view %}<a class="key key-small" href="{% url 'backstage:redirects' %}">{% bs_icon "redirect" 16 %}Old addresses</a>{% endif %}
+{% if perms_backstage.projects.add %}<a class="key key-primary" href="{% url 'backstage:project_add' %}" data-shortcut-new aria-keyshortcuts="N">{% bs_icon "plus" 16 %}New project</a>{% endif %}

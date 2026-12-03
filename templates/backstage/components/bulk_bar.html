@@ -1,0 +1,7 @@
+{# The selection's actions, floating at the bottom while rows are ticked. Params: noun (plural), actions_template (keys with name="action"). #}
+<div class="bs-bulk well" data-bulk-bar data-noun="{{ noun|default:'rows' }}">
+  <p class="bs-bulk-count" aria-live="polite" data-bulk-count>Nothing selected</p>
+  <span class="bs-bulk-div" aria-hidden="true"></span>
+  {% include actions_template %}
+  <button class="key key-well key-small" type="button" data-bulk-clear>Clear</button>
+</div>

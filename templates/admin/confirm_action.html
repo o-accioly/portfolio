@@ -1,0 +1,34 @@
+{% extends "admin/base_site.html" %}{% load i18n admin_urls %}
+{% comment %}The confirmation page of a destructive admin action (apps.core.admin.confirm_action). It posts the same action and selection back with confirm=yes.{% endcomment %}
+{% block breadcrumbs %}
+<ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="{% url 'admin:index' %}">{% translate 'Home' %}</a></li>
+  <li class="breadcrumb-item"><a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a></li>
+  <li class="breadcrumb-item"><a href="{% url opts|admin_urlname:'changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a></li>
+  <li class="breadcrumb-item active">{{ title }}</li>
+</ol>
+{% endblock %}
+{% block content %}
+<div class="col-12">
+  <div class="card{% if danger %} card-danger card-outline{% endif %}">
+    <div class="card-header"><h2 class="card-title">{{ title }}</h2></div>
+    <form method="post">{% csrf_token %}
+      <div class="card-body">
+        <p>{{ total }} {% if total == 1 %}{{ opts.verbose_name }}{% else %}{{ opts.verbose_name_plural }}{% endif %} selected{% if total > queryset|length %} (the first {{ queryset|length }} are listed){% endif %}:</p>
+        <ul>{% for obj in queryset %}<li>{{ obj }}</li>{% endfor %}</ul>
+        <p class="mb-1"><strong>What happens</strong></p>
+        <ul>{% for line in consequences %}<li>{{ line }}</li>{% endfor %}</ul>
+        {% for pk in selected %}<input type="hidden" name="{{ action_checkbox_name }}" value="{{ pk }}">{% endfor %}
+        <input type="hidden" name="action" value="{{ action }}">
+        <input type="hidden" name="select_across" value="{{ select_across }}">
+        <input type="hidden" name="index" value="0">
+        <input type="hidden" name="confirm" value="yes">
+      </div>
+      <div class="card-footer d-flex gap-2">
+        <button type="submit" class="btn {% if danger %}btn-danger{% else %}btn-primary{% endif %}">{{ confirm_label }}</button>
+        <a href="{% url opts|admin_urlname:'changelist' %}" class="btn btn-outline-secondary">{% translate 'No, take me back' %}</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

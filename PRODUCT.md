@@ -49,7 +49,7 @@ construídos, hospedados e mantidos pela mesma pessoa, e o próprio repositório
 ## Capabilities and Constraints
 
 - **Projetos mostrados:** Diapasão (diapasao.com), KayaDoc
-  (kayadoc.com.br), Kaya Mind (kayamind.com), Kaya Dashboard (dashboard.kayamind.com), KayaEducation
+  (kayadoc.com.br), Kaya Mind (kayamind.com), Kaya Board (kayabiz.com), KayaEducation
   (kayaeducation.com.br), Desbravador, Sabo,
   ZipZap, Duetto Musical (duettomusical.com.br), Optimum Capital (optimumcapital.com.br) e Standup. Cada
   um abre uma camada de detalhe com prints em mockups de dispositivos. O ZipZap mostra o painel real com
@@ -64,14 +64,14 @@ construídos, hospedados e mantidos pela mesma pessoa, e o próprio repositório
 - **Mockups em vários formatos:** monitor ultrawide, monitor comum, notebook, tablet e celular, para
   mostrar responsividade e a navegação de cada produto.
 - **Páginas (desde 2026-11-21, a pedido do autor: "separa mais as páginas"):** Início, Projetos
-  (`/projects/`), uma página por projeto, Sobre (`/about/`) e Tecnologias (`/stack/`), nos três idiomas. A
+  (`/projects/`), uma página por projeto, Gabriel Accioly (`/gabriel-accioly/`, a página do autor, que substituiu `/about/`) e Tecnologias (`/stack/`), nos três idiomas. A
   faixa de contato fecha todas as páginas.
 - **Busca e IA:** o autor quer ser achado por "Gabriel Accioly", "oAccioly" e "oAccioly Faz", e quer os
   projetos achados pelo nome. Todo texto vem do servidor; cada página tem título e descrição próprios,
   canonical, `hreflang`, Open Graph com imagem e JSON-LD que liga a pessoa, a empresa e o site pelo mesmo
   `@id`. `robots.txt` libera buscadores e assistentes de IA; `/llms.txt` e `/llms-full.txt` resumem o site
   em inglês para modelos de linguagem.
-- **Idioma automático:** português (origem), inglês e espanhol, escolhido pelo idioma do navegador, com
+- **Idioma automático:** inglês (fonte e padrão), português e espanhol, escolhido pelo idioma do navegador, com
   troca manual.
 - **Tema automático:** claro ou escuro conforme o sistema do visitante, com troca manual.
 - **Prints:** só páginas públicas são capturadas por script (`scripts/capture.py`). Telas atrás de login
@@ -82,7 +82,7 @@ construídos, hospedados e mantidos pela mesma pessoa, e o próprio repositório
   `oaccioly-kaya`); não é o assistente do Diapasão, que tem o mesmo nome.
 - **Fita crepe:** o autor quer textura real e vai enviar uma foto ou scan; até lá a fita é uma cor chapada.
 - **Em aberto:** e-mail ou outro contato público além de LinkedIn e GitHub; o endereço exato do site no
-  domínio da oAccioly Faz; o papel do autor em kayamind.com; ano de início do KayaDoc, do Kaya Dashboard
+  domínio da oAccioly Faz; o papel do autor em kayamind.com; ano de início do KayaDoc, do Kaya Board
   e do Sabo.
 
 ## Brand Commitments

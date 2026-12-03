@@ -1,0 +1,62 @@
+# Nightly: what runs from main checked against fresh vulnerability data.
+#   audit   the production lock (pip-audit).
+#   images  the images CI published for main (ghcr.io/o-accioly/portfolio{,-worker}:main), with Trivy.
+name: Security nightly
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  audit:
+    name: Dependencies (pip-audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.14"
+      - run: pip install pip-audit==2.10.1
+      - run: pip-audit --no-deps --disable-pip -r requirements/production.lock.txt --progress-spinner off
+
+  images:
+    name: Image (${{ matrix.image }}:main)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      packages: read  # pull while the GHCR package is still private
+    strategy:
+      fail-fast: false
+      matrix:
+        image: [ghcr.io/o-accioly/portfolio, ghcr.io/o-accioly/portfolio-worker]
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: ${{ matrix.image }}:main
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"

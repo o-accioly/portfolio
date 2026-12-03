@@ -1,0 +1,66 @@
+{% load backstage %}<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  {% include "backstage/_head.html" %}
+  <title>{% if page_title %}{{ page_title }} · {% endif %}Backstage</title>
+</head>
+<body class="bs-body">
+  <a class="key key-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70]" href="#content">Skip to content</a>
+  <div class="bs-shell" data-shell>
+    <aside class="bs-side well" id="menu" aria-label="Backstage">
+      <a class="bs-brand" href="{% url 'backstage:dashboard' %}">
+        <span class="bs-brand-plate">Backstage</span>
+        <span class="bs-brand-sub">oAccioly Faz · portfolio</span>
+      </a>
+      <nav class="bs-nav" aria-label="Sections">
+        {% for group in nav %}
+        <div class="bs-nav-group">
+          <p class="bs-nav-label legend" id="nav-{{ forloop.counter }}">{{ group.label }}</p>
+          <ul aria-labelledby="nav-{{ forloop.counter }}">
+            {% for entry in group.entries %}
+            <li>
+              <a class="bs-nav-link" href="{{ entry.url }}"{% if entry.current %} aria-current="page"{% endif %}>
+                <span class="lamp"{% if entry.current %} data-on="true"{% endif %}></span>
+                {% bs_icon entry.icon %}
+                <span>{{ entry.label }}</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </nav>
+      <div class="bs-who">
+        <div>
+          <p class="bs-who-name">{{ request.user.get_full_name|default:request.user.get_username }}</p>
+          <p class="bs-who-role">{{ access.role_name }}</p>
+        </div>
+        <div class="bs-who-keys">
+          <a class="key key-well key-small" href="{% url 'backstage:account' %}"{% if nav_key == "account" %} aria-current="true"{% endif %}>{% bs_icon "user" 16 %}Account</a>
+          <button class="key key-well key-small" type="button" data-light aria-label="Light: auto">{% bs_icon "lamp" 16 %}<span data-light-text>Auto</span></button>
+          <form method="post" action="{% url 'backstage:logout' %}">{% csrf_token %}
+            <button class="key key-well key-small" type="submit">{% bs_icon "logout" 16 %}Sign out</button>
+          </form>
+        </div>
+      </div>
+    </aside>
+    <div class="bs-scrim" data-menu-close></div>
+    <div class="bs-main">
+      <header class="bs-top">
+        <button class="key key-small bs-menu-key" type="button" aria-controls="menu" aria-expanded="false" data-menu-toggle>{% bs_icon "menu" 16 %}<span class="sr-only">Open the menu</span></button>
+        {% include "backstage/components/breadcrumb.html" %}
+        <div class="bs-top-keys">
+          {% if palette %}<button class="key key-small bs-palette-key" type="button" data-palette-open aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K /">{% bs_icon "search" 16 %}<span class="max-sm:sr-only">Search</span><kbd class="bs-kbd max-sm:hidden">Ctrl K</kbd></button>{% endif %}
+          <a class="key key-small" href="/" target="_blank" rel="noopener">{% bs_icon "external" 16 %}<span class="max-sm:sr-only">View the site</span></a>
+        </div>
+      </header>
+      <main class="bs-content" id="content" tabindex="-1">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  {% include "backstage/components/toasts.html" %}
+  {% include "backstage/components/confirm_modal.html" %}
+  {% if palette %}{% include "backstage/components/palette.html" %}{% endif %}
+</body>
+</html>

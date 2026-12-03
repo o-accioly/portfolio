@@ -1,0 +1,16 @@
+{% load backstage %}<div class="bs-toasts" role="status" aria-live="polite" aria-atomic="false" data-toasts>
+  {% for message in messages %}
+  <div class="bs-toast well" data-toast data-level="{{ message.level_tag }}">
+    <span class="lamp"></span>
+    <p>{{ message }}</p>
+    <button type="button" data-toast-close aria-label="Close notice">{% bs_icon "x" 16 %}</button>
+  </div>
+  {% endfor %}
+</div>
+<template data-toast-template>
+  <div class="bs-toast well" data-toast data-level="info">
+    <span class="lamp"></span>
+    <p data-toast-text></p>
+    <button type="button" data-toast-close aria-label="Close notice">{% bs_icon "x" 16 %}</button>
+  </div>
+</template>

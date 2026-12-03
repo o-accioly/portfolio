@@ -1,0 +1,25 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% include "backstage/components/page_head.html" with lede="The lanes of the career timeline on the author page. Each lane takes its colour from a bus." count=tracks|length count_label="tracks" actions_template="backstage/career/_head_actions.html" %}
+{% if tracks %}
+<section class="bs-panel" aria-labelledby="lanes-title">
+  {% include "backstage/components/section_head.html" with title="Timeline" id="lanes-title" hint=ongoing|stringformat:"d"|add:" ongoing" %}
+  <div class="well bs-lanes" role="img" aria-label="Career tracks on a timeline, oldest first">
+    <div class="bs-lanes-years" aria-hidden="true">{% for mark in timeline.years %}<span class="legend" style="--left: {{ mark.left }}">{{ mark.year }}</span>{% endfor %}</div>
+    {% for row in timeline.rows %}
+    <div class="bs-lane" data-bus="{{ row.track.group.key }}"><span class="bs-lane-bar" title="{{ row.track.name }} · {{ row.track.start|date:'M Y' }} – {% if row.track.end %}{{ row.track.end|date:'M Y' }}{% else %}now{% endif %}" style="--left: {{ row.left }}; --width: {{ row.width }}"><span class="bs-lane-name">{{ row.track.name }}</span></span></div>
+    {% endfor %}
+  </div>
+</section>
+<section class="bs-panel mt-4" aria-labelledby="tracks-title">
+  {% include "backstage/components/section_head.html" with title="Tracks" id="tracks-title" hint="In position order, as on the site." %}
+  {% include "backstage/components/table.html" with caption="Career tracks" head_template="backstage/career/_head.html" rows_template="backstage/career/_rows.html" %}
+</section>
+{% else %}
+<section class="bs-panel">
+{% url 'backstage:career_add' as add_url %}
+{% if perms_backstage.profile.edit %}{% include "backstage/components/empty.html" with icon="route" title="No career tracks yet." message="Add the first lane of the timeline: company, role and period." cta_url=add_url cta_label="New track" cta_icon="plus" %}
+{% else %}{% include "backstage/components/empty.html" with icon="route" title="No career tracks yet." message="They come from the seed or from someone with the “Profile · Edit” permission." variant="nodata" %}{% endif %}
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% include "backstage/components/page_head.html" with status_template="backstage/legal/_status.html" actions_template="backstage/legal/_actions.html" %}
+<div class="bs-split">
+  <form method="post" novalidate data-bs-track>
+    {% csrf_token %}<input type="hidden" name="action" value="save">
+    {% include "backstage/components/form_errors.html" %}
+    <fieldset class="bs-grid"{% if not can_edit %} disabled{% endif %}>
+      <section class="bs-panel" aria-labelledby="summary-title">
+        {% include "backstage/components/section_head.html" with title="Title and summary" id="summary-title" %}
+        {% include "backstage/components/lang_tabs.html" with prefix="doc" %}
+      </section>
+      {% with formset=formsets.sections %}
+      {{ formset.management_form }}
+      {% for section in formset %}
+      <section class="bs-panel" aria-labelledby="section-{{ forloop.counter }}">
+        <div class="bs-panel-head"><h2 class="bs-panel-title" id="section-{{ forloop.counter }}">{{ section.instance.heading|default:"Section" }}</h2><span class="bs-small bs-muted bs-code">#{{ section.instance.anchor }}</span></div>
+        {% for hidden in section.hidden_fields %}{{ hidden }}{% endfor %}
+        <div class="bs-panel-body bs-form-grid">{% include "backstage/components/field.html" with field=section.position %}{% include "backstage/components/field.html" with field=section.anchor %}</div>
+        <div class="bs-panel-body groove bs-form-grid">
+          {% include "backstage/components/field.html" with field=section.heading_en %}{% include "backstage/components/field.html" with field=section.heading_pt_br %}{% include "backstage/components/field.html" with field=section.heading_es %}
+        </div>
+        <details class="bs-disclose"{% if section.errors %} open{% endif %}><summary>{% bs_icon "down" 16 %}Text (simple HTML, cleaned on save)</summary>
+          <div class="bs-panel-body bs-form-grid">{% include "backstage/components/field.html" with field=section.body_en wide=True %}{% include "backstage/components/field.html" with field=section.body_pt_br wide=True %}{% include "backstage/components/field.html" with field=section.body_es wide=True %}</div>
+        </details>
+      </section>
+      {% endfor %}
+      {% endwith %}
+    </fieldset>
+    {% if can_edit %}{% url 'backstage:legal' as legal_url %}{% include "backstage/components/actionbar.html" with cancel_url=legal_url submit_label="Save the text" %}{% endif %}
+  </form>
+  <aside class="bs-panel bs-sticky" aria-labelledby="publish-title">
+    <div class="bs-panel-head"><h2 class="bs-panel-title" id="publish-title">Publication</h2>{% bs_icon "shield" %}</div>
+    <dl class="bs-panel-body bs-facts">
+      <div><dt class="legend bs-muted">Now</dt><dd><span class="bs-code">{{ object.version }}</span> · from {{ object.effective_date|date:"M j, Y" }}</dd></div>
+      <div><dt class="legend bs-muted">Next</dt><dd><span class="bs-code">{{ suggested_version }}</span> suggested</dd></div>
+    </dl>
+    <form class="bs-panel-body groove grid gap-4" method="post" novalidate data-bs-confirm="Publish this version? The site shows it, with its version and effective date, on the next visit." data-bs-confirm-title="Publish a version" data-bs-confirm-ok="Publish" data-bs-confirm-tone="primary">
+      {% csrf_token %}<input type="hidden" name="action" value="publish">
+      {% include "backstage/components/form_errors.html" with form=publish_form %}
+      <fieldset class="grid gap-4"{% if not perms_backstage.legal.publish %} disabled{% endif %}>
+        {% include "backstage/components/field.html" with field=publish_form.version %}
+        {% include "backstage/components/field.html" with field=publish_form.effective_date %}
+        {% include "backstage/components/field.html" with field=publish_form.is_published %}
+      </fieldset>
+      {% if perms_backstage.legal.publish %}<button class="key key-primary justify-self-start" type="submit">Publish this version</button>{% else %}<p class="bs-help">Publishing needs the “Legal documents · Publish” permission.</p>{% endif %}
+    </form>
+  </aside>
+</div>
+{% endblock %}

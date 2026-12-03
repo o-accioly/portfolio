@@ -1,0 +1,3 @@
+{% load backstage %}{% if perms_backstage.consent.export %}<form method="post" action="{% url 'backstage:consent' %}{% if request.GET %}?{{ request.GET.urlencode }}{% endif %}" data-export-form>{% csrf_token %}
+  <button class="key" type="submit">{% bs_icon "upload" 16 %}Export CSV</button>
+</form>{% endif %}

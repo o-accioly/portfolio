@@ -1,0 +1,8 @@
+<tr>
+  {% if perms_backstage.projects.delete %}{% include "backstage/components/pick.html" with all=True %}{% endif %}
+  {% include "backstage/components/th_sort.html" with key="old" %}
+  <th scope="col" class="legend"><span class="sr-only">Leads to</span></th>
+  {% include "backstage/components/th_sort.html" with key="project" %}
+  {% include "backstage/components/th_sort.html" with key="since" %}
+  <th scope="col"><span class="sr-only">Open the project</span></th>
+</tr>

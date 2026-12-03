@@ -1,0 +1,6 @@
+{% url 'home:index' as home_url %}{% url 'home:person' profile.name|slugify as person_url %}
+<a class="nav-link" href="{% url 'projects:index' %}"{% if view_name == "projects:index" or view_name == "projects:detail" %} aria-current="page"{% endif %}>{{ t.nav.projects }}</a>
+<a class="nav-link" href="{% url 'home:stack' %}"{% if view_name == "home:stack" %} aria-current="page"{% endif %}>{{ t.nav.stack }}</a>
+<a class="nav-link" href="{{ person_url }}"{% if view_name == "home:person" %} aria-current="page"{% endif %}>{{ t.nav.about }}</a>
+<a class="nav-link nav-link-process" href="{{ home_url }}#processo">{{ t.nav.process }}</a>
+<a class="nav-link" href="#contato">{{ t.nav.contact }}</a>

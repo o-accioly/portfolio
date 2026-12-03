@@ -1,0 +1,12 @@
+{% load backstage %}{% include "backstage/components/chips.html" %}
+{% if object_list %}
+<form method="post" action="{% url 'backstage:projects' %}{% if request.GET %}?{{ request.GET.urlencode }}{% endif %}" data-bulk>
+  {% csrf_token %}
+  {% include "backstage/components/table.html" with head_template="backstage/projects/_head.html" rows_template="backstage/projects/_rows.html" %}
+  {% if perms_backstage.projects.publish %}{% include "backstage/components/bulk_bar.html" with noun="projects" actions_template="backstage/projects/_bulk.html" %}{% endif %}
+</form>
+{% else %}
+{% url 'backstage:project_add' as add_url %}
+{% if perms_backstage.projects.add %}{% include "backstage/components/empty.html" with icon="sliders" title="No projects yet." message="Create the first one: it stays offline until you take it live." cta_url=add_url cta_label="New project" cta_icon="plus" %}
+{% else %}{% include "backstage/components/empty.html" with icon="sliders" title="No projects yet." message="Someone with the “Projects · Create” permission adds them." variant="nodata" %}{% endif %}
+{% endif %}

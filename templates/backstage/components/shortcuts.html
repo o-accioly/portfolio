@@ -1,0 +1,9 @@
+{% load backstage %}{# Quick actions as keys with a line of context. Params: shortcuts = [{label, url, icon, desc}]. #}
+<nav class="bs-navcards" aria-label="{{ label|default:'Quick actions' }}">
+  {% for item in shortcuts %}
+  <a class="bs-navcard" href="{{ item.url }}">
+    <span class="bs-navcard-icon">{% bs_icon item.icon 18 %}</span>
+    <span><span class="bs-navcard-label">{{ item.label }}</span><span class="bs-navcard-desc">{{ item.desc }}</span></span>
+  </a>
+  {% endfor %}
+</nav>

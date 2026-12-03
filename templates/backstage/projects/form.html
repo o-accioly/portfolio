@@ -1,0 +1,76 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% if object %}
+{% include "backstage/components/page_head.html" with status_template="backstage/projects/_status.html" actions_template="backstage/projects/_edit_actions.html" %}
+{% else %}
+{% include "backstage/components/page_head.html" with lede="The project starts offline. Fill it in English; Portuguese and Spanish can come later." %}
+{% endif %}
+
+<form method="post" novalidate data-bs-track>
+  {% csrf_token %}
+  {% include "backstage/components/form_errors.html" %}
+  <fieldset class="bs-grid"{% if not can_edit %} disabled{% endif %}>
+    <section class="bs-panel" aria-labelledby="basics-title">
+      {% include "backstage/components/section_head.html" with title="Identity" id="basics-title" hint="Product name and addresses apply to all three languages." %}
+      <div class="bs-panel-body bs-form-grid">
+        {% for field in form.plain_fields %}{% if field.name != "skills" %}{% include "backstage/components/field.html" with field=field %}{% endif %}{% endfor %}
+      </div>
+    </section>
+
+    <section class="bs-panel" aria-labelledby="texts-title">
+      {% include "backstage/components/section_head.html" with title="Texts" id="texts-title" hint="English is required; anything missing in another language falls back to English." %}
+      {% include "backstage/components/lang_tabs.html" with prefix="project" %}
+    </section>
+
+    <section class="bs-panel" aria-labelledby="skills-title">
+      {% include "backstage/components/section_head.html" with title="Technologies" id="skills-title" hint="They light up the channel's meters, by bus." %}
+      <div class="bs-panel-body bs-skills">
+        {% for group in form.skill_groups %}
+        <fieldset class="bs-fieldset" data-bus="{{ group.key }}">
+          <legend class="legend"><span class="lamp inline-block mr-1" data-on="true"></span>{{ group.label }}</legend>
+          {% for skill in group.skills %}
+          <label class="bs-check"><input type="checkbox" name="skills" value="{{ skill.pk }}"{% if skill.checked %} checked{% endif %}><span>{{ skill.label }}</span></label>
+          {% endfor %}
+        </fieldset>
+        {% endfor %}
+      </div>
+      {% for error in form.skills.errors %}<p class="bs-error px-4 pb-3">{{ error }}</p>{% endfor %}
+    </section>
+
+    {% include "backstage/components/formset.html" with formset=formsets.highlights title="Highlights" hint="One sentence per row, in position order." %}
+    {% include "backstage/components/formset.html" with formset=formsets.facts title="Facts" hint="Label and value, like “Role: Founder”." %}
+    {% include "backstage/components/formset.html" with formset=formsets.layers title="Layers" hint="One layer of each kind; components one per line." %}
+  </fieldset>
+
+  {% if can_edit %}{% url 'backstage:projects' as list_url %}{% if object %}{% include "backstage/components/actionbar.html" with cancel_url=list_url submit_label="Save changes" %}{% else %}{% include "backstage/components/actionbar.html" with cancel_url=list_url submit_label="Create project" %}{% endif %}{% endif %}
+</form>
+
+{% if object %}
+<section class="bs-panel mt-4" aria-labelledby="screens-title">
+  {% if perms_backstage.media.view %}{% url 'backstage:project_media' object.pk as media_url %}{% include "backstage/components/section_head.html" with title="Screens and captions" id="screens-title" hint="Captures per device, videos and the caption of each screen." action_url=media_url action_label="Open the screens" %}
+  {% else %}{% include "backstage/components/section_head.html" with title="Screens and captions" id="screens-title" hint="Managed on the screens page, with the “Screens and media” permission." %}{% endif %}
+</section>
+
+<section class="bs-panel mt-4" aria-labelledby="redirects-title">
+  {% url 'backstage:redirects' as redirects_url %}{% include "backstage/components/section_head.html" with title="Old addresses" id="redirects-title" hint="Changing a slug keeps the old link alive with a 301." action_url=redirects_url action_label="All old addresses" %}
+  {% if redirects %}
+  <ul class="bs-feed">{% for item in redirects %}<li>{% bs_icon "redirect" 16 %}<span class="bs-code">/projects/{{ item.old_slug }}/</span><span class="bs-small bs-muted">since {{ item.created_at|date:"M j, Y" }}</span></li>{% endfor %}</ul>
+  {% else %}
+  {% include "backstage/components/empty.html" with icon="redirect" title="No old addresses." message="This project has kept its first address." variant="ok" compact=True %}
+  {% endif %}
+</section>
+
+{% if perms_backstage.projects.delete %}
+{% url 'backstage:project_delete' object.pk as delete_url %}
+<section class="bs-danger" aria-label="Danger zone">
+  <details class="bs-disclose">
+    <summary>{% bs_icon "down" 16 %}<span class="lamp lamp-danger" data-on="true"></span>Delete this project</summary>
+    <div class="bs-danger-body">
+      <p class="bs-muted">The project leaves the site with its highlights, facts, layers, screens and uploaded files. The next page lists everything that goes and asks for the slug.</p>
+      <a class="key key-small key-danger" href="{{ delete_url }}">{% bs_icon "trash" 14 %}Delete…</a>
+    </div>
+  </details>
+</section>
+{% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% load static %}{# Live cursors. Hidden until the script connects: without JavaScript nothing shows. #}
+<div class="presence" data-presence data-endpoint="/ws/presence/" hidden>
+  <div class="presence-layer" data-presence-layer aria-hidden="true"></div>
+  <div class="presence-chip" role="group" aria-label="{{ t.presence.label }}">
+    <span class="presence-reading">
+      <span class="lamp" data-bus="infra" data-on="true"></span>
+      <span class="legend tabular" data-presence-count></span>
+    </span>
+    <button class="key key-small presence-toggle" type="button" aria-pressed="true" data-presence-toggle
+            title="{{ t.presence.toggle_on }}">
+      <span class="lamp" data-bus="data"></span>{{ t.presence.toggle }}
+    </button>
+  </div>
+  <p class="sr-only" aria-live="polite" data-presence-live></p>
+</div>
+{{ t.presence|json_script:"presence-copy" }}
+<script type="module" src="{% static 'js/presence.js' %}"></script>

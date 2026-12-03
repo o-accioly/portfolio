@@ -1,0 +1,18 @@
+{# Per-language fields of `form` as tabs (English first). Without JavaScript the three panels stack. #}
+<div data-tabs>
+  <div class="bs-tabs" role="tablist" aria-label="Text language">
+    {% for group in form.language_groups %}
+    <button class="key key-small bs-tab" type="button" role="tab" id="tab-{{ prefix }}-{{ group.code }}" aria-controls="lang-{{ prefix }}-{{ group.code }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% if not forloop.first %} tabindex="-1"{% endif %}{% if group.invalid %} data-missing{% endif %}>
+      <span class="lamp"></span>{{ group.label }}<span class="bs-tab-flag" aria-label="has errors">•</span>
+    </button>
+    {% endfor %}
+  </div>
+  {% for group in form.language_groups %}
+  <div class="bs-langpanel" role="tabpanel" id="lang-{{ prefix }}-{{ group.code }}" aria-labelledby="tab-{{ prefix }}-{{ group.code }}" data-tabpanel>
+    <p class="bs-langpanel-title legend">{{ group.label }}</p>
+    <div class="bs-form-grid">
+      {% for field in group.fields %}{% include "backstage/components/field.html" with field=field wide=True %}{% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</div>

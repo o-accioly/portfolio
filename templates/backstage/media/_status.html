@@ -1,0 +1,1 @@
+{% load backstage %}{% include "backstage/components/badge.html" with on=True label="uploaded" note="wins over" %}{% include "backstage/components/badge.html" with on=False label="static capture" %}<span class="bs-small bs-muted">{{ totals.count }} file{{ totals.count|pluralize }} uploaded · {{ totals.bytes|bytesize }}</span>

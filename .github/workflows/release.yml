@@ -1,0 +1,284 @@
+# Release: pushing the tag vX.Y.Z (on main) deploys the images CI already built for that commit.
+# Nothing is rebuilt here: what was tested, scanned and attested in ci.yml is what goes live.
+#   guard    the tag is vX.Y.Z, on main, and pyproject.toml / CHANGELOG.md agree (apps.core.release_guard).
+#   promote  waits for ghcr.io/o-accioly/portfolio{,-worker}:sha-<commit>, verifies their provenance
+#            (built by ci.yml on main from this commit), scans the digests and tags them :vX.Y.Z.
+#   deploy   (environment `production`) points Dokploy at the two digests, deploys, waits for the
+#            deployment and for /health/ to report the commit; on failure puts the previous digests
+#            back and redeploys (scripts/deploy/dokploy.py). The run still fails.
+#   mark     tags the digests :production (and the replaced ones :production-previous).
+# By hand (redeploy or roll back to an older release built by this pipeline):
+#   gh workflow run release.yml --ref vX.Y.Z -f tag=vX.Y.Z
+name: Release
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (vX.Y.Z); run the workflow from that same tag"
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  IMAGE_WEB: ghcr.io/o-accioly/portfolio
+  IMAGE_WORKER: ghcr.io/o-accioly/portfolio-worker
+  PYTHON_VERSION: "3.14"
+
+jobs:
+  guard:
+    name: Release guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.guard.outputs.tag }}
+      sha: ${{ steps.guard.outputs.sha }}
+      previous: ${{ steps.guard.outputs.previous }}
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - id: guard
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          # The workflow, the deploy script and the compose file must come from the tag itself, and
+          # the `production` environment only admits tag refs.
+          if [ "$GITHUB_REF_TYPE" != "tag" ] || [ "$GITHUB_REF_NAME" != "$TAG" ]; then
+            echo "::error::Run this workflow from the tag itself: gh workflow run release.yml --ref $TAG -f tag=$TAG"
+            exit 1
+          fi
+          python -m apps.core.release_guard --tag "$TAG" >> "$GITHUB_OUTPUT"
+          {
+            echo "tag=$TAG"
+            echo "sha=$(git rev-list -n 1 "$TAG")"
+          } >> "$GITHUB_OUTPUT"
+
+  promote:
+    name: Verify and promote the images
+    needs: guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write       # add the :vX.Y.Z tag (same digest)
+      attestations: read    # gh attestation verify
+    outputs:
+      web: ${{ steps.digests.outputs.web }}
+      worker: ${{ steps.digests.outputs.worker }}
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Wait for the images CI published for this commit
+        id: digests
+        env:
+          SHA: ${{ needs.guard.outputs.sha }}
+        run: |
+          # CI on main may still be running when the tag is pushed right after the merge.
+          deadline=$((SECONDS + 1500))
+          for pair in "web=$IMAGE_WEB" "worker=$IMAGE_WORKER"; do
+            role="${pair%%=*}"
+            image="${pair#*=}"
+            until digest="$(docker buildx imagetools inspect "$image:sha-$SHA" --format '{{.Manifest.Digest}}' 2>/dev/null)" \
+                && [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]; do
+              if [ "$SECONDS" -ge "$deadline" ]; then
+                echo "::error::$image:sha-$SHA was not published. Did CI pass on main for this commit?"
+                exit 1
+              fi
+              echo "waiting for $image:sha-$SHA"
+              sleep 20
+            done
+            echo "$image@$digest"
+            echo "$role=$digest" >> "$GITHUB_OUTPUT"
+          done
+      - name: Verify provenance (ci.yml, on main, this commit, GitHub-hosted runner)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.guard.outputs.sha }}
+          WEB: ${{ steps.digests.outputs.web }}
+          WORKER: ${{ steps.digests.outputs.worker }}
+        run: |
+          for ref in "$IMAGE_WEB@$WEB" "$IMAGE_WORKER@$WORKER"; do
+            gh attestation verify "oci://$ref" \
+              --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/ci.yml" \
+              --source-ref refs/heads/main \
+              --source-digest "$SHA" \
+              --deny-self-hosted-runners
+          done
+      - name: Trivy (web digest)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE_WEB }}@${{ steps.digests.outputs.web }}
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+      - name: Trivy (worker digest)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE_WORKER }}@${{ steps.digests.outputs.worker }}
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"
+          skip-setup-trivy: true
+      - name: Tag the release (same digest, nothing rebuilt)
+        env:
+          TAG: ${{ needs.guard.outputs.tag }}
+          WEB: ${{ steps.digests.outputs.web }}
+          WORKER: ${{ steps.digests.outputs.worker }}
+        run: |
+          for pair in "$IMAGE_WEB@$WEB" "$IMAGE_WORKER@$WORKER"; do
+            image="${pair%@*}"
+            digest="${pair#*@}"
+            docker buildx imagetools create --tag "$image:$TAG" "$image@$digest"
+            tagged="$(docker buildx imagetools inspect "$image:$TAG" --format '{{.Manifest.Digest}}')"
+            if [ "$tagged" != "$digest" ]; then
+              echo "::error::$image:$TAG points at $tagged, expected $digest"
+              exit 1
+            fi
+          done
+
+  deploy:
+    name: Deploy to Dokploy
+    needs: [guard, promote]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: production
+    permissions:
+      contents: read
+    outputs:
+      previous_web: ${{ steps.previous.outputs.web }}
+      previous_worker: ${{ steps.previous.outputs.worker }}
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ needs.guard.outputs.tag }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      # Secrets go to each step that needs them, never to the job (third-party actions run in it too).
+      # The script never prints the compose environment nor an API response: they carry app secrets.
+      - name: Save the digests running now (rollback target)
+        id: previous
+        env:
+          DOKPLOY_URL: ${{ secrets.DOKPLOY_URL }}
+          DOKPLOY_COMPOSE_ID: ${{ secrets.DOKPLOY_COMPOSE_ID }}
+          DOKPLOY_API_KEY: ${{ secrets.DOKPLOY_API_KEY }}
+        run: python scripts/deploy/dokploy.py read-digests --compose-file docker-compose.yml
+      - name: Point the compose at the new digests
+        id: set
+        env:
+          DOKPLOY_URL: ${{ secrets.DOKPLOY_URL }}
+          DOKPLOY_COMPOSE_ID: ${{ secrets.DOKPLOY_COMPOSE_ID }}
+          DOKPLOY_API_KEY: ${{ secrets.DOKPLOY_API_KEY }}
+          WEB: ${{ needs.promote.outputs.web }}
+          WORKER: ${{ needs.promote.outputs.worker }}
+        run: python scripts/deploy/dokploy.py set-digests --web "$WEB" --worker "$WORKER"
+      - name: Deploy and wait for /health/ to report the commit
+        env:
+          DOKPLOY_URL: ${{ secrets.DOKPLOY_URL }}
+          DOKPLOY_COMPOSE_ID: ${{ secrets.DOKPLOY_COMPOSE_ID }}
+          DOKPLOY_API_KEY: ${{ secrets.DOKPLOY_API_KEY }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          TAG: ${{ needs.guard.outputs.tag }}
+          SHA: ${{ needs.guard.outputs.sha }}
+        run: |
+          python scripts/deploy/dokploy.py deploy-and-wait --commit "$SHA" --title "Release $TAG" \
+            --description "GitHub Actions run $GITHUB_RUN_ID" --deploy-timeout 900 --health-timeout 600
+      - name: Roll back to the previous digests
+        if: >-
+          failure() && steps.set.outcome != 'skipped'
+          && steps.previous.outputs.web != '' && steps.previous.outputs.worker != ''
+        env:
+          DOKPLOY_URL: ${{ secrets.DOKPLOY_URL }}
+          DOKPLOY_COMPOSE_ID: ${{ secrets.DOKPLOY_COMPOSE_ID }}
+          DOKPLOY_API_KEY: ${{ secrets.DOKPLOY_API_KEY }}
+          SITE_URL: ${{ secrets.SITE_URL }}
+          TAG: ${{ needs.guard.outputs.tag }}
+          PREVIOUS_WEB: ${{ steps.previous.outputs.web }}
+          PREVIOUS_WORKER: ${{ steps.previous.outputs.worker }}
+        run: |
+          echo "::error::Release $TAG failed; rolling back to the previous digests."
+          python scripts/deploy/dokploy.py rollback --web "$PREVIOUS_WEB" --worker "$PREVIOUS_WORKER" \
+            --title "Rollback of $TAG" --description "GitHub Actions run $GITHUB_RUN_ID"
+      - name: No rollback target
+        if: failure() && steps.set.outcome != 'skipped' && (steps.previous.outputs.web == '' || steps.previous.outputs.worker == '')
+        run: echo "::error::Dokploy had no previous WEB_DIGEST/WORKER_DIGEST; roll back by hand (README, Release)."
+
+  mark:
+    name: Mark production
+    needs: [guard, promote, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      packages: write       # :production and :production-previous tags
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+      - name: Log in to GHCR
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Tag the digests now in production
+        env:
+          TAG: ${{ needs.guard.outputs.tag }}
+          SHA: ${{ needs.guard.outputs.sha }}
+          PREVIOUS_TAG: ${{ needs.guard.outputs.previous }}
+          WEB: ${{ needs.promote.outputs.web }}
+          WORKER: ${{ needs.promote.outputs.worker }}
+          PREVIOUS_WEB: ${{ needs.deploy.outputs.previous_web }}
+          PREVIOUS_WORKER: ${{ needs.deploy.outputs.previous_worker }}
+        run: |
+          retag() { docker buildx imagetools create --tag "$1:$3" "$1@$2"; }
+          for row in "$IMAGE_WEB|$PREVIOUS_WEB|$WEB" "$IMAGE_WORKER|$PREVIOUS_WORKER|$WORKER"; do
+            IFS="|" read -r image previous current <<<"$row"
+            retag "$image" "$current" production
+            # The replaced digest may predate this pipeline (set by hand): then there is nothing to tag.
+            if [ -n "$previous" ] && [ "$previous" != "$current" ] && ! retag "$image" "$previous" production-previous; then
+              echo "::warning::$image@$previous is not in GHCR; :production-previous was not moved."
+            fi
+          done
+          {
+            echo "### $TAG in production"
+            echo
+            echo "- commit: \`$SHA\` (previous release: ${PREVIOUS_TAG:-none})"
+            echo "- \`$IMAGE_WEB@$WEB\`"
+            echo "- \`$IMAGE_WORKER@$WORKER\`"
+            echo "- replaced: \`${PREVIOUS_WEB:-none}\` / \`${PREVIOUS_WORKER:-none}\`"
+          } >> "$GITHUB_STEP_SUMMARY"

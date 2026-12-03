@@ -1,0 +1,12 @@
+<tr>
+  {% if perms_backstage.projects.publish %}{% include "backstage/components/pick.html" with all=True %}{% endif %}
+  <th scope="col" class="bs-thumb-cell"><span class="sr-only">Code</span></th>
+  {% include "backstage/components/th_sort.html" with key="name" %}
+  <th scope="col" class="legend">Status</th>
+  <th scope="col" class="legend bs-num">Technologies</th>
+  <th scope="col" class="legend bs-num">Screens</th>
+  {% include "backstage/components/th_sort.html" with key="since" numeric=True %}
+  {% include "backstage/components/th_sort.html" with key="updated" %}
+  {% include "backstage/components/th_sort.html" with key="position" numeric=True %}
+  <th scope="col"><span class="sr-only">Open</span></th>
+</tr>

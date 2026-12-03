@@ -1,0 +1,23 @@
+{% extends "backstage/auth/base.html" %}{% load backstage %}
+{% block title %}Code{% endblock %}
+{% block body %}
+<div>
+  <h1 class="bs-title">Authenticator code</h1>
+  <p class="bs-muted mt-1">Open your authenticator app and type the 6 digits for <strong>{{ username }}</strong>.</p>
+</div>
+{% if error %}<div class="bs-auth-alert" role="alert">{% bs_icon "lock" 18 %}<p>{{ error }}</p></div>{% endif %}
+<form method="post" class="grid gap-4" novalidate>
+  {% csrf_token %}
+  {% include "backstage/components/field.html" with field=form.code %}
+  <button class="key key-primary w-full" type="submit">Sign in</button>
+</form>
+<details class="bs-disclose">
+  <summary>{% bs_icon "down" 16 %}No device? Use a recovery code</summary>
+  <form method="post" class="grid gap-4 mt-3" novalidate>
+    {% csrf_token %}
+    {% include "backstage/components/field.html" with field=recovery_form.recovery %}
+    <button class="key key-well w-full" type="submit">Sign in with the code</button>
+  </form>
+</details>
+<p class="bs-small bs-muted"><a class="bs-link text-well-ink" href="{% url 'backstage:login' %}">Go back and sign in with another account</a></p>
+{% endblock %}

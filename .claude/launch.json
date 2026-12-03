@@ -3,11 +3,10 @@
   "configurations": [
     {
       "name": "portfolio",
-      "runtimeExecutable": "env",
+      "runtimeExecutable": ".venv/bin/python",
       "runtimeArgs": [
-        "DJANGO_DEBUG=1",
-        ".venv/bin/python",
         "manage.py",
+        "tailwind",
         "runserver",
         "8791"
       ],

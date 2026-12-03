@@ -1,0 +1,22 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% if object %}{% include "backstage/components/page_head.html" with lede=object.role %}{% else %}{% include "backstage/components/page_head.html" with lede="A lane of the timeline: company or venture, role in three languages, and the period. Leave the end empty while it goes on." %}{% endif %}
+<form method="post" novalidate data-bs-track>
+  {% csrf_token %}<input type="hidden" name="action" value="save">
+  {% include "backstage/components/form_errors.html" %}
+  <fieldset class="bs-grid"{% if not can_edit %} disabled{% endif %}>
+    <section class="bs-panel" aria-labelledby="track-title">
+      {% include "backstage/components/section_head.html" with title="Track" id="track-title" hint="The colour reuses a bus's cap." %}
+      <div class="bs-panel-body bs-form-grid">{% for field in form.plain_fields %}{% include "backstage/components/field.html" with field=field %}{% endfor %}</div>
+    </section>
+    <section class="bs-panel" aria-labelledby="role-title">
+      {% include "backstage/components/section_head.html" with title="Role by language" id="role-title" hint="English is required." %}
+      {% include "backstage/components/lang_tabs.html" with prefix="track" %}
+    </section>
+  </fieldset>
+  {% if can_edit %}{% if object %}{% include "backstage/components/actionbar.html" with submit_label="Save the track" %}{% else %}{% include "backstage/components/actionbar.html" with submit_label="Add the track" %}{% endif %}{% endif %}
+</form>
+{% if object and perms_backstage.profile.edit %}
+{% include "backstage/components/danger_zone.html" with title="Remove this track" text="The lane leaves the timeline on the author page at once. The audit log keeps who removed it." action_value="delete" button_label="Remove the track" confirm="Remove the track from the timeline? It leaves the author page at once." %}
+{% endif %}
+{% endblock %}

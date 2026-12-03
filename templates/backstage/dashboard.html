@@ -1,0 +1,69 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% include "backstage/components/page_head.html" with lede="Numbers first, then what you can do, then what needs you. Every block shows only what your role can open." status_template="backstage/dashboard/_role.html" %}
+<div class="bs-grid">
+  {% if stats %}<div class="bs-kpis" role="list" aria-label="Summary">{% for stat in stats %}<div role="listitem">{% include "backstage/components/stat.html" %}</div>{% endfor %}</div>{% endif %}
+
+  {% if shortcuts %}
+  <section aria-labelledby="quick-title">
+    <h2 class="legend bs-section-label" id="quick-title">Quick actions</h2>
+    {% include "backstage/components/shortcuts.html" %}
+  </section>
+  {% endif %}
+
+  {% include "backstage/components/alert.html" with items=attention %}
+
+  <div class="bs-split">
+    {% if recent is not None %}
+    <section class="bs-panel" aria-labelledby="recent-title">
+      {% url 'backstage:audit' as audit_url %}{% include "backstage/components/section_head.html" with title="Latest actions" id="recent-title" action_url=audit_url action_label="Audit log" %}
+      {% if recent %}
+      <ol class="bs-feed">
+        {% for entry in recent %}
+        <li>
+          <span class="lamp" data-on="true"></span>
+          <a class="bs-row-title" href="{% url 'backstage:audit_entry' entry.pk %}">{{ action_labels|lookup:entry.action|default:entry.action }}{% if entry.target_repr %} · <span class="font-normal">{{ entry.target_repr }}</span>{% endif %}</a>
+          <span class="bs-small bs-muted">{{ entry.actor_label|default:"—" }} · <time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|timesince }} ago</time></span>
+        </li>
+        {% endfor %}
+      </ol>
+      {% else %}
+      {% include "backstage/components/empty.html" with icon="list" title="Nothing recorded yet." message="Every change made here shows up in this list, with who made it and what changed." variant="nodata" compact=True %}
+      {% endif %}
+    </section>
+    {% endif %}
+    <div class="bs-grid">
+      {% if week %}
+      <section class="bs-panel" aria-labelledby="week-title">
+        {% url 'backstage:analytics' as audience_url %}{% include "backstage/components/section_head.html" with title="Last 7 days" id="week-title" hint="People only" action_url=audience_url action_label="Audience" %}
+        <div class="well bs-chart" style="--days: 7">
+          <div class="bs-bars" role="img" aria-label="Views per day over the last 7 days, {{ week.total }} in total">
+            {% for item in week.series %}<div class="bs-bar" title="{{ item.day|date:'M j' }}: {{ item.views }}"><span class="bs-bar-fill" style="--h: {{ item.height }}"></span></div>{% endfor %}
+          </div>
+          <div class="bs-bar-days legend" aria-hidden="true">{% for item in week.series %}<span>{{ item.day|date:"D"|slice:":3" }}</span>{% endfor %}</div>
+        </div>
+        <table class="sr-only"><caption>Views per day</caption><thead><tr><th scope="col">Day</th><th scope="col">Views</th></tr></thead><tbody>{% for item in week.series %}<tr><td>{{ item.day|date:"M j" }}</td><td>{{ item.views }}</td></tr>{% endfor %}</tbody></table>
+      </section>
+      {% endif %}
+      {% if recent_uploads is not None %}
+      <section class="bs-panel" aria-labelledby="uploads-title">
+        {% url 'backstage:media' as media_url %}{% include "backstage/components/section_head.html" with title="Recent uploads" id="uploads-title" action_url=media_url action_label="Screens" %}
+        {% if recent_uploads %}
+        <ul class="bs-feed">
+          {% for asset in recent_uploads %}
+          <li>
+            {% if asset.is_video %}{% bs_icon "film" 16 %}{% else %}{% bs_icon "image" 16 %}{% endif %}
+            <a class="bs-row-title" href="{% url 'backstage:project_media' asset.screen.project_id %}#screen-{{ asset.screen_id }}">{{ asset.screen.project.name }} · {{ asset.screen.key }}</a>
+            <span class="bs-small bs-muted">{{ asset.device }} · {{ asset.bytes|bytesize }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        {% url 'backstage:media' as media_url %}{% include "backstage/components/empty.html" with icon="image" title="No files uploaded." message="Screens use the static captures until someone uploads a file here." variant="nodata" compact=True %}
+        {% endif %}
+      </section>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

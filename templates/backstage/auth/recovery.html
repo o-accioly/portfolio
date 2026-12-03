@@ -1,0 +1,16 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% include "backstage/components/page_head.html" with lede="Each code signs you in once, in place of the authenticator, if you lose your device." %}
+<section class="bs-panel max-w-2xl" aria-labelledby="codes-title">
+  <div class="bs-panel-head"><h2 class="bs-panel-title" id="codes-title">{% if codes %}Save these codes now{% else %}Recovery codes{% endif %}</h2>{% bs_icon "shield" %}</div>
+  <div class="bs-panel-body grid gap-4">
+    {% if codes %}
+    <p>They are shown only this once. Copy them into a password manager, or print them and keep them somewhere safe.</p>
+    <ul class="bs-codes bs-code">{% for code in codes %}<li>{{ code }}</li>{% endfor %}</ul>
+    <a class="key key-primary justify-self-start" href="{{ next }}">Saved them, continue</a>
+    {% else %}
+    <p><strong>{{ left }}</strong> unused code{{ left|pluralize }} left. To generate new ones, go to <a class="bs-link" href="{% url 'backstage:account' %}">My account</a>.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

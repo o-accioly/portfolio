@@ -1,0 +1,2 @@
+{% load backstage %}<a class="key key-small" href="{% url 'backstage:roles' %}">{% bs_icon "key" 16 %}Roles</a>
+{% if perms_backstage.team.manage %}<a class="key key-primary" href="{% url 'backstage:member_add' %}" data-shortcut-new aria-keyshortcuts="N">{% bs_icon "plus" 16 %}Add a person</a>{% endif %}

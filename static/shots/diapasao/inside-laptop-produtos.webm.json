@@ -1,0 +1,23 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-produtos.webm",
+  "duration": 55.32,
+  "poster_at": 0.0,
+  "kept": [
+    "mp4"
+  ],
+  "capped": [],
+  "bytes": {
+    "webm": 855890,
+    "mp4": 1189020,
+    "small_webm": 346240,
+    "small_mp4": 458261
+  },
+  "sha256": {
+    "webm": "a8fab8e7b139af6693e1542815e10f8932a7c69920eecd95a06f453dc51cd4f6",
+    "mp4": "cf9249db8c5325e16abea4ee0c04fc2883a2b4ff0db78d2d23c4e1c3df60467a",
+    "small_webm": "12a9537418df3e47d75c750fe9b16ca51f6a5d916183ee8a32a16e0b2a8e28c8",
+    "small_mp4": "62bfd2837685d8661599278918f70e8b30558fca8d00c98a25cbc9c2d9199d44",
+    "poster": "f1b6af20f02e88f66dba660b82e1f46637db2439eecd7e66fdfb3c60df455381"
+  }
+}

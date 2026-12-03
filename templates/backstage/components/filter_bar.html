@@ -1,0 +1,19 @@
+{% load backstage %}{# Search and filters of a BackstageListView. Typing or choosing swaps only the results (no reload); without JavaScript the Filter key submits. #}
+<form class="bs-toolbar" method="get" role="search" data-list-form>
+  <div class="bs-search">
+    <label class="sr-only" for="search">{{ search_label }}</label>
+    {% bs_icon "search" 16 %}
+    <input class="bs-input" type="search" id="search" name="q" value="{{ search }}" placeholder="{{ search_label }}" maxlength="100" autocomplete="off" data-list-search>
+  </div>
+  {% for spec in filter_specs %}
+  <div class="bs-field">
+    <label class="bs-label bs-small" for="f-{{ spec.param }}">{{ spec.label }}</label>
+    <select id="f-{{ spec.param }}" name="{{ spec.param }}">
+      <option value="">All</option>
+      {% for option in spec.options %}<option value="{{ option.value }}"{% if option.selected %} selected{% endif %}>{{ option.label }}</option>{% endfor %}
+    </select>
+  </div>
+  {% endfor %}
+  {% if sort %}<input type="hidden" name="o" value="{{ sort }}">{% endif %}
+  <button class="key key-small" type="submit" data-list-submit>Filter</button>
+</form>

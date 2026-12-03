@@ -1,0 +1,23 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-pdv.webm",
+  "duration": 53.8,
+  "poster_at": 0.0,
+  "kept": [
+    "mp4"
+  ],
+  "capped": [],
+  "bytes": {
+    "webm": 904271,
+    "mp4": 958270,
+    "small_webm": 393638,
+    "small_mp4": 399193
+  },
+  "sha256": {
+    "webm": "e587478dfc94a040592e3eab3e773873cedc10f8f6c19371fd7d5bccc714dae5",
+    "mp4": "5da907a2e1f89a9a18357d07cc91df93f09bb565c0713667ac9c00fe0e445a3b",
+    "small_webm": "c8e78f6b71cea993e60bcd9198a72a87895e447f620b457e457a97c9372e6df1",
+    "small_mp4": "0a7852dbef020be2c68da579765e1adb0fb3837b8e0cfb70ab268d970a390d68",
+    "poster": "d4511c0f2eff8bc7b004cbe3481abe0112961f4bd2aeef639eeb00f6d8a36252"
+  }
+}

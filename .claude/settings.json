@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "p=\"$CLAUDE_PROJECT_DIR\"; d=\"$p\"; if [ ! -f \"$p/.claude/hooks/protect_files.sh\" ]; then w=$(git rev-parse --show-toplevel 2>/dev/null); case \"$w\" in \"$p\"/.claude/worktrees/*) d=\"$w\" ;; esac; fi; exec bash \"$d/.claude/hooks/protect_files.sh\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "p=\"$CLAUDE_PROJECT_DIR\"; d=\"$p\"; if [ ! -f \"$p/.claude/hooks/protect_secrets.sh\" ]; then w=$(git rev-parse --show-toplevel 2>/dev/null); case \"$w\" in \"$p\"/.claude/worktrees/*) d=\"$w\" ;; esac; fi; exec bash \"$d/.claude/hooks/protect_secrets.sh\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "p=\"$CLAUDE_PROJECT_DIR\"; d=$(git rev-parse --show-toplevel 2>/dev/null); case \"$d\" in \"$p\"/.claude/worktrees/*) [ -f \"$d/.claude/hooks/check_migrations.sh\" ] || d=\"$p\" ;; *) d=\"$p\" ;; esac; exec bash \"$d/.claude/hooks/check_migrations.sh\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

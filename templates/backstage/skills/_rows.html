@@ -1,0 +1,9 @@
+{% load backstage %}{% for skill in group.skills.all %}{% url 'backstage:skill' skill.pk as open_url %}{% with used=usage|lookup:skill.pk %}
+<tr data-rowlink="{{ open_url }}">
+  <th scope="row"><a class="bs-row-title" href="{{ open_url }}">{{ skill.name }}</a></th>
+  <td data-label="Key"><span class="bs-code">{{ skill.key }}</span></td>
+  <td data-label="Use">{% if skill.is_build_tool %}<span class="bs-tag">build tool</span>{% else %}product{% endif %}</td>
+  <td class="bs-num" data-label="Projects">{% if used %}{{ used }}{% else %}<span class="bs-muted" title="No project uses it">0</span>{% endif %}</td>
+  {% include "backstage/components/open_cell.html" with url=open_url label=skill.name %}
+</tr>
+{% endwith %}{% endfor %}

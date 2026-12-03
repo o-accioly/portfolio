@@ -1,0 +1,27 @@
+# Justified exceptions to scripts/ci/check_diff.py. One per line, the reason is mandatory:
+#
+#     <path glob>:<rule>[:<regex searched in the offending line>]  # why this is fine
+#
+# The glob is matched against the repository path (`*` crosses directories). Keep entries narrow:
+# name the file and, when the rule is broad (secret-env, email, inline-style), the regex of the line.
+# An entry is a decision someone reviewed; a reviewer asks for it in the PR body.
+
+# Development settings are never loaded in production (`check --deploy` runs on production settings).
+config/settings/development.py:debug-true  # development settings only
+
+# Release tooling is a CLI run on the CI runner: printing is its interface.
+apps/core/changelog_lint.py:debug-print  # CLI output of the release-note ratchet
+apps/core/release_guard.py:debug-print  # CLI output read by the release workflow ($GITHUB_OUTPUT)
+
+# Throwaway credentials of service containers that only listen on loopback (dev) or inside the runner (CI).
+docker-compose.dev.yml:secret-env:POSTGRES_PASSWORD: portfolio$  # loopback-only dev database
+.github/workflows/ci.yml:secret-env:POSTGRES_PASSWORD: portfolio$  # CI service container, destroyed with the job
+
+# The build stage needs some key to import settings for collectstatic; the image never serves with it.
+Dockerfile:secret-env:DJANGO_SECRET_KEY=build-only-never-served  # build-stage dummy, overridden at runtime
+
+# Visitors get no CSRF cookie (the site sets none outside the admin), so these two POST endpoints
+# replace the token check with a same-origin check (Sec-Fetch-Site / Origin), rate limits and size
+# caps; see the module docstring of apps/consent/views.py and the tests that send cross-site posts.
+apps/consent/views.py:csrf-exempt  # origin-checked consent endpoint (no visitor CSRF cookie by design)
+apps/analytics/views.py:csrf-exempt  # origin-checked analytics beacon, re-checks consent server side

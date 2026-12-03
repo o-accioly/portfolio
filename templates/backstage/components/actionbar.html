@@ -1,0 +1,7 @@
+{% load backstage %}{# The form's keys, stuck to the bottom of the screen while the form scrolls. Params: cancel_url, submit_label, name, value. #}
+{# `data-dirty-note` lights up when a tracked form (`data-bs-track`) has unsaved changes. #}
+<div class="bs-actionbar well">
+  <p class="bs-actionbar-note" data-dirty-note hidden><span class="lamp" data-on="true"></span>Unsaved changes</p>
+  {% if cancel_url %}<a class="key key-well key-small" href="{{ cancel_url }}">Cancel</a>{% endif %}
+  <button class="key key-primary" type="submit"{% if name %} name="{{ name }}" value="{{ value }}"{% endif %}>{{ submit_label|default:"Save changes" }}</button>
+</div>

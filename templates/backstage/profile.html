@@ -1,0 +1,19 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% include "backstage/components/page_head.html" with lede="Who signs the site: the author and the company. Shown in the footer, on the author page and in the data for search engines." actions_template="backstage/profile_actions.html" %}
+<form method="post" novalidate data-bs-track>
+  {% csrf_token %}
+  {% include "backstage/components/form_errors.html" %}
+  <fieldset class="bs-grid"{% if not can_edit %} disabled{% endif %}>
+    <section class="bs-panel" aria-labelledby="who-title">
+      {% include "backstage/components/section_head.html" with title="Author and company" id="who-title" hint="The same in all three languages." %}
+      <div class="bs-panel-body bs-form-grid">{% for field in form.plain_fields %}{% include "backstage/components/field.html" with field=field %}{% endfor %}</div>
+    </section>
+    <section class="bs-panel" aria-labelledby="headline-title">
+      {% include "backstage/components/section_head.html" with title="Headline by language" id="headline-title" %}
+      {% include "backstage/components/lang_tabs.html" with prefix="profile" %}
+    </section>
+  </fieldset>
+  {% if can_edit %}{% include "backstage/components/actionbar.html" with submit_label="Save the profile" %}{% endif %}
+</form>
+{% endblock %}

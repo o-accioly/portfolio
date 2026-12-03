@@ -1,0 +1,19 @@
+{% load static tailwind_cli %}<meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="same-origin">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="{% static 'brand/favicon.svg' %}" type="image/svg+xml">
+  {# Before first paint: mark scripts as available and apply the stored light choice (shared with the site). #}
+  <script nonce="{{ csp_nonce }}">
+    (function () {
+      var root = document.documentElement;
+      root.classList.replace("no-js", "js");
+      try {
+        var stored = localStorage.getItem("studio-light");
+        if (stored === "light" || stored === "dark") root.dataset.theme = stored;
+      } catch (error) {}
+    })();
+  </script>
+  {% tailwind_css %}
+  <script type="module" src="{% static 'backstage/console.js' %}"></script>

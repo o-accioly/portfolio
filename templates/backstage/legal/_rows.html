@@ -1,0 +1,10 @@
+{% for doc in documents %}{% url 'backstage:legal_document' doc.pk as open_url %}
+<tr data-rowlink="{{ open_url }}">
+  <th scope="row"><a class="bs-row-title" href="{{ open_url }}">{{ doc.get_kind_display }}</a><p class="bs-small bs-muted">{{ doc.title }}</p></th>
+  <td data-label="Status">{% if doc.is_published %}{% include "backstage/components/badge.html" with on=True label="Published" %}{% else %}{% include "backstage/components/badge.html" with on=True tone="danger" label="Draft" %}{% endif %}</td>
+  <td data-label="Version"><span class="bs-code">{{ doc.version }}</span></td>
+  <td data-label="Effective from">{{ doc.effective_date|date:"M j, Y" }}</td>
+  <td class="bs-num" data-label="Sections">{{ doc.section_total }}</td>
+  {% include "backstage/components/open_cell.html" with url=open_url label=doc.get_kind_display %}
+</tr>
+{% endfor %}

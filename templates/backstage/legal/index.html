@@ -1,0 +1,11 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% include "backstage/components/page_head.html" with lede="Terms, privacy and cookies, in three languages. A new effective date always comes with a new version number, shown on the page." %}
+<section class="bs-panel">
+  {% if documents %}
+  {% include "backstage/components/table.html" with caption="Legal documents" head_template="backstage/legal/_head.html" rows_template="backstage/legal/_rows.html" %}
+  {% else %}
+  {% include "backstage/components/empty.html" with icon="scroll" title="No documents." message="The documents come from the legal app's data migration: run migrate on this database." variant="nodata" %}
+  {% endif %}
+</section>
+{% endblock %}

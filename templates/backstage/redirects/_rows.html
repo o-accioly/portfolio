@@ -1,0 +1,10 @@
+{% load backstage %}{% for item in object_list %}{% url 'backstage:project' item.project_id as open_url %}
+<tr>
+  {% if perms_backstage.projects.delete %}{% include "backstage/components/pick.html" with value=item.pk label=item.old_slug %}{% endif %}
+  <th scope="row" class="font-normal"><span class="bs-code">/projects/{{ item.old_slug }}/</span></th>
+  <td class="bs-muted" aria-hidden="true">{% bs_icon "arrow-right" 14 %}</td>
+  <td data-label="Now"><a class="bs-row-title" href="{{ open_url }}">{{ item.project.name }}</a><p class="bs-small bs-muted bs-code">/projects/{{ item.project.slug }}/</p></td>
+  <td data-label="Since"><time datetime="{{ item.created_at|date:'c' }}">{{ item.created_at|date:"M j, Y" }}</time></td>
+  {% include "backstage/components/open_cell.html" with url=open_url label=item.project.name %}
+</tr>
+{% endfor %}

@@ -1,0 +1,21 @@
+{% load backstage %}<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  {% include "backstage/_head.html" %}
+  <title>{% block title %}Sign in{% endblock %} · Backstage</title>
+</head>
+<body class="bs-body">
+  <main class="bs-auth">
+    <div class="bs-auth-card well">
+      <div class="bs-brand">
+        <span class="bs-brand-plate">Backstage</span>
+        <span class="bs-brand-sub">oAccioly Faz · portfolio</span>
+      </div>
+      <div class="bs-auth-body">
+        {% block body %}{% endblock %}
+      </div>
+    </div>
+  </main>
+  {% include "backstage/components/toasts.html" %}
+</body>
+</html>

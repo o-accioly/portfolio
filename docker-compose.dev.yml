@@ -1,0 +1,28 @@
+# Local services for development: Postgres and Redis on loopback ports that do not clash with
+# other projects on the same machine. Django itself runs on the host (`manage.py runserver`).
+#   docker compose -f docker-compose.dev.yml up -d
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: portfolio
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: portfolio
+    ports:
+      - "127.0.0.1:5442:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio -d portfolio"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:6382:6379"
+
+volumes:
+  pgdata:

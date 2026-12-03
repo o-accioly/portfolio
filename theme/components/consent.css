@@ -1,0 +1,253 @@
+/* Privacy notice: a loose rack unit on the desk (the one place a well casts a shadow, because it
+   is an object, not a panel), with a signal lamp for measurement and two equal keys. */
+
+@layer components {
+  .consent[hidden] {
+    display: none;
+  }
+
+  .consent {
+    position: fixed;
+    right: max(0.5rem, env(safe-area-inset-right));
+    bottom: max(0.5rem, env(safe-area-inset-bottom));
+    left: max(0.5rem, env(safe-area-inset-left));
+    z-index: 50;
+    max-height: calc(100svh - 1rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 6px;
+    outline: none;
+  }
+  @media (min-width: 48rem) {
+    .consent {
+      left: auto;
+      right: max(var(--gutter), env(safe-area-inset-right));
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      width: min(34rem, calc(100vw - 2 * var(--gutter)));
+    }
+  }
+  .consent:focus-visible .consent-unit {
+    outline: 2px solid var(--cap-yellow);
+    outline-offset: 2px;
+  }
+
+  .consent-unit {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1rem 1.1rem 1.1rem;
+    border: 1px solid var(--well-groove);
+    border-radius: 6px;
+    box-shadow:
+      0 18px 32px -14px rgb(0 0 0 / 0.6),
+      0 2px 0 var(--dv-edge),
+      inset 0 1px 0 rgb(255 255 255 / 0.06);
+  }
+
+  .consent-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.25rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--well-groove);
+  }
+  .consent-head h2 {
+    color: var(--well-ink);
+  }
+  .consent-status {
+    color: var(--well-soft);
+    letter-spacing: 0.08em;
+  }
+  .consent-close {
+    margin-left: auto;
+  }
+
+  .consent-text {
+    color: var(--well-soft);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .consent-text a {
+    color: var(--well-ink);
+    text-decoration: underline;
+  }
+
+  .consent-form {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .consent-keys {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .consent-keys .key {
+    width: 100%;
+  }
+
+  .consent-custom > summary {
+    justify-self: start;
+    width: fit-content;
+    list-style: none;
+  }
+  .consent-custom > summary::-webkit-details-marker {
+    display: none;
+  }
+  .consent-custom[open] > summary {
+    transform: translateY(1px);
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.28);
+  }
+
+  .consent-channels {
+    display: grid;
+    gap: 0;
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--groove-a);
+  }
+  .consent-channels > .key {
+    justify-self: start;
+    margin-top: 0.75rem;
+  }
+  .consent .consent-channels {
+    border-color: var(--well-groove);
+  }
+
+  /* One channel per category: a rocker switch, its name, and what it does. */
+  .consent-channel {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--groove-a);
+  }
+  .consent .consent-channel {
+    border-color: var(--well-groove);
+  }
+  .consent-channel label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    min-height: 2.75rem;
+    align-content: center;
+    cursor: pointer;
+  }
+  .consent-channel-title {
+    font-weight: 600;
+  }
+  .consent-channel-state {
+    color: var(--ink-soft);
+  }
+  .consent .consent-channel-state {
+    color: var(--well-soft);
+  }
+  .consent-channel-text {
+    grid-column: 2;
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  .consent .consent-channel-text {
+    color: var(--well-soft);
+  }
+
+  /* The switch: a native checkbox drawn as a small rocker with a lamp in it.
+     Rim and knob hold 3:1 or more against the track and the panel in both lights (WCAG 1.4.11).
+     The knob colour is resolved on the input (`color`) and reaches the knob as currentColor:
+     the knob is a pseudo-element of a form control, and a light-dark() token resolved there can
+     follow the system theme instead of the one picked with the light switch. */
+  .consent-switch {
+    --cap: var(--cap-yellow);
+    position: relative;
+    flex: none;
+    width: 2.75rem;
+    height: 1.5rem;
+    margin: 0;
+    appearance: none;
+    border: 1px solid color-mix(in oklab, var(--ink) 55%, transparent);
+    border-radius: 3px;
+    background: var(--face-down);
+    color: light-dark(
+      color-mix(in oklab, var(--face-up) 25%, var(--ink) 75%),
+      color-mix(in oklab, var(--face-up) 45%, var(--ink) 55%)
+    );
+    box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.25);
+    cursor: pointer;
+  }
+  .consent .consent-switch {
+    border-color: color-mix(in oklab, var(--well-ink) 60%, transparent);
+    background: var(--well);
+    color: color-mix(in oklab, var(--well-up) 50%, var(--well-ink) 50%);
+  }
+  .consent-switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 1.2rem;
+    height: calc(100% - 4px);
+    border-radius: 2px;
+    background:
+      radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--cap) 22%, transparent) 0 0.22rem, transparent 0.24rem),
+      currentColor;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  }
+  .consent-switch:checked::after {
+    left: calc(100% - 1.2rem - 2px);
+    background:
+      radial-gradient(circle at 50% 50%, var(--cap) 0 0.22rem, transparent 0.26rem),
+      currentColor;
+  }
+  .consent-switch:disabled {
+    cursor: not-allowed;
+    opacity: 0.75;
+  }
+  .consent-switch:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .consent .consent-switch:focus-visible {
+    outline-color: var(--well-ink);
+  }
+
+  .consent-error {
+    color: var(--cap-yellow);
+    font-size: 0.875rem;
+  }
+
+  /* While the notice is open, focus scrolls to stay clear of it (WCAG 2.4.11). `:root` outranks
+     the cursor plate's smaller padding when both are on screen. */
+  :root:has(.consent:not([hidden])) {
+    scroll-padding-bottom: min(22rem, 55svh);
+  }
+  @media (min-width: 48rem) {
+    :root:has(.consent:not([hidden])) {
+      scroll-padding-bottom: 16rem;
+    }
+  }
+
+  /* Leave room at the end of the page so the open notice never hides the footer. */
+  body:has(.consent:not([hidden])) {
+    padding-bottom: 22rem;
+  }
+  @media (min-width: 48rem) {
+    body:has(.consent:not([hidden])) {
+      padding-bottom: 16rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .consent:not([hidden]) {
+      animation: consent-in 320ms var(--ease-out);
+    }
+    .consent-switch::after {
+      transition: left 160ms var(--ease-out), background 160ms;
+    }
+  }
+  @keyframes consent-in {
+    from {
+      transform: translateY(0.75rem);
+    }
+  }
+}

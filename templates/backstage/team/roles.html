@@ -1,0 +1,32 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+<div class="bs-head">
+  <div>
+    <h1 class="bs-title">{{ page_title }}</h1>
+    <p class="bs-lede">Each role is a set of permissions with a rank. System roles are fixed; your own can be edited if they rank below you.</p>
+  </div>
+  {% if perms_backstage.team.manage %}<div class="bs-actions"><a class="key key-primary" href="{% url 'backstage:role_add' %}">{% bs_icon "plus" 16 %}New role</a></div>{% endif %}
+</div>
+<section class="bs-panel" aria-labelledby="overview-title">
+  <div class="bs-panel-head"><h2 class="bs-panel-title" id="overview-title">Who can do what</h2><span class="bs-small bs-muted">One column per role, one row per permission.</span></div>
+  <div class="bs-table-wrap">
+    <table class="bs-table bs-roles-matrix">
+      <caption class="sr-only">Permissions of each role</caption>
+      <thead>
+        <tr><th scope="col" class="legend">Permission</th>{% for item in roles %}<th scope="col" class="text-center"><a class="bs-row-title" href="{% url 'backstage:role' item.role.pk %}">{{ item.role.name }}</a><p class="bs-small bs-muted font-normal">rank {{ item.role.rank }}{% if item.role.is_system %} · system{% endif %}</p></th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% for module in modules %}
+        {% for action in module.actions %}
+        <tr>
+          <th scope="row" class="font-normal{% if not forloop.first %} pl-7 bs-muted{% endif %}">{% if forloop.first %}<strong>{{ module.label }}</strong> · {% else %}<span class="sr-only">{{ module.label }} · </span>{% endif %}{{ action_labels|lookup:action }}</th>
+          {% for item in roles %}{% with code=module.key|add:"."|add:action %}<td class="text-center">{% if item.granted|contains:code %}<span class="bs-dot" data-on aria-label="yes"></span>{% else %}<span class="bs-dot" aria-label="no"></span>{% endif %}</td>{% endwith %}{% endfor %}
+        </tr>
+        {% endfor %}
+        {% endfor %}
+        <tr><th scope="row" class="legend">People</th>{% for item in roles %}<td class="text-center">{{ item.role.member_total }}</td>{% endfor %}</tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

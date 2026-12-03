@@ -1,0 +1,120 @@
+/* Live cursors: other visitors' pointers over the page, and a meter of who is here. */
+
+@layer components {
+  .presence[hidden],
+  .presence [hidden] {
+    display: none;
+  }
+
+  /* The cursors ride a fixed layer, so they never widen or lengthen the page. */
+  .presence-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+  }
+
+  .presence-cursor {
+    --cap: var(--cap-red);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: flex-start;
+    will-change: transform;
+  }
+  .presence-cursor svg {
+    flex: none;
+    overflow: visible;
+    filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.35));
+  }
+  .presence-cursor path {
+    fill: var(--cap);
+    stroke: var(--marker);
+    stroke-width: 1.25;
+    stroke-linejoin: round;
+  }
+  /* The name rides on a cap of the peer's bus colour, like a channel label. */
+  .presence-tag {
+    margin: 1rem 0 0 -0.2rem;
+    padding: 0.2rem 0.4rem 0.18rem;
+    border-radius: 2px;
+    background: var(--cap);
+    color: var(--marker);
+    font-family: var(--font-display);
+    font-size: 0.625rem;
+    font-stretch: 118%;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.28);
+  }
+  .presence-cursor[data-bus="lang"] .presence-tag,
+  .presence-cursor[data-bus="ai"] .presence-tag {
+    color: #fff;
+  }
+
+  /* The plate stays over the page, so focus never lands under it: scrolling to a focused
+     control keeps it above the plate (WCAG 2.4.11). */
+  html:has(.presence:not([hidden])) {
+    scroll-padding-bottom: 4.5rem;
+  }
+
+  /* The meter: a small plate in the bottom-left corner, under the header and any banner. */
+  .presence-chip {
+    position: fixed;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    left: max(0.75rem, env(safe-area-inset-left));
+    z-index: 38;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.25rem 0.25rem 0.25rem 0.7rem;
+    border: 1px solid var(--groove-a);
+    border-radius: 6px;
+    background: color-mix(in oklab, var(--face) 90%, transparent);
+    color: var(--ink);
+    box-shadow: 0 2px 6px -2px var(--groove-a), inset 0 1px 0 var(--groove-b);
+    backdrop-filter: blur(8px) saturate(1.2);
+  }
+  .presence-reading {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+  }
+  @media (max-width: 30rem) {
+    .presence-chip {
+      gap: 0.4rem;
+      padding-left: 0.55rem;
+    }
+    .presence-reading .legend {
+      letter-spacing: 0.05em;
+    }
+  }
+  /* At 320 px the count wraps instead of pushing the toggle off the screen (WCAG 1.4.10). */
+  .presence-chip {
+    max-width: calc(100vw - 1.5rem);
+  }
+  @media (max-width: 24rem) {
+    .presence-reading {
+      min-width: 0;
+      white-space: normal;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .presence-cursor {
+      animation: presence-in 180ms var(--ease-out);
+    }
+    @keyframes presence-in {
+      from {
+        opacity: 0;
+      }
+    }
+  }
+}

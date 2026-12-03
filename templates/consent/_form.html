@@ -1,0 +1,35 @@
+{% comment %} The consent form: the banner and the cookie page both post it to /api/consent/.
+   Works without JavaScript (303 back to `next`); consent.js submits the banner's copy in place.
+   `key` picks the key style for the surface (key-well in the banner's well, key on the panel);
+   `form_id` keeps ids unique when two copies share a page. {% endcomment %}
+<form class="consent-form" method="post" action="{% url 'consent:submit' %}"{% if script %} data-consent-form{% endif %}>
+  <input type="hidden" name="next" value="{{ next }}">
+  <details class="consent-custom"{% if open %} open{% endif %}>
+    <summary class="key {{ key }} key-small">{{ t.consent.customise }}</summary>
+    <fieldset class="consent-channels">
+      <legend class="sr-only">{{ t.consent.customise }}</legend>
+      <div class="consent-channel">
+        <input class="consent-switch" type="checkbox" id="consent-necessary-{{ form_id }}" checked disabled
+               aria-describedby="consent-necessary-{{ form_id }}-text">
+        <label for="consent-necessary-{{ form_id }}">
+          <span class="consent-channel-title">{{ t.consent.necessary.title }}</span>
+          <span class="consent-channel-state legend">{{ t.consent.necessary.state }}</span>
+        </label>
+        <p class="consent-channel-text" id="consent-necessary-{{ form_id }}-text">{{ t.consent.necessary.text }}</p>
+      </div>
+      <div class="consent-channel">
+        <input class="consent-switch" type="checkbox" name="analytics" value="on" id="consent-analytics-{{ form_id }}"
+               aria-describedby="consent-analytics-{{ form_id }}-text"{% if consent.analytics %} checked{% endif %}>
+        <label for="consent-analytics-{{ form_id }}">
+          <span class="consent-channel-title">{{ t.consent.analytics.title }}</span>
+        </label>
+        <p class="consent-channel-text" id="consent-analytics-{{ form_id }}-text">{{ consent.analytics_text }}</p>
+      </div>
+      <button class="key {{ key }}" type="submit" name="choice" value="custom">{{ t.consent.save }}</button>
+    </fieldset>
+  </details>
+  <div class="consent-keys">
+    <button class="key {{ key }}" type="submit" name="choice" value="reject">{{ t.consent.reject }}</button>
+    <button class="key {{ key }}" type="submit" name="choice" value="accept">{{ t.consent.accept }}</button>
+  </div>
+</form>

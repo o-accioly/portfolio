@@ -1,0 +1,28 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% include "backstage/components/page_head.html" with lede="Daily counts with no cookie and nothing that identifies a visitor. Bots are left out of the totals." actions_template="backstage/analytics_periods.html" %}
+<div class="bs-grid">
+  <div class="bs-kpis" role="list" aria-label="Totals for the period">
+    {% for stat in stats %}<div role="listitem">{% include "backstage/components/stat.html" %}</div>{% endfor %}
+  </div>
+  <section class="bs-panel" aria-labelledby="days-title">
+    {% include "backstage/components/section_head.html" with title="Views per day" id="days-title" hint="People only" %}
+    {% if total %}
+    <div class="well bs-chart" style="--days: {{ series|length }}">
+      <div class="bs-bars" role="img" aria-label="Views per day in the period, {{ total }} in total">{% for item in series %}<div class="bs-bar" title="{{ item.day|date:'M j' }}: {{ item.views }}"><span class="bs-bar-fill" style="--h: {{ item.height }}"></span></div>{% endfor %}</div>
+    </div>
+    <table class="sr-only"><caption>Views per day</caption><thead><tr><th scope="col">Day</th><th scope="col">Views</th></tr></thead><tbody>{% for item in series %}<tr><td>{{ item.day|date:"M j, Y" }}</td><td>{{ item.views }}</td></tr>{% endfor %}</tbody></table>
+    {% else %}
+    {% include "backstage/components/empty.html" with icon="chart" title="No visits in this period." message="Counts arrive once a day from the site's beacon. Try a longer period." variant="nodata" compact=True %}
+    {% endif %}
+  </section>
+  <div class="bs-split">
+    {% include "backstage/components/top_table.html" with rows=routes field="route" title="Pages" %}
+    <div class="bs-grid">
+      {% include "backstage/components/top_table.html" with rows=referrers field="referrer_host" title="Source" %}
+      {% include "backstage/components/top_table.html" with rows=devices field="device" title="Device" %}
+      {% include "backstage/components/top_table.html" with rows=languages field="language" title="Language" %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% include "backstage/components/page_head.html" with lede="Your password, your second factor and your recovery codes." %}
+<div class="bs-split">
+  <section class="bs-panel" aria-labelledby="security-title">
+    <div class="bs-panel-head"><h2 class="bs-panel-title" id="security-title">Two-step verification</h2>
+      <span class="bs-status"><span class="lamp"{% if device %} data-on="true"{% endif %}></span>{% if device %}On since {{ device.confirmed_at|date:"M j, Y" }}{% else %}Not set up{% endif %}</span>
+    </div>
+    <div class="bs-panel-body grid gap-4">
+      <p><strong>{{ left }}</strong> unused recovery code{{ left|pluralize }} left.</p>
+      {% if device %}
+      <form method="post" class="grid gap-3 max-w-sm" novalidate>
+        {% csrf_token %}
+        <p class="bs-help">New codes replace the old ones. Confirm with a code from your authenticator.</p>
+        {% include "backstage/components/field.html" with field=form.code %}
+        <button class="key justify-self-start" type="submit">Generate new codes</button>
+      </form>
+      {% endif %}
+    </div>
+  </section>
+  <section class="bs-panel" aria-labelledby="password-title">
+    <div class="bs-panel-head"><h2 class="bs-panel-title" id="password-title">Password</h2>{% bs_icon "lock" %}</div>
+    <div class="bs-panel-body grid gap-3">
+      <p class="bs-muted">At least 12 characters. A long phrase is easier to remember and harder to guess.</p>
+      <a class="key justify-self-start" href="{% url 'backstage:password' %}">Change password</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

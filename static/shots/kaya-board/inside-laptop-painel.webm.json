@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-painel.webm",
+  "duration": 15.0,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 153984,
+    "mp4": 260052,
+    "small_webm": 70536,
+    "small_mp4": 88663
+  },
+  "sha256": {
+    "webm": "2fe783e5fd6b47a596d116af60d05707012a18b0d3c9a16ff1568ae57ac8d4c9",
+    "mp4": "8aaa93ee7282af46fe38e3e14e4d44c707e18087aa5f49517e7fc64adbc414e4",
+    "small_webm": "47c32853b4e5a42d542652eb6ac6f1ec748fd642ee2a54e11c10a2cbbb1ec0a9",
+    "small_mp4": "c495ec948007e06989a73c2c3f96cad853feb0087cc7f78a26caa33aff5c6aca",
+    "poster": "fd55552bb3caf7027e535daa51f275e2dfa8677141029a49f0be0ea3ff93ed8b"
+  }
+}

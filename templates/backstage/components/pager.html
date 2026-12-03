@@ -1,0 +1,13 @@
+{% load backstage %}{# "26–50 of 340" and the pages around the current one. Nothing when everything fits on one page. #}
+{% if page_obj and page_obj.paginator.num_pages > 1 %}
+<nav class="bs-pager" aria-label="Pages">
+  <p class="bs-small bs-muted">{{ page_obj|page_span }}</p>
+  <ul class="bs-pager-keys">
+    <li>{% if page_obj.has_previous %}<a class="key key-small" href="{% querystring page=page_obj.previous_page_number %}" data-list-link rel="prev">{% bs_icon "arrow-left" 14 %}<span class="sr-only">Previous page</span></a>{% else %}<span class="key key-small" aria-disabled="true">{% bs_icon "arrow-left" 14 %}<span class="sr-only">Previous page</span></span>{% endif %}</li>
+    {% for number in page_obj|page_window %}
+    <li>{% if number == page_obj.paginator.ELLIPSIS %}<span class="bs-pager-gap" aria-hidden="true">…</span>{% elif number == page_obj.number %}<span class="key key-small" aria-current="page"><span class="lamp" data-on="true"></span>{{ number }}</span>{% else %}<a class="key key-small" href="{% querystring page=number %}" data-list-link><span class="sr-only">Page </span>{{ number }}</a>{% endif %}</li>
+    {% endfor %}
+    <li>{% if page_obj.has_next %}<a class="key key-small" href="{% querystring page=page_obj.next_page_number %}" data-list-link rel="next">{% bs_icon "arrow-right" 14 %}<span class="sr-only">Next page</span></a>{% else %}<span class="key key-small" aria-disabled="true">{% bs_icon "arrow-right" 14 %}<span class="sr-only">Next page</span></span>{% endif %}</li>
+  </ul>
+</nav>
+{% endif %}

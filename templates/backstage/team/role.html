@@ -1,0 +1,36 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+<div class="bs-head">
+  <div>
+    <h1 class="bs-title">{{ page_title }}</h1>
+    <p class="bs-lede">{% if role.is_system %}System role: fixed, created by a migration. {% elif not editable and role %}Read-only: this role is at your rank or above. {% endif %}{% if role %}{{ role.description }}{% else %}Choose the rank and tick the permissions. You can only grant what you have yourself.{% endif %}</p>
+  </div>
+</div>
+<form method="post" novalidate data-bs-track>
+  {% csrf_token %}<input type="hidden" name="action" value="save">
+  {% include "backstage/components/form_errors.html" %}
+  <fieldset class="bs-grid"{% if not editable %} disabled{% endif %}>
+    <section class="bs-panel" aria-labelledby="role-title">
+      <div class="bs-panel-head"><h2 class="bs-panel-title" id="role-title">Role</h2></div>
+      <div class="bs-panel-body bs-form-grid">
+        {% include "backstage/components/field.html" with field=form.name %}{% include "backstage/components/field.html" with field=form.slug %}{% include "backstage/components/field.html" with field=form.rank %}{% include "backstage/components/field.html" with field=form.description wide=True %}
+      </div>
+    </section>
+    <section class="bs-panel" aria-labelledby="matrix-title">
+      <div class="bs-panel-head"><h2 class="bs-panel-title" id="matrix-title">Permissions</h2><span class="bs-small bs-muted">Hover over a cell to see what it allows.</span></div>
+      {% for error in form.permissions.errors %}<p class="bs-error px-4 pt-3">{{ error }}</p>{% endfor %}
+      {% include "backstage/components/perm_matrix.html" with field_name="permissions" caption="Role permissions" %}
+    </section>
+  </fieldset>
+  {% if editable %}{% url 'backstage:roles' as roles_url %}{% include "backstage/components/actionbar.html" with cancel_url=roles_url submit_label="Save the role" %}{% endif %}
+</form>
+{% if role %}
+<section class="bs-panel mt-4" aria-labelledby="who-title">
+  <div class="bs-panel-head"><h2 class="bs-panel-title" id="who-title">People with this role</h2></div>
+  <ul class="bs-feed">{% for m in members %}<li><span class="lamp"{% if m.is_active %} data-on="true"{% endif %}></span><span>{{ m.user.get_username }}</span><span class="bs-small bs-muted">{% if m.is_active %}active{% else %}deactivated{% endif %}</span></li>{% empty %}<li><span></span><span class="bs-muted">Nobody.</span><span></span></li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% if role and editable %}
+{% include "backstage/components/danger_zone.html" with title="Delete this role" text="Only a role nobody holds can be deleted. System roles never can." action_value="delete" button_label="Delete the role" confirm="Delete this role? It cannot be undone." %}
+{% endif %}
+{% endblock %}

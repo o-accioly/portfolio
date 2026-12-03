@@ -1,0 +1,8 @@
+{% include "backstage/components/chips.html" %}
+{% if object_list %}
+{% include "backstage/components/table.html" with head_template="backstage/media/_head.html" rows_template="backstage/media/_rows.html" %}
+{% else %}
+{% url 'backstage:project_add' as add_url %}
+{% if perms_backstage.projects.add %}{% include "backstage/components/empty.html" with icon="image" title="No projects." message="Create a project to look after its screens." cta_url=add_url cta_label="New project" cta_icon="plus" %}
+{% else %}{% include "backstage/components/empty.html" with icon="image" title="No projects." message="Screens belong to a project; someone with “Projects · Create” adds them." variant="nodata" %}{% endif %}
+{% endif %}

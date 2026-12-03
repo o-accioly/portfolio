@@ -1,0 +1,6 @@
+{% load backstage %}{# A panel's head. Params: title, id, hint, action_url, action_label, action_icon, level (2 by default). #}
+<div class="bs-panel-head">
+  {% if level == 3 %}<h3 class="bs-panel-title" id="{{ id }}">{{ title }}</h3>{% else %}<h2 class="bs-panel-title" id="{{ id }}">{{ title }}</h2>{% endif %}
+  {% if hint %}<span class="bs-small bs-muted">{{ hint }}</span>{% endif %}
+  {% if action_url %}<a class="bs-head-link" href="{{ action_url }}">{% if action_icon %}{% bs_icon action_icon 14 %}{% endif %}{{ action_label }}{% if not action_icon %}{% bs_icon "arrow-right" 14 %}{% endif %}</a>{% endif %}
+</div>

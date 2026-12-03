@@ -1,0 +1,6 @@
+{% include "backstage/components/chips.html" %}
+{% if object_list %}
+{% include "backstage/components/table.html" with head_template="backstage/audit/_head.html" rows_template="backstage/audit/_rows.html" %}
+{% else %}
+{% include "backstage/components/empty.html" with icon="list" title="Nothing recorded yet." message="Sign-ins, sign-outs and every change made here show up in this list." variant="nodata" %}
+{% endif %}

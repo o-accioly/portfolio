@@ -3,8 +3,13 @@
    The built file lands in static/css/app.css, so font URLs are relative to that folder. */
 
 @import "tailwindcss";
+/* One stylesheet per feature, owned by that feature (banner, legal pages, live cursors, PWA). */
+@import "./components/legal.css";
+@import "./components/consent.css";
+@import "./components/presence.css";
+@import "./components/pwa.css";
+@import "./components/backstage.css";
 
-@source "../portfolio/templates";
 @source "../templates";
 @source "../static/js";
 
@@ -299,6 +304,19 @@
     font-size: 0.6875rem;
   }
 
+  /* The default ring is the text colour, which vanishes where the text colour is the surface's
+     own: white on a red key over a light panel, the plate's ink, marker on tape over a dark panel.
+     These take the ink of the surface around them instead (3:1 or more in both lights). */
+  .key-primary:focus-visible,
+  .nameplate:focus-visible,
+  .tape-link:focus-visible,
+  .entry-name:focus-visible {
+    outline-color: var(--ink);
+  }
+  .well .key-primary:focus-visible {
+    outline-color: var(--well-ink);
+  }
+
   /* A lamp: lit by its cap colour, and still drawn when it is off. */
   .lamp {
     --cap: var(--cap-red);
@@ -357,6 +375,11 @@
   @media (max-width: 39.99rem) {
     .bridge .key-small { padding-inline: 0.5rem; }
     .nameplate { padding: 0.35rem 0.55rem; font-size: 0.75rem; letter-spacing: 0.04em; }
+  }
+  /* At 320 px (WCAG 1.4.10) the plate, three languages and the light key still fit on one row. */
+  @media (max-width: 22.49rem) {
+    .bridge .key-small { padding-inline: 0.35rem; }
+    .nameplate { padding-inline: 0.45rem; font-size: 0.6875rem; letter-spacing: 0.02em; }
   }
   /* The plate carries two names: the author and his company. */
   .nameplate-flip {
@@ -449,6 +472,7 @@
   }
 
   .rig {
+    view-transition-name: monitor;
     container-type: inline-size;
     position: relative;
     width: 100%;
@@ -1066,20 +1090,24 @@
     box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 22%, transparent);
     transition: background-color 260ms, box-shadow 260ms, transform 320ms var(--ease-out);
   }
+  /* A lit cell carries an ink rim: some caps (cream, yellow on the light panel; red, blue on the
+     dark one) are too close to the panel to tell a lit cell from an empty one by fill alone. */
   .mx-cell[data-on="true"] {
     background: var(--cap);
-    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.28);
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink) 75%, transparent);
   }
-  /* Solo: the other columns step back, rows outside the mix become ghosts. */
+  /* Solo: the other columns step back, rows outside the mix become ghosts (still readable). */
   .matrix[data-solo] .mx-cell[data-on="true"]:not([data-solo-cell]) {
     background: color-mix(in oklab, var(--cap) 30%, var(--face-up));
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink) 50%, transparent);
   }
   .matrix[data-solo] .mx-cell[data-solo-cell][data-on="true"] {
     transform: scale(1.3);
-    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.3), 0 0 8px color-mix(in oklab, var(--cap) 70%, transparent);
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink) 75%, transparent),
+      0 0 8px color-mix(in oklab, var(--cap) 70%, transparent);
   }
   .matrix[data-solo] .mx-row[data-ghost] .mx-label {
-    opacity: 0.42;
+    opacity: 0.65;
   }
   .matrix[data-solo] .mx-code[data-solo-cell] {
     color: var(--ink);
@@ -1790,6 +1818,13 @@
     color: var(--well-ink);
     text-decoration: none;
   }
+  /* The legend links are 12 px tall: padding brings each target to 24 px (WCAG 2.5.8) and the
+     negative margin keeps the column exactly where it was. */
+  .footer-nav .legend a {
+    display: inline-block;
+    padding-block: 0.375rem;
+    margin-block: -0.375rem;
+  }
   .footer-nav a:hover,
   .footer-nav a:focus-visible {
     text-decoration: underline;
@@ -1987,5 +2022,22 @@
   .lamp,
   .mx-cell {
     forced-color-adjust: none;
+  }
+}
+
+/* The author's portrait on the author page: a square print in the console's frame. */
+@layer components {
+  .person-portrait {
+    display: block;
+    width: min(100%, 16rem);
+  }
+  .person-portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px var(--groove-a), 0 18px 40px -24px rgb(0 0 0 / 0.55);
   }
 }

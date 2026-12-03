@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+{# ---------------------------------------------------------------- title #}
+<section class="band pt-8! pb-12!" aria-labelledby="legal-title">
+  <div class="band-inner">
+    <nav class="crumbs legend" aria-label="{{ t.nav.breadcrumb }}">
+      <ol>
+        <li><a class="nav-link" href="{% url 'home:index' %}">{{ t.nav.home }}</a></li>
+        <li><span aria-current="page">{{ document.title }}</span></li>
+      </ol>
+    </nav>
+    <h1 class="display-1 mt-8" id="legal-title" style="--chars: {{ document.title|length }}">{{ document.title }}</h1>
+    <p class="lead mt-6 text-ink-soft">{{ document.summary }}</p>
+    <div class="legal-meta mt-8">
+      <p class="legend tabular legal-version"><span class="lamp" data-bus="data" data-on="true"></span>{{ version_label }}</p>
+      <p><span class="legend text-ink-soft">{{ t.legal.effective }}</span>
+        <time class="tabular" datetime="{{ document.effective_date|date:'Y-m-d' }}">{{ document.effective_date|date:"DATE_FORMAT" }}</time></p>
+    </div>
+  </div>
+</section>
+
+{# ---------------------------------------------------------------- body with its contents #}
+<section class="band groove pt-12!">
+  <div class="band-inner legal-layout">
+    <nav class="legal-toc" aria-labelledby="legal-toc-title">
+      <h2 class="legend text-ink-soft" id="legal-toc-title">{{ t.legal.toc }}</h2>
+      <ol>
+        {% for section in sections %}
+        <li><a href="#{{ section.anchor }}"><span class="legal-num tabular">{{ forloop.counter|stringformat:"02d" }}</span><span>{{ section.heading }}</span></a></li>
+        {% endfor %}
+      </ol>
+      <h2 class="legend text-ink-soft mt-8">{{ t.legal.related }}</h2>
+      <ul class="legal-related">
+        {% for other in other_documents %}<li><a class="nav-link" href="{{ other.url }}">{{ other.label }}</a></li>{% endfor %}
+      </ul>
+    </nav>
+
+    <div class="legal-body">
+      {% for section in sections %}
+      <section class="legal-section" id="{{ section.anchor }}" aria-labelledby="{{ section.anchor }}-title">
+        <h2 class="display-3" id="{{ section.anchor }}-title"><span class="legal-num tabular" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>{{ section.heading }}</h2>
+        <div class="legal-prose">{{ section.body }}</div>
+        {% if storage_rows and section.anchor == storage_anchor %}{% include "legal/_storage_table.html" %}{% endif %}
+        {% if document.kind == "cookies" and section.anchor == choices_anchor %}{% include "legal/_choice.html" %}{% endif %}
+      </section>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,5 @@
+-r base.txt
+gunicorn>=23
+uvicorn[standard]>=0.55,<1
+uvicorn-worker>=0.4,<1
+sentry-sdk>=3,<4

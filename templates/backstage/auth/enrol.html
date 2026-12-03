@@ -1,0 +1,19 @@
+{% extends "backstage/auth/base.html" %}{% load backstage %}
+{% block title %}Two-step verification{% endblock %}
+{% block body %}
+<div>
+  <h1 class="bs-title">Turn on the second factor</h1>
+  <p class="bs-muted mt-1">Required for the team. Scan the QR code with an authenticator app (Google Authenticator, 1Password, Aegis…) and confirm with the code it shows.</p>
+</div>
+{% if error %}<div class="bs-auth-alert" role="alert">{% bs_icon "lock" 18 %}<p>{{ error }}</p></div>{% endif %}
+<figure class="bs-qr" aria-label="QR code for {{ username }}'s authenticator app">{{ qr }}</figure>
+<div class="grid gap-1">
+  <p class="bs-help">No camera? Type this key into the app:</p>
+  <p class="bs-secret bs-code">{{ secret }}</p>
+</div>
+<form method="post" class="grid gap-4" novalidate>
+  {% csrf_token %}
+  {% include "backstage/components/field.html" with field=form.code %}
+  <button class="key key-primary w-full" type="submit">Confirm and sign in</button>
+</form>
+{% endblock %}

@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-backstage.mp4",
+  "duration": 15.44,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 259081,
+    "mp4": 442809,
+    "small_webm": 94947,
+    "small_mp4": 136341
+  },
+  "sha256": {
+    "webm": "826e1469ec224346dd9c6cbc5554a38fe6cda50bd3f047e006ffbe34f712f610",
+    "mp4": "6abe4d683781161e516b199a9c0e2268d7e1a99bd61f4b0c45f689158a5f7e77",
+    "small_webm": "ead6e5deb94afb13fba146ee1ae229112732e25deb394e6f00a70b31e8c247c4",
+    "small_mp4": "76ce07e7b5d2c2b393e4d73cf83d64d5e54dbeb5b196dd7cbf7f97538b86ef15",
+    "poster": "d31fae0ba498e8a83a17f687cb1dcdc5890df6ed6cb9d010b8853b8fb76146c1"
+  }
+}

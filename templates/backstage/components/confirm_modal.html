@@ -1,0 +1,11 @@
+{% load backstage %}{# The one confirmation dialog of the console. Any form with `data-bs-confirm` asks here first (see console.js). #}
+<dialog class="bs-modal well" data-bs-ask aria-labelledby="ask-title" aria-describedby="ask-text">
+  <form method="dialog" class="bs-modal-body">
+    <p class="bs-modal-title" id="ask-title"><span class="lamp lamp-danger" data-on="true" data-ask-lamp></span><span data-ask-title>Are you sure?</span></p>
+    <p class="bs-modal-text" id="ask-text" data-ask-text></p>
+    <div class="bs-modal-keys">
+      <button class="key key-well key-small" value="cancel" data-ask-cancel autofocus>Cancel</button>
+      <button class="key key-danger key-small" value="ok" data-ask-ok>Confirm</button>
+    </div>
+  </form>
+</dialog>

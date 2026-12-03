@@ -1,0 +1,23 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-atendimento.webm",
+  "duration": 38.32,
+  "poster_at": 0.0,
+  "kept": [
+    "mp4"
+  ],
+  "capped": [],
+  "bytes": {
+    "webm": 532876,
+    "mp4": 610037,
+    "small_webm": 219217,
+    "small_mp4": 250030
+  },
+  "sha256": {
+    "webm": "6cc96acbe62d7883a523c1f13c73426ac032a395e738ff529bf3053a3444e96b",
+    "mp4": "58419b4a038a9f5fdb94eda7c6ce0e7a4c022f6e93cddb20aa280c0225143fd0",
+    "small_webm": "36cf7cefcb5a4c6b050d41a976760e96c706af1c785a4cc6f70fa5fdbeb5536b",
+    "small_mp4": "87003ae977abdd33fb82689eeb15096413d06dc516fbd970a1b348ca2bef6dfc",
+    "poster": "ba3bd29d6a34e9cad0bf32b90e24ddb8100ec3bf3e114adc11d5660314fab784"
+  }
+}

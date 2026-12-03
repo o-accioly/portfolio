@@ -1,0 +1,18 @@
+-r base.txt
+# runserver over ASGI (WebSockets in development)
+daphne>=4.2,<5
+# lint, format, types, security
+ruff==0.17.6
+mypy>=1.18
+django-stubs[compatible-mypy]>=5.2
+bandit[toml]>=1.8
+pip-audit>=2.9
+pre-commit>=4
+# the production lock (requirements/production.lock.txt) and its freshness check in CI
+pip-tools==7.7.0
+# release notes and version bump
+towncrier==26.9.0
+bump-my-version>=1.2
+# screenshots and share cards
+# pillow comes from base.txt (uploads); playwright drives the captures
+playwright>=1.50

@@ -1,0 +1,24 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% include "backstage/components/page_head.html" with lede="The desk's buses and the technologies on each one. The cap colour comes from the bus." count=skill_total count_label="technologies" actions_template="backstage/skills/_head_actions.html" %}
+{% if unused_total %}{% include "backstage/components/alert.html" with title="Worth a look" items=unused_alert %}{% endif %}
+<div class="bs-grid">
+  {% for group in groups %}
+  <section class="bs-panel" data-bus="{{ group.key }}" aria-labelledby="bus-{{ group.pk }}">
+    <div class="bs-panel-head">
+      <h2 class="bs-panel-title flex items-center gap-2" id="bus-{{ group.pk }}"><span class="lamp" data-on="true"></span>{{ group.name }}</h2>
+      <span class="bs-small bs-muted">{{ group.skills.all|length }} technolog{{ group.skills.all|length|pluralize:"y,ies" }} · {{ group.project_total }} project{{ group.project_total|pluralize }}</span>
+      <div class="bs-actions ml-auto">
+        {% if perms_backstage.skills.add %}<a class="key key-small" href="{% url 'backstage:skill_add' %}?bus={{ group.key }}">{% bs_icon "plus" 14 %}Add<span class="sr-only"> to {{ group.name }}</span></a>{% endif %}
+        <a class="key key-small" href="{% url 'backstage:skill_group' group.pk %}">{% if perms_backstage.skills.edit %}{% bs_icon "pencil" 14 %}Edit the bus{% else %}{% bs_icon "eye" 14 %}The bus{% endif %}</a>
+      </div>
+    </div>
+    {% if group.skills.all %}
+    {% include "backstage/components/table.html" with caption="Technologies on "|add:group.name head_template="backstage/skills/_head.html" rows_template="backstage/skills/_rows.html" %}
+    {% else %}
+    {% include "backstage/components/empty.html" with icon="chip" title="No technology on this bus." message="Add one to light this bus on the projects that use it." compact=True variant="nodata" %}
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

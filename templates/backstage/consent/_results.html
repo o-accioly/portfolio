@@ -1,0 +1,6 @@
+{% include "backstage/components/chips.html" %}
+{% if object_list %}
+{% include "backstage/components/table.html" with head_template="backstage/consent/_head.html" rows_template="backstage/consent/_rows.html" %}
+{% else %}
+{% include "backstage/components/empty.html" with icon="check" title="No consent records." message="Each choice made in the site's cookie notice becomes a line here." variant="nodata" %}
+{% endif %}

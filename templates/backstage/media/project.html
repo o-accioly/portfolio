@@ -1,0 +1,29 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% include "backstage/components/page_head.html" with status_template="backstage/media/_status.html" actions_template="backstage/media/_actions.html" %}
+<div class="bs-grid">
+  {% include "backstage/components/alert.html" with items=job_alerts title="Videos in conversion" %}
+  <section aria-labelledby="monitor-title">
+    <h2 class="legend bs-section-label" id="monitor-title">Pages on the monitor</h2>
+    {% for row in monitor %}{% include "backstage/media/_screen.html" %}{% empty %}<div class="bs-panel">{% include "backstage/components/empty.html" with icon="image" title="No pages on the monitor." message="Create a screen below and upload the full page for each device." variant="nodata" compact=True %}</div>{% endfor %}
+  </section>
+  <section aria-labelledby="inside-title">
+    <h2 class="legend bs-section-label mt-4" id="inside-title">Inside (gallery)</h2>
+    {% for row in inside %}{% include "backstage/media/_screen.html" %}{% empty %}<div class="bs-panel">{% include "backstage/components/empty.html" with icon="lock" title="No inside screens." message="Screens behind a sign-in go here, always with demo data." variant="nodata" compact=True %}</div>{% endfor %}
+  </section>
+  {% if perms_backstage.projects.edit %}
+  <section class="bs-panel" aria-labelledby="new-screen-title">
+    {% include "backstage/components/section_head.html" with title="New screen" id="new-screen-title" hint="The name becomes the file key (lowercase letters and hyphens)." %}
+    <form method="post" novalidate>
+      {% csrf_token %}<input type="hidden" name="action" value="add_screen">
+      {% with form=screen_form %}
+      {% include "backstage/components/form_errors.html" %}
+      <div class="bs-panel-body bs-form-grid">{% for field in form.plain_fields %}{% include "backstage/components/field.html" with field=field %}{% endfor %}</div>
+      {% include "backstage/components/lang_tabs.html" with prefix="new" %}
+      {% endwith %}
+      <div class="px-4 pb-4"><button class="key key-primary" type="submit">{% bs_icon "plus" 16 %}Create the screen</button></div>
+    </form>
+  </section>
+  {% endif %}
+</div>
+{% endblock %}
