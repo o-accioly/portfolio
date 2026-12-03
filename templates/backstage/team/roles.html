@@ -1,0 +1,32 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+<div class="bs-head">
+  <div>
+    <h1 class="bs-title">{{ page_title }}</h1>
+    <p class="bs-lede">Cada papel é um conjunto de permissões com um nível. Papéis do sistema são fixos; os seus podem ser editados se ficarem abaixo do seu nível.</p>
+  </div>
+  {% if can_manage %}<div class="bs-actions"><a class="key key-primary" href="{% url 'backstage:role_add' %}">{% bs_icon "plus" 16 %}Novo papel</a></div>{% endif %}
+</div>
+<section class="bs-panel" aria-labelledby="overview-title">
+  <div class="bs-panel-head"><h2 class="bs-panel-title" id="overview-title">Quem pode o quê</h2><span class="bs-small bs-muted">Uma coluna por papel, uma linha por permissão.</span></div>
+  <div class="bs-table-wrap">
+    <table class="bs-table bs-roles-matrix">
+      <caption class="sr-only">Permissões de cada papel</caption>
+      <thead>
+        <tr><th scope="col" class="legend">Permissão</th>{% for item in roles %}<th scope="col" class="text-center"><a class="bs-row-title" href="{% url 'backstage:role' item.role.pk %}">{{ item.role.name }}</a><p class="bs-small bs-muted font-normal">nível {{ item.role.rank }}{% if item.role.is_system %} · sistema{% endif %}</p></th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {% for module in modules %}
+        {% for action in module.actions %}
+        <tr>
+          <th scope="row" class="font-normal{% if not forloop.first %} pl-7 bs-muted{% endif %}">{% if forloop.first %}<strong>{{ module.label }}</strong> · {% else %}<span class="sr-only">{{ module.label }} · </span>{% endif %}{{ action_labels|lookup:action }}</th>
+          {% for item in roles %}{% with code=module.key|add:"."|add:action %}<td class="text-center">{% if item.granted|contains:code %}<span class="bs-dot" data-on aria-label="sim"></span>{% else %}<span class="bs-dot" aria-label="não"></span>{% endif %}</td>{% endwith %}{% endfor %}
+        </tr>
+        {% endfor %}
+        {% endfor %}
+        <tr><th scope="row" class="legend">Pessoas</th>{% for item in roles %}<td class="text-center">{{ item.role.member_total }}</td>{% endfor %}</tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

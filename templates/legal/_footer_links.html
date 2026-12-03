@@ -1,0 +1,11 @@
+{% comment %} Legal links and the persistent "Privacy choices" control, in the footer of every page.
+   Without JavaScript the control is a link to the cookie page's choice form; consent.js turns it
+   into the opener of the privacy notice. {% endcomment %}
+<nav class="legal-links" aria-label="{{ t.legal.nav.label }}">
+  <ul>
+    <li><a href="{% url 'legal:privacy' %}">{{ t.legal.nav.privacy }}</a></li>
+    <li><a href="{% url 'legal:cookies' %}">{{ t.legal.nav.cookies }}</a></li>
+    <li><a href="{% url 'legal:terms' %}">{{ t.legal.nav.terms }}</a></li>
+    <li><a class="legal-choices" href="{% url 'legal:cookies' %}#sua-escolha" data-consent-open><span class="lamp" data-bus="data" data-on="{% if consent.analytics %}true{% else %}false{% endif %}" data-consent-lamp></span>{{ t.consent.reopen }}</a></li>
+  </ul>
+</nav>

@@ -1,0 +1,9 @@
+{% load backstage %}{% if page_obj and page_obj.paginator.num_pages > 1 %}
+<nav class="bs-pager" aria-label="Páginas">
+  <p class="bs-small bs-muted">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</p>
+  <div class="bs-pager-keys">
+    {% if page_obj.has_previous %}<a class="key key-small" href="{% querystring page=page_obj.previous_page_number %}" data-list-link rel="prev">Anterior</a>{% else %}<span class="key key-small" aria-disabled="true">Anterior</span>{% endif %}
+    {% if page_obj.has_next %}<a class="key key-small" href="{% querystring page=page_obj.next_page_number %}" data-list-link rel="next">Próxima</a>{% else %}<span class="key key-small" aria-disabled="true">Próxima</span>{% endif %}
+  </div>
+</nav>
+{% endif %}

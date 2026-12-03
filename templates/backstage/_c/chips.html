@@ -1,0 +1,10 @@
+{% load backstage %}<div class="bs-chips">
+  {% if chips %}
+  <span class="legend bs-muted">Filtros</span>
+  {% for chip in chips %}
+  <span class="bs-chip"><span class="bs-muted">{{ chip.label }}:</span> {{ chip.value }}<a href="{{ chip.remove }}" data-list-link aria-label="Remover o filtro {{ chip.label }}: {{ chip.value }}">{% bs_icon "x" 14 %}</a></span>
+  {% endfor %}
+  <a class="bs-link bs-small" href="{{ clear_url }}" data-list-link>Limpar tudo</a>
+  {% endif %}
+  <span class="bs-count" aria-live="polite">{{ result_count }} resultado{{ result_count|pluralize }}</span>
+</div>

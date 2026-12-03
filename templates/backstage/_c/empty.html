@@ -1,0 +1,10 @@
+<div class="bs-empty">
+  {% if filtered %}
+  <p class="bs-empty-title">Nada com estes filtros.</p>
+  <p class="bs-muted">Tire um filtro ou mude a busca para ver mais.</p>
+  <a class="key key-small" href="{{ clear_url }}" data-list-link>Limpar os filtros</a>
+  {% else %}
+  <p class="bs-empty-title">{{ empty_title }}</p>
+  <p class="bs-muted">{{ empty_text }}</p>
+  {% endif %}
+</div>

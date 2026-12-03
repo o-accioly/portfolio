@@ -1,0 +1,51 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+<div class="bs-head">
+  <div>
+    <h1 class="bs-title">{{ page_title }}</h1>
+    <p class="bs-lede"><span class="bs-status"><span class="lamp"{% if object.is_published %} data-on="true"{% endif %}></span>{% if object.is_published %}Publicado{% else %}Rascunho{% endif %}</span> · versão <span class="bs-code">{{ object.version }}</span> · em vigor desde {{ object.effective_date|date:"d/m/Y" }}</p>
+  </div>
+  <div class="bs-actions"><a class="key key-small" href="{{ public_url }}" target="_blank" rel="noopener">{% bs_icon "external" 16 %}Ver no site</a></div>
+</div>
+<div class="bs-split">
+  <form method="post" novalidate>
+    {% csrf_token %}<input type="hidden" name="action" value="save">
+    {% include "backstage/_c/form_errors.html" %}
+    <fieldset class="bs-grid"{% if not can_edit %} disabled{% endif %}>
+      <section class="bs-panel" aria-labelledby="summary-title">
+        <div class="bs-panel-head"><h2 class="bs-panel-title" id="summary-title">Título e resumo</h2></div>
+        {% include "backstage/_c/lang_tabs.html" with prefix="doc" %}
+      </section>
+      {% with formset=formsets.sections %}
+      {{ formset.management_form }}
+      {% for section in formset %}
+      <section class="bs-panel" aria-label="Tópico {{ forloop.counter }}">
+        <div class="bs-panel-head"><h2 class="bs-panel-title">{{ section.instance.heading_pt_br|default:"Tópico" }}</h2><span class="bs-small bs-muted bs-code">#{{ section.instance.anchor }}</span></div>
+        {% for hidden in section.hidden_fields %}{{ hidden }}{% endfor %}
+        <div class="bs-panel-body bs-form-grid">{% include "backstage/_c/field.html" with field=section.position %}{% include "backstage/_c/field.html" with field=section.anchor %}</div>
+        <div class="bs-panel-body groove bs-form-grid">
+          {% include "backstage/_c/field.html" with field=section.heading_pt_br %}{% include "backstage/_c/field.html" with field=section.heading_en %}{% include "backstage/_c/field.html" with field=section.heading_es %}
+        </div>
+        <details class="bs-disclose"><summary>{% bs_icon "down" 16 %}Texto (HTML simples, limpo ao salvar)</summary>
+          <div class="bs-panel-body bs-form-grid">{% include "backstage/_c/field.html" with field=section.body_pt_br wide=True %}{% include "backstage/_c/field.html" with field=section.body_en wide=True %}{% include "backstage/_c/field.html" with field=section.body_es wide=True %}</div>
+        </details>
+      </section>
+      {% endfor %}
+      {% endwith %}
+    </fieldset>
+    {% if can_edit %}<div class="bs-form-actions"><a class="key key-small" href="{% url 'backstage:legal' %}">Cancelar</a><button class="key key-primary" type="submit">Salvar o texto</button></div>{% endif %}
+  </form>
+  <aside class="bs-panel" aria-labelledby="publish-title">
+    <div class="bs-panel-head"><h2 class="bs-panel-title" id="publish-title">Publicação</h2>{% bs_icon "shield" %}</div>
+    <form class="bs-panel-body grid gap-4" method="post" novalidate>
+      {% csrf_token %}<input type="hidden" name="action" value="publish">
+      <fieldset class="grid gap-4"{% if not can_publish %} disabled{% endif %}>
+        {% include "backstage/_c/field.html" with field=publish_form.version %}
+        {% include "backstage/_c/field.html" with field=publish_form.effective_date %}
+        {% include "backstage/_c/field.html" with field=publish_form.is_published %}
+      </fieldset>
+      {% if can_publish %}<button class="key key-primary justify-self-start" type="submit">Publicar esta versão</button>{% else %}<p class="bs-help">Publicar pede a permissão “Documentos legais · Publicar”.</p>{% endif %}
+    </form>
+  </aside>
+</div>
+{% endblock %}

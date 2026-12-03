@@ -1,0 +1,36 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% include "backstage/_c/page_head.html" %}
+<div class="bs-split">
+  <section class="bs-panel" aria-labelledby="diff-title">
+    <div class="bs-panel-head"><h2 class="bs-panel-title" id="diff-title">O que mudou</h2></div>
+    {% if rows %}
+    <div class="bs-table-wrap">
+      <table class="bs-table bs-diff bs-stack">
+        <caption class="sr-only">Campos, antes e depois</caption>
+        <thead><tr><th scope="col" class="legend">Campo</th><th scope="col" class="legend">Antes</th><th scope="col" class="legend">Depois</th></tr></thead>
+        <tbody>{% for row in rows %}<tr><th scope="row" class="bs-code font-normal">{{ row.field }}</th><td class="bs-before" data-label="Antes">{{ row.before|pretty }}</td><td class="bs-after" data-label="Depois">{{ row.after|pretty }}</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="bs-empty"><p class="bs-muted">Esta ação não muda campos (entrada, saída ou exportação).</p></div>
+    {% endif %}
+  </section>
+  <section class="bs-panel" aria-labelledby="meta-title">
+    <div class="bs-panel-head"><h2 class="bs-panel-title" id="meta-title">Registro</h2>{% bs_icon "shield" %}</div>
+    <dl class="bs-panel-body grid gap-3">
+      <div><dt class="legend bs-muted">Quando</dt><dd>{{ entry.created_at|date:"d/m/Y H:i:s" }}</dd></div>
+      <div><dt class="legend bs-muted">Pessoa</dt><dd>{{ entry.actor_label|default:"—" }}{% if entry.actor_label and not entry.actor %} <span class="bs-tag">conta removida</span>{% endif %}</dd></div>
+      <div><dt class="legend bs-muted">Ação</dt><dd class="bs-code">{{ entry.action }}</dd></div>
+      <div><dt class="legend bs-muted">Alvo</dt><dd>{{ entry.target_repr|default:"—" }}{% if entry.target_type %} <span class="bs-muted bs-code">({{ entry.target_type }} #{{ entry.target_id }})</span>{% endif %}</dd></div>
+      <div><dt class="legend bs-muted">Requisição</dt><dd class="bs-code">{{ entry.request_id|default:"—" }}</dd></div>
+      <div><dt class="legend bs-muted">IP (hash com chave)</dt><dd class="bs-code">{{ entry.ip_hash|slice:":16"|default:"—" }}…</dd></div>
+      <div><dt class="legend bs-muted">Navegador</dt><dd class="bs-small">{{ entry.user_agent|default:"—" }}</dd></div>
+    </dl>
+    {% if same_request %}
+    <div class="bs-panel-head groove"><h3 class="bs-panel-title">Na mesma requisição</h3></div>
+    <ul class="bs-feed">{% for other in same_request %}<li><span class="lamp" data-on="true"></span><a class="bs-row-title" href="{% url 'backstage:audit_entry' other.pk %}">{{ action_labels|lookup:other.action|default:other.action }}</a><span class="bs-small bs-muted">{{ other.target_repr }}</span></li>{% endfor %}</ul>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

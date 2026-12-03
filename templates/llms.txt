@@ -2,17 +2,17 @@
 
 > Gabriel Accioly, who signs online as oAccioly, is a full-stack software engineer from Rio de Janeiro, Brazil, with a Forward Deployed Engineer profile: he works inside the client's operation and ships software that runs in production. He has been programming since 2017, founded the retail SaaS Diapasão, builds the products of Kaya Mind, and takes on projects through his company, oAccioly Faz (OACCIOLY FAZ LTDA, Pouso Alegre, MG, Brazil).
 
-{{ t.about.lead }}
+{{ bio }}
 
-- LinkedIn: https://www.linkedin.com/in/oaccioly/
-- GitHub: https://github.com/o-accioly
+- LinkedIn: {{ profile.linkedin_url }}
+- GitHub: {{ profile.github_url }}
 - Site: {{ site_url }}/ (Portuguese, English and Spanish)
 {% for audience in t.hero.audiences %}- Open to a {{ audience.label|lower }}: {{ audience.text }}
 {% endfor %}
 ## Pages
 
 - [Home]({{ site_url }}{{ urls.home }}): the products on a monitor, what he does and how he works.
-- [About Gabriel Accioly]({{ site_url }}{{ urls.about }}): story, career timeline, education, company and FAQ.
+- [Gabriel Accioly]({{ site_url }}{{ urls.about }}): who he is (the canonical page about him), story, career timeline, education, company and FAQ.
 - [Projects]({{ site_url }}{{ urls.projects }}): every product with problem, solution, stack and real screens.
 - [Technologies]({{ site_url }}{{ urls.stack }}): what he uses, where it runs and why.
 {% for language in by_language %}- {{ language.name }}: [{{ site_url }}{{ language.home }}]({{ site_url }}{{ language.home }}) · [{{ site_url }}{{ language.about }}]({{ site_url }}{{ language.about }}) · [{{ site_url }}{{ language.projects }}]({{ site_url }}{{ language.projects }})

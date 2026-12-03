@@ -1,0 +1,634 @@
+{
+ "skill_groups": [
+  {
+   "key": "lang",
+   "position": 0,
+   "name": {
+    "pt-br": "Linguagens e frameworks",
+    "en": "Languages and frameworks",
+    "es": "Lenguajes y frameworks"
+   },
+   "service_title": {
+    "pt-br": "Sistemas web sob medida",
+    "en": "Custom web systems",
+    "es": "Sistemas web a medida"
+   },
+   "service_body": {
+    "pt-br": "Aplicações em Python e Django, do SaaS multi-tenant com isolamento por cliente ao site institucional com CMS para a equipe editar sozinha.",
+    "en": "Applications in Python and Django, from multi-tenant SaaS with per-client isolation to company websites with a CMS the team edits on its own.",
+    "es": "Aplicaciones en Python y Django, del SaaS multi-tenant con aislamiento por cliente al sitio institucional con CMS para que el equipo edite por su cuenta."
+   },
+   "why": {
+    "pt-br": "Python e Django são a base de quase tudo: rápidos de construir, fáceis de manter e com ecossistema para dados. PHP com Symfony, Node.js e Go entram quando o projeto pede, como os runtimes de WhatsApp do ZipZap; FastAPI quando a API precisa de streaming, como no Sabo.",
+    "en": "Python and Django are the base of almost everything: quick to build, easy to maintain and with an ecosystem for data. PHP with Symfony, Node.js and Go come in when the project calls for it, like ZipZap's WhatsApp runtimes; FastAPI when the API needs streaming, as in Sabo.",
+    "es": "Python y Django son la base de casi todo: rápidos de construir, fáciles de mantener y con ecosistema para datos. PHP con Symfony, Node.js y Go entran cuando el proyecto lo pide, como los runtimes de WhatsApp de ZipZap; FastAPI cuando la API necesita streaming, como en Sabo."
+   }
+  },
+  {
+   "key": "data",
+   "position": 1,
+   "name": {
+    "pt-br": "Dados e filas",
+    "en": "Data and queues",
+    "es": "Datos y colas"
+   },
+   "service_title": {
+    "pt-br": "Dados, extração e filas",
+    "en": "Data, extraction and queues",
+    "es": "Datos, extracción y colas"
+   },
+   "service_body": {
+    "pt-br": "Extratores, ETL e cargas que alimentam análise; filas e tarefas em segundo plano para o que não pode travar a tela.",
+    "en": "Extractors, ETL and loads that feed analysis; queues and background tasks for whatever must not freeze the screen.",
+    "es": "Extractores, ETL y cargas que alimentan el análisis; colas y tareas en segundo plano para lo que no puede bloquear la pantalla."
+   },
+   "why": {
+    "pt-br": "PostgreSQL como banco principal, com Row-Level Security quando cada cliente precisa ficar isolado. Redis, Celery e RabbitMQ para filas; Playwright e scraping para extração; pandas para ETL; Power BI quando o cliente já analisa por lá.",
+    "en": "PostgreSQL as the main database, with Row-Level Security when each client must stay isolated. Redis, Celery and RabbitMQ for queues; Playwright and scraping for extraction; pandas for ETL; Power BI when the client already does its analysis there.",
+    "es": "PostgreSQL como base de datos principal, con Row-Level Security cuando cada cliente necesita quedar aislado. Redis, Celery y RabbitMQ para colas; Playwright y scraping para extracción; pandas para ETL; Power BI cuando el cliente ya analiza ahí."
+   }
+  },
+  {
+   "key": "ui",
+   "position": 2,
+   "name": {
+    "pt-br": "Interface",
+    "en": "Interface",
+    "es": "Interfaz"
+   },
+   "service_title": {
+    "pt-br": "Interfaces de trabalho",
+    "en": "Work interfaces",
+    "es": "Interfaces de trabajo"
+   },
+   "service_body": {
+    "pt-br": "Painéis, PDV, lojas e áreas logadas com HTMX, Alpine.js e Tailwind; PWA quando o produto precisa morar no celular.",
+    "en": "Dashboards, POS, stores and logged-in areas with HTMX, Alpine.js and Tailwind; a PWA when the product needs to live on the phone.",
+    "es": "Paneles, punto de venta, tiendas y áreas privadas con HTMX, Alpine.js y Tailwind; PWA cuando el producto necesita vivir en el celular."
+   },
+   "why": {
+    "pt-br": "HTMX e Alpine.js sobre templates do servidor: interface rápida sem um segundo aplicativo para manter. Next.js e React quando a colaboração em tempo real pede, como no Standup com Yjs.",
+    "en": "HTMX and Alpine.js on top of server templates: a fast interface without a second application to maintain. Next.js and React when real-time collaboration calls for it, as in Standup with Yjs.",
+    "es": "HTMX y Alpine.js sobre plantillas del servidor: interfaz rápida sin una segunda aplicación que mantener. Next.js y React cuando la colaboración en tiempo real lo pide, como en Standup con Yjs."
+   }
+  },
+  {
+   "key": "ai",
+   "position": 3,
+   "name": {
+    "pt-br": "IA e agentes",
+    "en": "AI and agents",
+    "es": "IA y agentes"
+   },
+   "service_title": {
+    "pt-br": "IA e agentes ligados ao negócio",
+    "en": "AI and agents wired to the business",
+    "es": "IA y agentes conectados al negocio"
+   },
+   "service_body": {
+    "pt-br": "Agentes que consultam e agem nos dados da empresa, com confirmação antes de qualquer operação sensível.",
+    "en": "Agents that look up and act on the company's data, with confirmation before any sensitive operation.",
+    "es": "Agentes que consultan y actúan sobre los datos de la empresa, con confirmación antes de cualquier operación sensible."
+   },
+   "why": {
+    "pt-br": "Agentes que consultam e agem pelo Claude Agent SDK e por MCP, sempre com ferramentas de leitura ou confirmação antes de mexer em dinheiro ou estoque. No dia a dia, Claude Code e Codex aceleram a escrita do código.",
+    "en": "Agents that look things up and act through the Claude Agent SDK and MCP, always with read-only tools or confirmation before touching money or inventory. Day to day, Claude Code and Codex speed up writing the code.",
+    "es": "Agentes que consultan y actúan con el Claude Agent SDK y MCP, siempre con herramientas de lectura o confirmación antes de tocar dinero o inventario. En el día a día, Claude Code y Codex aceleran la escritura del código."
+   }
+  },
+  {
+   "key": "infra",
+   "position": 4,
+   "name": {
+    "pt-br": "Infraestrutura",
+    "en": "Infrastructure",
+    "es": "Infraestructura"
+   },
+   "service_title": {
+    "pt-br": "Hospedagem e operação",
+    "en": "Hosting and operations",
+    "es": "Hosting y operación"
+   },
+   "service_body": {
+    "pt-br": "Docker em Linux, servidor próprio ou painel de deploy, CI/CD e suporte. Coloco no ar e continuo cuidando.",
+    "en": "Docker on Linux, own server or deploy panel, CI/CD and support. I put it in production and keep looking after it.",
+    "es": "Docker en Linux, servidor propio o panel de despliegue, CI/CD y soporte. Lo pongo en producción y sigo cuidándolo."
+   },
+   "why": {
+    "pt-br": "Docker em Linux, em servidor próprio (bare metal) ou com painel de deploy (Dokploy, Easypanel), e CI/CD em todo projeto.",
+    "en": "Docker on Linux, on my own server (bare metal) or with a deploy panel (Dokploy, Easypanel), and CI/CD on every project.",
+    "es": "Docker en Linux, en servidor propio (bare metal) o con panel de despliegue (Dokploy, Easypanel), y CI/CD en todos los proyectos."
+   }
+  },
+  {
+   "key": "integ",
+   "position": 5,
+   "name": {
+    "pt-br": "Integrações",
+    "en": "Integrations",
+    "es": "Integraciones"
+   },
+   "service_title": {
+    "pt-br": "Integrações com o que você já usa",
+    "en": "Integrations with what you already use",
+    "es": "Integraciones con lo que ya usas"
+   },
+   "service_body": {
+    "pt-br": "WhatsApp, pagamentos, nota fiscal, assinatura digital, Mercado Livre, n8n, Chatwoot e ERP, ligados num lugar só.",
+    "en": "WhatsApp, payments, invoicing, digital signature, Mercado Livre, n8n, Chatwoot and ERP, connected in one place.",
+    "es": "WhatsApp, pagos, factura electrónica, firma digital, Mercado Livre, n8n, Chatwoot y ERP, conectados en un solo lugar."
+   },
+   "why": {
+    "pt-br": "As integrações são onde o negócio vive: WhatsApp, pagamentos (Pagar.me), nota fiscal, assinatura digital A1 e A3, Mercado Livre, n8n, Chatwoot e Dolibarr.",
+    "en": "Integrations are where the business lives: WhatsApp, payments (Pagar.me), invoicing, A1 and A3 digital signature, Mercado Livre, n8n, Chatwoot and Dolibarr.",
+    "es": "Las integraciones son donde vive el negocio: WhatsApp, pagos (Pagar.me), factura electrónica, firma digital A1 y A3, Mercado Livre, n8n, Chatwoot y Dolibarr."
+   }
+  }
+ ],
+ "skills": [
+  {
+   "key": "python",
+   "group": "lang",
+   "position": 0,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Python",
+    "en": "Python",
+    "es": "Python"
+   }
+  },
+  {
+   "key": "django",
+   "group": "lang",
+   "position": 1,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Django",
+    "en": "Django",
+    "es": "Django"
+   }
+  },
+  {
+   "key": "fastapi",
+   "group": "lang",
+   "position": 2,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "FastAPI",
+    "en": "FastAPI",
+    "es": "FastAPI"
+   }
+  },
+  {
+   "key": "php",
+   "group": "lang",
+   "position": 3,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "PHP",
+    "en": "PHP",
+    "es": "PHP"
+   }
+  },
+  {
+   "key": "symfony",
+   "group": "lang",
+   "position": 4,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Symfony",
+    "en": "Symfony",
+    "es": "Symfony"
+   }
+  },
+  {
+   "key": "javascript",
+   "group": "lang",
+   "position": 5,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "JavaScript",
+    "en": "JavaScript",
+    "es": "JavaScript"
+   }
+  },
+  {
+   "key": "nodejs",
+   "group": "lang",
+   "position": 6,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Node.js",
+    "en": "Node.js",
+    "es": "Node.js"
+   }
+  },
+  {
+   "key": "go",
+   "group": "lang",
+   "position": 7,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Go",
+    "en": "Go",
+    "es": "Go"
+   }
+  },
+  {
+   "key": "typescript",
+   "group": "lang",
+   "position": 8,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "TypeScript",
+    "en": "TypeScript",
+    "es": "TypeScript"
+   }
+  },
+  {
+   "key": "wagtail",
+   "group": "lang",
+   "position": 9,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Wagtail",
+    "en": "Wagtail",
+    "es": "Wagtail"
+   }
+  },
+  {
+   "key": "channels",
+   "group": "lang",
+   "position": 10,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Django Channels",
+    "en": "Django Channels",
+    "es": "Django Channels"
+   }
+  },
+  {
+   "key": "postgresql",
+   "group": "data",
+   "position": 0,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "PostgreSQL",
+    "en": "PostgreSQL",
+    "es": "PostgreSQL"
+   }
+  },
+  {
+   "key": "redis",
+   "group": "data",
+   "position": 1,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Redis",
+    "en": "Redis",
+    "es": "Redis"
+   }
+  },
+  {
+   "key": "celery",
+   "group": "data",
+   "position": 2,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Celery",
+    "en": "Celery",
+    "es": "Celery"
+   }
+  },
+  {
+   "key": "rabbitmq",
+   "group": "data",
+   "position": 3,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "RabbitMQ",
+    "en": "RabbitMQ",
+    "es": "RabbitMQ"
+   }
+  },
+  {
+   "key": "scraping",
+   "group": "data",
+   "position": 4,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Web scraping",
+    "en": "Web scraping",
+    "es": "Web scraping"
+   }
+  },
+  {
+   "key": "etl",
+   "group": "data",
+   "position": 5,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "ETL & pandas",
+    "en": "ETL & pandas",
+    "es": "ETL & pandas"
+   }
+  },
+  {
+   "key": "powerbi",
+   "group": "data",
+   "position": 6,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Power BI",
+    "en": "Power BI",
+    "es": "Power BI"
+   }
+  },
+  {
+   "key": "playwright",
+   "group": "data",
+   "position": 7,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Playwright",
+    "en": "Playwright",
+    "es": "Playwright"
+   }
+  },
+  {
+   "key": "htmx",
+   "group": "ui",
+   "position": 0,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "HTMX",
+    "en": "HTMX",
+    "es": "HTMX"
+   }
+  },
+  {
+   "key": "alpine",
+   "group": "ui",
+   "position": 1,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Alpine.js",
+    "en": "Alpine.js",
+    "es": "Alpine.js"
+   }
+  },
+  {
+   "key": "tailwind",
+   "group": "ui",
+   "position": 2,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Tailwind CSS",
+    "en": "Tailwind CSS",
+    "es": "Tailwind CSS"
+   }
+  },
+  {
+   "key": "pwa",
+   "group": "ui",
+   "position": 3,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "PWA",
+    "en": "PWA",
+    "es": "PWA"
+   }
+  },
+  {
+   "key": "nextjs",
+   "group": "ui",
+   "position": 4,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Next.js & React",
+    "en": "Next.js & React",
+    "es": "Next.js & React"
+   }
+  },
+  {
+   "key": "yjs",
+   "group": "ui",
+   "position": 5,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Yjs",
+    "en": "Yjs",
+    "es": "Yjs"
+   }
+  },
+  {
+   "key": "claude_code",
+   "group": "ai",
+   "position": 0,
+   "is_build_tool": true,
+   "name": {
+    "pt-br": "Claude Code",
+    "en": "Claude Code",
+    "es": "Claude Code"
+   }
+  },
+  {
+   "key": "codex",
+   "group": "ai",
+   "position": 1,
+   "is_build_tool": true,
+   "name": {
+    "pt-br": "OpenAI Codex",
+    "en": "OpenAI Codex",
+    "es": "OpenAI Codex"
+   }
+  },
+  {
+   "key": "ai_agents",
+   "group": "ai",
+   "position": 2,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Agentes de IA",
+    "en": "AI agents",
+    "es": "Agentes de IA"
+   }
+  },
+  {
+   "key": "mcp",
+   "group": "ai",
+   "position": 3,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "MCP",
+    "en": "MCP",
+    "es": "MCP"
+   }
+  },
+  {
+   "key": "agent_sdk",
+   "group": "ai",
+   "position": 4,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Claude Agent SDK",
+    "en": "Claude Agent SDK",
+    "es": "Claude Agent SDK"
+   }
+  },
+  {
+   "key": "docker",
+   "group": "infra",
+   "position": 0,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Docker",
+    "en": "Docker",
+    "es": "Docker"
+   }
+  },
+  {
+   "key": "linux",
+   "group": "infra",
+   "position": 1,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Linux",
+    "en": "Linux",
+    "es": "Linux"
+   }
+  },
+  {
+   "key": "dokploy",
+   "group": "infra",
+   "position": 2,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Dokploy",
+    "en": "Dokploy",
+    "es": "Dokploy"
+   }
+  },
+  {
+   "key": "easypanel",
+   "group": "infra",
+   "position": 3,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Easypanel",
+    "en": "Easypanel",
+    "es": "Easypanel"
+   }
+  },
+  {
+   "key": "baremetal",
+   "group": "infra",
+   "position": 4,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Bare metal",
+    "en": "Bare metal",
+    "es": "Bare metal"
+   }
+  },
+  {
+   "key": "cicd",
+   "group": "infra",
+   "position": 5,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "CI/CD",
+    "en": "CI/CD",
+    "es": "CI/CD"
+   }
+  },
+  {
+   "key": "whatsapp",
+   "group": "integ",
+   "position": 0,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "WhatsApp",
+    "en": "WhatsApp",
+    "es": "WhatsApp"
+   }
+  },
+  {
+   "key": "payments",
+   "group": "integ",
+   "position": 1,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Pagamentos",
+    "en": "Payments",
+    "es": "Pagos"
+   }
+  },
+  {
+   "key": "signature",
+   "group": "integ",
+   "position": 2,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Assinatura digital",
+    "en": "Digital signature",
+    "es": "Firma digital"
+   }
+  },
+  {
+   "key": "invoicing",
+   "group": "integ",
+   "position": 3,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Nota fiscal",
+    "en": "Invoicing",
+    "es": "Factura electrónica"
+   }
+  },
+  {
+   "key": "mercadolivre",
+   "group": "integ",
+   "position": 4,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Mercado Livre",
+    "en": "Mercado Livre",
+    "es": "Mercado Livre"
+   }
+  },
+  {
+   "key": "n8n",
+   "group": "integ",
+   "position": 5,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "n8n",
+    "en": "n8n",
+    "es": "n8n"
+   }
+  },
+  {
+   "key": "chatwoot",
+   "group": "integ",
+   "position": 6,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Chatwoot",
+    "en": "Chatwoot",
+    "es": "Chatwoot"
+   }
+  },
+  {
+   "key": "dolibarr",
+   "group": "integ",
+   "position": 7,
+   "is_build_tool": false,
+   "name": {
+    "pt-br": "Dolibarr",
+    "en": "Dolibarr",
+    "es": "Dolibarr"
+   }
+  }
+ ]
+}

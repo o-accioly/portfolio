@@ -1,0 +1,16 @@
+{% load backstage %}{# An inline formset as rows of fields; `title` names it. Delete is a checkbox per saved row. #}
+<section class="bs-panel" aria-labelledby="fs-{{ formset.prefix }}">
+  <div class="bs-panel-head"><h2 class="bs-panel-title" id="fs-{{ formset.prefix }}">{{ title }}</h2><span class="bs-small bs-muted">{{ hint }}</span></div>
+  {{ formset.management_form }}
+  {% for error in formset.non_form_errors %}<p class="bs-error px-4 pt-3">{{ error }}</p>{% endfor %}
+  {% for row in formset %}
+  <fieldset class="bs-panel-body{% if not forloop.first %} groove{% endif %}">
+    <legend class="sr-only">{{ title }} {{ forloop.counter }}</legend>
+    {% for hidden in row.hidden_fields %}{{ hidden }}{% endfor %}
+    <div class="bs-form-grid">
+      {% for field in row.visible_fields %}{% if field.name != "DELETE" %}{% include "backstage/_c/field.html" with field=field %}{% endif %}{% endfor %}
+    </div>
+    {% if row.instance.pk and row.DELETE %}<label class="bs-check bs-small mt-2">{{ row.DELETE }}<span>Remover esta linha ao salvar</span></label>{% endif %}
+  </fieldset>
+  {% endfor %}
+</section>

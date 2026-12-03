@@ -1,0 +1,77 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% include "backstage/_c/page_head.html" with lede="O que está no ar, o que chegou de novo e quem mexeu no quê." %}
+<div class="bs-grid">
+  {% if projects or media or week %}
+  <dl class="bs-readout" aria-label="Resumo">
+    {% if projects %}<div><dt class="legend bs-muted">Projetos no ar</dt><dd class="bs-readout-value">{{ projects.published }} <span class="bs-muted bs-small">de {{ projects.total }}</span></dd></div>{% endif %}
+    {% if media %}<div><dt class="legend bs-muted">Arquivos enviados</dt><dd class="bs-readout-value">{{ media.count }} <span class="bs-muted bs-small">{{ media.bytes|bytesize }}</span></dd></div>{% endif %}
+    {% if week %}<div><dt class="legend bs-muted">Leituras em 7 dias</dt><dd class="bs-readout-value">{{ week.total }} <span class="bs-muted bs-small">sem robôs</span></dd></div>{% endif %}
+    <div><dt class="legend bs-muted">Seu papel</dt><dd class="bs-readout-value">{{ access.role_name }}</dd></div>
+  </dl>
+  {% endif %}
+
+  <div class="bs-split">
+    <div class="bs-grid">
+      {% if week %}
+      <section class="bs-panel" aria-labelledby="week-title">
+        <div class="bs-panel-head"><h2 class="bs-panel-title" id="week-title">Últimos 7 dias</h2><a class="bs-link bs-small" href="{% url 'backstage:analytics' %}">Ver a audiência</a></div>
+        <div class="well" style="--days: 7">
+          <div class="bs-bars" role="img" aria-label="Leituras por dia nos últimos 7 dias">
+            {% for item in week.series %}<div class="bs-bar" title="{{ item.day|date:'d/m' }}: {{ item.views }}"><span class="bs-bar-fill" style="--h: {{ item.height }}"></span></div>{% endfor %}
+          </div>
+          <div class="bs-bar-days legend" aria-hidden="true">{% for item in week.series %}<span>{{ item.day|date:"D"|slice:":3" }}</span>{% endfor %}</div>
+        </div>
+        <table class="sr-only"><caption>Leituras por dia</caption><thead><tr><th scope="col">Dia</th><th scope="col">Leituras</th></tr></thead><tbody>{% for item in week.series %}<tr><td>{{ item.day|date:"d/m" }}</td><td>{{ item.views }}</td></tr>{% endfor %}</tbody></table>
+      </section>
+      {% endif %}
+      {% if recent is not None %}
+      <section class="bs-panel" aria-labelledby="recent-title">
+        <div class="bs-panel-head"><h2 class="bs-panel-title" id="recent-title">Últimas ações</h2><a class="bs-link bs-small" href="{% url 'backstage:audit' %}">Ver a auditoria</a></div>
+        {% if recent %}
+        <ol class="bs-feed">
+          {% for entry in recent %}
+          <li>
+            <span class="lamp" data-on="true"></span>
+            <a class="bs-row-title" href="{% url 'backstage:audit_entry' entry.pk %}">{{ action_labels|lookup:entry.action|default:entry.action }}{% if entry.target_repr %} · <span class="font-normal">{{ entry.target_repr }}</span>{% endif %}</a>
+            <span class="bs-small bs-muted">{{ entry.actor_label|default:"—" }} · <time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|timesince }}</time></span>
+          </li>
+          {% endfor %}
+        </ol>
+        {% else %}
+        <div class="bs-empty"><p class="bs-empty-title">Nada registrado ainda.</p><p class="bs-muted">Cada mudança feita aqui aparece nesta lista, com quem fez e o que mudou.</p></div>
+        {% endif %}
+      </section>
+      {% endif %}
+    </div>
+    <div class="bs-grid">
+      {% if quick %}
+      <section class="bs-panel" aria-labelledby="quick-title">
+        <div class="bs-panel-head"><h2 class="bs-panel-title" id="quick-title">Atalhos</h2></div>
+        <div class="bs-panel-body bs-quick">
+          {% for code, label, url, icon in quick %}<a class="key" href="{{ url }}">{% bs_icon icon 16 %}{{ label }}</a>{% endfor %}
+        </div>
+      </section>
+      {% endif %}
+      {% if media %}
+      <section class="bs-panel" aria-labelledby="uploads-title">
+        <div class="bs-panel-head"><h2 class="bs-panel-title" id="uploads-title">Envios recentes</h2><a class="bs-link bs-small" href="{% url 'backstage:media' %}">Telas e mídia</a></div>
+        {% if media.recent %}
+        <ul class="bs-feed">
+          {% for asset in media.recent %}
+          <li>
+            {% if asset.is_video %}{% bs_icon "film" 16 %}{% else %}{% bs_icon "image" 16 %}{% endif %}
+            <a class="bs-row-title" href="{% url 'backstage:project_media' asset.screen.project_id %}#tela-{{ asset.screen_id }}">{{ asset.screen.project.name }} · {{ asset.screen.key }}</a>
+            <span class="bs-small bs-muted">{{ asset.device }} · {{ asset.bytes|bytesize }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <div class="bs-empty"><p class="bs-empty-title">Nenhum arquivo enviado.</p><p class="bs-muted">As telas usam os prints estáticos até alguém enviar um arquivo pelo backstage.</p></div>
+        {% endif %}
+      </section>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

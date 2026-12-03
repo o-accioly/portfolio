@@ -72,7 +72,7 @@ export function initStage() {
 
     const image = new Image();
     image.className = "dv-shot";
-    image.alt = project.name;
+    image.alt = `${project.name}: ${project.kind}`;
     image.decoding = "async";
     image.dataset.entering = how;
     image.style.setProperty("--pan", `${shot.pan}%`);
@@ -153,13 +153,22 @@ export function initStage() {
     for (const node of document.querySelectorAll("[data-bind='scene-states']")) node.hidden = Boolean(sceneShot);
   }
 
-  function set(next) {
+  // The readout under the monitor is read aloud only when the visitor changed what is on it;
+  // the monitor stepping through sizes by itself stays quiet.
+  const readout = document.querySelector("[data-stage-readout]");
+  const live = document.querySelector("[data-stage-live]");
+  function announce() {
+    if (readout && live) live.textContent = readout.textContent.replace(/\s+/g, " ").trim();
+  }
+
+  function set(next, { quiet = false } = {}) {
     const changed = (next.project && next.project !== state.project) || (next.device && next.device !== state.device);
     if (!changed) return;
     Object.assign(state, next, { page: 0 });
     state.device = nearestSize(state.project, state.device);
     paint();
     showShot("swap");
+    if (!quiet) announce();
     for (const listener of listeners) listener(state);
   }
 
@@ -177,7 +186,7 @@ export function initStage() {
       playing && auto && visible && !document.hidden
         ? setInterval(() => {
             const sizes = sizesOf(state.project);
-            set({ device: sizes[(sizes.indexOf(state.device) + 1) % sizes.length] });
+            set({ device: sizes[(sizes.indexOf(state.device) + 1) % sizes.length] }, { quiet: true });
           }, CYCLE_MS)
         : null;
     rig.toggleAttribute("data-paused", !playing);

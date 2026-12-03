@@ -7,10 +7,12 @@ Usage:
     .venv/bin/python scripts/capture.py --manifest      # only rebuild manifest.json
 
 Output: static/shots/<slug>/<device>-<page>.webp (first viewport) and
-        static/shots/<slug>/<device>-<page>-full.webp (scrolled page, capped).
+        static/shots/<slug>/<device>-<page>-full.webp (scrolled page, capped), each with a
+        `.webp.json` note saying where the image came from.
 
-Only public URLs are listed here. Screens behind a login are dropped by hand into
-the same folder, following the same names (see README > Screenshots).
+Only public URLs are listed here. Screens behind a login come from a demonstration environment
+and follow the same names (see README > Prints); `capture_page` and `new_context` can be imported
+by a one-off script that drives such an environment.
 """
 
 from __future__ import annotations
@@ -18,10 +20,11 @@ from __future__ import annotations
 import io
 import json
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 
 from PIL import Image
-from playwright.sync_api import Page, sync_playwright
+from playwright.sync_api import Browser, BrowserContext, Page, sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "static" / "shots"
@@ -53,13 +56,15 @@ SITES: dict[str, dict[str, str]] = {
         "home": "https://kayamind.com/",
         "relatorios": "https://kayamind.com/relatorios/",
     },
+    # The cover is the student area from a local demonstration; the public page is the login.
     "kayaeducation": {
-        "home": "https://kayaeducation.com.br/",
+        "entrar": "https://kayaeducation.com.br/",
     },
-    # The cover comes from a local demonstration (README > Prints); the public page is the login screen.
-    # The phone keeps that login as its cover: the logged-in layout breaks at 390 px.
+    # The public landing (dashboard.kayamind.com redirects here) and its login. The logged-in
+    # pages come from a local demonstration with fictional brands (README > Prints).
     "kaya-dashboard": {
-        "entrar": "https://dashboard.kayamind.com/usuario/entrar/",
+        "home": "https://kayabiz.com/",
+        "entrar": "https://kayabiz.com/usuario/entrar/",
     },
     "duetto": {
         "home": "https://duettomusical.com.br/",
@@ -70,30 +75,107 @@ SITES: dict[str, dict[str, str]] = {
         "quem-somos": "https://optimumcapital.com.br/quem-somos/",
         "calculadora": "https://optimumcapital.com.br/calculadora/",
     },
+    "explorando-gramado": {
+        "home": "https://explorandogramado.diapasao.com/",
+        "roteiros": "https://explorandogramado.diapasao.com/pagina/roteiros/",
+        "transfers": "https://explorandogramado.diapasao.com/pagina/transfers/",
+        "passeio": "https://explorandogramado.diapasao.com/produto/vinhos-queijos-chocolates/",
+        "busca": "https://explorandogramado.diapasao.com/busca/",
+    },
 }
 
-# Page order of the projects captured by hand from a demonstration environment; it wins over SITES.
+# Page order of the projects captured (partly) by hand from a demonstration environment; it wins
+# over SITES.
 DEMO_ORDER: dict[str, list[str]] = {
-    "kaya-dashboard": ["home", "console", "paineis", "eventos", "entrar"],
+    "kaya-dashboard": ["home", "ambiente", "pacientes", "precos", "console", "eventos", "entrar"],
+    "kayaeducation": ["home", "aula", "conteudo", "engajamento", "entrar", "painel", "trilha"],
     "sabo": ["home", "consultas", "custo"],
     "standup": ["home", "operacional", "daily", "ata"],
+}
+
+# Order of the "inside" gallery (recordings and stills); names not listed follow, alphabetically.
+INSIDE_ORDER: dict[str, list[str]] = {
+    "kaya-dashboard": ["landing", "painel", "filtro", "backstage"],
+}
+
+# Extra CSS per project, for what a public capture should leave out.
+SITE_CSS: dict[str, str] = {
+    # The landing names customer companies; the portfolio shows no third party by name.
+    "kaya-dashboard": "section:has(> div > ul.uppercase) { display: none !important; }",
 }
 
 COVER = "home"
 FULL_PAGE_MAX_SCREENS = 5  # the cover
 INNER_PAGE_MAX_SCREENS = 3  # pages the monitor navigates to
+WEBP_QUALITY = {"top": 80, "full": 74}  # the scrolled page is seen moving and smaller
+IMAGE_WAIT_MS = 10000
+
 REJECT_LABELS = (
     "Recusar",
+    "Recusar todos",
     "Rejeitar",
+    "Rejeitar todos",
     "Apenas necessários",
     "Somente necessários",
     "Apenas essenciais",
+    "Somente essenciais",
+    "Usar apenas cookies necessários",
     "Reject all",
     "Decline",
+    "Only necessary",
 )
 
+# Newsletter and promo pop-ups cover the page they sit on; a capture should show the page.
+HIDE_OVERLAYS = """
+.elementor-popup-modal, .dialog-widget.dialog-lightbox-widget, .pum-overlay, .modal-backdrop,
+[class*="mf-modal"], [class*="mf-bar"], [class*="mf-notification"],
+[class*="newsletter-popup"], [id*="popup-modal"] { display: none !important; }
+"""
 
-def _dismiss_consent(page: Page) -> None:
+# Consent banners that kept showing after the reject click (no answer is the private one),
+# and chat widgets, which float over whatever is under them.
+HIDE_WIDGETS = """
+#onetrust-consent-sdk, #CybotCookiebotDialog, .cmplz-cookiebanner, .cky-consent-container,
+#cookie-notice, #cookie-law-info-bar, #moove_gdpr_cookie_info_bar, #cookiescript_injected,
+.cc-window, .cookie-banner, [id*="cookie-consent"], [class*="cookie-consent"],
+[id*="cookie-banner"], [class*="cookie-banner"], [data-cookie-banner],
+#chatwoot_live_chat_widget, .woot-widget-holder, .woot--bubble-holder, #tawkchat-container,
+.tawk-min-container, #jivo-iframe-container, jdiv, #crisp-chatbox, .intercom-lightweight-app,
+#hubspot-messages-iframe-container, .joinchat, #wa-widget, .wa__btn_popup,
+[class*="whatsapp-float"], [class*="floating-whatsapp"], [class*="whatsapp-flutuante"],
+iframe[title*="chat" i] { display: none !important; }
+"""
+
+# Reduced motion is asked for in the context; sites that ignore it still end their animations
+# at once, so every capture shows the same frame.
+FREEZE_MOTION = """
+*, *::before, *::after {
+  animation-delay: -1ms !important; animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important; transition-duration: 0s !important;
+  transition-delay: 0s !important; caret-color: transparent !important;
+}
+html { scroll-behavior: auto !important; }
+"""
+
+# A page wider than a phone or tablet makes the browser zoom out and shift what it shows.
+# The capture keeps the device's own width, the way the page is meant to be seen.
+CLAMP_WIDTH = "html, body { overflow-x: hidden !important; max-width: 100vw !important; }"
+
+# Resolves once every image that has a source is loaded (or failed), or after the timeout.
+WAIT_IMAGES = """
+timeout => new Promise(resolve => {
+  const pending = [...document.images].filter(image => image.currentSrc && !image.complete);
+  const done = pending.map(image => new Promise(ok => {
+    image.addEventListener('load', ok, { once: true });
+    image.addEventListener('error', ok, { once: true });
+  }));
+  Promise.all(done).then(() => resolve(pending.length));
+  setTimeout(() => resolve(-1), timeout);
+})
+"""
+
+
+def _dismiss_consent(page: Page) -> bool:
     """Pick the privacy-preserving answer on a consent banner, when one shows."""
     for label in REJECT_LABELS:
         button = page.get_by_role("button", name=label, exact=False)
@@ -103,103 +185,142 @@ def _dismiss_consent(page: Page) -> None:
                 # is wider than its viewport.
                 button.first.evaluate("element => element.click()")
                 page.wait_for_timeout(400)
-                return
-        except Exception:  # noqa: BLE001, S112 - a banner that will not close is not fatal
+                return True
+        except Exception:  # noqa: S112 - a banner that will not close is not fatal
             continue
+    return False
 
 
-# Newsletter and promo pop-ups cover the page they sit on; a capture should show the page.
-HIDE_OVERLAYS = """
-.elementor-popup-modal, .dialog-widget.dialog-lightbox-widget, .pum-overlay, .modal-backdrop,
-[class*="mf-modal"], [class*="mf-bar"], [class*="mf-notification"],
-[class*="newsletter-popup"], [id*="popup-modal"] { display: none !important; }
-"""
+# Titles of the pages a bot protection shows instead of the site; such a capture is never saved.
+BLOCK_TITLES = ("Attention Required", "Just a moment", "Access denied", "Sorry, you have been blocked")
 
 
-# A page wider than a phone or tablet makes the browser zoom out and shift what it shows.
-# The capture keeps the device's own width, the way the page is meant to be seen.
-CLAMP_WIDTH = "html, body { overflow-x: hidden !important; max-width: 100vw !important; }"
+def _blocked(page: Page) -> bool:
+    title = page.title()
+    heading = page.evaluate("(document.querySelector('h1, h2') || {}).textContent || ''")
+    return any(marker.lower() in f"{title} {heading}".lower() for marker in BLOCK_TITLES)
 
 
-def _clamp_width(page: Page, width: int) -> None:
+def _clamp_width(page: Page, width: int) -> bool:
     wider = page.evaluate("document.documentElement.scrollWidth") > width + 2
     if wider:
         print(f"  page is wider than {width}px; capturing at the device width")
         page.add_style_tag(content=CLAMP_WIDTH)
         page.wait_for_timeout(300)
+    return wider
 
 
-def _settle(page: Page, height: int) -> None:
-    """Scroll through the page once so lazy images and reveals are in place."""
+def _settle(page: Page, height: int, screens: int) -> None:
+    """Load what a visitor would see: fonts, lazy images and scroll reveals, then back to the top."""
+    page.evaluate("document.querySelectorAll('img[loading=lazy]').forEach(image => image.loading = 'eager')")
     total = page.evaluate("document.documentElement.scrollHeight")
-    limit = min(total, height * FULL_PAGE_MAX_SCREENS)
+    limit = min(total, height * (screens + 1))
     position = 0
     while position < limit:
-        page.mouse.wheel(0, height)
-        position += height
-        page.wait_for_timeout(250)
+        position += height // 2
+        page.evaluate("y => window.scrollTo(0, y)", position)
+        page.wait_for_timeout(200)
+    page.evaluate("document.fonts.ready.then(() => true)")
+    if page.evaluate(WAIT_IMAGES, IMAGE_WAIT_MS) == -1:
+        print("  some images did not load in time")
     page.evaluate("window.scrollTo(0, 0)")
     page.wait_for_timeout(600)
 
 
-def _save(png: bytes, target: Path, max_width: int) -> None:
+def note(target: Path, prompt: str) -> None:
+    """Say where an image came from, next to it (`<file>.json`)."""
+    created = datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    sidecar = target.with_name(target.name + ".json")
+    sidecar.write_text(json.dumps({"prompt": prompt, "createdAt": created}, indent=2) + "\n", encoding="utf-8")
+
+
+def save_webp(png: bytes, target: Path, max_width: int, quality: int) -> None:
     image = Image.open(io.BytesIO(png)).convert("RGB")
     if image.width > max_width:
         ratio = max_width / image.width
         image = image.resize((max_width, round(image.height * ratio)), Image.Resampling.LANCZOS)
     target.parent.mkdir(parents=True, exist_ok=True)
-    image.save(target, "WEBP", quality=82, method=6)
+    image.save(target, "WEBP", quality=quality, method=6)
     print(f"  {target.relative_to(ROOT)}  {image.width}x{image.height}  {target.stat().st_size // 1024} KB")
+
+
+def launch(playwright) -> Browser:
+    try:
+        return playwright.chromium.launch()
+    except Exception:
+        return playwright.chromium.launch(channel="chrome")
+
+
+def new_context(browser: Browser, device: str, **options) -> BrowserContext:
+    width, height, scale, mobile = DEVICES[device]
+    return browser.new_context(
+        viewport={"width": width, "height": height},
+        device_scale_factor=scale,
+        is_mobile=mobile,
+        has_touch=mobile,
+        locale="pt-BR",
+        reduced_motion="reduce",
+        **options,
+    )
+
+
+def capture_page(
+    page: Page, url: str, slug: str, device: str, name: str, source: str = "", stretch: bool = False
+) -> None:
+    """Open `url` and save `<device>-<name>-full.webp` (and the first viewport for the cover).
+
+    `source` describes where the page came from in the note beside the image; by default, a
+    public page. `stretch` grows the viewport to the captured height instead of stitching a
+    full-page screenshot, so a fixed bar (an app's bottom tab bar) stays at the bottom.
+    """
+    width, height, scale, _mobile = DEVICES[device]
+    base = OUT / slug / f"{device}-{name}"
+    print(f"{slug} / {device} / {name}")
+    try:
+        page.goto(url, wait_until="networkidle", timeout=45000)
+    except Exception as error:
+        print(f"  load did not go idle ({type(error).__name__}); capturing what rendered")
+    if _blocked(page):
+        print("  the site answered with a bot-protection page; keeping what is on disk")
+        return
+    _dismiss_consent(page)
+    page.add_style_tag(content=HIDE_OVERLAYS + HIDE_WIDGETS + FREEZE_MOTION + SITE_CSS.get(slug, ""))
+    clamped = _clamp_width(page, width)
+    screens = FULL_PAGE_MAX_SCREENS if name == COVER else INNER_PAGE_MAX_SCREENS
+    _settle(page, height, screens)
+    _dismiss_consent(page)  # some banners only show after the first scroll
+    today = datetime.now(UTC).date().isoformat()
+    origin = source or f"screenshot of the public page {url}"
+    detail = ", clamped to the device width because the page overflows it" if clamped else ""
+    if name == COVER:
+        target = base.with_suffix(".webp")
+        save_webp(page.screenshot(type="png"), target, int(width * min(scale, 1.5)), WEBP_QUALITY["top"])
+        note(target, f"Sourced, not generated: {origin} captured on {today} at the {device} viewport{detail}.")
+    total = page.evaluate("document.documentElement.scrollHeight")
+    clip = {"x": 0, "y": 0, "width": width, "height": min(total, height * screens)}
+    if stretch:
+        page.set_viewport_size({"width": width, "height": clip["height"]})
+        page.wait_for_timeout(800)
+        png = page.screenshot(type="png")
+        page.set_viewport_size({"width": width, "height": height})
+    else:
+        png = page.screenshot(type="png", full_page=True, clip=clip)
+    full_target = base.with_name(base.name + "-full.webp")
+    save_webp(png, full_target, min(width, 1600), WEBP_QUALITY["full"])
+    note(full_target, f"Sourced, not generated: {origin} captured on {today} at the {device} viewport{detail}.")
 
 
 def capture(slugs: list[str], force: bool = False) -> None:
     with sync_playwright() as playwright:
-        try:
-            browser = playwright.chromium.launch()
-        except Exception:  # noqa: BLE001 - Playwright's own Chromium is not installed
-            browser = playwright.chromium.launch(channel="chrome")
+        browser = launch(playwright)
         for slug in slugs:
-            pages = SITES[slug]
-            for device, (width, height, scale, mobile) in DEVICES.items():
-                context = browser.new_context(
-                    viewport={"width": width, "height": height},
-                    device_scale_factor=scale,
-                    is_mobile=mobile,
-                    has_touch=mobile,
-                    locale="pt-BR",
-                    reduced_motion="reduce",
-                )
+            for device in DEVICES:
+                context = new_context(browser, device)
                 page = context.new_page()
-                for name, url in pages.items():
-                    base = OUT / slug / f"{device}-{name}"
-                    full_target = base.with_name(base.name + "-full.webp")
-                    if full_target.exists() and not force:
+                for name, url in SITES[slug].items():
+                    if (OUT / slug / f"{device}-{name}-full.webp").exists() and not force:
                         continue  # already captured; pass --force to replace
-                    print(f"{slug} / {device} / {name}")
-                    try:
-                        page.goto(url, wait_until="networkidle", timeout=45000)
-                    except Exception as error:  # noqa: BLE001
-                        print(f"  load did not go idle ({type(error).__name__}); capturing what rendered")
-                    _dismiss_consent(page)
-                    page.add_style_tag(content=HIDE_OVERLAYS)
-                    _clamp_width(page, width)
-                    _settle(page, height)
-                    _dismiss_consent(page)  # some banners only show after the first scroll
-                    if name == COVER:
-                        _save(
-                            page.screenshot(type="png"),
-                            base.with_suffix(".webp"),
-                            max_width=int(width * min(scale, 1.5)),
-                        )
-                    total = page.evaluate("document.documentElement.scrollHeight")
-                    screens = FULL_PAGE_MAX_SCREENS if name == COVER else INNER_PAGE_MAX_SCREENS
-                    clip_height = min(total, height * screens)
-                    full = page.screenshot(
-                        type="png",
-                        full_page=True,
-                        clip={"x": 0, "y": 0, "width": width, "height": clip_height},
-                    )
-                    _save(full, full_target, max_width=min(width, 1600))
+                    capture_page(page, url, slug, device, name)
                 context.close()
         browser.close()
 
@@ -240,6 +361,8 @@ def write_manifest() -> None:
         # Keep the order of DEMO_ORDER (or SITES), so the monitor navigates the pages as listed there.
         order = DEMO_ORDER.get(folder.name) or list(SITES.get(folder.name, {}))
         pages = dict(sorted(pages.items(), key=lambda item: order.index(item[0]) if item[0] in order else len(order)))
+        order = INSIDE_ORDER.get(folder.name, [])
+        inside.sort(key=lambda item: order.index(item["name"]) if item["name"] in order else len(order))
         manifest[folder.name] = {"pages": pages, "inside": inside}
     target = OUT / "manifest.json"
     target.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")

@@ -1,0 +1,17 @@
+# Runtime dependencies shared by every environment. Ranges here; exact pins in *.lock.txt.
+django>=6.1,<6.2
+django-environ>=0.14,<1
+psycopg[binary,pool]>=3.3,<4
+django-redis>=7,<8
+channels>=4.3,<5
+channels-redis>=4.3,<5
+django-modeltranslation>=0.20,<0.21
+django-jazzmin>=3.0,<4
+django-permissions-policy>=4.34,<5
+django-tailwind-cli>=4.9,<5
+whitenoise[brotli]>=6.9,<7
+nh3>=0.3,<0.4
+# Backstage: uploads re-encoded by Pillow, TOTP second factor, enrolment QR as inline SVG.
+pillow>=12,<14
+pyotp>=2.9,<3
+segno>=1.6,<2

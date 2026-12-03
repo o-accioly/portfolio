@@ -1,0 +1,114 @@
+{
+ "profile": {
+  "name": "Gabriel Accioly",
+  "alias": "oAccioly",
+  "locality": "Rio de Janeiro",
+  "country": "BR",
+  "school": "Cruzeiro do Sul Virtual",
+  "career_start_year": 2017,
+  "linkedin_url": "https://www.linkedin.com/in/oaccioly/",
+  "github_url": "https://github.com/o-accioly",
+  "brand_name": "oAccioly Faz",
+  "company_legal_name": "OACCIOLY FAZ LTDA",
+  "company_cnpj": "65.469.093/0001-43",
+  "company_city": "Pouso Alegre, MG",
+  "headline": {
+   "pt-br": "Engenheiro de software full-stack, com perfil Forward Deployed.",
+   "en": "Full-stack software engineer with a Forward Deployed profile.",
+   "es": "Ingeniero de software full-stack, con perfil Forward Deployed."
+  }
+ },
+ "tracks": [
+  {
+   "key": "freelance",
+   "name": "Freelance",
+   "start": "2017-01-01",
+   "end": "2025-11-30",
+   "group": "lang",
+   "position": 0,
+   "role": {
+    "pt-br": "Desenvolvedor Python: aplicações Django, scraping, ETL e automação",
+    "en": "Python developer: Django applications, scraping, ETL and automation",
+    "es": "Desarrollador Python: aplicaciones Django, scraping, ETL y automatización"
+   }
+  },
+  {
+   "key": "microcamp",
+   "name": "Microcamp",
+   "start": "2019-06-01",
+   "end": "2020-01-31",
+   "group": "ui",
+   "position": 1,
+   "role": {
+    "pt-br": "Instrutor de desenvolvimento de jogos",
+    "en": "Game development instructor",
+    "es": "Instructor de desarrollo de videojuegos"
+   }
+  },
+  {
+   "key": "b2w",
+   "name": "B2W Energia Solar",
+   "start": "2021-04-01",
+   "end": "2026-01-31",
+   "group": "data",
+   "position": 2,
+   "role": {
+    "pt-br": "Volt-x: automação de financiamento solar entre vários bancos",
+    "en": "Volt-x: solar financing automation across several banks",
+    "es": "Volt-x: automatización de financiamiento solar entre varios bancos"
+   }
+  },
+  {
+   "key": "gbot",
+   "name": "G Bot",
+   "start": "2021-04-01",
+   "end": "2023-06-30",
+   "group": "ai",
+   "position": 3,
+   "role": {
+    "pt-br": "Scraping, previsão com IA e bot no Telegram",
+    "en": "Scraping, AI forecasting and a Telegram bot",
+    "es": "Scraping, predicción con IA y bot en Telegram"
+   }
+  },
+  {
+   "key": "kaya",
+   "name": "Kaya Mind",
+   "start": "2022-06-01",
+   "end": null,
+   "group": "infra",
+   "position": 4,
+   "role": {
+    "pt-br": "Cientista de dados e desenvolvedor Django",
+    "en": "Data scientist and Django developer",
+    "es": "Científico de datos y desarrollador Django"
+   }
+  },
+  {
+   "key": "duetto",
+   "name": "Duetto Musical",
+   "start": "2025-03-01",
+   "end": null,
+   "group": "integ",
+   "position": 5,
+   "role": {
+    "pt-br": "Desenvolvedor full-stack",
+    "en": "Full-stack developer",
+    "es": "Desarrollador full-stack"
+   }
+  },
+  {
+   "key": "diapasao",
+   "name": "Diapasão",
+   "start": "2025-06-01",
+   "end": null,
+   "group": "lang",
+   "position": 6,
+   "role": {
+    "pt-br": "Fundador e engenheiro",
+    "en": "Founder and engineer",
+    "es": "Fundador e ingeniero"
+   }
+  }
+ ]
+}

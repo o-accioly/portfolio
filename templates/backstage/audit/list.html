@@ -1,0 +1,8 @@
+{% extends "backstage/base.html" %}
+{% block content %}
+{% include "backstage/_c/page_head.html" with lede="Cada escrita no backstage deixa uma linha: quem, quando, o quê e o antes e depois. Ninguém edita nem apaga estas linhas." %}
+<section class="bs-panel">
+  {% include "backstage/_c/toolbar.html" %}
+  <div data-list-results>{% include "backstage/audit/_results.html" %}</div>
+</section>
+{% endblock %}

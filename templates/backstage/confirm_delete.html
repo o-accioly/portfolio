@@ -1,0 +1,13 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% include "backstage/_c/page_head.html" %}
+<form class="bs-panel max-w-2xl" method="post">
+  {% csrf_token %}
+  <div class="bs-panel-body grid gap-4">
+    <ul class="grid gap-2">{% for line in consequences %}<li class="flex gap-2"><span class="lamp lamp-danger mt-2" data-on="true"></span>{{ line }}</li>{% endfor %}</ul>
+    <p class="bs-muted">Isto não se desfaz. A ação fica registrada na auditoria.</p>
+    <div class="bs-field max-w-sm"><label class="bs-label" for="confirm">Para confirmar, digite <span class="bs-code">{{ confirm_word }}</span></label><input id="confirm" type="text" name="confirm" autocomplete="off" required spellcheck="false"></div>
+    <div class="flex flex-wrap gap-2"><a class="key" href="{{ cancel_url }}">Cancelar</a><button class="key key-danger" type="submit">{% bs_icon "trash" 16 %}Apagar para sempre</button></div>
+  </div>
+</form>
+{% endblock %}

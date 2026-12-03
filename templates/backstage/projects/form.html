@@ -1,0 +1,66 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+<div class="bs-head">
+  <div>
+    <h1 class="bs-title">{{ page_title }}</h1>
+    {% if object %}<p class="bs-lede"><span class="bs-status"><span class="lamp"{% if object.is_published %} data-on="true"{% endif %}></span>{% if object.is_published %}No ar{% else %}Fora do ar{% endif %}</span> · atualizado {{ object.updated_at|date:"d/m/Y H:i" }}</p>{% else %}<p class="bs-lede">O projeto nasce fora do ar. Preencha em português; inglês e espanhol podem vir depois.</p>{% endif %}
+  </div>
+  {% if object %}
+  <div class="bs-actions">
+    {% if object.is_published %}<a class="key key-small" href="{{ public_url }}" target="_blank" rel="noopener">{% bs_icon "external" 16 %}Ver no site</a>{% endif %}
+    {% if can_media %}<a class="key key-small" href="{% url 'backstage:project_media' object.pk %}">{% bs_icon "image" 16 %}Telas e mídia</a>{% endif %}
+    {% if can_publish %}
+    <form method="post" action="{% url 'backstage:project_publish' object.pk %}">{% csrf_token %}
+      {% if object.is_published %}<input type="hidden" name="state" value="off"><button class="key key-small" type="submit">Tirar do ar</button>
+      {% else %}<input type="hidden" name="state" value="on"><button class="key key-primary key-small" type="submit">Pôr no ar</button>{% endif %}
+    </form>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% include "backstage/_c/form_errors.html" %}
+  <fieldset class="bs-grid"{% if not can_edit %} disabled{% endif %}>
+    <section class="bs-panel" aria-labelledby="basics-title">
+      <div class="bs-panel-head"><h2 class="bs-panel-title" id="basics-title">Identidade</h2><span class="bs-small bs-muted">Nome de produto e endereços valem para os três idiomas.</span></div>
+      <div class="bs-panel-body bs-form-grid">
+        {% for field in form.plain_fields %}{% if field.name != "skills" %}{% include "backstage/_c/field.html" with field=field %}{% endif %}{% endfor %}
+      </div>
+    </section>
+
+    <section class="bs-panel" aria-labelledby="texts-title">
+      <div class="bs-panel-head"><h2 class="bs-panel-title" id="texts-title">Textos</h2><span class="bs-small bs-muted">Português é obrigatório; o que faltar em outro idioma cai no português.</span></div>
+      {% include "backstage/_c/lang_tabs.html" with prefix="project" %}
+    </section>
+
+    <section class="bs-panel" aria-labelledby="skills-title">
+      <div class="bs-panel-head"><h2 class="bs-panel-title" id="skills-title">Tecnologias</h2><span class="bs-small bs-muted">Acendem os medidores da faixa, por barramento.</span></div>
+      <div class="bs-panel-body bs-skills">
+        {% for group in form.skill_groups %}
+        <fieldset class="bs-fieldset" data-bus="{{ group.key }}">
+          <legend class="legend"><span class="lamp inline-block mr-1" data-on="true"></span>{{ group.label }}</legend>
+          {% for skill in group.skills %}
+          <label class="bs-check"><input type="checkbox" name="skills" value="{{ skill.pk }}"{% if skill.checked %} checked{% endif %}><span>{{ skill.label }}</span></label>
+          {% endfor %}
+        </fieldset>
+        {% endfor %}
+      </div>
+      {% for error in form.skills.errors %}<p class="bs-error px-4 pb-3">{{ error }}</p>{% endfor %}
+    </section>
+
+    {% include "backstage/_c/formset.html" with formset=formsets.highlights title="Destaques" hint="Uma frase por linha, na ordem da posição." %}
+    {% include "backstage/_c/formset.html" with formset=formsets.facts title="Ficha" hint="Rótulo e valor, como “Papel: Fundador”." %}
+    {% include "backstage/_c/formset.html" with formset=formsets.layers title="Camadas" hint="Uma camada de cada tipo; componentes um por linha." %}
+  </fieldset>
+
+  {% if can_edit %}
+  <div class="bs-form-actions">
+    {% if object and can_delete %}<a class="key key-small key-danger mr-auto" href="{% url 'backstage:project_delete' object.pk %}">{% bs_icon "trash" 16 %}Apagar</a>{% endif %}
+    <a class="key key-small" href="{% url 'backstage:projects' %}">Cancelar</a>
+    <button class="key key-primary" type="submit">{% if object %}Salvar alterações{% else %}Criar projeto{% endif %}</button>
+  </div>
+  {% endif %}
+</form>
+{% endblock %}

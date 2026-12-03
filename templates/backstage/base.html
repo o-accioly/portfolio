@@ -1,0 +1,65 @@
+{% load backstage %}<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+  {% include "backstage/_head.html" %}
+  <title>{% if page_title %}{{ page_title }} · {% endif %}Backstage</title>
+</head>
+<body class="bs-body">
+  <a class="key key-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70]" href="#conteudo">Pular para o conteúdo</a>
+  <div class="bs-shell" data-shell>
+    <aside class="bs-side well" id="menu" aria-label="Backstage">
+      <a class="bs-brand" href="{% url 'backstage:dashboard' %}">
+        <span class="bs-brand-plate">Backstage</span>
+        <span class="bs-brand-sub">oAccioly Faz · portfólio</span>
+      </a>
+      <nav class="bs-nav" aria-label="Seções">
+        {% for group in nav %}
+        <div class="bs-nav-group">
+          <p class="bs-nav-label legend" id="nav-{{ forloop.counter }}">{{ group.label }}</p>
+          <ul aria-labelledby="nav-{{ forloop.counter }}">
+            {% for entry in group.entries %}
+            <li>
+              <a class="bs-nav-link" href="{{ entry.url }}"{% if entry.current %} aria-current="page"{% endif %}>
+                <span class="lamp"{% if entry.current %} data-on="true"{% endif %}></span>
+                {% bs_icon entry.icon %}
+                <span>{{ entry.label }}</span>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </nav>
+      <div class="bs-who">
+        <div>
+          <p class="bs-who-name">{{ request.user.get_full_name|default:request.user.get_username }}</p>
+          <p class="bs-who-role">{{ access.role_name }}</p>
+        </div>
+        <div class="bs-who-keys">
+          <a class="key key-well key-small" href="{% url 'backstage:account' %}"{% if nav_key == "account" %} aria-current="true"{% endif %}>{% bs_icon "user" 16 %}Conta</a>
+          <button class="key key-well key-small" type="button" data-light aria-label="Luz: automática">{% bs_icon "lamp" 16 %}<span data-light-text>Auto</span></button>
+          <form method="post" action="{% url 'backstage:logout' %}">{% csrf_token %}
+            <button class="key key-well key-small" type="submit">{% bs_icon "logout" 16 %}Sair</button>
+          </form>
+        </div>
+      </div>
+    </aside>
+    <div class="bs-scrim" data-menu-close></div>
+    <div class="bs-main">
+      <header class="bs-top">
+        <button class="key key-small bs-menu-key" type="button" aria-controls="menu" aria-expanded="false" data-menu-toggle>{% bs_icon "menu" 16 %}<span class="sr-only">Abrir o menu</span></button>
+        <nav class="bs-crumbs legend" aria-label="Você está em">
+          <a href="{% url 'backstage:dashboard' %}">Backstage</a>
+          {% for label, url in crumbs %}<span aria-hidden="true">/</span><a href="{{ url }}">{{ label }}</a>{% endfor %}
+          {% if page_title %}<span aria-hidden="true">/</span><span aria-current="page">{{ page_title }}</span>{% endif %}
+        </nav>
+        <a class="key key-small ml-auto" href="/" target="_blank" rel="noopener">{% bs_icon "external" 16 %}<span class="max-sm:sr-only">Ver o site</span></a>
+      </header>
+      <main class="bs-content" id="conteudo" tabindex="-1">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+  {% include "backstage/_c/toasts.html" %}
+</body>
+</html>

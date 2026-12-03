@@ -1,0 +1,286 @@
+/* Legal pages: a numbered contents rail beside the text, topics divided by grooves, tables that
+   stack into labelled rows on a phone. Plus the legal links in the footer. */
+
+@layer components {
+  .legal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 2rem;
+  }
+  .legal-meta p {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .legal-version {
+    min-height: 2.25rem;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid var(--groove-a);
+    border-radius: 3px;
+    background: var(--face-up);
+    box-shadow: inset 0 1px 0 var(--groove-b);
+  }
+
+  .legal-layout {
+    display: grid;
+    gap: 3rem;
+  }
+  @media (min-width: 64rem) {
+    .legal-layout {
+      grid-template-columns: minmax(14rem, 0.32fr) minmax(0, 1fr);
+      gap: 5rem;
+      align-items: start;
+    }
+    .legal-toc {
+      position: sticky;
+      top: 5.5rem;
+      max-height: calc(100svh - 7rem);
+      overflow-y: auto;
+    }
+  }
+
+  .legal-toc ol {
+    margin-top: 0.75rem;
+    border-top: 1px solid var(--groove-a);
+    box-shadow: inset 0 1px 0 var(--groove-b);
+  }
+  .legal-toc li a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.6rem 0.25rem;
+    border-bottom: 1px solid var(--groove-a);
+    box-shadow: 0 1px 0 var(--groove-b);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: background-color 200ms;
+  }
+  .legal-toc li a:hover,
+  .legal-toc li a:focus-visible {
+    background: var(--face-up);
+  }
+  .legal-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    margin-top: 0.25rem;
+  }
+  .legal-related .nav-link {
+    font-size: 0.9375rem;
+  }
+
+  .legal-num {
+    flex: none;
+    color: var(--ink-soft);
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    font-stretch: 118%;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+  }
+  .legal-section h2 .legal-num {
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .legal-body {
+    display: grid;
+    min-width: 0;
+  }
+  .legal-section {
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--groove-a);
+    box-shadow: inset 0 1px 0 var(--groove-b);
+  }
+  .legal-section:first-child {
+    padding-top: 0;
+    border-top: 0;
+    box-shadow: none;
+  }
+
+  .legal-prose {
+    display: grid;
+    gap: 1rem;
+    max-width: 68ch;
+    margin-top: 1.25rem;
+  }
+  .legal-prose a,
+  .legal-choice a {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+  .legal-prose ul,
+  .legal-prose ol {
+    display: grid;
+    gap: 0.45rem;
+    padding-left: 1.25rem;
+  }
+  .legal-prose ul {
+    list-style: square;
+  }
+  .legal-prose ol {
+    list-style: decimal;
+  }
+  .legal-prose li::marker {
+    color: var(--cap-red);
+  }
+  .legal-prose strong {
+    font-weight: 650;
+  }
+  .legal-prose table,
+  .legal-table {
+    max-width: none;
+  }
+
+  /* Tables: grooved rows on the panel; on a phone each row stacks, cells labelled by column. */
+  .legal-table-wrap {
+    margin-top: 1.5rem;
+  }
+  .legal-prose table,
+  .legal-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+  .legal-table caption {
+    padding-bottom: 0.75rem;
+    text-align: left;
+  }
+  .legal-prose th,
+  .legal-prose td,
+  .legal-table th,
+  .legal-table td {
+    padding: 0.75rem 1rem 0.75rem 0;
+    border-bottom: 1px solid var(--groove-a);
+    text-align: left;
+    vertical-align: top;
+  }
+  .legal-prose thead th,
+  .legal-table thead th {
+    color: var(--ink-soft);
+    font-family: var(--font-display);
+    font-size: 0.6875rem;
+    font-stretch: 118%;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-bottom-color: var(--ink-soft);
+  }
+  .legal-prose tbody th,
+  .legal-table tbody th {
+    font-weight: 600;
+  }
+  .legal-table code,
+  .legal-choice code {
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+  }
+  .legal-prose tbody tr:nth-child(even),
+  .legal-table tbody tr:nth-child(even) {
+    background: color-mix(in oklab, var(--face-up) 55%, transparent);
+  }
+
+  @media (max-width: 47.99rem) {
+    .legal-prose table,
+    .legal-prose tbody,
+    .legal-prose tr,
+    .legal-prose th,
+    .legal-prose td,
+    .legal-table,
+    .legal-table tbody,
+    .legal-table tr,
+    .legal-table th,
+    .legal-table td {
+      display: block;
+    }
+    .legal-prose thead,
+    .legal-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .legal-prose tr,
+    .legal-table tr {
+      padding: 0.9rem 0.75rem;
+      border-bottom: 1px solid var(--groove-a);
+      box-shadow: 0 1px 0 var(--groove-b);
+    }
+    .legal-prose th,
+    .legal-prose td,
+    .legal-table th,
+    .legal-table td {
+      padding: 0.2rem 0;
+      border-bottom: 0;
+    }
+    .legal-prose td[data-label]::before,
+    .legal-table td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      margin-top: 0.45rem;
+      color: var(--ink-soft);
+      font-family: var(--font-display);
+      font-size: 0.625rem;
+      font-stretch: 118%;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+  }
+
+  /* The visitor's current choice, on the cookie policy. */
+  .legal-choice {
+    display: grid;
+    gap: 1rem;
+    max-width: 40rem;
+    margin-top: 1.75rem;
+    padding: 1.25rem;
+    border: 1px solid var(--groove-a);
+    border-radius: 3px;
+    background: var(--face-up);
+    box-shadow: inset 0 1px 0 var(--groove-b);
+  }
+  .legal-choice-state {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-weight: 600;
+  }
+  .legal-choice-facts > div {
+    grid-template-columns: minmax(0, 10rem) minmax(0, 1fr);
+  }
+
+  /* Footer: the legal links share the bottom row with the company line. */
+  .legal-links ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.25rem;
+  }
+  .legal-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    color: var(--well-ink);
+    text-decoration: none;
+  }
+  .legal-links a:hover,
+  .legal-links a:focus-visible {
+    text-decoration: underline;
+  }
+}
+
+/* The live-cursor chip is fixed to the bottom-left corner: keep the last footer row clear of it. */
+@layer components {
+  body:has([data-presence]:not([hidden])) .legal-links {
+    padding-bottom: 3.25rem;
+  }
+}

@@ -1,0 +1,128 @@
+# Continuous integration: every pull request and every push to main.
+# Static checks run without services; the test job brings Postgres and Redis like production.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.14"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+
+jobs:
+  static:
+    name: Lint, types and security
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements/*.txt
+      - run: pip install -r requirements/development.txt -r requirements/production.txt
+      - name: Ruff (lint)
+        run: ruff check .
+      - name: Ruff (format)
+        run: ruff format --check .
+      - name: Release-note fragments
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ -n "$BASE_REF" ]; then
+            python -m apps.core.changelog_lint --base "origin/$BASE_REF"
+          else
+            python -m apps.core.changelog_lint
+          fi
+      - name: Public-repo guard (secrets, personal data, forbidden files, hard-coded values)
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python -m unittest discover -s scripts/ci/tests
+          if [ -n "$BASE_REF" ]; then
+            python scripts/ci/check_diff.py --base "origin/$BASE_REF"
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then
+            python scripts/ci/check_diff.py --base "$BEFORE"
+          else
+            python scripts/ci/check_diff.py --all
+          fi
+      - name: Bandit (SAST)
+        run: bandit -c pyproject.toml -r apps config -q
+      - name: pip-audit (known vulnerabilities)
+        run: pip-audit -r requirements/base.txt -r requirements/production.txt --progress-spinner off
+
+  tests:
+    name: Tests and migrations
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_DB: portfolio
+          POSTGRES_USER: portfolio
+          POSTGRES_PASSWORD: portfolio
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U portfolio" --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        image: redis:8-alpine
+        ports: ["6379:6379"]
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings.testing
+      DATABASE_URL: postgres://portfolio:portfolio@127.0.0.1:5432/portfolio
+      REDIS_URL: redis://127.0.0.1:6379
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements/*.txt
+      - run: pip install -r requirements/development.txt -r requirements/production.txt
+      - name: Migrations are complete
+        run: python manage.py makemigrations --check --dry-run
+      - name: Deploy checklist
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings.production
+          DJANGO_SECRET_KEY: ci-only-${{ github.run_id }}-not-a-real-secret-value-0123456789
+          DJANGO_ALLOWED_HOSTS: example.test
+          DJANGO_CSRF_TRUSTED_ORIGINS: https://example.test
+        run: python manage.py check --deploy --fail-level WARNING
+      - name: Build the stylesheet
+        run: python manage.py tailwind build
+      - name: Test suite
+        run: python manage.py test apps --parallel auto
+
+  image:
+    name: Docker image
+    runs-on: ubuntu-latest
+    needs: [static, tests]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Build
+        run: docker build --target runtime -t portfolio:ci .
+      - name: Trivy (image vulnerabilities)
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: portfolio:ci
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: "1"

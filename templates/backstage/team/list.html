@@ -1,0 +1,20 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+<div class="bs-head">
+  <div>
+    <h1 class="bs-title">{{ page_title }}</h1>
+    <p class="bs-lede">Quem entra no backstage e com qual papel. Cada pessoa só gerencia quem tem nível abaixo do seu.</p>
+  </div>
+  {% if can_manage %}<div class="bs-actions"><a class="key key-primary" href="{% url 'backstage:member_add' %}">{% bs_icon "plus" 16 %}Adicionar pessoa</a></div>{% endif %}
+</div>
+{% if owners %}
+<section class="bs-panel mb-4" aria-labelledby="owners-title">
+  <div class="bs-panel-head"><h2 class="bs-panel-title" id="owners-title">Donos (superusuários)</h2><span class="bs-small bs-muted">Têm tudo e não aparecem como membros. Mudam só pelo terminal do servidor.</span></div>
+  <ul class="bs-feed">{% for owner in owners %}<li><span class="lamp" data-on="true"></span><span class="bs-row-title">{{ owner.get_username }}</span><span class="bs-small bs-muted">{% if owner.backstage_totp %}com 2FA{% else %}sem 2FA{% endif %}</span></li>{% endfor %}</ul>
+</section>
+{% endif %}
+<section class="bs-panel">
+  {% include "backstage/_c/toolbar.html" %}
+  <div data-list-results>{% include "backstage/team/_results.html" %}</div>
+</section>
+{% endblock %}

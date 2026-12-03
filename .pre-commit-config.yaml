@@ -1,0 +1,55 @@
+# Lint, format and security before every commit. Install with `pre-commit install`.
+# CI runs the same checks, so every commit is born clean.
+minimum_pre_commit_version: "3.5.0"
+default_install_hook_types: [pre-commit, pre-push]
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-json
+      - id: check-added-large-files
+        args: [--maxkb=4096]
+      - id: check-merge-conflict
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.9.4
+    hooks:
+      - id: bandit
+        args: [-c, pyproject.toml, -r, apps, config]
+        additional_dependencies: ["bandit[toml]"]
+        pass_filenames: false
+
+  - repo: local
+    hooks:
+      - id: changelog-lint
+        name: release-note fragments
+        entry: python -m apps.core.changelog_lint
+        language: system
+        files: ^changelog\.d/
+        pass_filenames: false
+      - id: check-diff
+        name: public-repo guard (secrets, personal data, forbidden files)
+        entry: python scripts/ci/check_diff.py
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: local-ci-preflight
+        name: CI pre-flight
+        entry: scripts/ci/local_ci.sh --preflight
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]

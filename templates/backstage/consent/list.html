@@ -1,0 +1,19 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+<div class="bs-head">
+  <div>
+    <h1 class="bs-title">{{ page_title }}</h1>
+    <p class="bs-lede">Prova das escolhas de cookies (LGPD, art. 8º). Só um identificador anônimo: nunca IP, nome ou conta.</p>
+  </div>
+  {% if can_export %}
+  <form class="bs-actions" method="post" action="{% url 'backstage:consent' %}{% if request.GET %}?{{ request.GET.urlencode }}{% endif %}">{% csrf_token %}
+    <button class="key" type="submit">{% bs_icon "upload" 16 %}Exportar CSV</button>
+  </form>
+  {% endif %}
+</div>
+<section class="bs-panel">
+  {% include "backstage/_c/toolbar.html" %}
+  <div data-list-results>{% include "backstage/consent/_results.html" %}</div>
+</section>
+{% if can_export %}<p class="bs-help mt-2">O CSV segue os filtros acima (até {{ export_limit }} registros) e fica na auditoria.</p>{% endif %}
+{% endblock %}

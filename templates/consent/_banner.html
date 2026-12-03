@@ -1,0 +1,28 @@
+{% load static %}{% comment %} Privacy notice: a loose unit on the desk, open until the visitor chooses.
+   Non-modal dialog: the page stays usable behind it. Without JavaScript it is a plain form that
+   posts and comes back; with it, consent.js submits in place, manages focus and reopens it from
+   the footer's "Privacy choices". Accept and reject are the same key, same weight. {% endcomment %}
+{% if consent %}
+<section class="consent" id="privacy-choices" role="dialog" aria-modal="false" aria-labelledby="consent-title"
+         aria-describedby="consent-text" tabindex="-1" data-consent
+         data-analytics="{% if consent.analytics %}on{% else %}off{% endif %}"
+         data-needs-choice="{% if consent.needs_choice %}true{% else %}false{% endif %}"
+         data-status-on="{{ t.consent.status_on }}" data-status-off="{{ t.consent.status_off }}"
+         data-saved-on="{{ t.consent.saved_on }}" data-saved-off="{{ t.consent.saved_off }}"
+         data-error="{{ t.consent.error }}"{% if not consent.needs_choice %} hidden{% endif %}>
+  <div class="consent-unit well">
+    <div class="consent-head">
+      <span class="lamp" data-bus="data" data-consent-lamp data-on="{% if consent.analytics %}true{% else %}false{% endif %}"></span>
+      <h2 class="legend" id="consent-title">{{ t.consent.title }}</h2>
+      <span class="legend consent-status" data-consent-status>{% if consent.analytics %}{{ t.consent.status_on }}{% else %}{{ t.consent.status_off }}{% endif %}</span>
+      <button class="key key-well key-small consent-close" type="button" data-consent-close hidden>{{ t.consent.close }}</button>
+    </div>
+    <p class="consent-text" id="consent-text">{{ t.consent.text }} <a href="{% url 'legal:cookies' %}">{{ t.consent.policy }}</a></p>
+    {% include "consent/_form.html" with next=request.get_full_path key="key-well" form_id="banner" script=True %}
+    <p class="consent-error" role="alert" data-consent-error hidden></p>
+  </div>
+</section>
+<p class="sr-only" role="status" aria-live="polite" data-consent-live></p>
+<script type="module" src="{% static 'js/consent.js' %}"></script>
+<script type="module" src="{% static 'js/analytics.js' %}"></script>
+{% endif %}

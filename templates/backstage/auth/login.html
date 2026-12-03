@@ -1,0 +1,16 @@
+{% extends "backstage/auth/base.html" %}{% load backstage %}
+{% block body %}
+<div>
+  <h1 class="bs-title">Entrar</h1>
+  <p class="bs-muted mt-1">Área da equipe. Depois da senha vem o código do autenticador.</p>
+</div>
+{% if error %}<div class="bs-auth-alert" role="alert">{% bs_icon "lock" 18 %}<p>{{ error }}</p></div>{% endif %}
+<form method="post" class="grid gap-4" novalidate>
+  {% csrf_token %}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  {% include "backstage/_c/field.html" with field=form.username %}
+  {% include "backstage/_c/field.html" with field=form.password %}
+  <div class="bs-honeypot" aria-hidden="true">{{ form.website.label_tag }}{{ form.website }}</div>
+  <button class="key key-primary w-full" type="submit">Continuar</button>
+</form>
+{% endblock %}

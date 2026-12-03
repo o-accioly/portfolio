@@ -1,0 +1,31 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% include "backstage/_c/page_head.html" with lede="Os barramentos da mesa e as tecnologias de cada um. A cor da tampa vem do barramento." %}
+<div class="bs-grid">
+  {% for group in groups %}
+  <section class="bs-panel" data-bus="{{ group.key }}" aria-labelledby="bus-{{ group.pk }}">
+    <div class="bs-panel-head">
+      <h2 class="bs-panel-title flex items-center gap-2" id="bus-{{ group.pk }}"><span class="lamp" data-on="true"></span>{{ group.name_pt_br }}</h2>
+      <div class="bs-actions"><span class="bs-small bs-muted">{{ group.project_total }} projeto{{ group.project_total|pluralize }}</span>{% if can_edit %}<a class="key key-small" href="{% url 'backstage:skill_group' group.pk %}">Editar o barramento</a>{% endif %}</div>
+    </div>
+    <div class="bs-table-wrap">
+      <table class="bs-table bs-stack">
+        <caption class="sr-only">Tecnologias de {{ group.name_pt_br }}</caption>
+        <thead><tr><th scope="col" class="legend">Nome</th><th scope="col" class="legend">Chave</th><th scope="col" class="legend">Uso</th><th scope="col" class="legend bs-num">Projetos</th><th scope="col"><span class="sr-only">Ações</span></th></tr></thead>
+        <tbody>
+          {% for skill in group.skills.all %}
+          <tr>
+            <th scope="row">{{ skill.name_pt_br|default:skill.name }}</th>
+            <td data-label="Chave"><span class="bs-code">{{ skill.key }}</span></td>
+            <td data-label="Uso">{% if skill.is_build_tool %}<span class="bs-tag">ferramenta de construção</span>{% else %}produto{% endif %}</td>
+            <td class="bs-num" data-label="Projetos">{{ usage|lookup:skill.pk }}</td>
+            <td class="text-right">{% if can_edit %}<a class="bs-link bs-small" href="{% url 'backstage:skill' skill.pk %}">Editar<span class="sr-only"> {{ skill.name }}</span></a>{% endif %}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

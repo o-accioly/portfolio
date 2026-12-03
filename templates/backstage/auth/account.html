@@ -1,0 +1,29 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+{% include "backstage/_c/page_head.html" with lede="Sua senha, seu segundo fator e seus códigos de recuperação." %}
+<div class="bs-split">
+  <section class="bs-panel" aria-labelledby="security-title">
+    <div class="bs-panel-head"><h2 class="bs-panel-title" id="security-title">Verificação em duas etapas</h2>
+      <span class="bs-status"><span class="lamp"{% if device %} data-on="true"{% endif %}></span>{% if device %}Ativa desde {{ device.confirmed_at|date:"d/m/Y" }}{% else %}Não configurada{% endif %}</span>
+    </div>
+    <div class="bs-panel-body grid gap-4">
+      <p>Restam <strong>{{ left }}</strong> código{{ left|pluralize }} de recuperação sem uso.</p>
+      {% if device %}
+      <form method="post" class="grid gap-3 max-w-sm" novalidate>
+        {% csrf_token %}
+        <p class="bs-help">Gerar novos códigos invalida os anteriores. Confirme com o código do autenticador.</p>
+        {% include "backstage/_c/field.html" with field=form.code %}
+        <button class="key justify-self-start" type="submit">Gerar novos códigos</button>
+      </form>
+      {% endif %}
+    </div>
+  </section>
+  <section class="bs-panel" aria-labelledby="password-title">
+    <div class="bs-panel-head"><h2 class="bs-panel-title" id="password-title">Senha</h2>{% bs_icon "lock" %}</div>
+    <div class="bs-panel-body grid gap-3">
+      <p class="bs-muted">No mínimo 12 caracteres. Uma frase longa é mais fácil de lembrar e mais difícil de adivinhar.</p>
+      <a class="key justify-self-start" href="{% url 'backstage:password' %}">Trocar a senha</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

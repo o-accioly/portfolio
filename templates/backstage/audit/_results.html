@@ -1,0 +1,29 @@
+{% load backstage %}{% include "backstage/_c/chips.html" %}
+{% if object_list %}
+<div class="bs-table-wrap">
+  <table class="bs-table bs-stack">
+    <caption class="sr-only">{{ caption }}</caption>
+    <thead><tr>
+      {% include "backstage/_c/sort_th.html" with key="quando" %}
+      <th scope="col" class="legend">Pessoa</th>
+      <th scope="col" class="legend">Ação</th>
+      <th scope="col" class="legend">Alvo</th>
+      <th scope="col" class="legend bs-num">Campos</th>
+    </tr></thead>
+    <tbody>
+      {% for entry in object_list %}
+      <tr>
+        <td data-label="Quando"><time datetime="{{ entry.created_at|date:'c' }}">{{ entry.created_at|date:"d/m/Y H:i:s" }}</time></td>
+        <td data-label="Pessoa">{{ entry.actor_label|default:"—" }}</td>
+        <th scope="row"><a class="bs-row-title" href="{% url 'backstage:audit_entry' entry.pk %}">{{ action_labels|lookup:entry.action|default:entry.action }}</a><p class="bs-small bs-muted bs-code">{{ entry.action }}</p></th>
+        <td data-label="Alvo">{{ entry.target_repr|default:"—" }}</td>
+        <td class="bs-num" data-label="Campos">{{ entry.changes|length }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "backstage/_c/pager.html" %}
+{% else %}
+{% include "backstage/_c/empty.html" with empty_title="Nada registrado ainda." empty_text="Entradas, saídas e cada mudança feita aqui aparecem nesta lista." %}
+{% endif %}

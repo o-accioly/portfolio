@@ -11,3 +11,5 @@ static/css/app.css
 .ruff_cache/
 .pytest_cache/
 *.sqlite3
+.mypy_cache/
+media/

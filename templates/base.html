@@ -29,19 +29,18 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="{{ title }}">
-  {% endif %}{% if og_type == "profile" %}<meta property="profile:first_name" content="Gabriel">
-  <meta property="profile:last_name" content="Accioly">
+  {% endif %}{% if og_type == "profile" %}<meta property="profile:first_name" content="{{ profile.name|first_word }}">
+  <meta property="profile:last_name" content="{{ profile.name|last_word }}">
   <meta property="profile:username" content="{{ author_alias }}">
   {% endif %}<meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ title }}">
   <meta name="twitter:description" content="{{ description }}">
   {% if og_image %}<meta name="twitter:image" content="{{ og_image }}">
-  {% endif %}<link rel="icon" href="{% static 'favicon.svg' %}" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="{% static 'og/logo.png' %}">
+  {% endif %}{% include "pwa/_head.html" %}
   <link rel="preload" href="{% static 'fonts/anybody-var.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'fonts/hanken-grotesk-var.woff2' %}" as="font" type="font/woff2" crossorigin>
   {# Before first paint: mark scripts as available and apply a stored light choice. #}
-  <script>
+  <script nonce="{{ csp_nonce }}">
     (function () {
       var root = document.documentElement;
       root.classList.replace("no-js", "js");
@@ -54,18 +53,19 @@
   {% tailwind_css %}
   <script type="module" src="{% static 'js/app.js' %}"></script>
   {% if ld %}{{ ld|jsonld }}{% endif %}
+  {% block head_extra %}{% endblock %}
 </head>
 <body>
   <a class="key key-primary sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50" href="#main">{{ t.nav.skip }}</a>
 
   <header class="bridge">
     <div class="band-inner flex h-14 items-center gap-2 px-(--gutter) sm:gap-3 lg:gap-8">
-      <a class="nameplate" href="{% url 'portfolio:home' %}" aria-label="{{ author }}, {{ brand }}">
+      <a class="nameplate" href="{% url 'home:index' %}" aria-label="{{ author }}, {{ brand }}">
         <span class="nameplate-flip" aria-hidden="true"><span>{{ author }}</span><span>{{ brand }}</span></span>
       </a>
 
       <nav class="legend ml-auto hidden items-center gap-7 xl:flex" aria-label="{{ t.nav.label }}">
-        {% include "portfolio/_nav_links.html" %}
+        {% include "home/_nav_links.html" %}
       </nav>
 
       <div class="ml-auto flex items-center gap-1 sm:gap-1.5 xl:ml-0">
@@ -85,30 +85,31 @@
       </div>
     </div>
     <nav class="legend bridge-nav flex flex-wrap items-center justify-between gap-x-2 border-t max-sm:tracking-[0.04em] max-sm:text-[0.625rem] sm:gap-x-4 border-(--groove-a) px-(--gutter) xl:hidden" aria-label="{{ t.nav.label }}">
-      {% include "portfolio/_nav_links.html" %}
+      {% include "home/_nav_links.html" %}
     </nav>
   </header>
 
   <main id="main">
     {% block content %}{% endblock %}
-    {% include "portfolio/_contact.html" %}
+    {% include "home/_contact.html" %}
   </main>
 
   <footer class="well px-(--gutter) pt-16 pb-8 lg:pt-24">
     <div class="band-inner">
-      <p class="wordmark" data-reveal="wordmark" aria-label="{{ brand }}: {{ t.hero.title }}">
+      <p class="wordmark" data-reveal="wordmark">
+        <span class="sr-only">{{ brand }}: {{ t.hero.title }}</span>
         <span class="wordmark-name" aria-hidden="true">{% for letter in brand_letters %}<span style="--n: {{ forloop.counter0 }}">{{ letter }}</span>{% endfor %}</span>
         <span class="wordmark-verb" aria-hidden="true">{{ brand_verb }}</span>
         <span class="tape wordmark-tape" aria-hidden="true" data-makes="{{ t.brand.makes|join:'|' }}">{{ t.brand.makes|last }}</span>
       </p>
       <p class="mt-5 max-w-[60ch] text-well-soft">{{ t.brand.hint }}</p>
 
-      <nav class="footer-nav mt-12" aria-label="{{ t.nav.label }}">
+      <nav class="footer-nav mt-12" aria-label="{{ t.nav.footer }}">
         <ul class="legend grid content-start gap-3">
-          <li><a href="{% url 'portfolio:home' %}">{{ t.nav.home }}</a></li>
-          <li><a href="{% url 'portfolio:projects' %}">{{ t.nav.projects }}</a></li>
-          <li><a href="{% url 'portfolio:stack' %}">{{ t.nav.stack }}</a></li>
-          <li><a href="{% url 'portfolio:about' %}">{{ t.nav.about }}</a></li>
+          <li><a href="{% url 'home:index' %}">{{ t.nav.home }}</a></li>
+          <li><a href="{% url 'projects:index' %}">{{ t.nav.projects }}</a></li>
+          <li><a href="{% url 'home:stack' %}">{{ t.nav.stack }}</a></li>
+          <li><a href="{% url 'home:person' profile.name|slugify %}">{{ t.nav.about }}</a></li>
         </ul>
         <ul class="footer-projects" aria-label="{{ t.nav.projects }}">
           {% for item in footer_projects %}<li><a href="{{ item.href }}">{{ item.name }}</a></li>{% endfor %}
@@ -122,10 +123,13 @@
           {{ t.footer.built }}
           {% if repo_url %}<a class="text-well-ink underline" href="{{ repo_url }}" rel="noopener">{{ t.footer.source }}</a>{% endif %}
         </p>
+        {% include "legal/_footer_links.html" %}
       </div>
     </div>
   </footer>
 
+  {% include "consent/_banner.html" %}
+  {% include "presence/_layer.html" %}
   {% block scripts %}{% endblock %}
 </body>
 </html>

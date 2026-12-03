@@ -1,0 +1,74 @@
+/* pwa: the install key in the bridge, the notice panel (new version, iOS hint) and the offline page. */
+
+@layer components {
+  /* The install key sits before the light key; on a phone it is the icon alone. */
+  .pwa-install-text {
+    display: none;
+  }
+  @media (min-width: 40rem) {
+    .pwa-install-text { display: inline; }
+  }
+
+  /* A small well panel resting on the console, bottom left: an object on the desk, so it casts
+     the shadow of one. Above the consent and presence layers, below nothing else. */
+  .pwa-notice {
+    position: fixed;
+    z-index: 60;
+    left: max(var(--gutter), env(safe-area-inset-left));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: min(26rem, calc(100vw - 2 * var(--gutter)));
+    padding: 0.65rem 0.65rem 0.65rem 1rem;
+    border: 1px solid var(--well-groove);
+    border-radius: 6px;
+    background: var(--well);
+    color: var(--well-soft);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+    box-shadow: 0 16px 22px -8px rgb(0 0 0 / 0.55), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  }
+  .pwa-notice-text {
+    flex: 1;
+    min-width: 0;
+    color: var(--well-ink);
+  }
+  .pwa-notice .pwa-close {
+    padding-inline: 0.55rem;
+  }
+  .pwa-notice .key:focus-visible {
+    outline-color: var(--well-ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .pwa-notice {
+      transition: transform 320ms var(--ease-out), opacity 220ms var(--ease-out);
+    }
+    .pwa-notice:not([data-state="open"]) {
+      transform: translateY(0.75rem);
+      opacity: 0;
+    }
+  }
+  .pwa-notice[data-state="closing"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Offline page: the kept pages as a column of panel links. */
+  .pwa-saved {
+    display: grid;
+    gap: 0.25rem;
+    max-width: 48rem;
+  }
+  .pwa-saved .nav-link {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .pwa-offline .bridge {
+    position: static;
+  }
+}

@@ -1,0 +1,52 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+<div class="bs-head">
+  <div>
+    <h1 class="bs-title">{{ page_title }}</h1>
+    <p class="bs-lede">{{ member.user.get_full_name|default:"Sem nome" }} · {{ member.role.name }} · {% if has_2fa %}2FA ativo{% else %}2FA pendente{% endif %}{% if member.invited_by %} · adicionada por {{ member.invited_by.get_username }}{% endif %}</p>
+  </div>
+</div>
+{% if temporary_password %}
+<section class="bs-panel mb-4" role="alert" aria-labelledby="temp-title">
+  <div class="bs-panel-head"><h2 class="bs-panel-title" id="temp-title">Senha provisória</h2>{% bs_icon "key" %}</div>
+  <div class="bs-panel-body grid gap-2">
+    <p class="bs-secret bs-code well">{{ temporary_password }}</p>
+    <p class="bs-help">Aparece só agora. Entregue à pessoa por um canal seguro; ela troca no primeiro acesso.</p>
+  </div>
+</section>
+{% endif %}
+<form method="post" novalidate>
+  {% csrf_token %}
+  {% include "backstage/_c/form_errors.html" %}
+  <div class="bs-grid">
+    <section class="bs-panel" aria-labelledby="access-title">
+      <div class="bs-panel-head"><h2 class="bs-panel-title" id="access-title">Papel e acesso</h2></div>
+      <div class="bs-panel-body bs-form-grid">
+        {% include "backstage/_c/field.html" with field=form.role %}
+        {% include "backstage/_c/field.html" with field=form.is_active %}
+        {% include "backstage/_c/field.html" with field=form.notes wide=True %}
+      </div>
+    </section>
+    <section class="bs-panel" aria-labelledby="extra-title">
+      <div class="bs-panel-head"><h2 class="bs-panel-title" id="extra-title">Permissões a mais</h2><span class="bs-small bs-muted">Além do papel. Só o que você mesmo tem pode ser concedido.</span></div>
+      {% for error in form.extra_permissions.errors %}<p class="bs-error px-4 pt-3">{{ error }}</p>{% endfor %}
+      {% include "backstage/_c/perm_matrix.html" with matrix=extra_matrix field_name="extra_permissions" caption="Permissões a mais" %}
+    </section>
+    <section class="bs-panel" aria-labelledby="revoked-title">
+      <div class="bs-panel-head"><h2 class="bs-panel-title" id="revoked-title">Permissões retiradas</h2><span class="bs-small bs-muted">Tiradas desta pessoa mesmo que o papel dê.</span></div>
+      {% include "backstage/_c/perm_matrix.html" with matrix=revoked_matrix field_name="revoked_permissions" caption="Permissões retiradas" %}
+    </section>
+    <section class="bs-panel" aria-labelledby="effective-title">
+      <div class="bs-panel-head"><h2 class="bs-panel-title" id="effective-title">Resultado hoje</h2><span class="bs-small bs-muted">(papel ∪ a mais) − retiradas</span></div>
+      <div class="bs-panel-body flex flex-wrap gap-1">{% for code in effective %}<span class="bs-tag bs-code">{{ code }}</span>{% empty %}<span class="bs-muted">Nenhuma permissão.</span>{% endfor %}</div>
+    </section>
+  </div>
+  <div class="bs-form-actions"><a class="key key-small" href="{% url 'backstage:team' %}">Cancelar</a><button class="key key-primary" type="submit">Salvar o acesso</button></div>
+</form>
+{% if has_2fa %}
+<form class="bs-panel mt-4 max-w-2xl" method="post" data-confirm="Zerar o segundo fator de {{ member.user.get_username }}? A pessoa configura de novo no próximo acesso.">
+  {% csrf_token %}<input type="hidden" name="action" value="reset_2fa">
+  <div class="bs-panel-body flex flex-wrap items-center gap-3 justify-between"><p class="bs-muted">Perdeu o aparelho e os códigos? Zere o segundo fator.</p><button class="key key-small key-danger" type="submit">Zerar o 2FA</button></div>
+</form>
+{% endif %}
+{% endblock %}

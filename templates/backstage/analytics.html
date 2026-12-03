@@ -1,0 +1,34 @@
+{% extends "backstage/base.html" %}
+{% block content %}
+<div class="bs-head">
+  <div>
+    <h1 class="bs-title">{{ page_title }}</h1>
+    <p class="bs-lede">Contagens diárias sem cookie e sem nada que identifique quem visitou. Robôs ficam fora dos totais.</p>
+  </div>
+  <nav class="bs-actions" aria-label="Período">
+    {% for p in periods %}<a class="key key-small" href="?dias={{ p.value }}"{% if p.current %} aria-current="true"{% endif %}><span class="lamp"></span>{{ p.label }}</a>{% endfor %}
+  </nav>
+</div>
+<div class="bs-grid">
+  <dl class="bs-readout" aria-label="Totais do período">
+    <div><dt class="legend bs-muted">Leituras</dt><dd class="bs-readout-value">{{ total }}</dd></div>
+    <div><dt class="legend bs-muted">Robôs (fora do total)</dt><dd class="bs-readout-value">{{ bots }}</dd></div>
+    <div><dt class="legend bs-muted">Período</dt><dd class="bs-readout-value">{{ series|length }} dias</dd></div>
+  </dl>
+  <section class="bs-panel" aria-labelledby="days-title">
+    <div class="bs-panel-head"><h2 class="bs-panel-title" id="days-title">Leituras por dia</h2></div>
+    <div class="well" style="--days: {{ series|length }}">
+      <div class="bs-bars" role="img" aria-label="Leituras por dia no período">{% for item in series %}<div class="bs-bar" title="{{ item.day|date:'d/m' }}: {{ item.views }}"><span class="bs-bar-fill" style="--h: {{ item.height }}"></span></div>{% endfor %}</div>
+    </div>
+    <table class="sr-only"><caption>Leituras por dia</caption><thead><tr><th scope="col">Dia</th><th scope="col">Leituras</th></tr></thead><tbody>{% for item in series %}<tr><td>{{ item.day|date:"d/m/Y" }}</td><td>{{ item.views }}</td></tr>{% endfor %}</tbody></table>
+  </section>
+  <div class="bs-split">
+    {% include "backstage/_c/top_table.html" with rows=routes field="route" title="Páginas" %}
+    <div class="bs-grid">
+      {% include "backstage/_c/top_table.html" with rows=referrers field="referrer_host" title="Origem" %}
+      {% include "backstage/_c/top_table.html" with rows=devices field="device" title="Aparelho" %}
+      {% include "backstage/_c/top_table.html" with rows=languages field="language" title="Idioma" %}
+    </div>
+  </div>
+</div>
+{% endblock %}

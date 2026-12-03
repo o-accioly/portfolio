@@ -1,0 +1,22 @@
+{% comment %} The visitor's current choice and the controls to change it, on the cookie policy page.
+   This copy of the form posts natively (no script) and comes back to this section. {% endcomment %}
+<div class="legal-choice">
+  <h3 class="legend text-ink-soft">{{ t.legal.choice.title }}</h3>
+  <p class="legal-choice-state">
+    <span class="lamp" data-bus="data" data-on="{% if consent.analytics %}true{% else %}false{% endif %}"></span>
+    {% if consent.needs_choice %}{{ t.legal.choice.none }}{% elif consent.analytics %}{{ t.legal.choice.on }}{% else %}{{ t.legal.choice.off }}{% endif %}
+  </p>
+  {% if consent.choice %}
+  <dl class="facts legal-choice-facts">
+    <div>
+      <dt class="legend pt-1 text-ink-soft">{{ t.legal.choice.made }}</dt>
+      <dd class="tabular"><time datetime="{{ consent.made_at|date:'c' }}">{{ consent.made_at|date:"DATETIME_FORMAT" }}</time></dd>
+    </div>
+    <div>
+      <dt class="legend pt-1 text-ink-soft">{{ t.legal.choice.code }}</dt>
+      <dd><code>{{ consent.code }}</code></dd>
+    </div>
+  </dl>
+  {% endif %}
+  {% include "consent/_form.html" with next=request.path|add:"#sua-escolha" key="" form_id="page" open=True %}
+</div>

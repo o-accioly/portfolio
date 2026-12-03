@@ -1,11 +1,14 @@
 # Portfólio de Gabriel Accioly
 
-Site pessoal em **Django 6 + Tailwind CSS v4**, sem banco de dados e sem Node no projeto. Mostra os produtos
-em que trabalho num monitor 3D que assume cinco formatos de tela, e as tecnologias de cada um numa matriz
-de roteamento.
+Site pessoal em **Django 6, Postgres, Redis, Channels e Tailwind CSS v4**, sem Node no projeto. Mostra os
+produtos em que trabalho num monitor 3D que assume cinco formatos de tela, e as tecnologias de cada um numa
+matriz de roteamento. É também a vitrine de como organizo um projeto Django: dados em models com admin,
+cache com invalidação, segurança de cabeçalho a cabeçalho, consentimento registrado, CI e release com notas
+de versão.
 
-*Personal portfolio built with Django and Tailwind CSS: a studio mixing console where each product is a
-track and a single 3D device morphs between ultrawide, desktop, laptop, tablet and phone.*
+*Personal portfolio built with Django, Postgres, Redis, Channels and Tailwind CSS: a studio mixing console
+where each product is a track and a single 3D device morphs between ultrawide, desktop, laptop, tablet and
+phone.*
 
 ## O que tem aqui
 
@@ -35,12 +38,18 @@ track and a single 3D device morphs between ultrawide, desktop, laptop, tablet a
 
 ## Rodar
 
+Postgres e Redis sobem em contêiner, em portas de loopback que não brigam com outros projetos (5442 e 6382):
+
+```bash
+docker compose -f docker-compose.dev.yml up -d
+```
+
 ```bash
 python3 -m venv .venv
 ```
 
 ```bash
-.venv/bin/pip install -r requirements.txt
+.venv/bin/pip install -r requirements/development.txt
 ```
 
 ```bash
@@ -48,40 +57,66 @@ cp .env.example .env
 ```
 
 ```bash
+.venv/bin/python manage.py migrate
+```
+
+```bash
 .venv/bin/python manage.py tailwind runserver
 ```
 
-O último comando baixa a CLI do Tailwind na primeira vez, recompila o CSS a cada mudança e sobe o servidor em
-`http://localhost:8000`.
+A migração `portfolio.0002_seed` carrega projetos, tecnologias, trajetória e perfil de
+`seed/*.json` de `apps/skills`, `apps/profile` e `apps/projects` (migrações `0002_seed`), então o banco novo já mostra o site inteiro. O último comando baixa a
+CLI do Tailwind na primeira vez, recompila o CSS a cada mudança e sobe o servidor (Daphne, com WebSocket) em
+`http://localhost:8000`. O admin fica em `/painel/` (o caminho vem de `DJANGO_ADMIN_URL`; `/admin/` é só uma
+isca que responde 404):
+
+```bash
+.venv/bin/python manage.py createsuperuser
+```
+
+Editou projetos no admin? Grave de volta no arquivo versionado e commite o JSON:
+
+```bash
+.venv/bin/python manage.py content_seed --export
+```
 
 ## Testar
 
 ```bash
-.venv/bin/python manage.py test portfolio
+DJANGO_SETTINGS_MODULE=config.settings.testing .venv/bin/python manage.py test apps
 ```
 
-Os testes cobrem a detecção de idioma, as páginas nos três idiomas, a igualdade de estrutura entre os
-arquivos de texto e os metadados de busca (título único, JSON-LD, `hreflang`, `robots.txt`, sitemap e
-`llms.txt`).
+Os testes rodam no Postgres, como em produção. Cobrem idioma, páginas nos três idiomas, metadados de busca,
+integridade do seed (os três idiomas preenchidos, exportação idêntica ao arquivo), restrições do banco,
+cache (página quente sem consulta nenhuma, edição no admin aparecendo na requisição seguinte),
+consentimento, analytics, cursores ao vivo e o PWA. O CI roda também `ruff`, `bandit`, `pip-audit`,
+`makemigrations --check`, `check --deploy` e o build da imagem com Trivy.
 
 ## Estrutura
 
 | Caminho | Conteúdo |
 |---|---|
-| `config/` | Settings únicos, configurados por variáveis de ambiente (`.env.example`) |
-| `portfolio/catalog.py` | Fatos sem idioma: projetos, tecnologias, dispositivos, linha do tempo |
-| `portfolio/content/` | Texto em português (origem), inglês e espanhol, com a mesma estrutura |
-| `portfolio/shots.py` | Leitura do manifesto dos prints e cálculo da rolagem dentro do dispositivo |
-| `portfolio/seo.py` | JSON-LD (pessoa, empresa, site, páginas, projetos) e imagens de compartilhamento |
-| `portfolio/og.py` | Fonte das imagens de compartilhamento, servida só em desenvolvimento |
-| `portfolio/templates/` | Início, Projetos, projeto, Sobre, Tecnologias, o monitor e o par notebook + celular |
-| `templates/` | Base, 404, `robots.txt`, `llms.txt` e o cartão de compartilhamento |
-| `theme/app.css` | Tokens, tipografia e as peças da mesa (entrada do Tailwind) |
-| `static/js/` | Módulos ES: monitor, matriz, luz, revelações e o tom de 440 Hz |
-| `static/shots/` | Prints dos produtos e `manifest.json` |
-| `static/og/` | Imagens de compartilhamento (1200 × 630) e o logo quadrado, geradas por script |
-| `scripts/capture.py` | Captura as páginas públicas em cinco tamanhos de tela |
-| `scripts/og_images.py` | Gera as imagens de `static/og/` a partir dos templates e dos prints |
+| `config/settings/` | `base.py` (tudo, por variável de ambiente), `development.py`, `production.py`, `testing.py` |
+| `config/asgi.py` | HTTP para o Django, WebSocket para o Channels (cursores ao vivo) |
+| `apps/core/` | Models abstratos, contexto global, saúde, CSP do admin, versão, catraca de notas e guarda de release |
+| `apps/home/` | Páginas públicas (início, autor, tecnologias, 404), moldura comum, SEO, sitemap e `llms.txt` |
+| `apps/home/content/` | Texto de interface em português (origem), inglês e espanhol, com a mesma estrutura |
+| `apps/projects/` | Projetos, destaques, ficha, camadas e telas; o monitor e o seed `projects.json` |
+| `apps/skills/` | Tecnologias e grupos (os barramentos da mesa); seed `skills.json` |
+| `apps/profile/` | Autor, empresa e trajetória; seed `profile.json` |
+| `apps/backstage/` | Console da equipe: papéis, permissões por módulo e ação, auditoria e troca de mídia |
+| `apps/legal/` | Termos de uso, política de privacidade e de cookies, versionados e editáveis no admin |
+| `apps/consent/` | Banner e registro de consentimento (prova, versão da política, IP só como hash) |
+| `apps/analytics/` | Analytics próprio: contagem agregada sem cookie e, com consentimento, visitas |
+| `apps/presence/` | Cursores ao vivo e contador de pessoas, por WebSocket, sem guardar nada |
+| `apps/pwa/` | Manifesto, service worker, página offline e ícones |
+| `templates/` | Um diretório por app, separado do código Python |
+| `theme/` | `app.css` (tokens e peças da mesa) e `components/` (uma folha por funcionalidade) |
+| `static/js/` | Módulos ES: monitor, matriz, luz, revelações, tom de 440 Hz, consentimento, cursores |
+| `static/shots/` | Prints e gravações dos produtos e `manifest.json` |
+| `changelog.d/` | Fragmentos das notas de versão (towncrier) |
+| `.github/workflows/` | CI, release e auditoria noturna de dependências |
+| `scripts/` | Captura de telas, imagens de compartilhamento e ícones |
 
 ## Prints
 
@@ -104,10 +139,11 @@ dado de cliente entra neste repositório. Há dois jeitos:
 
 - **Na galeria "Por dentro"** da página do projeto: salve `static/shots/<projeto>/inside-<dispositivo>-<nome>.webp`.
   Se houver um `.webm` ou `.mp4` com o mesmo nome, a gravação toca no lugar da imagem (é assim que o Diapasão
-  mostra o painel da loja demo Casa do Som). A legenda vem de `inside` no texto do projeto.
+  mostra o painel da loja demo Casa do Som). A legenda é uma tela do projeto no admin, na seção "Galeria por
+  dentro", com a chave igual ao `<nome>` do arquivo.
 - **No monitor 3D**, como páginas do produto: salve `<dispositivo>-home.webp` (primeira tela) e
-  `<dispositivo>-<página>-full.webp`, como as capturas públicas, e marque `demo_screens=True` no projeto em
-  `portfolio/catalog.py` (é assim que o ZipZap mostra o painel). Tamanhos de tela sem captura ficam
+  `<dispositivo>-<página>-full.webp`, como as capturas públicas, e marque "telas de demonstração" no projeto,
+  no admin (é assim que o ZipZap mostra o painel). Tamanhos de tela sem captura ficam
   desativados no seletor.
 
 Depois, regenere o manifesto.
@@ -119,7 +155,7 @@ Depois, regenere o manifesto.
 ## Imagens de compartilhamento
 
 Os cartões de Open Graph saem dos mesmos templates, tokens e prints do site. Com o servidor de
-desenvolvimento no ar (`DJANGO_DEBUG=1`), rode:
+desenvolvimento no ar (as rotas `/og/<chave>/` só existem com `DEBUG`), rode:
 
 ```bash
 .venv/bin/python scripts/og_images.py
@@ -127,26 +163,60 @@ desenvolvimento no ar (`DJANGO_DEBUG=1`), rode:
 
 Refaça depois de trocar a capa de um projeto, o texto da primeira tela ou a lista de projetos.
 
+## Engenharia
+
+- **Dados.** Postgres com o pool nativo do Django (psycopg 3). Models com restrições no banco
+  (`UniqueConstraint`, `CheckConstraint`), índices nomeados e querysets com `prefetch_related`: a lista de
+  projetos custa seis consultas, com 11 ou com 100 projetos.
+- **Cache.** Redis com um banco lógico por assunto (páginas, sessões, canais). As projeções do portfólio são
+  cacheadas por idioma sob um número de versão que um sinal incrementa a cada edição: página quente não
+  toca no banco, e a edição no admin aparece na requisição seguinte.
+- **Segurança.** CSP nativa do Django 6 com nonce, `Permissions-Policy` negando todas as APIs sensíveis,
+  COOP, HSTS, cookies `Secure`/`HttpOnly`/`SameSite`, admin em caminho secreto com isca em `/admin/`, hash
+  de senha scrypt, imagem sem root e `check --deploy` no boot e no CI.
+- **Desempenho.** WhiteNoise com arquivos com hash, cache de um ano e cópias `.br`/`.gz` geradas no build;
+  GZip para HTML; Gunicorn com workers Uvicorn (ASGI), reciclados periodicamente.
+- **Compliance.** Termos, privacidade e cookies versionados; consentimento com prova registrada e renovação
+  quando a política muda; analytics que só identifica a visita com consentimento e apaga tudo quando ele é
+  retirado.
+
+## Release
+
+As notas de versão saem de fragmentos de uma linha em `changelog.d/` (regras no README de lá). Para lançar
+a versão `X.Y.Z`:
+
+```bash
+.venv/bin/towncrier build --version X.Y.Z
+```
+
+```bash
+.venv/bin/bump-my-version bump minor
+```
+
+Commite, faça o merge na `main`, crie a tag anotada `vX.Y.Z` e rode o workflow **Release** com ela. A guarda
+(`python -m apps.core.release_guard`) confere que a tag está na `main`, que o `pyproject.toml` declara a
+mesma versão e que o `CHANGELOG.md` tem a seção; só então o Dokploy recompila o compose e o workflow espera
+`/health/` responder.
+
 ## Publicar
 
-A imagem Docker compila o CSS, coleta os estáticos com hash e sobe o Gunicorn na porta 8000:
+A imagem Docker é multi-estágio: compila o CSS e coleta os estáticos num estágio descartável e roda como
+usuário sem privilégio. O `docker-compose.yml` de produção sobe Postgres, Redis, um contêiner que só aplica
+as migrações e o `web`, que espera a migração terminar:
 
 ```bash
-docker build -t portfolio .
+docker compose up -d --build
 ```
 
-```bash
-docker run --rm -p 8000:8000 -e DJANGO_SECRET_KEY=troque-isto -e DJANGO_ALLOWED_HOSTS=localhost -e DJANGO_SECURE_SSL_REDIRECT=0 portfolio
-```
-
-Em produção, defina `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS` e `SITE_URL`.
-`CONTACT_EMAIL` e `REPO_URL` são opcionais.
+Em produção, defina no Dokploy `DJANGO_SECRET_KEY`, `DJANGO_ADMIN_URL`, `POSTGRES_PASSWORD`,
+`DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS` e `SITE_URL` (ver `.env.example`). `CONTACT_EMAIL`,
+`REPO_URL` e `SENTRY_DSN` são opcionais.
 
 O site no ar, em [oacciolyfaz.com](https://oacciolyfaz.com), roda no Dokploy como Docker Compose
 (`docker-compose.yml`), puxando este repositório. As variáveis ficam na aba Environment do Dokploy; os
-domínios `oacciolyfaz.com` e `www.oacciolyfaz.com` ficam na aba Domains, e o `www` usa o middleware
-`portfolio-www-to-root@docker`, declarado no compose, para redirecionar à raiz. Depois de um push, o
-deploy é disparado no Dokploy.
+domínios `oacciolyfaz.com` e `www.oacciolyfaz.com` ficam na aba Domains (apontando para o serviço `web`,
+porta 8000), e o `www` usa o middleware `portfolio-www-to-root@docker`, declarado no compose, para
+redirecionar à raiz.
 
 ## Desenvolvimento com agentes
 

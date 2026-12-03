@@ -1,0 +1,1270 @@
+/* Backstage: the room behind the mixing desk.
+   The same enamel, grooves, lamps and keys as the public site, set for work instead of a show:
+   fixed rem type (no clamp), Hanken Grotesk for everything you read, the extended Anybody only for
+   silk-screened legends and the page title, the well as the sidebar, yellow as "on / selected",
+   red as the action. Panels are divided by grooves; nothing but keys and toasts casts a shadow. */
+
+@layer components {
+  /* ------------------------------------------------------------ shell */
+
+  .bs-body {
+    --bs-side: 15.5rem;
+    --bs-pad: 1.5rem;
+    min-height: 100svh;
+    background: var(--face);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+  .bs-shell {
+    display: grid;
+    grid-template-columns: var(--bs-side) minmax(0, 1fr);
+    min-height: 100svh;
+  }
+  /* `.well` sets `position: relative` later in the cascade: these selectors name both classes. */
+  .bs-side.well {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100svh;
+    overflow-y: auto;
+    border-right: 1px solid rgb(0 0 0 / 0.45);
+    scrollbar-color: var(--well-soft) var(--well);
+    scrollbar-width: thin;
+  }
+  /* The drawer's backdrop exists only on narrow screens, while the menu is open. */
+  .bs-scrim {
+    display: none;
+  }
+  .bs-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .bs-content {
+    flex: 1;
+    width: 100%;
+    max-width: 92rem;
+    padding: 1.5rem var(--bs-pad) 6rem;
+  }
+
+  /* ------------------------------------------------------------ sidebar (in the well) */
+
+  .bs-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.1rem 1.1rem 1rem;
+    border-bottom: 1px solid var(--well-groove);
+    color: var(--well-ink);
+    text-decoration: none;
+  }
+  .bs-brand-plate {
+    align-self: flex-start;
+    padding: 0.3rem 0.55rem;
+    border-radius: 3px;
+    background: var(--well-ink);
+    color: var(--well);
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-stretch: 125%;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .bs-brand-sub {
+    color: var(--well-soft);
+    font-size: 0.8125rem;
+  }
+  .bs-nav {
+    flex: 1;
+    padding: 0.75rem 0.6rem 1rem;
+  }
+  .bs-nav-group + .bs-nav-group {
+    margin-top: 0.9rem;
+  }
+  .bs-nav-label {
+    padding: 0.35rem 0.55rem;
+    color: var(--well-soft);
+  }
+  .bs-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-height: 2.5rem;
+    padding: 0.4rem 0.55rem;
+    border-radius: 3px;
+    color: var(--well-ink);
+    text-decoration: none;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .bs-nav-link .lamp {
+    --cap: var(--cap-yellow);
+  }
+  .bs-nav-link .bs-icon {
+    color: var(--well-soft);
+  }
+  .bs-nav-link:hover {
+    background: color-mix(in oklab, var(--well-up) 70%, var(--well-ink) 8%);
+  }
+  .bs-nav-link[aria-current="page"] {
+    background: var(--well-up);
+    box-shadow: inset 0 0 0 1px var(--well-groove);
+  }
+  .bs-nav-link[aria-current="page"] .bs-icon {
+    color: var(--well-ink);
+  }
+  .bs-nav-link:focus-visible {
+    outline: 2px solid var(--well-ink);
+    outline-offset: 1px;
+  }
+  .bs-who {
+    display: grid;
+    gap: 0.6rem;
+    padding: 0.9rem 1.1rem 1.1rem;
+    border-top: 1px solid var(--well-groove);
+    color: var(--well-ink);
+  }
+  .bs-who-name {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .bs-who-role {
+    color: var(--well-soft);
+    font-size: 0.8125rem;
+  }
+  .bs-who-keys {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  /* ------------------------------------------------------------ top bar */
+
+  .bs-top {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 3.5rem;
+    padding: 0.5rem var(--bs-pad);
+    background: color-mix(in oklab, var(--face) 94%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--groove-a);
+    box-shadow: 0 1px 0 var(--groove-b);
+  }
+  /* This sheet loads before the site's own parts: overrides of `.key` carry the class twice. */
+  .key.bs-menu-key {
+    display: none;
+  }
+  .bs-crumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--ink-soft);
+  }
+  .bs-crumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .bs-crumbs a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+  }
+  .bs-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .bs-title {
+    font-family: var(--font-display);
+    font-size: 1.625rem;
+    font-stretch: 116%;
+    font-weight: 760;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+  .bs-lede {
+    margin-top: 0.35rem;
+    max-width: 68ch;
+    color: var(--ink-soft);
+  }
+  .bs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* ------------------------------------------------------------ panels and grooves */
+
+  .bs-panel {
+    border: 1px solid var(--groove-a);
+    border-radius: 3px;
+    background: var(--face-up);
+    box-shadow: inset 0 1px 0 var(--groove-b);
+  }
+  .bs-panel-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--groove-a);
+  }
+  .bs-panel-title {
+    font-weight: 650;
+    font-size: 1rem;
+  }
+  .bs-panel-body {
+    padding: 1rem;
+  }
+  .bs-grid {
+    display: grid;
+    gap: 1rem;
+  }
+  .bs-split {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  .bs-muted {
+    color: var(--ink-soft);
+  }
+  .bs-small {
+    font-size: 0.8125rem;
+  }
+  /* Keys, slugs and codenames: the system has no mono face (DESIGN.md), so tabular figures and a
+     touch of tracking set them apart. */
+  .bs-code {
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums slashed-zero;
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  /* The readout strip: one row of values cut by grooves, not a row of cards. */
+  .bs-readout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    border: 1px solid var(--groove-a);
+    border-radius: 3px;
+    background: var(--face-up);
+    box-shadow: inset 0 1px 0 var(--groove-b);
+  }
+  .bs-readout > div {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.9rem 1rem;
+    border-right: 1px solid var(--groove-a);
+  }
+  .bs-readout > div:last-child {
+    border-right: 0;
+  }
+  .bs-readout-value {
+    font-size: 1.375rem;
+    font-weight: 650;
+    line-height: 1.2;
+  }
+
+  /* ------------------------------------------------------------ keys (console sizes) */
+
+  .key.bs-key {
+    min-height: 2.5rem;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.6875rem;
+  }
+  .bs-key[disabled],
+  .key[disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .key.key-danger {
+    border-color: color-mix(in oklab, var(--cap-red) 60%, var(--groove-a));
+    color: color-mix(in oklab, var(--cap-red) 78%, var(--ink));
+  }
+  .key.key-danger:hover {
+    background: color-mix(in oklab, var(--cap-red) 14%, var(--face-up));
+  }
+  .bs-link {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in oklab, var(--ink) 35%, transparent);
+  }
+  .bs-link:hover {
+    text-decoration-color: var(--cap-red);
+  }
+
+  /* ------------------------------------------------------------ forms */
+
+  .bs-field {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .bs-label {
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+  .bs-help {
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+  }
+  .bs-error {
+    color: color-mix(in oklab, var(--cap-red) 85%, var(--ink));
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .bs-input,
+  .bs-field input[type="text"],
+  .bs-field input[type="email"],
+  .bs-field input[type="url"],
+  .bs-field input[type="number"],
+  .bs-field input[type="password"],
+  .bs-field input[type="date"],
+  .bs-field input[type="search"],
+  .bs-field select,
+  .bs-field textarea {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--groove-a);
+    border-radius: 3px;
+    background: color-mix(in oklab, var(--face-down) 45%, var(--face-up));
+    color: var(--ink);
+    font: inherit;
+    box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.12);
+    transition: border-color 150ms, background-color 150ms;
+  }
+  .bs-field input[type="file"] {
+    width: 100%;
+    min-height: 2.5rem;
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+  }
+  .bs-field input[type="file"]::file-selector-button {
+    margin-right: 0.65rem;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--groove-a);
+    border-radius: 5px;
+    background: var(--face-up);
+    color: var(--ink);
+    font: 650 0.6875rem / 1.1 var(--font-display);
+    font-stretch: 116%;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 2px 3px -1px var(--groove-a), inset 0 1px 0 var(--groove-b);
+  }
+  .bs-field input[type="file"]::file-selector-button:hover {
+    background: color-mix(in oklab, var(--face-up) 82%, var(--ink) 18%);
+  }
+  .bs-field input[type="file"]:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .bs-field textarea {
+    min-height: 5rem;
+    resize: vertical;
+  }
+  .bs-input:focus-visible,
+  .bs-field :is(input, select, textarea):focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 1px;
+    border-color: var(--ink);
+    background: var(--face-up);
+  }
+  .bs-field :is(input, select, textarea):disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+  .bs-field[data-invalid] :is(input, select, textarea) {
+    border-color: var(--cap-red);
+  }
+  .bs-field input::placeholder,
+  .bs-input::placeholder {
+    color: color-mix(in oklab, var(--ink-soft) 80%, transparent);
+  }
+  .bs-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 2.25rem;
+    cursor: pointer;
+  }
+  .bs-check input,
+  .bs-field input[type="checkbox"] {
+    width: 1.05rem;
+    height: 1.05rem;
+    accent-color: var(--cap-red);
+  }
+  .bs-form-grid {
+    display: grid;
+    gap: 1rem 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  }
+  .bs-form-grid .bs-wide {
+    grid-column: 1 / -1;
+  }
+  .bs-form-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+    padding: 0.75rem 0;
+    background: color-mix(in oklab, var(--face) 92%, transparent);
+    backdrop-filter: blur(6px);
+    border-top: 1px solid var(--groove-a);
+    box-shadow: inset 0 1px 0 var(--groove-b);
+  }
+  .bs-honeypot {
+    position: absolute !important;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .bs-fieldset {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.75rem 0.9rem 0.9rem;
+    border: 1px solid var(--groove-a);
+    border-radius: 3px;
+  }
+  .bs-fieldset legend {
+    padding-inline: 0.35rem;
+  }
+  .bs-skills {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  }
+  .bs-skills .bs-check {
+    min-height: 2rem;
+    font-size: 0.875rem;
+  }
+
+  /* ------------------------------------------------------------ language tabs */
+
+  .bs-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--groove-a);
+  }
+  .bs-tab .lamp {
+    --cap: var(--cap-yellow);
+  }
+  .bs-tab[aria-selected="true"] {
+    transform: translateY(1px);
+    box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.22);
+  }
+  .bs-tab[aria-selected="true"] > .lamp {
+    background: var(--cap);
+    box-shadow: 0 0 6px 1px color-mix(in oklab, var(--cap) 60%, transparent);
+  }
+  .bs-tab[data-missing] .bs-tab-flag {
+    display: inline;
+  }
+  .bs-tab-flag {
+    display: none;
+    color: color-mix(in oklab, var(--cap-red) 80%, var(--ink));
+  }
+  .bs-langpanel {
+    padding: 1rem;
+  }
+  .bs-langpanel + .bs-langpanel {
+    border-top: 1px solid var(--groove-a);
+  }
+  .js .bs-langpanel + .bs-langpanel {
+    border-top: 0;
+  }
+  .bs-langpanel-title {
+    margin-bottom: 0.75rem;
+  }
+  .js .bs-langpanel-title {
+    display: none;
+  }
+
+  /* ------------------------------------------------------------ list toolbar, chips, table */
+
+  .bs-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--groove-a);
+  }
+  .bs-search {
+    position: relative;
+    flex: 1 1 16rem;
+  }
+  .bs-search .bs-icon {
+    position: absolute;
+    left: 0.65rem;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--ink-soft);
+    pointer-events: none;
+  }
+  .bs-search .bs-input {
+    padding-left: 2.1rem;
+  }
+  .bs-toolbar .bs-field {
+    flex: 1 1 9rem;
+    max-width: 14rem;
+  }
+  .bs-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--groove-a);
+    background: color-mix(in oklab, var(--face-up) 60%, var(--face));
+  }
+  .bs-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2rem;
+    padding: 0.2rem 0.3rem 0.2rem 0.6rem;
+    border: 1px solid var(--groove-a);
+    border-radius: 3px;
+    background: var(--face-up);
+    font-size: 0.8125rem;
+  }
+  .bs-chip a {
+    display: inline-grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 2px;
+    color: var(--ink-soft);
+  }
+  .bs-chip a:hover {
+    background: var(--face-down);
+    color: var(--ink);
+  }
+  .bs-count {
+    margin-left: auto;
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+  }
+  .bs-table-wrap {
+    overflow-x: auto;
+  }
+  .bs-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .bs-table caption {
+    padding: 0;
+    text-align: left;
+  }
+  .bs-table th,
+  .bs-table td {
+    padding: 0.55rem 0.75rem;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--groove-a);
+  }
+  .bs-table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--face-up);
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .bs-table tbody tr {
+    transition: background-color 120ms;
+  }
+  .bs-table tbody tr:hover {
+    background: color-mix(in oklab, var(--face-up) 70%, var(--face));
+  }
+  .bs-table tbody tr:last-child > * {
+    border-bottom: 0;
+  }
+  .bs-table .bs-num {
+    text-align: right;
+  }
+  .bs-table .bs-pick {
+    width: 2.5rem;
+  }
+  .bs-row-title {
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .bs-row-title:hover {
+    text-decoration: underline;
+  }
+  .bs-sort {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .bs-sort:hover,
+  [aria-sort="ascending"] .bs-sort,
+  [aria-sort="descending"] .bs-sort {
+    color: var(--ink);
+  }
+  .bs-thumb {
+    width: 4.5rem;
+    height: 2.8rem;
+    border-radius: 2px;
+    background: var(--well);
+    object-fit: cover;
+    object-position: top;
+    box-shadow: inset 0 0 0 1px var(--well-groove);
+  }
+  .bs-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+  }
+  .bs-status .lamp {
+    --cap: var(--cap-yellow);
+  }
+  .bs-status[data-tone="danger"] .lamp,
+  .lamp.lamp-danger {
+    --cap: var(--cap-red);
+  }
+  /* Selection keys (periods, tabs) light the signal colour. */
+  .bs-actions .key > .lamp {
+    --cap: var(--cap-yellow);
+  }
+  .bs-tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5rem;
+    padding: 0.05rem 0.45rem;
+    border: 1px solid var(--groove-a);
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--face-down) 40%, transparent);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .bs-pager {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--groove-a);
+  }
+  .bs-pager-keys {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  .bs-empty {
+    display: grid;
+    justify-items: start;
+    gap: 0.5rem;
+    padding: 2.5rem 1.25rem;
+  }
+  .bs-empty-title {
+    font-weight: 650;
+    font-size: 1.0625rem;
+  }
+
+  /* The bulk bar: the selection's own strip, in the well, stuck to the bottom of the list. */
+  .bs-bulk.well {
+    position: sticky;
+    bottom: 0.75rem;
+    z-index: 25;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.75rem;
+    padding: 0.55rem 0.6rem 0.55rem 1rem;
+    border-radius: 5px;
+    box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.6);
+  }
+  .js .bs-bulk:not([data-active]) {
+    display: none;
+  }
+  .bs-bulk-count {
+    margin-right: auto;
+    font-weight: 600;
+  }
+
+  /* ------------------------------------------------------------ toasts */
+
+  .bs-toasts {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 60;
+    display: grid;
+    gap: 0.5rem;
+    width: min(24rem, calc(100vw - 2rem));
+  }
+  .bs-toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.75rem 0.6rem 0.75rem 0.9rem;
+    border-radius: 5px;
+    box-shadow: 0 12px 28px -14px rgb(0 0 0 / 0.65);
+  }
+  .bs-toast .lamp {
+    --cap: var(--cap-yellow);
+    margin-top: 0.4rem;
+    background: var(--cap);
+  }
+  .bs-toast[data-level="error"] .lamp,
+  .bs-toast[data-level="warning"] .lamp {
+    --cap: var(--cap-red);
+  }
+  .bs-toast p {
+    flex: 1;
+  }
+  .bs-toast button {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 3px;
+    color: var(--well-soft);
+    cursor: pointer;
+  }
+  .bs-toast button:hover {
+    color: var(--well-ink);
+    background: var(--well-up);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bs-toast {
+      animation: bs-toast-in 220ms var(--ease-out);
+    }
+    @keyframes bs-toast-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+  }
+
+  /* ------------------------------------------------------------ dashboard */
+
+  .bs-bars {
+    display: grid;
+    grid-template-columns: repeat(var(--days, 7), minmax(0, 1fr));
+    align-items: end;
+    gap: 0.4rem;
+    height: 9rem;
+    padding: 1rem 1rem 0.5rem;
+    border-radius: 3px;
+  }
+  .bs-bar {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+  }
+  .bs-bar-fill {
+    flex: none;
+    height: var(--h, 0%);
+    min-height: 2px;
+    border-radius: 2px 2px 0 0;
+    background: linear-gradient(to top, color-mix(in oklab, var(--cap-yellow) 70%, transparent), var(--cap-yellow));
+    box-shadow: 0 0 8px -2px color-mix(in oklab, var(--cap-yellow) 60%, transparent);
+  }
+  .bs-bar-days {
+    display: grid;
+    grid-template-columns: repeat(var(--days, 7), minmax(0, 1fr));
+    gap: 0.4rem;
+    padding: 0.4rem 1rem 0.8rem;
+    color: var(--well-soft);
+    text-align: center;
+  }
+  .bs-feed {
+    display: grid;
+  }
+  .bs-feed > li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--groove-a);
+  }
+  .bs-feed > li:last-child {
+    border-bottom: 0;
+  }
+  .bs-feed .lamp {
+    --cap: var(--cap-yellow);
+    align-self: center;
+  }
+  .bs-quick {
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  }
+  .bs-quick .key {
+    justify-content: flex-start;
+  }
+
+  /* ------------------------------------------------------------ media */
+
+  .bs-screen + .bs-screen {
+    margin-top: 1rem;
+  }
+  .bs-screen:target {
+    outline: 2px solid var(--cap-yellow);
+    outline-offset: 2px;
+  }
+  .bs-devices {
+    display: grid;
+    gap: 0;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .bs-device {
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 0.9rem;
+    border-right: 1px solid var(--groove-a);
+    min-width: 0;
+  }
+  .bs-device:last-child {
+    border-right: 0;
+  }
+  .bs-device-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .bs-frame {
+    position: relative;
+    aspect-ratio: var(--ratio, 16 / 10);
+    max-height: 11rem;
+    overflow: hidden;
+    border-radius: 3px;
+    background: var(--well);
+    box-shadow: inset 0 0 0 1px var(--well-groove);
+  }
+  .bs-frame img,
+  .bs-frame video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  .bs-frame[data-empty] {
+    display: grid;
+    place-items: center;
+    background: transparent;
+    box-shadow: none;
+    border: 1px dashed var(--groove-a);
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
+  }
+  .bs-kinds {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .bs-kind {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2rem;
+    font-size: 0.8125rem;
+  }
+  .bs-kind .lamp {
+    --cap: var(--cap-yellow);
+  }
+  /* A static capture is "on" too, in the panel's own ink: only an upload lights the signal. */
+  .bs-kind[data-source="static"] .lamp,
+  .bs-status .lamp.lamp-static {
+    --cap: var(--ink-soft);
+  }
+  .bs-kind form {
+    margin-left: auto;
+  }
+  .bs-iconkey {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .bs-iconkey:hover {
+    border-color: var(--groove-a);
+    background: var(--face);
+    color: var(--ink);
+  }
+  .bs-iconkey[data-tone="danger"]:hover {
+    color: color-mix(in oklab, var(--cap-red) 85%, var(--ink));
+  }
+  .bs-upload {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    align-items: end;
+    padding: 1rem;
+    border-top: 1px solid var(--groove-a);
+    background: color-mix(in oklab, var(--face-up) 55%, var(--face));
+  }
+  .bs-upload .bs-preview {
+    grid-column: 1 / -1;
+  }
+  .bs-preview img {
+    max-height: 9rem;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 1px var(--groove-a);
+  }
+  .bs-disclose > summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-top: 1px solid var(--groove-a);
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+  .bs-disclose > summary::-webkit-details-marker {
+    display: none;
+  }
+  .bs-disclose > summary .bs-icon {
+    transition: rotate 200ms var(--ease-out);
+  }
+  .bs-disclose[open] > summary .bs-icon {
+    rotate: 180deg;
+  }
+  .bs-disclose > summary:hover {
+    background: color-mix(in oklab, var(--face-up) 70%, var(--face));
+  }
+
+  /* ------------------------------------------------------------ permission matrix */
+
+  .bs-matrix th[scope="row"] {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .bs-matrix td {
+    text-align: center;
+  }
+  .bs-cell {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    cursor: pointer;
+  }
+  .bs-cell input {
+    appearance: none;
+    width: 1.05rem;
+    height: 1.05rem;
+    margin: 0;
+    border-radius: 3px;
+    background: color-mix(in oklab, var(--cap-yellow) 14%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--cap-yellow) 55%, var(--groove-a));
+    cursor: pointer;
+    transition: background-color 150ms, box-shadow 150ms;
+  }
+  .bs-cell input:checked {
+    background: var(--cap-yellow);
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0 / 0.25),
+      0 0 7px 1px color-mix(in oklab, var(--cap-yellow) 55%, transparent);
+  }
+  .bs-cell input:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .bs-cell input:disabled {
+    cursor: default;
+  }
+  .bs-cell input:disabled:not(:checked) {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--groove-a);
+    outline: 1px dashed color-mix(in oklab, var(--groove-a) 70%, transparent);
+    outline-offset: -1px;
+  }
+  .bs-cell-none {
+    color: color-mix(in oklab, var(--ink-soft) 50%, transparent);
+  }
+  .bs-roles-matrix td {
+    min-width: 3rem;
+  }
+  .bs-dot {
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--cap-yellow) 12%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--cap-yellow) 45%, var(--groove-a));
+  }
+  .bs-dot[data-on] {
+    background: var(--cap-yellow);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.22);
+  }
+
+  /* ------------------------------------------------------------ diff */
+
+  .bs-diff td {
+    vertical-align: top;
+  }
+  .bs-diff .bs-before {
+    color: var(--ink-soft);
+    text-decoration: line-through;
+    text-decoration-color: color-mix(in oklab, var(--cap-red) 60%, transparent);
+  }
+  .bs-diff .bs-after {
+    font-weight: 600;
+  }
+
+  /* ------------------------------------------------------------ sign-in */
+
+  .bs-auth {
+    display: grid;
+    place-items: center;
+    min-height: 100svh;
+    padding: 1.5rem 1rem;
+  }
+  .bs-auth-card {
+    width: min(26rem, 100%);
+    border-radius: 5px;
+  }
+  .bs-auth-card .bs-brand {
+    border-bottom-color: var(--well-groove);
+  }
+  .bs-auth-body {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem 1.25rem 1.4rem;
+  }
+  .bs-auth-body .bs-field input {
+    background: var(--well-up);
+    border-color: var(--well-groove);
+    color: var(--well-ink);
+    box-shadow: none;
+  }
+  .bs-auth-body .bs-field input:focus-visible {
+    outline-color: var(--well-ink);
+    border-color: var(--well-ink);
+    background: var(--well-up);
+  }
+  .bs-auth-body .bs-help,
+  .bs-auth-body .bs-muted {
+    color: var(--well-soft);
+  }
+  .bs-auth-body .bs-error,
+  .bs-auth-alert {
+    color: color-mix(in oklab, var(--cap-red) 40%, var(--well-ink));
+  }
+  .bs-auth-alert {
+    display: flex;
+    gap: 0.6rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 3px;
+    background: color-mix(in oklab, var(--cap-red) 22%, var(--well));
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--cap-red) 55%, transparent);
+    color: var(--well-ink);
+    font-size: 0.875rem;
+  }
+  .bs-qr {
+    justify-self: center;
+    padding: 0.5rem;
+    border-radius: 3px;
+    background: #fff;
+  }
+  .bs-qr svg {
+    display: block;
+    width: 11rem;
+    height: auto;
+  }
+  .bs-secret {
+    padding: 0.5rem 0.65rem;
+    border-radius: 3px;
+    background: var(--well-up);
+    color: var(--well-ink);
+    letter-spacing: 0.06em;
+    text-align: center;
+    user-select: all;
+  }
+  .bs-codes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .bs-codes li {
+    padding: 0.45rem 0.6rem;
+    border-radius: 3px;
+    background: color-mix(in oklab, var(--face-down) 50%, var(--face-up));
+    box-shadow: inset 0 0 0 1px var(--groove-a);
+    text-align: center;
+    letter-spacing: 0.05em;
+  }
+  .bs-auth-body .bs-codes li {
+    background: var(--well-up);
+    box-shadow: inset 0 0 0 1px var(--well-groove);
+  }
+  .bs-auth-body .bs-disclose > summary {
+    padding: 0;
+    border-top-color: var(--well-groove);
+    color: var(--well-soft);
+  }
+  .bs-auth-body .bs-disclose > summary:hover {
+    background: transparent;
+    color: var(--well-ink);
+  }
+
+  /* ------------------------------------------------------------ narrow screens */
+
+  @media (max-width: 70rem) {
+    .bs-split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .bs-devices {
+      grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    }
+    .bs-device {
+      border-bottom: 1px solid var(--groove-a);
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .bs-body {
+      --bs-pad: 1rem;
+    }
+    .bs-shell {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .bs-side.well {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 50;
+      width: min(18rem, 86vw);
+      translate: -102% 0;
+      visibility: hidden;
+      transition:
+        translate 240ms var(--ease-out),
+        visibility 0s linear 240ms;
+    }
+    .bs-shell[data-menu="open"] .bs-side {
+      translate: 0 0;
+      visibility: visible;
+      transition: translate 240ms var(--ease-out);
+      box-shadow: 20px 0 40px -20px rgb(0 0 0 / 0.6);
+    }
+    .bs-shell[data-menu="open"] .bs-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      display: block;
+      background: rgb(0 0 0 / 0.4);
+    }
+    .key.bs-menu-key {
+      display: inline-flex;
+    }
+    .bs-title {
+      font-size: 1.375rem;
+    }
+    .bs-content {
+      padding-top: 1rem;
+    }
+    /* Tables become stacked rows: each cell carries its column name. */
+    .bs-stack thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .bs-stack tbody tr {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.2rem 0.75rem;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--groove-a);
+    }
+    .bs-stack tbody tr:last-child {
+      border-bottom: 0;
+    }
+    .bs-stack tbody :is(td, th) {
+      display: block;
+      grid-column: 2;
+      padding: 0;
+      border: 0;
+      text-align: left;
+    }
+    .bs-stack tbody .bs-pick {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+      width: auto;
+    }
+    .bs-stack tbody .bs-num {
+      text-align: left;
+    }
+    .bs-stack tbody [data-label]::before {
+      content: attr(data-label) " · ";
+      color: var(--ink-soft);
+      font-size: 0.8125rem;
+    }
+    .bs-stack tbody :is(.bs-thumb-cell, .bs-hide-sm) {
+      display: none;
+    }
+    .bs-readout {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .bs-readout > div {
+      border-right: 0;
+      border-bottom: 1px solid var(--groove-a);
+    }
+    .bs-readout > div:nth-child(odd) {
+      border-right: 1px solid var(--groove-a);
+    }
+    .bs-readout-value {
+      font-size: 1.125rem;
+    }
+    .bs-feed > li {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+    .bs-feed > li > :last-child {
+      grid-column: 2;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bs-side,
+    .bs-shell[data-menu="open"] .bs-side {
+      transition: none;
+    }
+  }
+}

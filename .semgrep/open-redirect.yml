@@ -1,0 +1,119 @@
+rules:
+  - id: portfolio-open-redirect
+    # Every redirect built from a request value must pass Django's own guard. The registry rule
+    # (python.django.security.injection.open-redirect) flags `redirect(request.path)` everywhere; this
+    # one follows only request values that carry a destination into a redirect and accepts the guard.
+    # Each bypass gets a `ruleid` case in open-redirect.py (`semgrep --test .semgrep/`).
+    mode: taint
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Redirecionamento com input do usuário sem `url_has_allowed_host_and_scheme(url,
+      allowed_hosts={request.get_host()}, require_https=request.is_secure())` — é open redirect
+      (`startswith("/")` não basta: `//evil.com`). Helper novo que envolve a guarda entra na lista
+      de sanitizers de .semgrep/open-redirect.yml, com caso em .semgrep/open-redirect.py.
+    # Source = a request value whose NAME says it carries a destination, the Referer header, or a
+    # destination saved in the session. Following every request value taints whatever the ORM
+    # returns for a posted pk and buries the real cases under ~100 false positives.
+    pattern-sources:
+      - patterns:
+          - pattern-either:
+              - pattern: request.$BAG.get($KEY, ...)
+              - pattern: request.$BAG[$KEY]
+              - pattern: self.request.$BAG.get($KEY, ...)
+              - pattern: self.request.$BAG[$KEY]
+          - metavariable-regex:
+              metavariable: $BAG
+              regex: ^(GET|POST|query_params|data|COOKIES|session)$
+          - metavariable-regex:
+              metavariable: $KEY
+              regex: (?i)^["'](next|back|return|redirect|goto|continue|dest|destination|url|to|origin|success_url|cancel_url)\w*["']$
+      - patterns:
+          - pattern-either:
+              - pattern: request.headers.get($H, ...)
+              - pattern: request.headers[$H]
+              - pattern: self.request.headers.get($H, ...)
+              - pattern: self.request.headers[$H]
+          - metavariable-regex:
+              metavariable: $H
+              regex: (?i)^["']referer["']$
+      - patterns:
+          - pattern-either:
+              - pattern: request.META.get($H, ...)
+              - pattern: request.META[$H]
+              - pattern: self.request.META.get($H, ...)
+              - pattern: self.request.META[$H]
+          - metavariable-regex:
+              metavariable: $H
+              regex: ^["']HTTP_REFERER["']$
+    pattern-sanitizers:
+      # Inside the TRUE branch of the guard, on the very value it checked.
+      - patterns:
+          - pattern-inside: |
+              if $GUARD($URL, ...):
+                  ...
+          - pattern-not-inside: |
+              if $GUARD($URL, ...):
+                  ...
+              else:
+                  ...
+          - metavariable-regex:
+              metavariable: $GUARD
+              regex: ^(url_has_allowed_host_and_scheme|is_safe_url)$
+          - pattern: $URL
+      - patterns:
+          - pattern-inside: |
+              if $X and $GUARD($URL, ...):
+                  ...
+          - metavariable-regex:
+              metavariable: $GUARD
+              regex: ^(url_has_allowed_host_and_scheme|is_safe_url)$
+          - pattern: $URL
+      # Early exit: `if not guard(url): return …` (or the value is replaced) makes it safe AFTER the if.
+      - patterns:
+          - pattern-either:
+              - pattern-inside: |
+                  if not $GUARD($URL, ...):
+                      ...
+                      return ...
+                  ...
+              - pattern-inside: |
+                  if not $GUARD($URL, ...):
+                      ...
+                      $URL = $SAFE
+                  ...
+          - pattern-not-inside: |
+              if not $GUARD($URL, ...):
+                  ...
+          - metavariable-regex:
+              metavariable: $GUARD
+              regex: ^(url_has_allowed_host_and_scheme|is_safe_url)$
+          - pattern: $URL
+      # Ternary on the same value: `url if guard(url) else fallback`.
+      - patterns:
+          - pattern: '$URL if $GUARD($URL, ...) else $B'
+          - metavariable-regex:
+              metavariable: $GUARD
+              regex: ^(url_has_allowed_host_and_scheme|is_safe_url)$
+      # Helpers that return a vetted destination. A new one is added here only after review, with a
+      # case in open-redirect.py.
+      - patterns:
+          - pattern-either:
+              - pattern: $F(...)
+              - pattern: self.$F(...)
+          - metavariable-regex:
+              metavariable: $F
+              regex: ^(safe_next|_safe_next|safe_redirect_target)$
+    pattern-sinks:
+      # Only the target: kwargs (`pk=obj.pk`) never leave the site, nor does the request's own path
+      # with something appended.
+      - patterns:
+          - pattern-either:
+              - pattern: redirect($URL, ...)
+              - pattern: HttpResponseRedirect($URL, ...)
+              - pattern: HttpResponsePermanentRedirect($URL, ...)
+              - pattern: $RESP["Location"] = $URL
+          - focus-metavariable: $URL
+          - pattern-not: request.path + $X
+          - pattern-not: request.get_full_path()
+          - pattern-not: reverse(...) + $X

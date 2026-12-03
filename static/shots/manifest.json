@@ -306,31 +306,31 @@
     "desktop": {
      "full": [
       1600,
-      4500
+      2700
      ]
     },
     "laptop": {
      "full": [
       1440,
-      4500
+      2700
      ]
     },
     "phone": {
      "full": [
       390,
-      4220
+      2532
      ]
     },
     "tablet": {
      "full": [
       820,
-      5900
+      3540
      ]
     },
     "ultrawide": {
      "full": [
       1600,
-      3375
+      2025
      ]
     }
    }
@@ -505,13 +505,13 @@
   },
   "inside": []
  },
- "kaya-dashboard": {
+ "explorando-gramado": {
   "pages": {
    "home": {
     "desktop": {
      "full": [
       1600,
-      1362
+      4500
      ],
      "top": [
       1920,
@@ -521,7 +521,7 @@
     "laptop": {
      "full": [
       1440,
-      1634
+      4500
      ],
      "top": [
       1440,
@@ -531,7 +531,7 @@
     "phone": {
      "full": [
       390,
-      894
+      4220
      ],
      "top": [
       585,
@@ -541,7 +541,7 @@
     "tablet": {
      "full": [
       820,
-      1634
+      5900
      ],
      "top": [
       1230,
@@ -551,7 +551,7 @@
     "ultrawide": {
      "full": [
       1600,
-      1021
+      3375
      ],
      "top": [
       2560,
@@ -559,69 +559,23 @@
      ]
     }
    },
-   "console": {
+   "roteiros": {
     "desktop": {
      "full": [
       1600,
-      900
-     ]
-    },
-    "laptop": {
-     "full": [
-      1440,
-      973
-     ]
-    },
-    "tablet": {
-     "full": [
-      820,
-      1433
-     ]
-    },
-    "ultrawide": {
-     "full": [
-      1600,
-      675
-     ]
-    }
-   },
-   "paineis": {
-    "desktop": {
-     "full": [
-      1600,
-      970
-     ]
-    },
-    "laptop": {
-     "full": [
-      1440,
-      1164
-     ]
-    },
-    "tablet": {
-     "full": [
-      820,
-      1782
-     ]
-    },
-    "ultrawide": {
-     "full": [
-      1600,
-      728
-     ]
-    }
-   },
-   "eventos": {
-    "desktop": {
-     "full": [
-      1600,
-      2253
+      2700
      ]
     },
     "laptop": {
      "full": [
       1440,
       2700
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      2532
      ]
     },
     "tablet": {
@@ -633,7 +587,334 @@
     "ultrawide": {
      "full": [
       1600,
-      1690
+      2025
+     ]
+    }
+   },
+   "transfers": {
+    "desktop": {
+     "full": [
+      1600,
+      2443
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      2700
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      2532
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      3540
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      1832
+     ]
+    }
+   },
+   "passeio": {
+    "desktop": {
+     "full": [
+      1600,
+      2468
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      2700
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      2532
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      3540
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      1851
+     ]
+    }
+   },
+   "busca": {
+    "desktop": {
+     "full": [
+      1600,
+      2458
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      2700
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      2532
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      3540
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      1843
+     ]
+    }
+   }
+  },
+  "inside": [
+   {
+    "file": "inside-laptop-landing.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "landing",
+    "video": {
+     "webm": "inside-laptop-landing.webm",
+     "mp4": "inside-laptop-landing.mp4"
+    }
+   }
+  ]
+ },
+ "kaya-dashboard": {
+  "pages": {
+   "home": {
+    "desktop": {
+     "full": [
+      1600,
+      3226
+     ],
+     "top": [
+      1920,
+      1080
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      3871
+     ],
+     "top": [
+      1440,
+      900
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      4220
+     ],
+     "top": [
+      585,
+      1266
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      4823
+     ],
+     "top": [
+      1230,
+      1770
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      2419
+     ],
+     "top": [
+      2560,
+      1080
+     ]
+    }
+   },
+   "ambiente": {
+    "desktop": {
+     "full": [
+      1600,
+      900
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      900
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      1182
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      1180
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      675
+     ]
+    }
+   },
+   "pacientes": {
+    "desktop": {
+     "full": [
+      1600,
+      1098
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      1317
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      1541
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      1484
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      823
+     ]
+    }
+   },
+   "precos": {
+    "desktop": {
+     "full": [
+      1600,
+      900
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      900
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      1174
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      1362
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      675
+     ]
+    }
+   },
+   "console": {
+    "desktop": {
+     "full": [
+      1600,
+      1449
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      1739
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      2526
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      2524
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      1087
+     ]
+    }
+   },
+   "eventos": {
+    "desktop": {
+     "full": [
+      1600,
+      2700
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      2700
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      2532
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      3540
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      2025
      ]
     }
    },
@@ -650,6 +931,12 @@
       900
      ]
     },
+    "phone": {
+     "full": [
+      390,
+      844
+     ]
+    },
     "tablet": {
      "full": [
       820,
@@ -664,7 +951,60 @@
     }
    }
   },
-  "inside": []
+  "inside": [
+   {
+    "file": "inside-laptop-landing.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "landing",
+    "video": {
+     "webm": "inside-laptop-landing.webm",
+     "mp4": "inside-laptop-landing.mp4"
+    }
+   },
+   {
+    "file": "inside-laptop-painel.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "painel",
+    "video": {
+     "webm": "inside-laptop-painel.webm",
+     "mp4": "inside-laptop-painel.mp4"
+    }
+   },
+   {
+    "file": "inside-laptop-filtro.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "filtro",
+    "video": {
+     "webm": "inside-laptop-filtro.webm",
+     "mp4": "inside-laptop-filtro.mp4"
+    }
+   },
+   {
+    "file": "inside-laptop-backstage.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "backstage",
+    "video": {
+     "webm": "inside-laptop-backstage.webm",
+     "mp4": "inside-laptop-backstage.mp4"
+    }
+   }
+  ]
  },
  "kayadoc": {
   "pages": {
@@ -1072,7 +1412,7 @@
     "tablet": {
      "full": [
       820,
-      3796
+      3622
      ],
      "top": [
       1230,

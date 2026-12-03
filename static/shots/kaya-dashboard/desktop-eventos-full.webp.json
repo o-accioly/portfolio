@@ -1,4 +1,4 @@
 {
-  "prompt": "Sourced, not generated: Kaya Dashboard running locally from its repository on an empty database, showing only fictional brands, people and usage events seeded for this capture; no Power BI report is loaded. Captured on 2026-11-21 at the desktop viewport.",
-  "createdAt": "2026-11-21T20:27:16.033Z"
+  "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main after the 2026-12-02 release) on an empty database, showing only fictional brands, people and usage events seeded for this capture; the panel data are the repository's synthetic sample files with every brand and company renamed to invented names. Page /backstage/eventos/ captured on 2026-12-03 at the desktop viewport.",
+  "createdAt": "2026-12-03T05:32:28.701Z"
 }

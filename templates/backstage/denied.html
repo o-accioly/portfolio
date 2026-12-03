@@ -1,0 +1,11 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+<div class="bs-panel max-w-xl">
+  <div class="bs-empty">
+    {% bs_icon "lock" 22 %}
+    <h1 class="bs-title">Sem permissão</h1>
+    <p class="bs-muted">Seu papel não inclui esta ação. Se precisar dela, peça a quem cuida da equipe.</p>
+    <a class="key key-small" href="{% url 'backstage:dashboard' %}">Voltar à visão geral</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "backstage/base.html" %}{% load backstage %}
+{% block content %}
+<div class="bs-head">
+  <div>
+    <h1 class="bs-title">Projetos</h1>
+    <p class="bs-lede">Cada linha é uma faixa da mesa no site. A ordem aqui é a ordem lá.</p>
+  </div>
+  <div class="bs-actions">
+    {% if can_add %}<a class="key key-primary" href="{% url 'backstage:project_add' %}">{% bs_icon "plus" 16 %}Novo projeto</a>{% endif %}
+  </div>
+</div>
+<section class="bs-panel">
+  {% include "backstage/_c/toolbar.html" %}
+  <div data-list-results>{% include "backstage/projects/_results.html" %}</div>
+</section>
+{% endblock %}

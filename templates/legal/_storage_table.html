@@ -1,0 +1,26 @@
+{# Every cookie and storage key the site writes, from apps.consent.storage (never typed by hand). #}
+<div class="legal-table-wrap">
+  <table class="legal-table legal-storage">
+    <caption class="legend text-ink-soft">{{ t.legal.table.caption }}</caption>
+    <thead>
+      <tr>
+        <th scope="col">{{ t.legal.table.name }}</th>
+        <th scope="col">{{ t.legal.table.medium }}</th>
+        <th scope="col">{{ t.legal.table.category }}</th>
+        <th scope="col">{{ t.legal.table.purpose }}</th>
+        <th scope="col">{{ t.legal.table.lifetime }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in storage_rows %}
+      <tr>
+        <th scope="row"><code>{{ row.name }}</code></th>
+        <td data-label="{{ t.legal.table.medium }}">{{ row.medium }}</td>
+        <td data-label="{{ t.legal.table.category }}">{{ row.category }}</td>
+        <td data-label="{{ t.legal.table.purpose }}">{{ row.purpose }}{% if row.admin_only %} <strong>{{ t.legal.table.admin_only }}.</strong>{% endif %}</td>
+        <td data-label="{{ t.legal.table.lifetime }}" class="tabular">{{ row.lifetime }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>

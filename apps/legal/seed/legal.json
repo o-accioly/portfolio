@@ -1,0 +1,371 @@
+{
+  "version": "2026-12-03",
+  "documents": [
+    {
+      "kind": "terms",
+      "version": "2026-12-03",
+      "effective_date": "2026-12-03",
+      "is_published": true,
+      "title": {
+        "pt-br": "Termos de uso",
+        "en": "Terms of use",
+        "es": "Términos de uso"
+      },
+      "summary": {
+        "pt-br": "As regras para usar este site: o que é o conteúdo, o que você pode fazer com ele e os limites de responsabilidade.",
+        "en": "The rules for using this site: what the content is, what you may do with it and the limits of liability.",
+        "es": "Las reglas para usar este sitio: qué es el contenido, qué puedes hacer con él y los límites de responsabilidad."
+      },
+      "sections": [
+        {
+          "anchor": "sobre",
+          "heading": {
+            "pt-br": "Sobre este site",
+            "en": "About this site",
+            "es": "Sobre este sitio"
+          },
+          "body": {
+            "pt-br": "<p>Este é o portfólio profissional de [[author]], mantido pela [[company]], CNPJ [[cnpj]], com sede em [[city]]. Ele apresenta projetos, tecnologias e a trajetória do autor. Ao navegar por aqui, você concorda com estes termos e com a <a href=\"../privacy/\">política de privacidade</a>.</p>",
+            "en": "<p>This is the professional portfolio of [[author]], run by [[company]], CNPJ [[cnpj]], based in [[city]], Brazil. It presents the author's projects, technologies and career. By browsing it, you agree to these terms and to the <a href=\"../privacy/\">privacy policy</a>.</p>",
+            "es": "<p>Este es el portafolio profesional de [[author]], mantenido por [[company]], CNPJ [[cnpj]], con sede en [[city]], Brasil. Presenta los proyectos, las tecnologías y la trayectoria del autor. Al navegar por aquí, aceptas estos términos y la <a href=\"../privacy/\">política de privacidad</a>.</p>"
+          }
+        },
+        {
+          "anchor": "conteudo",
+          "heading": {
+            "pt-br": "O conteúdo",
+            "en": "The content",
+            "es": "El contenido"
+          },
+          "body": {
+            "pt-br": "<p>Textos, imagens, gravações de tela e o desenho do site são do autor, salvo indicação em contrário. Os produtos mostrados pertencem às empresas que os operam; nomes e marcas são delas e aparecem aqui só para descrever o trabalho feito.</p><p>As telas internas dos produtos vêm de ambientes de demonstração, com dados fictícios. Nenhum dado real de cliente aparece no site.</p><p>O código-fonte deste site é público para consulta. Publicá-lo não transfere direitos: reutilizar o código ou o desenho depende da licença indicada no repositório.</p>",
+            "en": "<p>Texts, images, screen recordings and the site's design belong to the author unless stated otherwise. The products shown belong to the companies that run them; names and trademarks are theirs and appear here only to describe the work done.</p><p>Internal product screens come from demo environments with fictitious data. No real customer data appears on the site.</p><p>This site's source code is public to read. Publishing it transfers no rights: reusing the code or the design depends on the licence stated in the repository.</p>",
+            "es": "<p>Los textos, las imágenes, las grabaciones de pantalla y el diseño del sitio son del autor, salvo que se indique lo contrario. Los productos mostrados pertenecen a las empresas que los operan; los nombres y las marcas son de ellas y aparecen aquí solo para describir el trabajo hecho.</p><p>Las pantallas internas de los productos vienen de entornos de demostración, con datos ficticios. Ningún dato real de cliente aparece en el sitio.</p><p>El código fuente de este sitio es público para consulta. Publicarlo no transfiere derechos: reutilizar el código o el diseño depende de la licencia indicada en el repositorio.</p>"
+          }
+        },
+        {
+          "anchor": "uso",
+          "heading": {
+            "pt-br": "Uso permitido",
+            "en": "Permitted use",
+            "es": "Uso permitido"
+          },
+          "body": {
+            "pt-br": "<p>Você pode ler, citar com link e compartilhar as páginas. Buscadores e assistentes de IA podem indexar o conteúdo nos termos do arquivo robots.txt.</p><p>Não é permitido:</p><ul><li>tentar acessar áreas restritas, contornar as proteções do site ou explorar falhas;</li><li>gerar volume de acessos que prejudique o funcionamento do site;</li><li>usar o conteúdo para se passar pelo autor ou pela empresa, ou para sugerir uma relação que não existe;</li><li>usar os cursores ao vivo ou outro recurso do site para incomodar outras pessoas.</li></ul>",
+            "en": "<p>You may read, quote with a link and share the pages. Search engines and AI assistants may index the content under the terms of the robots.txt file.</p><p>You may not:</p><ul><li>try to reach restricted areas, get around the site's protections or exploit flaws;</li><li>send traffic in volumes that harm the site's operation;</li><li>use the content to pass yourself off as the author or the company, or to suggest a relationship that does not exist;</li><li>use the live cursors or any other feature to bother other people.</li></ul>",
+            "es": "<p>Puedes leer, citar con enlace y compartir las páginas. Los buscadores y asistentes de IA pueden indexar el contenido según el archivo robots.txt.</p><p>No está permitido:</p><ul><li>intentar acceder a áreas restringidas, eludir las protecciones del sitio o explotar fallos;</li><li>generar un volumen de accesos que perjudique el funcionamiento del sitio;</li><li>usar el contenido para hacerse pasar por el autor o por la empresa, o para sugerir una relación que no existe;</li><li>usar los cursores en vivo u otro recurso del sitio para molestar a otras personas.</li></ul>"
+          }
+        },
+        {
+          "anchor": "links",
+          "heading": {
+            "pt-br": "Links para outros sites",
+            "en": "Links to other sites",
+            "es": "Enlaces a otros sitios"
+          },
+          "body": {
+            "pt-br": "<p>O site aponta para produtos no ar, para o LinkedIn e para o GitHub. Esses endereços têm regras e políticas próprias, que este site não controla.</p>",
+            "en": "<p>The site links to live products, to LinkedIn and to GitHub. Those addresses have their own rules and policies, which this site does not control.</p>",
+            "es": "<p>El sitio enlaza a productos en línea, a LinkedIn y a GitHub. Esas direcciones tienen reglas y políticas propias, que este sitio no controla.</p>"
+          }
+        },
+        {
+          "anchor": "garantias",
+          "heading": {
+            "pt-br": "Sem garantias",
+            "en": "No warranties",
+            "es": "Sin garantías"
+          },
+          "body": {
+            "pt-br": "<p>O conteúdo é informativo e mostra o trabalho como estava na data da publicação. O site é oferecido como está: pode sair do ar para manutenção e pode mudar sem aviso. Nada aqui é proposta comercial; um trabalho só é contratado por acordo escrito à parte.</p>",
+            "en": "<p>The content is informative and shows the work as it stood on the date it was published. The site is provided as is: it may go offline for maintenance and may change without notice. Nothing here is a commercial offer; work is only contracted through a separate written agreement.</p>",
+            "es": "<p>El contenido es informativo y muestra el trabajo como estaba en la fecha de publicación. El sitio se ofrece tal cual: puede quedar fuera de línea por mantenimiento y puede cambiar sin aviso. Nada aquí es una propuesta comercial; un trabajo solo se contrata mediante un acuerdo escrito aparte.</p>"
+          }
+        },
+        {
+          "anchor": "responsabilidade",
+          "heading": {
+            "pt-br": "Responsabilidade",
+            "en": "Liability",
+            "es": "Responsabilidad"
+          },
+          "body": {
+            "pt-br": "<p>Na medida permitida pela lei, a [[company]] não responde por danos indiretos decorrentes do uso do site ou da falta dele, nem pelo conteúdo de sites de terceiros. Isso não limita direitos que o Código de Defesa do Consumidor garanta a você.</p>",
+            "en": "<p>To the extent the law allows, [[company]] is not liable for indirect damages arising from using the site or from it being unavailable, nor for the content of third-party sites. This does not limit any rights Brazil's Consumer Protection Code grants you.</p>",
+            "es": "<p>En la medida en que la ley lo permita, [[company]] no responde por daños indirectos derivados del uso del sitio o de su indisponibilidad, ni por el contenido de sitios de terceros. Esto no limita los derechos que el Código de Defensa del Consumidor de Brasil te garantiza.</p>"
+          }
+        },
+        {
+          "anchor": "lei",
+          "heading": {
+            "pt-br": "Lei aplicável e foro",
+            "en": "Governing law and venue",
+            "es": "Ley aplicable y jurisdicción"
+          },
+          "body": {
+            "pt-br": "<p>Estes termos seguem a lei brasileira. Fica eleito o foro da comarca de [[city_name]] para resolver qualquer questão, ressalvado o seu direito, como consumidor, de propor a ação no foro do seu domicílio.</p>",
+            "en": "<p>These terms are governed by Brazilian law. The courts of [[city_name]] are chosen to settle any dispute, without prejudice to your right, as a consumer, to bring the case in the courts where you live.</p>",
+            "es": "<p>Estos términos se rigen por la ley brasileña. Se elige la jurisdicción de [[city_name]] para resolver cualquier cuestión, sin perjuicio de tu derecho, como consumidor, de iniciar la acción en los tribunales de tu domicilio.</p>"
+          }
+        },
+        {
+          "anchor": "contato",
+          "heading": {
+            "pt-br": "Contato e mudanças",
+            "en": "Contact and changes",
+            "es": "Contacto y cambios"
+          },
+          "body": {
+            "pt-br": "<p>Dúvidas sobre estes termos: [[contact]]. Quando os termos mudarem, a data e a versão no alto da página mudam junto.</p>",
+            "en": "<p>Questions about these terms: [[contact]]. When the terms change, the date and version at the top of the page change with them.</p>",
+            "es": "<p>Dudas sobre estos términos: [[contact]]. Cuando los términos cambien, la fecha y la versión en lo alto de la página cambian con ellos.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "privacy",
+      "version": "2026-12-03",
+      "effective_date": "2026-12-03",
+      "is_published": true,
+      "title": {
+        "pt-br": "Política de privacidade",
+        "en": "Privacy policy",
+        "es": "Política de privacidad"
+      },
+      "summary": {
+        "pt-br": "Que dados este site trata, por quê, por quanto tempo e como você exerce seus direitos pela LGPD. Sem anúncios, sem rastreadores de terceiros, e medição detalhada só se você aceitar.",
+        "en": "What data this site processes, why, for how long, and how you exercise your rights under Brazil's data protection law (LGPD). No ads, no third-party trackers, and detailed measurement only if you accept.",
+        "es": "Qué datos trata este sitio, por qué, durante cuánto tiempo y cómo ejerces tus derechos según la ley brasileña de protección de datos (LGPD). Sin anuncios, sin rastreadores de terceros y con medición detallada solo si aceptas."
+      },
+      "sections": [
+        {
+          "anchor": "quem-cuida",
+          "heading": {
+            "pt-br": "Quem cuida dos seus dados",
+            "en": "Who looks after your data",
+            "es": "Quién cuida de tus datos"
+          },
+          "body": {
+            "pt-br": "<p>Este site é o portfólio de [[author]] e é mantido pela [[company]], CNPJ [[cnpj]], com sede em [[city]]. Para a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, a LGPD), a empresa é a <strong>controladora</strong>: é ela quem decide o que é tratado aqui e responde por isso.</p><p>Qualquer assunto sobre dados pessoais vai direto para [[author]], pelo [[contact]]. Esse é o canal para pedidos, dúvidas e reclamações sobre privacidade.</p>",
+            "en": "<p>This site is the portfolio of [[author]] and is run by [[company]], CNPJ [[cnpj]], based in [[city]], Brazil. Under Brazil's General Data Protection Law (Law 13,709/2018, the LGPD), the company is the <strong>controller</strong>: it decides what is processed here and answers for it.</p><p>Anything about personal data goes straight to [[author]], through [[contact]]. That is the channel for requests, questions and complaints about privacy.</p>",
+            "es": "<p>Este sitio es el portafolio de [[author]] y lo mantiene [[company]], CNPJ [[cnpj]], con sede en [[city]], Brasil. Para la Ley General de Protección de Datos de Brasil (Ley 13.709/2018, la LGPD), la empresa es la <strong>responsable del tratamiento</strong>: decide qué se trata aquí y responde por ello.</p><p>Cualquier asunto sobre datos personales va directo a [[author]], por [[contact]]. Ese es el canal para solicitudes, dudas y reclamos sobre privacidad.</p>"
+          }
+        },
+        {
+          "anchor": "essencial",
+          "heading": {
+            "pt-br": "O essencial",
+            "en": "The short version",
+            "es": "Lo esencial"
+          },
+          "body": {
+            "pt-br": "<ul><li>O site não exibe anúncios e não carrega scripts, pixels ou cookies de terceiros.</li><li>Sem a sua permissão, ele só conta visitas de forma agregada: quantas vezes cada página foi aberta por dia, sem cookie e sem nada que identifique você.</li><li>Com a sua permissão, ele mede como as páginas são lidas (tempo e rolagem) com um identificador aleatório. Você pode desligar quando quiser, e os dados ligados a esse identificador são apagados na hora.</li><li>Nada é vendido nem repassado a terceiros para marketing.</li></ul>",
+            "en": "<ul><li>The site shows no ads and loads no third-party scripts, pixels or cookies.</li><li>Without your permission, it only counts visits in aggregate: how many times each page was opened per day, with no cookie and nothing that identifies you.</li><li>With your permission, it measures how pages are read (time and scroll) with a random identifier. You can turn this off whenever you like, and the data tied to that identifier is deleted at once.</li><li>Nothing is sold or passed on to third parties for marketing.</li></ul>",
+            "es": "<ul><li>El sitio no muestra anuncios ni carga scripts, píxeles o cookies de terceros.</li><li>Sin tu permiso, solo cuenta visitas de forma agregada: cuántas veces se abrió cada página por día, sin cookie y sin nada que te identifique.</li><li>Con tu permiso, mide cómo se leen las páginas (tiempo y desplazamiento) con un identificador aleatorio. Puedes desactivarlo cuando quieras, y los datos ligados a ese identificador se borran en el acto.</li><li>Nada se vende ni se cede a terceros para marketing.</li></ul>"
+          }
+        },
+        {
+          "anchor": "o-que-tratamos",
+          "heading": {
+            "pt-br": "O que tratamos, por quê e com que base legal",
+            "en": "What we process, why, and on what legal basis",
+            "es": "Qué tratamos, por qué y con qué base legal"
+          },
+          "body": {
+            "pt-br": "<table><thead><tr><th scope=\"col\">Finalidade</th><th scope=\"col\">Dados</th><th scope=\"col\">Base legal (LGPD)</th><th scope=\"col\">Por quanto tempo</th></tr></thead><tbody><tr><th scope=\"row\">Entregar o site e protegê-lo contra abuso</th><td data-label=\"Dados\">Endereço IP, navegador e sistema (cabeçalho User-Agent), página pedida, data e hora</td><td data-label=\"Base legal (LGPD)\">Legítimo interesse (art. 7º, IX) e obrigação legal (art. 7º, II, com o art. 15 do Marco Civil da Internet)</td><td data-label=\"Por quanto tempo\">Registros de acesso: 6 meses, como exige o Marco Civil. Limite de uso contra abuso: até 10 minutos, só com um resumo criptográfico (hash) do IP.</td></tr><tr><th scope=\"row\">Contar visitas de forma agregada, sem cookie</th><td data-label=\"Dados\">Nome da página (nunca o endereço completo nem parâmetros), idioma, domínio de origem, tipo de aparelho e se o acesso veio de um robô</td><td data-label=\"Base legal (LGPD)\">Nenhum dado pessoal é guardado: cada visita só soma um a um total do dia (art. 12)</td><td data-label=\"Por quanto tempo\">Os totais diários ficam guardados enquanto o site existir.</td></tr><tr><th scope=\"row\">Medir como as páginas são lidas, só com o seu consentimento</th><td data-label=\"Dados\">Identificador aleatório de visitante, identificador da visita na aba, página, origem sem parâmetros, tempo na página, quanto da página foi rolado e tipo de aparelho</td><td data-label=\"Base legal (LGPD)\">Consentimento (art. 7º, I), que pode ser retirado a qualquer momento (art. 8º, § 5º)</td><td data-label=\"Por quanto tempo\">[[analytics_days]] dias. Apagados na hora se você retirar o consentimento.</td></tr><tr><th scope=\"row\">Guardar e provar a sua escolha de privacidade</th><td data-label=\"Dados\">Identificador aleatório da escolha, opção escolhida, versão da política, data e hora, hash do IP (nunca o IP em si) e navegador resumido a 160 caracteres</td><td data-label=\"Base legal (LGPD)\">Obrigação legal: cabe ao controlador provar que o consentimento foi obtido (art. 7º, II, e art. 8º, § 2º)</td><td data-label=\"Por quanto tempo\">O cookie dura [[consent_days]] dias. O registro de prova fica guardado enquanto o site estiver no ar, porque é ele que mostra que a sua escolha foi respeitada.</td></tr><tr><th scope=\"row\">Mostrar cursores ao vivo</th><td data-label=\"Dados\">Posição do ponteiro na página, sem nome nem identificador da pessoa</td><td data-label=\"Base legal (LGPD)\">Legítimo interesse (art. 7º, IX), para um recurso visual do site</td><td data-label=\"Por quanto tempo\">Não é guardada: a posição passa pelo servidor em tempo real e some quando você sai da página.</td></tr><tr><th scope=\"row\">Responder quando você entra em contato</th><td data-label=\"Dados\">O que você escrever e o contato que usar</td><td data-label=\"Base legal (LGPD)\">Procedimentos preliminares a um contrato, a seu pedido (art. 7º, V), e legítimo interesse (art. 7º, IX)</td><td data-label=\"Por quanto tempo\">Enquanto a conversa durar e, se houver contrato, pelos prazos legais.</td></tr></tbody></table><p>A escolha de tema claro ou escuro, a de mostrar ou não os cursores e as cópias de páginas guardadas para abrir sem internet ficam só no seu aparelho e nunca são enviadas ao servidor.</p>",
+            "en": "<table><thead><tr><th scope=\"col\">Purpose</th><th scope=\"col\">Data</th><th scope=\"col\">Legal basis (LGPD)</th><th scope=\"col\">How long</th></tr></thead><tbody><tr><th scope=\"row\">Serve the site and protect it from abuse</th><td data-label=\"Data\">IP address, browser and system (User-Agent header), requested page, date and time</td><td data-label=\"Legal basis (LGPD)\">Legitimate interest (art. 7, IX) and legal obligation (art. 7, II, with art. 15 of Brazil's Internet Civil Framework)</td><td data-label=\"How long\">Access logs: 6 months, as the Internet Civil Framework requires. Abuse rate limits: up to 10 minutes, using only a cryptographic digest (hash) of the IP.</td></tr><tr><th scope=\"row\">Count visits in aggregate, without cookies</th><td data-label=\"Data\">Page name (never the full address or parameters), language, referring domain, device type and whether the visit came from a bot</td><td data-label=\"Legal basis (LGPD)\">No personal data is kept: each visit only adds one to a daily total (art. 12)</td><td data-label=\"How long\">Daily totals are kept for as long as the site exists.</td></tr><tr><th scope=\"row\">Measure how pages are read, only with your consent</th><td data-label=\"Data\">Random visitor identifier, identifier of the visit in the tab, page, referrer without parameters, time on page, how far the page was scrolled and device type</td><td data-label=\"Legal basis (LGPD)\">Consent (art. 7, I), which you can withdraw at any time (art. 8, § 5)</td><td data-label=\"How long\">[[analytics_days]] days. Deleted at once if you withdraw consent.</td></tr><tr><th scope=\"row\">Keep and prove your privacy choice</th><td data-label=\"Data\">Random choice identifier, option chosen, policy version, date and time, hash of the IP (never the IP itself) and browser string cut to 160 characters</td><td data-label=\"Legal basis (LGPD)\">Legal obligation: the controller must be able to prove consent was given (art. 7, II, and art. 8, § 2)</td><td data-label=\"How long\">The cookie lasts [[consent_days]] days. The proof record is kept while the site is online, because it is what shows your choice was respected.</td></tr><tr><th scope=\"row\">Show live cursors</th><td data-label=\"Data\">Pointer position on the page, with no name or personal identifier</td><td data-label=\"Legal basis (LGPD)\">Legitimate interest (art. 7, IX), for a visual feature of the site</td><td data-label=\"How long\">Not kept: the position passes through the server in real time and is gone when you leave the page.</td></tr><tr><th scope=\"row\">Reply when you get in touch</th><td data-label=\"Data\">What you write and the contact you use</td><td data-label=\"Legal basis (LGPD)\">Steps prior to a contract, at your request (art. 7, V), and legitimate interest (art. 7, IX)</td><td data-label=\"How long\">For as long as the conversation lasts and, if there is a contract, for the periods the law sets.</td></tr></tbody></table><p>Your light or dark theme choice, whether to show cursors, and the copies of pages kept for offline use stay on your device and are never sent to the server.</p>",
+            "es": "<table><thead><tr><th scope=\"col\">Finalidad</th><th scope=\"col\">Datos</th><th scope=\"col\">Base legal (LGPD)</th><th scope=\"col\">Durante cuánto tiempo</th></tr></thead><tbody><tr><th scope=\"row\">Entregar el sitio y protegerlo contra abusos</th><td data-label=\"Datos\">Dirección IP, navegador y sistema (cabecera User-Agent), página pedida, fecha y hora</td><td data-label=\"Base legal (LGPD)\">Interés legítimo (art. 7, IX) y obligación legal (art. 7, II, con el art. 15 del Marco Civil de Internet de Brasil)</td><td data-label=\"Durante cuánto tiempo\">Registros de acceso: 6 meses, como exige el Marco Civil. Límite de uso contra abusos: hasta 10 minutos, solo con un resumen criptográfico (hash) de la IP.</td></tr><tr><th scope=\"row\">Contar visitas de forma agregada, sin cookie</th><td data-label=\"Datos\">Nombre de la página (nunca la dirección completa ni los parámetros), idioma, dominio de origen, tipo de dispositivo y si el acceso vino de un robot</td><td data-label=\"Base legal (LGPD)\">No se guarda ningún dato personal: cada visita solo suma uno a un total diario (art. 12)</td><td data-label=\"Durante cuánto tiempo\">Los totales diarios se guardan mientras exista el sitio.</td></tr><tr><th scope=\"row\">Medir cómo se leen las páginas, solo con tu consentimiento</th><td data-label=\"Datos\">Identificador aleatorio de visitante, identificador de la visita en la pestaña, página, origen sin parámetros, tiempo en la página, cuánto se desplazó y tipo de dispositivo</td><td data-label=\"Base legal (LGPD)\">Consentimiento (art. 7, I), que puedes retirar en cualquier momento (art. 8, § 5)</td><td data-label=\"Durante cuánto tiempo\">[[analytics_days]] días. Se borran en el acto si retiras el consentimiento.</td></tr><tr><th scope=\"row\">Guardar y probar tu elección de privacidad</th><td data-label=\"Datos\">Identificador aleatorio de la elección, opción elegida, versión de la política, fecha y hora, hash de la IP (nunca la IP en sí) y navegador recortado a 160 caracteres</td><td data-label=\"Base legal (LGPD)\">Obligación legal: el responsable debe poder probar que obtuvo el consentimiento (art. 7, II, y art. 8, § 2)</td><td data-label=\"Durante cuánto tiempo\">La cookie dura [[consent_days]] días. El registro de prueba se guarda mientras el sitio esté en línea, porque es lo que demuestra que tu elección se respetó.</td></tr><tr><th scope=\"row\">Mostrar cursores en vivo</th><td data-label=\"Datos\">Posición del puntero en la página, sin nombre ni identificador de la persona</td><td data-label=\"Base legal (LGPD)\">Interés legítimo (art. 7, IX), para un recurso visual del sitio</td><td data-label=\"Durante cuánto tiempo\">No se guarda: la posición pasa por el servidor en tiempo real y desaparece cuando sales de la página.</td></tr><tr><th scope=\"row\">Responder cuando te pones en contacto</th><td data-label=\"Datos\">Lo que escribas y el contacto que uses</td><td data-label=\"Base legal (LGPD)\">Procedimientos preliminares a un contrato, a tu pedido (art. 7, V), e interés legítimo (art. 7, IX)</td><td data-label=\"Durante cuánto tiempo\">Mientras dure la conversación y, si hay contrato, durante los plazos legales.</td></tr></tbody></table><p>Tu elección de tema claro u oscuro, la de mostrar o no los cursores y las copias de páginas guardadas para abrir sin conexión quedan solo en tu dispositivo y nunca se envían al servidor.</p>"
+          }
+        },
+        {
+          "anchor": "medicao",
+          "heading": {
+            "pt-br": "Como funciona a medição",
+            "en": "How measurement works",
+            "es": "Cómo funciona la medición"
+          },
+          "body": {
+            "pt-br": "<p>A contagem agregada vale para todas as visitas e não usa cookie. Cada página aberta soma um a um total do dia, separado por página, idioma, domínio de origem e tipo de aparelho. O endereço completo, os parâmetros e o IP nunca entram no total. Acessos de robôs, como os de buscadores, são contados à parte.</p><p>A medição detalhada só começa depois que você aceita a categoria “Medição” no aviso de privacidade. A partir daí, quando você sai de cada página, o navegador envia ao próprio site o tempo de leitura e a rolagem. O identificador de visitante é um número aleatório guardado no cookie de consentimento; ele não tem relação com o seu nome, e-mail ou conta em nenhum serviço.</p><p>Se você recusar, nada disso é enviado. Se retirar o consentimento, o envio para na hora, os registros ligados ao identificador são apagados e um identificador novo só é criado se você aceitar de novo.</p><p>Tudo é processado no servidor do próprio site. Não usamos Google Analytics, pixels de redes sociais nem outra ferramenta de terceiros.</p>",
+            "en": "<p>Aggregate counting applies to every visit and uses no cookie. Each page opened adds one to a daily total, split by page, language, referring domain and device type. The full address, the parameters and the IP never go into the total. Bot visits, such as search engines, are counted separately.</p><p>Detailed measurement starts only after you accept the “Measurement” category in the privacy notice. From then on, when you leave each page, the browser sends the site itself the reading time and the scroll depth. The visitor identifier is a random number kept in the consent cookie; it has no link to your name, e-mail or account on any service.</p><p>If you decline, none of this is sent. If you withdraw consent, sending stops at once, the records tied to the identifier are deleted, and a new identifier is only created if you accept again.</p><p>Everything is processed on the site's own server. We do not use Google Analytics, social media pixels or any other third-party tool.</p>",
+            "es": "<p>El conteo agregado se aplica a todas las visitas y no usa cookie. Cada página abierta suma uno a un total diario, separado por página, idioma, dominio de origen y tipo de dispositivo. La dirección completa, los parámetros y la IP nunca entran en el total. Los accesos de robots, como los buscadores, se cuentan aparte.</p><p>La medición detallada solo empieza después de que aceptas la categoría “Medición” en el aviso de privacidad. A partir de ahí, cuando sales de cada página, el navegador envía al propio sitio el tiempo de lectura y el desplazamiento. El identificador de visitante es un número aleatorio guardado en la cookie de consentimiento; no tiene relación con tu nombre, correo o cuenta en ningún servicio.</p><p>Si rechazas, nada de esto se envía. Si retiras el consentimiento, el envío se detiene en el acto, los registros ligados al identificador se borran y solo se crea un identificador nuevo si vuelves a aceptar.</p><p>Todo se procesa en el servidor del propio sitio. No usamos Google Analytics, píxeles de redes sociales ni otra herramienta de terceros.</p>"
+          }
+        },
+        {
+          "anchor": "cursores",
+          "heading": {
+            "pt-br": "Cursores ao vivo",
+            "en": "Live cursors",
+            "es": "Cursores en vivo"
+          },
+          "body": {
+            "pt-br": "<p>Quando outras pessoas estão no site ao mesmo tempo que você, as páginas podem mostrar os ponteiros delas, e o seu aparece para elas. Só a posição do ponteiro na página trafega, sem nome, foto ou identificador da pessoa. As posições são repassadas em tempo real entre quem está conectado e não são gravadas. Você pode desligar os cursores pela tecla “Cursores”; a escolha fica no seu navegador.</p>",
+            "en": "<p>When other people are on the site at the same time as you, pages may show their pointers, and yours shows for them. Only the pointer's position on the page travels, with no name, photo or personal identifier. Positions are relayed in real time between connected visitors and are not stored. You can turn cursors off with the “Cursors” key; the choice stays in your browser.</p>",
+            "es": "<p>Cuando otras personas están en el sitio al mismo tiempo que tú, las páginas pueden mostrar sus punteros, y el tuyo aparece para ellas. Solo viaja la posición del puntero en la página, sin nombre, foto ni identificador de la persona. Las posiciones se retransmiten en tiempo real entre quienes están conectados y no se guardan. Puedes desactivar los cursores con la tecla “Cursores”; la elección queda en tu navegador.</p>"
+          }
+        },
+        {
+          "anchor": "compartilhamento",
+          "heading": {
+            "pt-br": "Com quem os dados são compartilhados",
+            "en": "Who the data is shared with",
+            "es": "Con quién se comparten los datos"
+          },
+          "body": {
+            "pt-br": "<p>Com ninguém para marketing, publicidade ou venda. O site roda num servidor administrado pela própria [[company]], com banco de dados próprio, e nenhum dado de visitante é enviado a ferramentas de terceiros.</p><p>Para chegar até você, o tráfego passa pela Cloudflare, rede que entrega o site e o protege contra ataques. Ela trata dados de conexão, como o IP, só para isso, como operadora, e pode fazê-lo fora do Brasil, com as garantias do art. 33 da LGPD.</p><p>Dados só são entregues a autoridades diante de ordem judicial ou obrigação legal.</p>",
+            "en": "<p>No one, for marketing, advertising or sale. The site runs on a server managed by [[company]] itself, with its own database, and no visitor data is sent to third-party tools.</p><p>To reach you, traffic goes through Cloudflare, the network that delivers the site and protects it from attacks. It processes connection data, such as the IP, only for that purpose, as a processor, and may do so outside Brazil under the safeguards of art. 33 of the LGPD.</p><p>Data is only handed to authorities under a court order or a legal obligation.</p>",
+            "es": "<p>Con nadie para marketing, publicidad o venta. El sitio funciona en un servidor administrado por la propia [[company]], con base de datos propia, y ningún dato de visitante se envía a herramientas de terceros.</p><p>Para llegar a ti, el tráfico pasa por Cloudflare, la red que entrega el sitio y lo protege contra ataques. Trata datos de conexión, como la IP, solo para eso, como encargada, y puede hacerlo fuera de Brasil con las garantías del art. 33 de la LGPD.</p><p>Los datos solo se entregan a autoridades ante una orden judicial o una obligación legal.</p>"
+          }
+        },
+        {
+          "anchor": "seguranca",
+          "heading": {
+            "pt-br": "Segurança",
+            "en": "Security",
+            "es": "Seguridad"
+          },
+          "body": {
+            "pt-br": "<p>Todo acesso é feito por HTTPS. O site bloqueia scripts de outras origens, guarda o mínimo possível, nunca grava o IP nos registros de consentimento e de medição, e o painel administrativo fica num endereço reservado, com acesso só do autor.</p>",
+            "en": "<p>Every request uses HTTPS. The site blocks scripts from other origins, keeps as little as possible, never stores the IP in consent or measurement records, and the admin panel lives at a reserved address that only the author can access.</p>",
+            "es": "<p>Todo acceso se hace por HTTPS. El sitio bloquea scripts de otros orígenes, guarda lo mínimo posible, nunca graba la IP en los registros de consentimiento y de medición, y el panel de administración está en una dirección reservada, con acceso solo del autor.</p>"
+          }
+        },
+        {
+          "anchor": "seus-direitos",
+          "heading": {
+            "pt-br": "Seus direitos",
+            "en": "Your rights",
+            "es": "Tus derechos"
+          },
+          "body": {
+            "pt-br": "<p>Pela LGPD (art. 18), você pode pedir a qualquer momento:</p><ul><li>confirmação de que tratamos dados seus e acesso a eles;</li><li>correção de dados incompletos, inexatos ou desatualizados;</li><li>anonimização, bloqueio ou eliminação de dados desnecessários, excessivos ou tratados fora da lei;</li><li>portabilidade dos dados a outro fornecedor;</li><li>eliminação dos dados tratados com o seu consentimento;</li><li>informação sobre com quem compartilhamos dados;</li><li>informação sobre a possibilidade de não consentir e sobre o que acontece se você não consentir;</li><li>revogação do consentimento.</li></ul><p>Você também pode se opor a um tratamento feito com base em outra hipótese legal, se ele descumprir a lei, e pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD). Este site não toma decisões automatizadas sobre você.</p>",
+            "en": "<p>Under the LGPD (art. 18), you can ask at any time for:</p><ul><li>confirmation that we process your data, and access to it;</li><li>correction of incomplete, inaccurate or outdated data;</li><li>anonymisation, blocking or deletion of data that is unnecessary, excessive or processed unlawfully;</li><li>portability of the data to another provider;</li><li>deletion of data processed with your consent;</li><li>information on who we share data with;</li><li>information on the option not to consent and what happens if you do not;</li><li>withdrawal of consent.</li></ul><p>You can also object to processing based on another legal ground if it breaks the law, and you can complain to Brazil's National Data Protection Authority (ANPD). This site makes no automated decisions about you.</p>",
+            "es": "<p>Según la LGPD (art. 18), puedes pedir en cualquier momento:</p><ul><li>confirmación de que tratamos datos tuyos y acceso a ellos;</li><li>corrección de datos incompletos, inexactos o desactualizados;</li><li>anonimización, bloqueo o eliminación de datos innecesarios, excesivos o tratados fuera de la ley;</li><li>portabilidad de los datos a otro proveedor;</li><li>eliminación de los datos tratados con tu consentimiento;</li><li>información sobre con quién compartimos datos;</li><li>información sobre la posibilidad de no consentir y sobre lo que pasa si no consientes;</li><li>revocación del consentimiento.</li></ul><p>También puedes oponerte a un tratamiento basado en otra hipótesis legal si incumple la ley, y puedes reclamar ante la Autoridad Nacional de Protección de Datos de Brasil (ANPD). Este sitio no toma decisiones automatizadas sobre ti.</p>"
+          }
+        },
+        {
+          "anchor": "como-exercer",
+          "heading": {
+            "pt-br": "Como exercer seus direitos",
+            "en": "How to exercise your rights",
+            "es": "Cómo ejercer tus derechos"
+          },
+          "body": {
+            "pt-br": "<p>O jeito mais rápido de retirar o consentimento é o botão “Escolhas de privacidade”, no rodapé de todas as páginas: a medição para na hora e os registros ligados ao seu identificador são apagados.</p><p>Para os demais pedidos, escreva pelo [[contact]]. Como o site não sabe quem você é, talvez seja preciso informar o código da sua escolha, mostrado na <a href=\"../cookies/#sua-escolha\">política de cookies</a> enquanto o cookie existir, para localizarmos os registros. A resposta é gratuita e chega em até 15 dias (art. 19, II).</p>",
+            "en": "<p>The quickest way to withdraw consent is the “Privacy choices” button in the footer of every page: measurement stops at once and the records tied to your identifier are deleted.</p><p>For any other request, write through [[contact]]. Since the site does not know who you are, you may need to give the code of your choice, shown in the <a href=\"../cookies/#sua-escolha\">cookie policy</a> while the cookie exists, so we can find the records. The reply is free and arrives within 15 days (art. 19, II).</p>",
+            "es": "<p>La forma más rápida de retirar el consentimiento es el botón “Opciones de privacidad”, en el pie de todas las páginas: la medición se detiene en el acto y los registros ligados a tu identificador se borran.</p><p>Para las demás solicitudes, escribe por [[contact]]. Como el sitio no sabe quién eres, quizá tengas que indicar el código de tu elección, que aparece en la <a href=\"../cookies/#sua-escolha\">política de cookies</a> mientras exista la cookie, para que encontremos los registros. La respuesta es gratuita y llega en hasta 15 días (art. 19, II).</p>"
+          }
+        },
+        {
+          "anchor": "mudancas",
+          "heading": {
+            "pt-br": "Mudanças nesta política",
+            "en": "Changes to this policy",
+            "es": "Cambios en esta política"
+          },
+          "body": {
+            "pt-br": "<p>Quando esta política mudar, a data e a versão no alto da página mudam junto. Se a mudança afetar cookies ou medição, o aviso de privacidade volta a aparecer para você escolher de novo.</p>",
+            "en": "<p>When this policy changes, the date and version at the top of the page change with it. If the change affects cookies or measurement, the privacy notice comes back so you can choose again.</p>",
+            "es": "<p>Cuando esta política cambie, la fecha y la versión en lo alto de la página cambian con ella. Si el cambio afecta a cookies o a la medición, el aviso de privacidad vuelve a aparecer para que elijas de nuevo.</p>"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "cookies",
+      "version": "2026-12-03",
+      "effective_date": "2026-12-03",
+      "is_published": true,
+      "title": {
+        "pt-br": "Política de cookies",
+        "en": "Cookie policy",
+        "es": "Política de cookies"
+      },
+      "summary": {
+        "pt-br": "Quais cookies e dados de navegador o site usa, para quê e por quanto tempo, e como mudar a sua escolha quando quiser.",
+        "en": "Which cookies and browser data the site uses, what for and for how long, and how to change your choice whenever you like.",
+        "es": "Qué cookies y datos del navegador usa el sitio, para qué y durante cuánto tiempo, y cómo cambiar tu elección cuando quieras."
+      },
+      "sections": [
+        {
+          "anchor": "o-que-sao",
+          "heading": {
+            "pt-br": "O que são cookies e armazenamento local",
+            "en": "What cookies and local storage are",
+            "es": "Qué son las cookies y el almacenamiento local"
+          },
+          "body": {
+            "pt-br": "<p>Cookies são pequenos arquivos que um site grava no seu navegador e recebe de volta a cada visita. O armazenamento local (localStorage e sessionStorage) é parecido, mas fica só no navegador e não é enviado ao servidor.</p><p>Este site usa os dois o mínimo possível. Não há cookies de publicidade nem de terceiros.</p>",
+            "en": "<p>Cookies are small files a site stores in your browser and gets back on each visit. Local storage (localStorage and sessionStorage) is similar, but it stays in the browser and is not sent to the server.</p><p>This site uses both as little as possible. There are no advertising or third-party cookies.</p>",
+            "es": "<p>Las cookies son pequeños archivos que un sitio guarda en tu navegador y recibe de vuelta en cada visita. El almacenamiento local (localStorage y sessionStorage) es parecido, pero se queda en el navegador y no se envía al servidor.</p><p>Este sitio usa ambos lo mínimo posible. No hay cookies de publicidad ni de terceros.</p>"
+          }
+        },
+        {
+          "anchor": "lista",
+          "heading": {
+            "pt-br": "O que o site grava",
+            "en": "What the site stores",
+            "es": "Qué guarda el sitio"
+          },
+          "body": {
+            "pt-br": "<p>A tabela lista tudo o que o site pode gravar no seu navegador. Ela é gerada a partir do próprio código do site, então não fica desatualizada.</p>",
+            "en": "<p>The table lists everything the site may store in your browser. It is generated from the site's own code, so it does not go out of date.</p>",
+            "es": "<p>La tabla enumera todo lo que el sitio puede guardar en tu navegador. Se genera a partir del propio código del sitio, así que no se desactualiza.</p>"
+          }
+        },
+        {
+          "anchor": "categorias",
+          "heading": {
+            "pt-br": "Categorias",
+            "en": "Categories",
+            "es": "Categorías"
+          },
+          "body": {
+            "pt-br": "<p><strong>Necessários.</strong> Sem eles o site não faz o que você pediu: lembrar a sua escolha de privacidade, o tema e os cursores que você escolheu, e guardar os arquivos do site para abrir sem internet. Não dependem de consentimento e não servem para medir nem identificar você.</p><p><strong>Medição.</strong> Desligada até você aceitar. Liga a medição de leitura descrita na <a href=\"../privacy/#medicao\">política de privacidade</a>: um identificador aleatório no cookie de consentimento e um identificador da visita, que dura até a aba fechar.</p><p>Os cookies do painel administrativo (sessão e proteção contra pedidos forjados) só existem para o autor, quando ele entra no painel. Visitantes nunca os recebem.</p>",
+            "en": "<p><strong>Necessary.</strong> Without them the site cannot do what you asked: remember your privacy choice, the theme and cursor setting you picked, and keep the site's files for offline use. They need no consent and are not used to measure or identify you.</p><p><strong>Measurement.</strong> Off until you accept. It turns on the reading measurement described in the <a href=\"../privacy/#medicao\">privacy policy</a>: a random identifier in the consent cookie and a visit identifier that lasts until the tab is closed.</p><p>The admin panel's cookies (session and protection against forged requests) only exist for the author, when he signs in to the panel. Visitors never receive them.</p>",
+            "es": "<p><strong>Necesarias.</strong> Sin ellas el sitio no hace lo que pediste: recordar tu elección de privacidad, el tema y los cursores que elegiste, y guardar los archivos del sitio para abrir sin conexión. No dependen de consentimiento y no sirven para medirte ni identificarte.</p><p><strong>Medición.</strong> Desactivada hasta que aceptes. Activa la medición de lectura descrita en la <a href=\"../privacy/#medicao\">política de privacidad</a>: un identificador aleatorio en la cookie de consentimiento y un identificador de la visita, que dura hasta cerrar la pestaña.</p><p>Las cookies del panel de administración (sesión y protección contra solicitudes falsificadas) solo existen para el autor, cuando entra al panel. Los visitantes nunca las reciben.</p>"
+          }
+        },
+        {
+          "anchor": "idioma",
+          "heading": {
+            "pt-br": "Idioma sem cookie",
+            "en": "Language without a cookie",
+            "es": "Idioma sin cookie"
+          },
+          "body": {
+            "pt-br": "<p>O idioma vem do endereço da página (/pt-br/, /en/, /es/) e, na primeira visita, do idioma do seu navegador. Nenhum cookie de idioma é gravado.</p>",
+            "en": "<p>The language comes from the page address (/pt-br/, /en/, /es/) and, on the first visit, from your browser's language. No language cookie is stored.</p>",
+            "es": "<p>El idioma sale de la dirección de la página (/pt-br/, /en/, /es/) y, en la primera visita, del idioma de tu navegador. No se guarda ninguna cookie de idioma.</p>"
+          }
+        },
+        {
+          "anchor": "sua-escolha",
+          "heading": {
+            "pt-br": "Sua escolha",
+            "en": "Your choice",
+            "es": "Tu elección"
+          },
+          "body": {
+            "pt-br": "<p>Você pode aceitar ou recusar a medição, ou mudar de ideia quando quiser, pelo botão “Escolhas de privacidade” no rodapé ou pelos controles abaixo. Recusar não muda nada no que você vê.</p><p>Você também pode apagar os cookies e os dados do site nas configurações do navegador; nesse caso, o aviso volta na próxima visita.</p>",
+            "en": "<p>You can accept or decline measurement, or change your mind whenever you like, with the “Privacy choices” button in the footer or the controls below. Declining changes nothing in what you see.</p><p>You can also delete the site's cookies and data in your browser settings; the notice then comes back on your next visit.</p>",
+            "es": "<p>Puedes aceptar o rechazar la medición, o cambiar de idea cuando quieras, con el botón “Opciones de privacidad” en el pie de página o con los controles de abajo. Rechazar no cambia nada de lo que ves.</p><p>También puedes borrar las cookies y los datos del sitio en la configuración del navegador; en ese caso, el aviso vuelve en tu próxima visita.</p>"
+          }
+        },
+        {
+          "anchor": "renovacao",
+          "heading": {
+            "pt-br": "Quando perguntamos de novo",
+            "en": "When we ask again",
+            "es": "Cuándo volvemos a preguntar"
+          },
+          "body": {
+            "pt-br": "<p>A sua escolha vale por [[consent_days]] dias. Depois disso, ou se esta política mudar de um jeito que afete cookies ou medição, o aviso aparece de novo. A versão atual da política de consentimento é [[policy_version]].</p>",
+            "en": "<p>Your choice is valid for [[consent_days]] days. After that, or if this policy changes in a way that affects cookies or measurement, the notice appears again. The current version of the consent policy is [[policy_version]].</p>",
+            "es": "<p>Tu elección vale durante [[consent_days]] días. Después, o si esta política cambia de un modo que afecte a cookies o a la medición, el aviso aparece de nuevo. La versión actual de la política de consentimiento es [[policy_version]].</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
