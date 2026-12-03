@@ -196,6 +196,8 @@ jobs:
       DJANGO_CSRF_TRUSTED_ORIGINS: https://example.test
       SITE_URL: https://example.test
       DJANGO_ADMIN_URL: painel-ci/
+      # The production compose plus the CI override, for every `docker compose` call below.
+      COMPOSE_FILE: docker-compose.yml:deploy/compose.ci.yml
     steps:
       - name: Harden the runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
@@ -229,28 +231,34 @@ jobs:
           tags: portfolio-ci:worker
           build-args: GIT_SHA=${{ github.sha }}
           cache-from: type=gha,scope=worker
-      - name: Start the production stack and wait until every service is healthy
+      - name: Generate throwaway secrets for the stack
         run: |
-          export POSTGRES_PASSWORD="$(openssl rand -hex 24)"
-          export DJANGO_SECRET_KEY="$(openssl rand -hex 40)"
-          export BACKSTAGE_TOTP_KEYS="$(openssl rand -base64 33 | tr '+/' '-_' | tr -d '=')"
-          docker compose -f docker-compose.yml -f deploy/compose.ci.yml up -d --wait --wait-timeout 300
+          # Each step runs in a new shell: the secrets live in a 0600 file every compose call reads.
+          umask 077
+          {
+            echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)"
+            echo "DJANGO_SECRET_KEY=$(openssl rand -hex 40)"
+            echo "BACKSTAGE_TOTP_KEYS=$(openssl rand -base64 33 | tr '+/' '-_' | tr -d '=')"
+          } > "$RUNNER_TEMP/smoke.env"
+          echo "COMPOSE_ENV_FILES=$RUNNER_TEMP/smoke.env" >> "$GITHUB_ENV"
+      - name: Start the production stack and wait until every service is healthy
+        run: docker compose up -d --wait --wait-timeout 300
       - name: The site answers as the production host, with the built commit
         run: |
-          docker compose -f docker-compose.yml -f deploy/compose.ci.yml exec -T web python -c "
+          docker compose exec -T web python -c "
           import json, os, urllib.request as u
           r = u.urlopen(u.Request('http://127.0.0.1:8000/health/', headers={'Host': 'example.test', 'X-Forwarded-Proto': 'https'}), timeout=5)
           body = json.load(r)
           assert body['status'] == 'ok' and body['commit'] == os.environ['APP_GIT_SHA'], body
           print('health ok', body['version'])
           "
-          docker compose -f docker-compose.yml -f deploy/compose.ci.yml exec -T media wget -q -O - http://127.0.0.1/healthz
+          docker compose exec -T media wget -q -O - http://127.0.0.1/healthz
       - name: Logs on failure
         if: failure()
-        run: docker compose -f docker-compose.yml -f deploy/compose.ci.yml logs --tail 80
+        run: docker compose logs --tail 80
       - name: Tear down
         if: always()
-        run: docker compose -f docker-compose.yml -f deploy/compose.ci.yml down -v
+        run: docker compose down -v
 
   publish:
     name: Publish ${{ matrix.target }} to GHCR
