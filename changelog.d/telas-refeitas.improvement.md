@@ -1,1 +1,0 @@
-As telas dos projetos foram refeitas: painéis internos cheios com dados de demonstração, gravações novas no celular e no notebook, e nenhum print com propaganda, botão flutuante ou imagem quebrada por cima.

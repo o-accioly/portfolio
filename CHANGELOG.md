@@ -4,6 +4,29 @@ Mudanças visíveis do site, por versão. Gerado pelo towncrier a partir de `cha
 
 <!-- towncrier release notes start -->
 
+## [2.1.0] — 2026-12-04
+
+### Novidades
+
+- As telas de cada projeto passam sozinhas pelas páginas do produto, rolando de cima a baixo no notebook e no celular, com uma tecla para pausar.
+
+### Melhorias
+
+- Leitores de tela ouvem só o nome e o tipo de cada projeto nas faixas da página inicial, e o menu marca a seção de Projetos sem confundir com a página atual.
+- As páginas ficaram mais compactas: títulos e textos menores, menos espaço vazio entre as faixas, e a página de cada projeto mostra o monitor com os controles ao lado.
+- As telas dos projetos foram refeitas: painéis internos cheios com dados de demonstração, gravações novas no celular e no notebook, e nenhum print com propaganda, botão flutuante ou imagem quebrada por cima.
+
+### Correções
+
+- Depois de cada atualização do site, as páginas já saem com o conteúdo novo, sem esperar o cache antigo expirar.
+- O contador de pessoas na página volta a contar cada visitante uma vez só: a conexão dos cursores caía a cada poucos segundos e cada reconexão contava como alguém novo.
+- A ficha técnica de cada projeto volta a mostrar todos os dados, e a página do projeto organiza o problema, o que foi construído e onde roda lado a lado.
+
+### Segurança e privacidade
+
+- Os prints dos projetos deixam de mostrar depoimentos, fotos e telefones de pessoas de fora: só aparecem dados de demonstração.
+
+
 ## [2.0.1] — 2026-12-03
 
 ### Correções
