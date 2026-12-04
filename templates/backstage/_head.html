@@ -4,16 +4,6 @@
   <meta name="referrer" content="same-origin">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="{% static 'brand/favicon.svg' %}" type="image/svg+xml">
-  {# Before first paint: mark scripts as available and apply the stored light choice (shared with the site). #}
-  <script nonce="{{ csp_nonce }}">
-    (function () {
-      var root = document.documentElement;
-      root.classList.replace("no-js", "js");
-      try {
-        var stored = localStorage.getItem("studio-light");
-        if (stored === "light" || stored === "dark") root.dataset.theme = stored;
-      } catch (error) {}
-    })();
-  </script>
-  {% tailwind_css %}
+  {% include "site/_light_boot.html" %}
+  {% tailwind_css "backstage" %}
   <script type="module" src="{% static 'backstage/console.js' %}"></script>

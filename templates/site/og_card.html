@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>og</title>
-  {% tailwind_css %}
+  {% tailwind_css "app" %}
   <style nonce="{{ csp_nonce }}">
     html, body { margin: 0; background: var(--well); }
     .card { position: relative; width: 1200px; height: 630px; overflow: hidden; color: var(--well-ink);
@@ -55,7 +55,7 @@
       {% for meter in project.meters %}<span class="meter" data-bus="{{ meter.bus }}">{% for on in meter.cells %}<i data-on="{{ on|yesno:'true,false' }}"></i>{% endfor %}</span>{% endfor %}
     </div>
     <div class="proj-pair">
-      {% include "projects/_pair.html" with large=project.large large_device=project.large.device phone=project.phone alt="" eager=True %}
+      {% include "projects/_pair.html" with large=project.large large_device=project.large.device phone=project.phone alt="" href="#" eager=True %}
     </div>
     <div class="card-foot">
       <span class="plate">{{ author }}</span>

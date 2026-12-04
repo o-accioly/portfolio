@@ -1,4 +1,6 @@
-// Studio light: follows the system until the visitor picks "on" or "dimmed".
+// Studio light: follows the system until the visitor picks "on" or "dimmed". Shared by the site and
+// the backstage; the button carries its own labels (`data-label-*`, `data-aria`) in its language.
+// The key is also read before first paint by `templates/site/_light_boot.html`.
 const KEY = "studio-light";
 const ORDER = ["auto", "light", "dark"];
 

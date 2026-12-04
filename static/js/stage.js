@@ -2,8 +2,16 @@
 // One state for the page; every control and readout bound to it follows.
 
 const CYCLE_MS = 6400;
-const LOADING_MS = 420;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+
+// The CSS owns the timing of every fade and loading line; the script waits as long as the
+// computed transition lasts instead of repeating its length here.
+function transitionMs(style) {
+  const ms = (value) => parseFloat(value) * (value.endsWith("ms") ? 1 : 1000);
+  const durations = style.transitionDuration.split(",").map((value) => ms(value.trim()));
+  const delays = style.transitionDelay.split(",").map((value) => ms(value.trim()));
+  return Math.max(0, ...durations.map((duration, index) => duration + (delays[index] ?? 0)));
+}
 
 function readData() {
   const node = document.getElementById("stage-data");
@@ -64,7 +72,7 @@ export function initStage() {
     const leave = () => {
       for (const image of previous) {
         image.dataset.leaving = how;
-        setTimeout(() => image.remove(), 560);
+        setTimeout(() => image.remove(), transitionMs(getComputedStyle(image)));
       }
     };
     if (!shot) return leave();
@@ -99,7 +107,7 @@ export function initStage() {
     setTimeout(() => {
       delete screen.dataset.loading;
       showShot("nav");
-    }, LOADING_MS);
+    }, transitionMs(getComputedStyle(screen, "::before")));
   });
 
   // A product with no public page shows a short, labelled illustration instead of a capture.

@@ -3,6 +3,8 @@
 // Positions travel relative to the page section under the pointer (`data-presence-anchor`, or a
 // section/article/main with an id, or the header/footer), as fractions of its box. A section keeps
 // its content from 1440 px to 390 px, so a cursor over a project stays over that project on a phone.
+import { keepFocusClear } from "./overlay.js";
+
 const STORE_KEY = "studio-cursors";
 const SEND_EVERY = 40; // ms: at most 25 moves a second
 const PING_EVERY = 15_000;
@@ -64,21 +66,8 @@ function start() {
     if (!enabled) hideMine();
   }
 
-  // Focus never rests under the plate (WCAG 2.4.11): a control that lands beneath it scrolls up
-  // just clear of it. (Scroll padding alone does not move a control that is already on screen.)
   const chip = root.querySelector(".presence-chip");
-  document.addEventListener("focusin", (event) => {
-    const target = event.target;
-    if (root.hidden || !chip || chip.contains(target) || !(target instanceof Element)) return;
-    const box = target.getBoundingClientRect();
-    const points = [
-      [box.left + box.width / 2, box.top + box.height / 2],
-      [box.left + 2, box.bottom - 2],
-      [box.right - 2, box.bottom - 2],
-    ];
-    if (!points.some(([x, y]) => chip.contains(document.elementFromPoint(x, y)))) return;
-    scrollBy({ top: box.bottom - chip.getBoundingClientRect().top + 12, behavior: "instant" });
-  });
+  if (chip) keepFocusClear(chip, () => !root.hidden);
 
   toggle.addEventListener("click", () => {
     enabled = !enabled;
@@ -357,14 +346,18 @@ function start() {
   }
 
   // Cursors follow their target in page coordinates, so scrolling never makes them lag.
+  // Every anchor is measured before any cursor moves: one layout per frame, not one per cursor.
   function draw() {
     frame = 0;
     let moving = false;
-    for (const cursor of cursors.values()) {
-      if (cursor.el.hidden) continue;
-      const rect = resolveAnchor(cursor.anchor);
-      const targetX = rect.left + scrollX + cursor.fx * rect.width;
-      const targetY = rect.top + scrollY + cursor.fy * rect.height;
+    const onScreen = [...cursors.values()].filter((cursor) => !cursor.el.hidden);
+    const rects = onScreen.map((cursor) => resolveAnchor(cursor.anchor));
+    const left = scrollX;
+    const top = scrollY;
+    onScreen.forEach((cursor, index) => {
+      const rect = rects[index];
+      const targetX = rect.left + left + cursor.fx * rect.width;
+      const targetY = rect.top + top + cursor.fy * rect.height;
       if (!cursor.placed || reduced.matches) {
         cursor.x = targetX;
         cursor.y = targetY;
@@ -378,8 +371,8 @@ function start() {
           cursor.y = targetY;
         }
       }
-      cursor.el.style.transform = `translate3d(${cursor.x - scrollX}px, ${cursor.y - scrollY}px, 0)`;
-    }
+      cursor.el.style.transform = `translate3d(${cursor.x - left}px, ${cursor.y - top}px, 0)`;
+    });
     if (moving) schedule();
   }
 

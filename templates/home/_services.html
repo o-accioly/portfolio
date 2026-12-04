@@ -1,4 +1,19 @@
-{% comment %}One row per bus: what the author does there and where it already runs. Context: services, t, [show_why].{% endcomment %}
+{% comment %}One row per bus: what the author does there and where it already runs. Context: services, t,
+[show_why] (the stack page: the reason and the technologies), [compact] (the home page: title and projects only).{% endcomment %}
+{% if compact %}
+<ul class="services-grid">
+  {% for row in services %}
+  <li class="service-cell" data-bus="{{ row.bus }}">
+    <h3 class="display-3 flex items-baseline gap-2.5"><span class="lamp shrink-0 translate-y-[-0.15em]" data-on="true"></span><span>{{ row.title }}<span class="sr-only"> ({{ row.label }})</span></span></h3>
+    <ul class="mt-3 flex flex-wrap gap-x-2 gap-y-2.5" aria-label="{{ t.services.seen_in }}">
+      {% for project in row.projects %}
+      <li><a class="tape tape-link" href="{{ project.href }}" style="--tape-turn: {% cycle '-1deg' '0.8deg' '-0.4deg' '1deg' %}">{{ project.name }}</a></li>
+      {% endfor %}
+    </ul>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
 <ul class="services">
   {% for row in services %}
   <li class="service" data-bus="{{ row.bus }}" id="bus-{{ row.bus }}">
@@ -13,7 +28,7 @@
       {% endif %}
     </div>
     <div class="service-seen">
-      <p class="legend text-ink-soft">{{ t.services.seen_in }}</p>
+      <p class="legend flex flex-wrap items-center gap-x-2 text-ink-soft">{{ t.services.seen_in }}<span class="service-bus inline-flex items-center gap-1.5" aria-hidden="true">· <span class="lamp" data-on="true"></span>{{ row.label }}</span></p>
       <ul class="mt-2 flex flex-wrap gap-x-2 gap-y-2.5">
         {% for project in row.projects %}
         <li><a class="tape tape-link" href="{{ project.href }}" style="--tape-turn: {% cycle '-1deg' '0.8deg' '-0.4deg' '1deg' %}">{{ project.name }}</a></li>
@@ -23,3 +38,4 @@
   </li>
   {% endfor %}
 </ul>
+{% endif %}

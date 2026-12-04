@@ -1,15 +1,15 @@
-{# One bound field: label, control, help and errors. Params: field, wide. The help's id is Django's own `aria-describedby` target (`<id>_helptext`). #}
+{# One bound field: label, control, help and errors. Params: field, wide. Django marks an invalid control with `aria-invalid` and points its `aria-describedby` at `<id>_helptext` and `<id>_error`: those ids live here, once each. #}
 {% if field.is_hidden %}{{ field }}{% elif field.field.widget.input_type == "checkbox" %}
 <div class="bs-field{% if wide %} bs-wide{% endif %}"{% if field.errors %} data-invalid{% endif %}>
   <label class="bs-check">{{ field }}<span class="bs-label">{{ field.label }}</span></label>
   {% if field.help_text %}<p class="bs-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}
-  {% for error in field.errors %}<p class="bs-error" id="{{ field.auto_id }}_error">{{ error }}</p>{% endfor %}
+  {% if field.errors %}<div class="grid gap-1.5" id="{{ field.auto_id }}_error">{% for error in field.errors %}<p class="bs-error">{{ error }}</p>{% endfor %}</div>{% endif %}
 </div>
 {% else %}
 <div class="bs-field{% if wide %} bs-wide{% endif %}"{% if field.errors %} data-invalid{% endif %}>
   <label class="bs-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required and not field.field.disabled %} <span class="bs-req" aria-hidden="true">*</span>{% endif %}</label>
   {{ field }}
   {% if field.help_text %}<p class="bs-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}
-  {% for error in field.errors %}<p class="bs-error" id="{{ field.auto_id }}_error">{{ error }}</p>{% endfor %}
+  {% if field.errors %}<div class="grid gap-1.5" id="{{ field.auto_id }}_error">{% for error in field.errors %}<p class="bs-error">{{ error }}</p>{% endfor %}</div>{% endif %}
 </div>
 {% endif %}

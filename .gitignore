@@ -3,7 +3,8 @@ __pycache__/
 *.pyc
 .env
 staticfiles/
-static/css/app.css
+/static/css/app.css
+/static/css/backstage.css
 .django_tailwind_cli/
 .impeccable/review/
 .impeccable/decision/

@@ -1,4 +1,4 @@
-{% load static tailwind_cli console %}<!doctype html>
+{% load static tailwind_cli icons %}<!doctype html>
 <html lang="{{ LANGUAGE_CODE }}" class="no-js">
 <head>
   <meta charset="utf-8">
@@ -39,18 +39,8 @@
   {% endif %}{% include "pwa/_head.html" %}
   <link rel="preload" href="{% static 'fonts/anybody-var.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{% static 'fonts/hanken-grotesk-var.woff2' %}" as="font" type="font/woff2" crossorigin>
-  {# Before first paint: mark scripts as available and apply a stored light choice. #}
-  <script nonce="{{ csp_nonce }}">
-    (function () {
-      var root = document.documentElement;
-      root.classList.replace("no-js", "js");
-      try {
-        var stored = localStorage.getItem("studio-light");
-        if (stored === "light" || stored === "dark") root.dataset.theme = stored;
-      } catch (error) {}
-    })();
-  </script>
-  {% tailwind_css %}
+  {% include "site/_light_boot.html" %}
+  {% tailwind_css "app" %}
   <script type="module" src="{% static 'js/app.js' %}"></script>
   {% if ld %}{{ ld|jsonld }}{% endif %}
   {% block head_extra %}{% endblock %}
@@ -94,7 +84,7 @@
     {% include "home/_contact.html" %}
   </main>
 
-  <footer class="well px-(--gutter) pt-16 pb-8 lg:pt-24">
+  <footer class="well px-(--gutter) pt-10 pb-8 lg:pt-14">
     <div class="band-inner">
       <p class="wordmark" data-reveal="wordmark">
         <span class="sr-only">{{ brand }}: {{ t.hero.title }}</span>
@@ -104,7 +94,7 @@
       </p>
       <p class="mt-5 max-w-[60ch] text-well-soft">{{ t.brand.hint }}</p>
 
-      <nav class="footer-nav mt-12" aria-label="{{ t.nav.footer }}">
+      <nav class="footer-nav mt-8" aria-label="{{ t.nav.footer }}">
         <ul class="legend grid content-start gap-3">
           <li><a href="{% url 'home:index' %}">{{ t.nav.home }}</a></li>
           <li><a href="{% url 'projects:index' %}">{{ t.nav.projects }}</a></li>

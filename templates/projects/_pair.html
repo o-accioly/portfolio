@@ -1,26 +1,36 @@
+{% load icons %}
 {% comment %}
-  A screen pair: the large capture in its device (notebook with a deck, monitor with a stand)
-  and the phone capture leaning in front. Hovering scrolls both pages.
-  Context: large (Shot or None), large_device, phone (Shot or None), alt, [eager].
+  A screen pair: the large capture in its device (notebook with a deck, monitor with a stand) and the
+  phone capture leaning in front. With `reel` (JSON from the selector), reel.js scrolls each page and
+  steps through the product's pages while the pair is on screen; without scripts the cover stays.
+  Context: large (Shot or None), large_device, phone (Shot or None), alt, reel, href, t, [eager].
 {% endcomment %}
-<div class="pair{% if not phone %} pair-solo{% endif %}{% if not large %} pair-phone-only{% endif %}">
-  {% if large %}
-  <div class="pair-large" data-device="{{ large_device }}">
-    <div class="pair-lid">
-      <div class="pair-screen" style="--ar: {{ large.ratio_css }}">
-        <img src="{{ large.full }}" width="{{ large.width }}" height="{{ large.height }}" alt="{{ alt }}"
-             {% if not eager %}loading="lazy" {% endif %}decoding="async" style="--pan: {{ large.pan_css }}; --dur: {{ large.duration_css }}">
-      </div>
-    </div>
-    {% if large_device == "laptop" %}<span class="pair-deck" aria-hidden="true"></span>{% else %}<span class="pair-neck" aria-hidden="true"></span><span class="pair-foot" aria-hidden="true"></span>{% endif %}
-  </div>
-  {% endif %}
-  {% if phone %}
-  <div class="pair-phone">
-    <div class="pair-screen" style="--ar: {{ phone.ratio_css }}">
-      <img src="{{ phone.full }}" width="{{ phone.width }}" height="{{ phone.height }}" alt="{% if large %}{% else %}{{ alt }}{% endif %}"
-           {% if not eager %}loading="lazy" {% endif %}decoding="async" style="--pan: {{ phone.pan_css }}; --dur: {{ phone.duration_css }}">
-    </div>
-  </div>
+<div class="pair-frame">
+  <a class="pair{% if not phone %} pair-solo{% endif %}{% if not large %} pair-phone-only{% endif %}" href="{{ href }}" tabindex="-1" aria-hidden="true"
+     {% if reel %}data-reel="{{ reel }}"{% endif %}>
+    {% if large %}
+    <span class="pair-large" data-device="{{ large_device }}">
+      <span class="pair-lid">
+        <span class="pair-screen" style="--ar: {{ large.ratio_css }}">
+          <img src="{{ large.full }}" width="{{ large.width }}" height="{{ large.height }}" alt="{{ alt }}"
+               {% if not eager %}loading="lazy" {% endif %}decoding="async">
+        </span>
+      </span>
+      {% if large_device == "laptop" %}<span class="pair-deck"></span>{% else %}<span class="pair-neck"></span><span class="pair-foot"></span>{% endif %}
+    </span>
+    {% endif %}
+    {% if phone %}
+    <span class="pair-phone">
+      <span class="pair-screen" style="--ar: {{ phone.ratio_css }}">
+        <img src="{{ phone.full }}" width="{{ phone.width }}" height="{{ phone.height }}" alt="{% if not large %}{{ alt }}{% endif %}"
+             {% if not eager %}loading="lazy" {% endif %}decoding="async">
+      </span>
+    </span>
+    {% endif %}
+  </a>
+  {% if reel %}
+  <button class="key key-small pair-toggle" type="button" data-reel-toggle aria-pressed="false" aria-label="{{ t.detail.reel }}" title="{{ t.detail.reel }}" hidden>
+    <span data-reel-pause>{% icon "pause" 14 %}</span><span data-reel-play hidden>{% icon "play" 14 %}</span>
+  </button>
   {% endif %}
 </div>

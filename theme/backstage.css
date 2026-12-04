@@ -1,0 +1,8 @@
+/* The back office's stylesheet (static/css/backstage.css): the desk plus the console's own layer,
+   with utilities from every template. Loaded only by templates/backstage/_head.html. */
+@import "./desk.css";
+@import "./components/backstage.css";
+
+@source "../templates";
+@source "../static/js";
+@source "../static/backstage";

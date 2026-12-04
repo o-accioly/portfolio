@@ -37,7 +37,7 @@
         </div>
         <div class="bs-who-keys">
           <a class="key key-well key-small" href="{% url 'backstage:account' %}"{% if nav_key == "account" %} aria-current="true"{% endif %}>{% bs_icon "user" 16 %}Account</a>
-          <button class="key key-well key-small" type="button" data-light aria-label="Light: auto">{% bs_icon "lamp" 16 %}<span data-light-text>Auto</span></button>
+          <button class="key key-well key-small" type="button" data-light data-label-auto="Auto" data-label-light="Light" data-label-dark="Dark" data-aria="Light" aria-label="Light: Auto">{% bs_icon "lamp" 16 %}<span data-light-text>Auto</span></button>
           <form method="post" action="{% url 'backstage:logout' %}">{% csrf_token %}
             <button class="key key-well key-small" type="submit">{% bs_icon "logout" 16 %}Sign out</button>
           </form>
