@@ -181,10 +181,18 @@ SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_AGE = 60 * 60 * 8
 
+# channels-redis waits for messages with a blocking BRPOP of 5 s, and redis-py 8 gives every socket a
+# 5 s read timeout by default: left alone, each idle WebSocket died after 5 s without its cleanup, and
+# every reconnect counted one more person on the page. The read timeout must outlast the BRPOP.
+CHANNEL_LAYER_SOCKET_TIMEOUT = 15
 CHANNEL_LAYERS = {
     "default": {
         "BACKEND": "channels_redis.core.RedisChannelLayer",
-        "CONFIG": {"hosts": [f"{REDIS_URL}/3"], "capacity": 500, "expiry": 10},
+        "CONFIG": {
+            "hosts": [{"address": f"{REDIS_URL}/3", "socket_timeout": CHANNEL_LAYER_SOCKET_TIMEOUT}],
+            "capacity": 500,
+            "expiry": 10,
+        },
     }
 }
 
