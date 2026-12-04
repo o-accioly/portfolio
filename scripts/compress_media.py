@@ -12,7 +12,7 @@ same encoder the backstage uses for uploads) and leaves beside it:
   is smaller, or when the old one breaks a rule (codec, size, frame rate, audio, `faststart`): a
   recording that was already lean is not degraded by a second lossy pass;
 - `<stem>.small.webm` / `<stem>.small.mp4`: the copy for phones;
-- `<stem>.webp`: the poster, the first frame that is not blank (the note in `<stem>.webp.json` says so);
+- `<stem>.webp`: the poster, the first frame that is not blank (its note in the manifest says so);
 - `<stem>.webm.json`: what was done (settings generation, hashes, duration). When the files on disk
   still match it, the recording is skipped; `--force` re-encodes from whatever is there now.
 
@@ -132,10 +132,10 @@ def conforms(path: Path, key: str) -> bool:
 
 
 def note_poster(base: Path, source: Path, at: float) -> None:
-    note = base.parent / f"{base.name}.webp.json"
-    data = json.loads(note.read_text(encoding="utf-8")) if note.exists() else {}
-    data["poster"] = f"Frame at {at:.1f} s of the recording {source.name}, taken by scripts/compress_media.py."
-    note.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    from capture import note  # the manifest has a single writer
+
+    poster = f"Frame at {at:.1f} s of the recording {source.name}, taken by scripts/compress_media.py."
+    note(base.parent / f"{base.name}.webp", poster=poster)
 
 
 def compress(base: Path, force: bool) -> tuple[int, int] | None:

@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-aula.mp4",
+  "duration": 28.44,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 576348,
+    "mp4": 707374,
+    "small_webm": 231895,
+    "small_mp4": 266237
+  },
+  "sha256": {
+    "webm": "8d94a8947ac91d3d3b88103c4d7d8ba1a34232b8265739949fcb76839f6d12c6",
+    "mp4": "28d72470b128a6f7f6054fc319a58a83e14905e672c46bb015640143a54ab5c3",
+    "small_webm": "935accae3f85143518073320997beaed2c4752d511c9048cdc0a198fe41f4c7c",
+    "small_mp4": "62425ae734a009f0086ed916b060241eca2c3633d9960fc89889202621ad07e0",
+    "poster": "f1292440644b63346119fc0e2aba401632d5fff87ff116628b4ceea5433bdfee"
+  }
+}

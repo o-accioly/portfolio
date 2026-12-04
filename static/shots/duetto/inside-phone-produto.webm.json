@@ -1,0 +1,23 @@
+{
+  "settings": 1,
+  "source": "inside-phone-produto.mp4",
+  "duration": 14.76,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [
+    "small_webm"
+  ],
+  "bytes": {
+    "webm": 605918,
+    "mp4": 631439,
+    "small_webm": 379337,
+    "small_mp4": 347244
+  },
+  "sha256": {
+    "webm": "63a6882bc401cac7092cc40c298b8daf897321fbd8e76aa44518f000cc0ac0ad",
+    "mp4": "fed0209b438fc28d9eeff40abc35969a4e593f801c37a28c6bd2ed873b42d5af",
+    "small_webm": "e0189021e30b21cf4df60b5c956f66ceb60add8e7677c3d5149547d2e2f08046",
+    "small_mp4": "820e762c51c17434bf2be8ba59d0b637258ed7ca3e68f34441b6622af952f3c9",
+    "poster": "20d6077565194d1f87933197b06f16715af0dd561fbadd5b7c69837e2c2cb18e"
+  }
+}

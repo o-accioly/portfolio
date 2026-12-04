@@ -1,0 +1,20 @@
+/* Sticky trial bar, floating WhatsApp button and the cookie card: not part of the page. */
+.mk-dock, .mk-wa-float, #dp-cookie { display: none !important; }
+/* Customer stories name client companies; the portfolio shows no third party by name. */
+.mk-proof { display: none !important; }
+/* The scroll-driven walkthrough shows one step at a time; a still shows every step with its screen. */
+@media (min-width: 1024px) {
+  .mk-walk__screens, .mk-walk__rail { display: none !important; }
+  .mk-walk__grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .mk-walk__list { padding-left: 0 !important; }
+  .mk-walk__steps { gap: clamp(3rem, 5vw, 4.5rem) !important; }
+  .mk-walk__step {
+    opacity: 1 !important; min-height: 0 !important; display: grid !important;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: clamp(3rem, 5vw, 5rem);
+  }
+  .mk-walk__step > :nth-child(1) { grid-column: 2; grid-row: 2; }
+  .mk-walk__step > :nth-child(2) { grid-column: 2; grid-row: 3; }
+  .mk-walk__step > :nth-child(3) { grid-column: 2; grid-row: 4; }
+  .mk-walk__step > .mk-walk__inline { display: block !important; grid-column: 1; grid-row: 1 / 6; margin-top: 0 !important; }
+}

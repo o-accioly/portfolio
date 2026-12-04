@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-daily.mp4",
+  "duration": 26.44,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 413145,
+    "mp4": 593901,
+    "small_webm": 162091,
+    "small_mp4": 226003
+  },
+  "sha256": {
+    "webm": "c668305470d71be5b07136c7ee67a83464de3828717186e2ad4bfee3052ff516",
+    "mp4": "583d7d94c19b29a355441215b3eab8f9565242484ed3d153d3f01fa8271080e6",
+    "small_webm": "2a8bf958dd444ba8dbf8720dfb18c7a059f602c7a40110c40ff30f32c23c8072",
+    "small_mp4": "42977bea7f24b3ca91a8a888bbb916f8b7fa64aa135ebadf6b1ff784f22d47bf",
+    "poster": "758e9c0d72aad5f7c35859582d8c570de4cc8ac506f01d927f112b10be004662"
+  }
+}

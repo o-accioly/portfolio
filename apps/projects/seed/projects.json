@@ -404,6 +404,15 @@
       "pt-br": "Anúncios no Mercado Livre",
       "es": "Publicaciones en Mercado Livre"
      }
+    },
+    {
+     "section": "inside",
+     "key": "loja",
+     "caption": {
+      "en": "The online store on the phone",
+      "pt-br": "A loja virtual no celular",
+      "es": "La tienda virtual en el celular"
+     }
     }
    ]
   },
@@ -1316,9 +1325,9 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "en": "Kaya Board public landing page",
-      "pt-br": "Landing pública do Kaya Board",
-      "es": "Landing pública de Kaya Board"
+      "en": "Authorized patients dashboard, with sample data",
+      "pt-br": "Painel de pacientes autorizados, com dados de exemplo",
+      "es": "Panel de pacientes autorizados, con datos de ejemplo"
      }
     },
     {
@@ -1328,15 +1337,6 @@
       "en": "Home page of a fictional brand",
       "pt-br": "Página inicial de uma marca fictícia",
       "es": "Página inicial de una marca ficticia"
-     }
-    },
-    {
-     "section": "monitor",
-     "key": "pacientes",
-     "caption": {
-      "en": "Authorized patients dashboard, with sample data",
-      "pt-br": "Painel de pacientes autorizados, com dados de exemplo",
-      "es": "Panel de pacientes autorizados, con datos de ejemplo"
      }
     },
     {
@@ -1364,15 +1364,6 @@
       "en": "Usage event timeline",
       "pt-br": "Timeline de eventos de uso",
       "es": "Línea de tiempo de eventos de uso"
-     }
-    },
-    {
-     "section": "monitor",
-     "key": "entrar",
-     "caption": {
-      "en": "Login screen",
-      "pt-br": "Tela de login",
-      "es": "Pantalla de inicio de sesión"
      }
     },
     {
@@ -1617,29 +1608,11 @@
     },
     {
      "section": "monitor",
-     "key": "conteudo",
+     "key": "trilha",
      "caption": {
-      "en": "Course content",
-      "pt-br": "Conteúdo do curso",
-      "es": "Contenido del curso"
-     }
-    },
-    {
-     "section": "monitor",
-     "key": "engajamento",
-     "caption": {
-      "en": "Engagement",
-      "pt-br": "Engajamento",
-      "es": "Participación"
-     }
-    },
-    {
-     "section": "monitor",
-     "key": "entrar",
-     "caption": {
-      "en": "Login screen",
-      "pt-br": "Tela de login",
-      "es": "Pantalla de inicio de sesión"
+      "en": "Learning path",
+      "pt-br": "Trilha de aprendizagem",
+      "es": "Ruta de aprendizaje"
      }
     },
     {
@@ -1653,11 +1626,29 @@
     },
     {
      "section": "monitor",
-     "key": "trilha",
+     "key": "engajamento",
      "caption": {
-      "en": "Learning path",
-      "pt-br": "Trilha de aprendizagem",
-      "es": "Ruta de aprendizaje"
+      "en": "Engagement",
+      "pt-br": "Engajamento",
+      "es": "Participación"
+     }
+    },
+    {
+     "section": "monitor",
+     "key": "conteudo",
+     "caption": {
+      "en": "Course content",
+      "pt-br": "Conteúdo do curso",
+      "es": "Contenido del curso"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "aula",
+     "caption": {
+      "en": "A lesson, from the course to marking it complete",
+      "pt-br": "Uma aula, do curso até marcar como concluída",
+      "es": "Una clase, del curso a marcarla como concluida"
      }
     }
    ]
@@ -1919,6 +1910,15 @@
       "pt-br": "Webhooks",
       "es": "Webhooks"
      }
+    },
+    {
+     "section": "inside",
+     "key": "reconectar",
+     "caption": {
+      "en": "Reconnecting a WhatsApp number and replying",
+      "pt-br": "Reconectando um número de WhatsApp e respondendo",
+      "es": "Reconectando un número de WhatsApp y respondiendo"
+     }
     }
    ]
   },
@@ -2157,6 +2157,15 @@
       "pt-br": "Categoria de mesas de som",
       "es": "Categoría de mesas de mezcla"
      }
+    },
+    {
+     "section": "inside",
+     "key": "produto",
+     "caption": {
+      "en": "From the home page to a product, on the phone",
+      "pt-br": "Da página inicial ao produto, no celular",
+      "es": "De la página de inicio al producto, en el celular"
+     }
     }
    ]
   },
@@ -2357,11 +2366,11 @@
     },
     {
      "section": "monitor",
-     "key": "quem-somos",
+     "key": "documentos",
      "caption": {
-      "en": "About us",
-      "pt-br": "Quem somos",
-      "es": "Quiénes somos"
+      "en": "Documents",
+      "pt-br": "Documentos",
+      "es": "Documentos"
      }
     },
     {
@@ -2613,15 +2622,6 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "en": "Overview",
-      "pt-br": "Visão geral",
-      "es": "Visión general"
-     }
-    },
-    {
-     "section": "monitor",
-     "key": "painel",
-     "caption": {
       "en": "Project panel",
       "pt-br": "Painel do projeto",
       "es": "Panel del proyecto"
@@ -2652,6 +2652,33 @@
       "en": "Extracted data",
       "pt-br": "Dados extraídos",
       "es": "Datos extraídos"
+     }
+    },
+    {
+     "section": "monitor",
+     "key": "caixa-de-entrada",
+     "caption": {
+      "en": "Inbox",
+      "pt-br": "Caixa de entrada",
+      "es": "Bandeja de entrada"
+     }
+    },
+    {
+     "section": "monitor",
+     "key": "assistente",
+     "caption": {
+      "en": "AI assistant connection (MCP)",
+      "pt-br": "Conexão do assistente de IA (MCP)",
+      "es": "Conexión del asistente de IA (MCP)"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "extrator",
+     "caption": {
+      "en": "A new extractor, from the analysis to the data",
+      "pt-br": "Um extrator novo, da análise aos dados",
+      "es": "Un extractor nuevo, del análisis a los datos"
      }
     }
    ]
@@ -3135,6 +3162,15 @@
       "en": "Minutes",
       "pt-br": "Ata",
       "es": "Acta"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "daily",
+     "caption": {
+      "en": "Two people filling in the daily at the same time",
+      "pt-br": "Duas pessoas preenchendo a daily ao mesmo tempo",
+      "es": "Dos personas llenando la daily al mismo tiempo"
      }
     }
    ]

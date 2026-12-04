@@ -7,8 +7,8 @@ Usage:
     .venv/bin/python scripts/capture.py --manifest      # only rebuild manifest.json
 
 Output: static/shots/<slug>/<device>-<page>.webp (first viewport) and
-        static/shots/<slug>/<device>-<page>-full.webp (scrolled page, capped), each with a
-        `.webp.json` note saying where the image came from.
+        static/shots/<slug>/<device>-<page>-full.webp (scrolled page, capped); `manifest.json`
+        describes them, with a note per image (`sources`) saying where it came from.
 
 Only public URLs are listed here. Screens behind a login come from a demonstration environment
 and follow the same names (see README > Prints); `capture_page` and `new_context` can be imported
@@ -28,6 +28,7 @@ from playwright.sync_api import Browser, BrowserContext, Page, sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "static" / "shots"
+MANIFEST = OUT / "manifest.json"
 
 # name -> (viewport width, viewport height, device scale factor, mobile?)
 DEVICES: dict[str, tuple[int, int, float, bool]] = {
@@ -56,23 +57,13 @@ SITES: dict[str, dict[str, str]] = {
         "home": "https://kayamind.com/",
         "relatorios": "https://kayamind.com/relatorios/",
     },
-    # The cover is the student area from a local demonstration; the public page is the login.
-    "kayaeducation": {
-        "entrar": "https://kayaeducation.com.br/",
-    },
-    # The public landing (dashboard.kayamind.com redirects here) and its login. The logged-in
-    # pages come from a local demonstration with fictional brands (README > Prints).
-    "kaya-board": {
-        "home": "https://kayabiz.com/",
-        "entrar": "https://kayabiz.com/usuario/entrar/",
-    },
     "duetto": {
         "home": "https://duettomusical.com.br/",
         "categoria": "https://duettomusical.com.br/categoria/mesa-de-som/",
     },
     "optimum": {
         "home": "https://optimumcapital.com.br/",
-        "quem-somos": "https://optimumcapital.com.br/quem-somos/",
+        "documentos": "https://optimumcapital.com.br/documentos/",
         "calculadora": "https://optimumcapital.com.br/calculadora/",
     },
     "explorando-gramado": {
@@ -86,11 +77,14 @@ SITES: dict[str, dict[str, str]] = {
 
 # Page order of the projects captured (partly) by hand from a demonstration environment; it wins
 # over SITES.
+# Their screens come from local demonstrations with fictional companies (docs/content.md).
 DEMO_ORDER: dict[str, list[str]] = {
-    "kaya-board": ["home", "ambiente", "pacientes", "precos", "console", "eventos", "entrar"],
-    "kayaeducation": ["home", "aula", "conteudo", "engajamento", "entrar", "painel", "trilha"],
+    "desbravador": ["home", "extrator", "execucoes", "dados", "caixa-de-entrada", "assistente"],
+    "kaya-board": ["home", "ambiente", "precos", "console", "eventos"],
+    "kayaeducation": ["home", "aula", "trilha", "painel", "engajamento", "conteudo"],
     "sabo": ["home", "consultas", "custo"],
     "standup": ["home", "operacional", "daily", "ata"],
+    "zipzap": ["home", "conversas", "instancia", "webhooks"],
 }
 
 # Order of the "inside" gallery (recordings and stills); names not listed follow, alphabetically.
@@ -98,11 +92,45 @@ INSIDE_ORDER: dict[str, list[str]] = {
     "kaya-board": ["landing", "painel", "filtro", "backstage"],
 }
 
-# Extra CSS per project, for what a public capture should leave out.
-SITE_CSS: dict[str, str] = {
-    # The landing names customer companies; the portfolio shows no third party by name.
-    "kaya-board": "section:has(> div > ul.uppercase) { display: none !important; }",
-}
+# Per project, what a capture leaves out or settles first: `capture_sites/<slug>.css` is injected
+# into the page, and `capture_sites/<slug>.js` (a function of the page name) runs once it settled.
+SITE_HOOKS = Path(__file__).resolve().parent / "capture_sites"
+
+
+def site_hook(slug: str, kind: str) -> str:
+    path = SITE_HOOKS / f"{slug}.{kind}"
+    return path.read_text(encoding="utf-8") if path.exists() else ""
+
+
+# Devices whose layout the product itself breaks: never captured, so the selector disables them.
+SKIP_DEVICES: dict[str, set[str]] = {"duetto": {"tablet"}}
+
+# Resolves once every video poster has loaded and every video with a source shows a frame.
+WAIT_MEDIA = """
+timeout => new Promise(resolve => {
+  const posters = [...document.querySelectorAll('video[poster]')].map(video => new Promise(ok => {
+    const image = new Image(); image.onload = ok; image.onerror = ok; image.src = video.poster;
+  }));
+  const frames = [...document.querySelectorAll('video')].filter(v => !v.poster && (v.currentSrc || v.querySelector('source')))
+    .map(video => new Promise(ok => {
+      video.preload = 'auto';
+      if (video.readyState >= 2) return ok();
+      video.addEventListener('loadeddata', ok, { once: true }); video.addEventListener('error', ok, { once: true });
+      try { video.load(); } catch (e) { ok(); }
+    }));
+  Promise.all([...posters, ...frames]).then(() => resolve(posters.length + frames.length));
+  setTimeout(() => resolve(-1), timeout);
+})
+"""
+
+# Images on screen that failed or never loaded: a capture with a broken-image icon is not kept quietly.
+BROKEN_IMAGES = """
+() => [...document.images].filter(image => {
+  const box = image.getBoundingClientRect();
+  const shown = box.width > 4 && box.height > 4 && getComputedStyle(image).visibility !== 'hidden';
+  return shown && image.currentSrc && !/\\.svg($|\\?)/.test(image.currentSrc) && (!image.complete || image.naturalWidth === 0);
+}).map(image => image.currentSrc.slice(0, 120))
+"""
 
 COVER = "home"
 FULL_PAGE_MAX_SCREENS = 5  # the cover
@@ -227,11 +255,28 @@ def _settle(page: Page, height: int, screens: int) -> None:
     page.wait_for_timeout(600)
 
 
-def note(target: Path, prompt: str) -> None:
-    """Say where an image came from, next to it (`<file>.json`)."""
-    created = datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
-    sidecar = target.with_name(target.name + ".json")
-    sidecar.write_text(json.dumps({"prompt": prompt, "createdAt": created}, indent=2) + "\n", encoding="utf-8")
+def read_manifest() -> dict:
+    return json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.exists() else {}
+
+
+def save_manifest(manifest: dict) -> None:
+    MANIFEST.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
+
+
+def note(target: Path, prompt: str = "", **extra: str) -> None:
+    """Say where an image came from: its entry in the project's `sources` of the manifest.
+
+    A `prompt` replaces the note and stamps it; `extra` fields (a poster's frame) are added to it.
+    """
+    manifest = read_manifest()
+    project = manifest.setdefault(target.parent.name, {"pages": {}, "inside": []})
+    entry = project.setdefault("sources", {}).setdefault(target.name, {})
+    if prompt:
+        created = datetime.now(UTC).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+        entry.clear()
+        entry.update(prompt=prompt, createdAt=created)
+    entry.update(extra)
+    save_manifest(manifest)
 
 
 def save_webp(png: bytes, target: Path, max_width: int, quality: int) -> None:
@@ -284,11 +329,22 @@ def capture_page(
         print("  the site answered with a bot-protection page; keeping what is on disk")
         return
     _dismiss_consent(page)
-    page.add_style_tag(content=HIDE_OVERLAYS + HIDE_WIDGETS + FREEZE_MOTION + SITE_CSS.get(slug, ""))
+    page.add_style_tag(content=HIDE_OVERLAYS + HIDE_WIDGETS + FREEZE_MOTION + site_hook(slug, "css"))
     clamped = _clamp_width(page, width)
     screens = FULL_PAGE_MAX_SCREENS if name == COVER else INNER_PAGE_MAX_SCREENS
+    script = site_hook(slug, "js")
+    if script:
+        page.evaluate(script, name)
     _settle(page, height, screens)
+    if page.evaluate(WAIT_MEDIA, IMAGE_WAIT_MS) == -1:
+        print("  some video posters did not load in time")
+    if script:
+        page.evaluate(script, name)  # content revealed by the scroll gets the same treatment
+        _settle(page, height, screens)
     _dismiss_consent(page)  # some banners only show after the first scroll
+    broken = page.evaluate(BROKEN_IMAGES)
+    if broken:
+        print(f"  BROKEN images, check this capture: {broken}")
     today = datetime.now(UTC).date().isoformat()
     origin = source or f"screenshot of the public page {url}"
     detail = ", clamped to the device width because the page overflows it" if clamped else ""
@@ -315,6 +371,8 @@ def capture(slugs: list[str], force: bool = False) -> None:
         browser = launch(playwright)
         for slug in slugs:
             for device in DEVICES:
+                if device in SKIP_DEVICES.get(slug, set()):
+                    continue
                 context = new_context(browser, device)
                 page = context.new_page()
                 for name, url in SITES[slug].items():
@@ -348,8 +406,10 @@ def write_manifest() -> None:
 
     `<device>-<page>.webp` and `<device>-<page>-full.webp` are captured pages;
     `inside-<device>-<name>.webp` are screens the author dropped in by hand, optionally with
-    a recording beside them (`inside-<device>-<name>.webm` / `.mp4`).
+    a recording beside them (`inside-<device>-<name>.webm` / `.mp4`). The notes on where each
+    image came from (`sources`) are kept for the files still on disk.
     """
+    previous = read_manifest()
     manifest: dict[str, dict] = {}
     for folder in sorted(path for path in OUT.iterdir() if path.is_dir()):
         pages: dict[str, dict[str, dict[str, list[int]]]] = {}
@@ -382,10 +442,11 @@ def write_manifest() -> None:
         pages = dict(sorted(pages.items(), key=lambda item: order.index(item[0]) if item[0] in order else len(order)))
         order = INSIDE_ORDER.get(folder.name, [])
         inside.sort(key=lambda item: order.index(item["name"]) if item["name"] in order else len(order))
-        manifest[folder.name] = {"pages": pages, "inside": inside}
-    target = OUT / "manifest.json"
-    target.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
-    print(f"manifest: {target.relative_to(ROOT)} ({len(manifest)} projects)")
+        notes = previous.get(folder.name, {}).get("sources", {})
+        sources = {name: notes[name] for name in sorted(notes) if (folder / name).exists()}
+        manifest[folder.name] = {"pages": pages, "inside": inside, "sources": sources}
+    save_manifest(manifest)
+    print(f"manifest: {MANIFEST.relative_to(ROOT)} ({len(manifest)} projects)")
 
 
 if __name__ == "__main__":
