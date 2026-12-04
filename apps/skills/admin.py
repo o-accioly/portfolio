@@ -70,7 +70,7 @@ class SkillGroupAdmin(BaseAdmin, TabbedTranslationAdmin):
 
     @admin.display(description="technologies", ordering="skill_total_count")
     def skill_total(self, obj: SkillGroup) -> int:
-        return obj.skill_total_count  # type: ignore[attr-defined]
+        return obj.skill_total_count  # type: ignore[attr-defined]  # annotated by get_queryset
 
 
 @admin.register(Skill)
@@ -102,7 +102,7 @@ class SkillAdmin(BaseAdmin, TabbedTranslationAdmin):
 
     @admin.display(description="projects", ordering="project_total_count")
     def project_total(self, obj: Skill) -> int:
-        return obj.project_total_count  # type: ignore[attr-defined]
+        return obj.project_total_count  # type: ignore[attr-defined]  # annotated by get_queryset
 
     @admin.action(description="Mark as build tools (not shown as product technology)", permissions=["change"])
     def mark_build_tool(self, request: HttpRequest, queryset: QuerySet[Skill]) -> None:

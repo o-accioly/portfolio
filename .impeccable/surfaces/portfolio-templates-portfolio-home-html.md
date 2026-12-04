@@ -1,13 +1,13 @@
 ---
 version: 1
 slug: "portfolio-templates-portfolio-home-html"
-primary_target: "portfolio/templates/portfolio/home.html"
-related_targets: ["portfolio/templates/portfolio/project_detail.html", "portfolio/templates/portfolio/projects.html", "portfolio/templates/portfolio/about.html", "portfolio/templates/portfolio/stack.html"]
+primary_target: "templates/home/home.html"
+related_targets: ["templates/projects/detail.html", "templates/projects/index.html", "templates/home/person.html", "templates/home/stack.html"]
 ---
 
 # Surface brief: site do portfólio (home + detalhe de projeto)
 
-Scope: `/` (home), `/projects/`, `/projects/<slug>/`, `/about/` e `/stack/`. Visitor mode: Experience.
+Scope: `/` (home), `/projects/`, `/projects/<slug>/`, `/gabriel-accioly/` e `/stack/`. Visitor mode: Experience.
 
 Audience and job: quem contrata para vaga (FDE / full-stack sênior) e quem contrata para projeto, com o mesmo peso. Os dois precisam ver, em segundos, produtos reais no ar e achar como falar com o autor.
 

@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import secrets
 import string
+from collections.abc import Callable, Iterable
 from typing import Any
 
 from django.contrib import messages
@@ -25,7 +26,7 @@ from django.views.generic import FormView, TemplateView
 
 from .. import permissions as perms
 from ..access import assignable_roles, can_edit_role, editable_roles, manageable_members
-from ..audit import record_audit
+from ..audit import diff, record_audit, snapshot
 from ..forms import MemberCreateForm, MemberForm, RoleForm
 from ..listing import BackstageListView, Filter, boolean_filter
 from ..mixins import Gated
@@ -41,6 +42,21 @@ def temporary_password() -> str:
     alphabet = [ch for ch in string.ascii_letters + string.digits if ch not in "IOlo01"]
     raw = "".join(secrets.choice(alphabet) for _ in range(20))
     return "-".join(raw[i : i + 5] for i in range(0, 20, 5))
+
+
+def checkbox_matrix(chosen: Iterable[str] | None, locked: Callable[[str], bool]) -> list[dict[str, Any]]:
+    """The catalog as rows of checkboxes (modules × actions), ticked when chosen."""
+    picked = set(chosen or [])
+    return [
+        {
+            **row,
+            "cells": [
+                None if cell is None else {**cell, "checked": cell["code"] in picked, "locked": locked(cell["code"])}
+                for cell in row["cells"]
+            ],
+        }
+        for row in perms.matrix()
+    ]
 
 
 class TeamView(BackstageListView):
@@ -108,7 +124,7 @@ class MemberCreateView(Gated, FormView):
                 role=data["role"],
                 must_change_password=True,
                 notes=data["notes"],
-                invited_by=self.request.user,
+                invited_by=self.access.user,
             )
             record_audit(
                 self.request,
@@ -119,6 +135,14 @@ class MemberCreateView(Gated, FormView):
         # Shown once, on the next page, then gone from the session.
         self.request.session[TEMP_PASSWORD_KEY] = {"member": membership.pk, "password": password}
         return HttpResponseRedirect(reverse("backstage:member", args=[membership.pk]))
+
+
+#: What a member's edit page changes besides the role (audited by name, not by id).
+MEMBER_FIELDS = ("is_active", "extra_permissions", "revoked_permissions", "notes")
+
+
+def _member_state(membership: Membership) -> dict[str, Any]:
+    return {"role": membership.role.name, **snapshot(membership, MEMBER_FIELDS)}
 
 
 class MemberEditView(Gated, FormView):
@@ -158,6 +182,7 @@ class MemberEditView(Gated, FormView):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
+        form, held = context["form"], self.access.permissions
         shown = self.request.session.pop(TEMP_PASSWORD_KEY, None)
         temp = shown.get("password") if isinstance(shown, dict) and shown.get("member") == self.membership.pk else ""
         context.update(
@@ -166,28 +191,11 @@ class MemberEditView(Gated, FormView):
             has_2fa=TotpDevice.objects.filter(user=self.membership.user).exists(),
             effective=sorted(self.membership.effective_permissions()),
             action_labels=list(perms.ACTION_LABELS.values()),
-            extra_matrix=self._matrix(context["form"], "extra_permissions", grant=True),
-            revoked_matrix=self._matrix(context["form"], "revoked_permissions", grant=False),
+            # A grant the viewer does not hold is locked; any revocation is open.
+            extra_matrix=checkbox_matrix(form["extra_permissions"].value(), lambda code: code not in held),
+            revoked_matrix=checkbox_matrix(form["revoked_permissions"].value(), lambda code: False),
         )
         return context
-
-    def _matrix(self, form, field: str, *, grant: bool) -> list[dict[str, Any]]:
-        """The catalog as checkboxes; a grant is locked when the viewer does not hold it."""
-        chosen = set(form[field].value() or [])
-        rows = []
-        for row in perms.matrix():
-            cells = [
-                None
-                if cell is None
-                else {
-                    **cell,
-                    "checked": cell["code"] in chosen,
-                    "locked": grant and cell["code"] not in self.access.permissions,
-                }
-                for cell in row["cells"]
-            ]
-            rows.append({**row, "cells": cells})
-        return rows
 
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         if request.POST.get("action") == "reset_2fa":
@@ -212,37 +220,23 @@ class MemberEditView(Gated, FormView):
     def form_valid(self, form: MemberForm) -> HttpResponse:
         membership = self.membership
         data = form.cleaned_data
-        before = {
-            "role": membership.role.name,
-            "is_active": membership.is_active,
-            "extra_permissions": list(membership.extra_permissions),
-            "revoked_permissions": list(membership.revoked_permissions),
-            "notes": membership.notes,
-        }
-        after = {
-            "role": data["role"].name,
-            "is_active": data["is_active"],
-            "extra_permissions": data["extra_permissions"],
-            "revoked_permissions": data["revoked_permissions"],
-            "notes": data["notes"],
-        }
-        changes = {k: [before[k], after[k]] for k in before if before[k] != after[k]}
-        if not changes:
-            messages.info(self.request, "Nothing changed.")
-            return HttpResponseRedirect(reverse("backstage:member", args=[membership.pk]))
+        page = HttpResponseRedirect(reverse("backstage:member", args=[membership.pk]))
+        before = _member_state(membership)
         with transaction.atomic():
             locked = Membership.objects.select_for_update().get(pk=membership.pk)
             locked.role = data["role"]
-            locked.is_active = data["is_active"]
-            locked.extra_permissions = data["extra_permissions"]
-            locked.revoked_permissions = data["revoked_permissions"]
-            locked.notes = data["notes"]
+            for field in MEMBER_FIELDS:
+                setattr(locked, field, data[field])
+            changes = diff(before, _member_state(locked))
+            if not changes:
+                messages.info(self.request, "Nothing changed.")
+                return page
             locked.full_clean()
             locked.save()
             action = "member.deactivate" if before["is_active"] and not data["is_active"] else "member.edit"
             record_audit(self.request, action, locked, changes=changes)
         messages.success(self.request, "Access updated.")
-        return HttpResponseRedirect(reverse("backstage:member", args=[membership.pk]))
+        return page
 
 
 # ---- roles --------------------------------------------------------------------------------------
@@ -305,29 +299,15 @@ class RoleEditView(Gated, FormView):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
-        form = context["form"]
-        chosen = set(form["permissions"].value() or [])
         editable = self.role is None or can_edit_role(self.access, self.role)
-        rows = []
-        for row in perms.matrix():
-            cells = []
-            for cell in row["cells"]:
-                if cell is None:
-                    cells.append(None)
-                    continue
-                cells.append(
-                    {
-                        **cell,
-                        "checked": cell["code"] in chosen,
-                        # Only what the viewer holds can be handed out.
-                        "locked": not editable or cell["code"] not in self.access.permissions,
-                    }
-                )
-            rows.append({**row, "cells": cells})
+        held = self.access.permissions
         context.update(
             role=self.role,
             editable=editable and self.can("team.manage"),
-            matrix=rows,
+            # Only what the viewer holds can be handed out.
+            matrix=checkbox_matrix(
+                context["form"]["permissions"].value(), lambda code: not editable or code not in held
+            ),
             action_labels=list(perms.ACTION_LABELS.values()),
             members=self.role.memberships.select_related("user") if self.role else [],
         )
@@ -340,17 +320,19 @@ class RoleEditView(Gated, FormView):
 
     def form_valid(self, form: RoleForm) -> HttpResponse:
         creating = self.role is None
-        if not creating and not form.has_changed():
-            messages.info(self.request, "Nothing changed.")
-            return HttpResponseRedirect(reverse("backstage:role", args=[self.role.pk]))
         fields = ["name", "slug", "description", "rank", "permissions"]
-        before = {} if creating else {f: getattr(Role.objects.get(pk=self.role.pk), f) for f in fields}
+        before = {}
+        if self.role is not None:
+            if not form.has_changed():
+                messages.info(self.request, "Nothing changed.")
+                return HttpResponseRedirect(reverse("backstage:role", args=[self.role.pk]))
+            # The form already changed `self.role` in place: read the stored row for the "before".
+            before = snapshot(Role.objects.get(pk=self.role.pk), fields)
         with transaction.atomic():
             role = form.save(commit=False)
             role.full_clean()
             role.save()
-            after = {f: getattr(role, f) for f in fields}
-            changes = {f: [before.get(f), after[f]] for f in fields if before.get(f) != after[f]}
+            changes = diff(before, snapshot(role, fields))
             record_audit(self.request, "role.add" if creating else "role.edit", role, changes=changes)
         messages.success(self.request, "Role saved.")
         return HttpResponseRedirect(reverse("backstage:role", args=[role.pk]))

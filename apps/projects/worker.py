@@ -19,8 +19,10 @@ from django.db import transaction
 from django.db.models import Q
 from django.utils import timezone
 
+from apps.core.audit import request_audit
+
 from . import media, uploads
-from .models import ScreenAsset, TranscodeJob, remove_file_on_commit
+from .models import AssetKind, ScreenAsset, TranscodeJob, remove_file_on_commit
 
 log = logging.getLogger(__name__)
 
@@ -76,21 +78,22 @@ def fail(job: TranscodeJob, message: str, now=None) -> str:
     return current.status
 
 
-def convert(job: TranscodeJob) -> dict:
-    with default_storage.open(job.original.name, "rb") as handle:
+def convert(job: TranscodeJob) -> dict[AssetKind, uploads.ProcessedFile]:
+    name = job.original.name
+    if not name:
+        raise ValidationError("The uploaded original is gone.", code="missing")
+    with default_storage.open(name, "rb") as handle:
         content = handle.read(uploads.VIDEO_MAX_BYTES + 1)
     if len(content) > uploads.VIDEO_MAX_BYTES:
         raise ValidationError("File too large.", code="too_large")
-    return uploads.transcode(content, job.original.name.rsplit(".", 1)[-1])
+    return uploads.transcode(content, name.rsplit(".", 1)[-1])
 
 
 def audit(job: TranscodeJob) -> Callable[[ScreenAsset, dict[str, list[Any]]], None]:
     """The audit entry of a finished conversion, in the uploader's name."""
 
     def record(asset: ScreenAsset, changes: dict[str, list[Any]]) -> None:
-        from apps.backstage.audit import record_audit
-
-        record_audit(
+        request_audit(
             None,
             "media.upload",
             asset,

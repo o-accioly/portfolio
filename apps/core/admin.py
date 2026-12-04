@@ -13,7 +13,6 @@ The goal is an admin that stays fast and readable as tables grow:
 from __future__ import annotations
 
 from collections.abc import Iterable
-from datetime import datetime, time, timedelta
 from typing import Any
 
 from django.contrib import admin
@@ -21,7 +20,8 @@ from django.contrib.admin import helpers
 from django.db.models import Model, QuerySet
 from django.http import HttpRequest
 from django.template.response import TemplateResponse
-from django.utils import timezone
+
+from . import periods
 
 
 class BaseAdmin(admin.ModelAdmin):
@@ -104,27 +104,23 @@ def request_memo(request: HttpRequest, key: str, build):
 
 
 class PeriodFilter(admin.SimpleListFilter):
-    """Today / 7 / 30 / 90 days on a date or datetime field (`field_name`), local midnight based."""
+    """The `periods.CHOICES` on a date or datetime field (`field_name`)."""
 
     title = "period"
     parameter_name = "period"
     field_name = "created_at"
-    PERIODS = (("1", "Today"), ("7", "Last 7 days"), ("30", "Last 30 days"), ("90", "Last 90 days"))
 
     def lookups(self, request, model_admin):
-        return self.PERIODS
+        return periods.CHOICES
 
     def queryset(self, request, queryset):
-        if self.value() not in dict(self.PERIODS):
+        value = self.value()
+        if value not in dict(periods.CHOICES):
             return queryset
-        start = timezone.localdate() - timedelta(days=int(self.value()) - 1)
+        days = int(value)
         field = queryset.model._meta.get_field(self.field_name)
-        since = (
-            start
-            if field.get_internal_type() == "DateField"
-            else timezone.make_aware(datetime.combine(start, time.min))
-        )
-        return queryset.filter(**{f"{self.field_name}__gte": since})
+        start = periods.start_day(days) if field.get_internal_type() == "DateField" else periods.since(days)
+        return queryset.filter(**{f"{self.field_name}__gte": start})
 
 
 def period_filter(field_name: str) -> type[PeriodFilter]:

@@ -13,10 +13,7 @@ from django.urls import include, path, re_path
 
 from apps.core import views as core_views
 from apps.home import views
-from apps.home.sitemaps import PortfolioSitemap
-
-admin.site.site_header = "Portfolio · oAccioly Faz"
-admin.site.site_title = "Portfolio"
+from apps.site.sitemaps import PortfolioSitemap
 
 urlpatterns = [
     path("health/", core_views.health, name="health"),
@@ -38,7 +35,7 @@ if settings.DEBUG:
     from django.conf.urls.static import static
 
     # Share-card sources for scripts/og_images.py; never served in production.
-    from apps.home import og
+    from apps.site import og
 
     urlpatterns += [path("og/<str:key>/", og.card, name="og-card")]
     # Uploaded screens; in production the `media` service (nginx) serves them.

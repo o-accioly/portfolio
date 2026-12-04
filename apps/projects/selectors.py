@@ -4,29 +4,26 @@ Views never query models directly; they ask here. Every projection is cached per
 the site's content version (`apps.core.cache`), so an admin edit shows on the next request and an
 unchanged site costs no query at all.
 
-Uploaded screen files (`ScreenAsset`) ride along the screens query as a JSON aggregate, so the
-listing keeps its fixed number of queries however many files there are.
+Uploaded screen files (`ScreenAsset`) ride along the screens query as a JSON aggregate
+(`ProjectScreen.objects.with_assets()`).
 """
 
 from __future__ import annotations
 
+import json
 from datetime import date
 from typing import Any
 
-from django.contrib.postgres.aggregates import JSONBAgg
 from django.core.files.storage import default_storage
-from django.db.models import Prefetch, Q
-from django.db.models.functions import JSONObject
 from django.urls import reverse
 from django.utils.translation import get_language
 
 from apps.core.cache import cached
-from apps.home.content import get_content
-from apps.skills.models import Skill
+from apps.site.content import get_content
 from apps.skills.selectors import skill_groups
 
 from .devices import DEFAULT_DEVICE, DEVICES, LARGE_DEVICES
-from .models import Project, ProjectLayer, ProjectScreen, SlugRedirect
+from .models import Project, ProjectScreen, SlugRedirect
 from .shots import AssetRef, Assets, Shot, inside_shots, shots_for
 
 METER_CELLS = 5
@@ -50,34 +47,8 @@ def _meters(project: Project, groups: list[dict[str, Any]]) -> list[dict[str, An
     return meters
 
 
-def screens_with_assets():
-    """Screens, each with `asset_rows`: its uploaded files as a JSON list (one query for all)."""
-    return ProjectScreen.objects.annotate(
-        asset_rows=JSONBAgg(
-            JSONObject(
-                device="assets__device",
-                kind="assets__kind",
-                file="assets__file",
-                width="assets__width",
-                height="assets__height",
-            ),
-            filter=Q(assets__isnull=False),
-            default=[],
-        )
-    )
-
-
-def _projects():
-    """Published projects with what a card needs: a fixed number of queries for any count."""
-    return Project.objects.published().prefetch_related(
-        Prefetch("skills", queryset=Skill.objects.with_group()),
-        "highlights",
-        Prefetch("screens", queryset=screens_with_assets()),
-    )
-
-
 def asset_index(screens: list[ProjectScreen]) -> Assets:
-    """`shots.Assets` from screens loaded by `screens_with_assets()`, in screen order."""
+    """`shots.Assets` from screens loaded by `ProjectScreen.objects.with_assets()`, in screen order."""
     index: Assets = {}
     for screen in screens:
         for row in getattr(screen, "asset_rows", None) or []:
@@ -132,8 +103,25 @@ def _card(project: Project, groups: list[dict[str, Any]]) -> dict[str, Any]:
         "phone": shots["phone"][0] if "phone" in shots else None,
         "laptop": shots[DEFAULT_DEVICE][0] if DEFAULT_DEVICE in shots else None,
         "large": large,
+        "reel": _reel(shots, large),
         "updated": project.updated_at.date(),
     }
+
+
+def _reel(shots: dict[str, list[Shot]], large: Shot | None) -> str:
+    """Every page of the product as `[{"l": large, "p": phone}]`, cover first, for `reel.js`.
+
+    The large screen keeps one device across pages, so the pair never changes shape mid-reel.
+    """
+    phones = {shot.page: shot for shot in shots.get("phone", [])}
+    if large is None:
+        return _reel_json([(None, shot) for shot in phones.values()])
+    return _reel_json([(shot, phones.get(shot.page)) for shot in shots[large.device]])
+
+
+def _reel_json(pages: list[tuple[Shot | None, Shot | None]]) -> str:
+    reel = [{"l": big.as_json() if big else None, "p": phone.as_json() if phone else None} for big, phone in pages]
+    return json.dumps(reel, separators=(",", ":"))
 
 
 def project_cards() -> list[dict[str, Any]]:
@@ -141,21 +129,16 @@ def project_cards() -> list[dict[str, Any]]:
 
     def build():
         groups = skill_groups()
-        return [_card(p, groups) for p in _projects()]
+        return [_card(p, groups) for p in Project.objects.published().for_listing()]
 
     return cached("cards", build)
 
 
 def project_detail(slug: str) -> dict[str, Any] | None:
     def build():
-        project = (
-            _projects()
-            .prefetch_related("facts", Prefetch("layers", queryset=ProjectLayer.objects.select_related("kind")))
-            .filter(slug=slug)
-            .first()
-        )
+        project = Project.objects.published().for_detail().filter(slug=slug).first()
         if project is None:
-            return False  # cached miss: an unknown slug costs no query on repeat
+            return None  # cached too: an unknown slug costs no query on repeat
         card = _card(project, skill_groups())
         card["facts"] = [[fact.label, fact.value] for fact in project.facts.all()]
         card["layers"] = [
@@ -169,8 +152,7 @@ def project_detail(slug: str) -> dict[str, Any] | None:
         ]
         return card
 
-    value = cached(f"project:{slug}", build)
-    return value or None
+    return cached(f"project:{slug}", build)
 
 
 def _screen_pairs(card: dict[str, Any]) -> list[dict[str, Any]]:
@@ -189,6 +171,7 @@ def _screen_pairs(card: dict[str, Any]) -> list[dict[str, Any]]:
                 "large": by_device.get(large_key) if large_key else None,
                 "large_device": large_key,
                 "phone": by_device.get("phone"),
+                "reel": _reel_json([(by_device.get(large_key) if large_key else None, by_device.get("phone"))]),
             }
         )
     return pairs

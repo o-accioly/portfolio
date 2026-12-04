@@ -31,11 +31,10 @@ ignore = [
 "config/settings/*.py" = ["F401", "F403", "F405"]
 "**/tests/*.py" = ["S101", "S105", "S106"]
 "**/migrations/*.py" = ["E501", "RUF012"]
-"apps/portfolio/content/*" = ["E501"]
+"apps/site/content/*" = ["E501"]
 "scripts/*.py" = ["S603", "S607", "E402"]
 # Release tooling reads git history by design, on the CI runner, over refs the repo produced.
-"apps/core/changelog_lint.py" = ["S603", "S607"]
-"apps/core/release_guard.py" = ["S603", "S607"]
+"scripts/ci/*.py" = ["S603", "S607"]
 
 [tool.ruff.format]
 quote-style = "double"
@@ -51,6 +50,12 @@ ignore_missing_imports = true
 check_untyped_defs = true
 warn_unused_ignores = true
 warn_redundant_casts = true
+# django-modeltranslation swaps the managers of translated models at runtime for classes generated on
+# the fly, which the django-stubs plugin cannot resolve statically.
+disable_error_code = ["django-manager-missing"]
+# The same generated managers break mypy's incremental cache on the second run ("Cannot find module
+# for modeltranslation.manager.MultilingualManager"); a cold run is reliable and takes seconds.
+incremental = false
 exclude = ["migrations/", "/tests/", "\\.venv/", "scripts/"]
 
 [[tool.mypy.overrides]]
@@ -65,8 +70,8 @@ django_settings_module = "config.settings.testing"
 # ---------------------------------------------------------------------------
 [tool.bandit]
 exclude_dirs = ["tests", "migrations", ".venv"]
-# B101 assert (tests only); B404/B603/B607: the release tooling runs git by design (see ruff above).
-skips = ["B101", "B404", "B603", "B607"]
+# B101 assert (tests only). The one subprocess in `apps` (ffmpeg) carries its own `nosec` reasons.
+skips = ["B101"]
 
 # ---------------------------------------------------------------------------
 # Towncrier: release notes from one-line fragments in changelog.d/

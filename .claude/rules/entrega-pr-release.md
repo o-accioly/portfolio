@@ -10,7 +10,7 @@ substitui verde online. Não re-rode job verde.
 - `/pr` — guardas, pré-voo, `check_diff.py`, fragmento, commit, `/audit`, push, PR `--base main` com o
   corpo padrão e o CI acompanhado (`gh pr checks --watch`). Não mergeia sem pedido do autor.
 - `/release` — fragmentos no `CHANGELOG.md`, versão nova, PR de release, tag `vX.Y.Z`, guarda
-  (`apps.core.release_guard`) e o workflow `release.yml`, que implanta no Dokploy e espera `/health/`.
+  (`scripts/ci/release_guard.py`) e o workflow `release.yml`, que implanta no Dokploy e espera `/health/`.
   **Não existe deploy sem release.**
 
 `/pr` e `/audit` vencem os equivalentes de plugin; `/code-review` não substitui `/audit`.

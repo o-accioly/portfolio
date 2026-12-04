@@ -12,5 +12,5 @@ pessoa vê ("A página de cada projeto…", "O site…"), sem nome de biblioteca
 Segurança se descreve pela proteção, nunca pela brecha. O `<slug>` é interno e não aparece.
 
 Na release, `towncrier build --version X.Y.Z` junta os fragmentos em `CHANGELOG.md` e apaga os
-arquivos (ver "Release" no `README.md`). A catraca `python -m apps.core.changelog_lint` roda no CI e
+arquivos (ver "Release" em `docs/operations.md`). A catraca `python scripts/ci/changelog_lint.py` roda no CI e
 reprova nome fora do padrão, frase com cara de commit e branch que muda código sem fragmento.

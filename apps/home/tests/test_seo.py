@@ -9,9 +9,9 @@ from django.urls import reverse
 from django.utils import translation
 from django.utils.html import escape
 
-from apps.home.content import get_content
 from apps.profile.models import Profile
 from apps.projects.models import Project, ProjectScreen
+from apps.site.content import get_content
 
 LANGUAGES = ("pt-br", "en", "es")
 PAGES = ("home:index", "projects:index", "home:stack")

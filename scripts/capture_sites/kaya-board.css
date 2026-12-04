@@ -1,0 +1,2 @@
+/* The landing names customer companies; the portfolio shows no third party by name. */
+section:has(> div > ul.uppercase) { display: none !important; }

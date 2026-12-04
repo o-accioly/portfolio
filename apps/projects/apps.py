@@ -10,6 +10,8 @@ class ProjectsConfig(AppConfig):
     def ready(self) -> None:
         from apps.core.cache import invalidate_on_change
 
+        from . import signals
         from .models import Project
 
         invalidate_on_change(*self.get_models(), m2m=(Project.skills.through,))
+        signals.connect()

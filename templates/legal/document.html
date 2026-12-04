@@ -2,17 +2,12 @@
 
 {% block content %}
 {# ---------------------------------------------------------------- title #}
-<section class="band pt-8! pb-12!" aria-labelledby="legal-title">
+<section class="band band-head" aria-labelledby="legal-title">
   <div class="band-inner">
-    <nav class="crumbs legend" aria-label="{{ t.nav.breadcrumb }}">
-      <ol>
-        <li><a class="nav-link" href="{% url 'home:index' %}">{{ t.nav.home }}</a></li>
-        <li><span aria-current="page">{{ document.title }}</span></li>
-      </ol>
-    </nav>
-    <h1 class="display-1 mt-8" id="legal-title" style="--chars: {{ document.title|length }}">{{ document.title }}</h1>
-    <p class="lead mt-6 text-ink-soft">{{ document.summary }}</p>
-    <div class="legal-meta mt-8">
+    {% include "site/_crumbs.html" with trail=crumbs current=document.title %}
+    <h1 class="display-1 mt-5" id="legal-title" style="--chars: {{ document.title|length }}">{{ document.title }}</h1>
+    <p class="lead mt-4 text-ink-soft">{{ document.summary }}</p>
+    <div class="legal-meta mt-6">
       <p class="legend tabular legal-version"><span class="lamp" data-bus="data" data-on="true"></span>{{ version_label }}</p>
       <p><span class="legend text-ink-soft">{{ t.legal.effective }}</span>
         <time class="tabular" datetime="{{ document.effective_date|date:'Y-m-d' }}">{{ document.effective_date|date:"DATE_FORMAT" }}</time></p>
@@ -21,7 +16,7 @@
 </section>
 
 {# ---------------------------------------------------------------- body with its contents #}
-<section class="band groove pt-12!">
+<section class="band band-tight-top groove">
   <div class="band-inner legal-layout">
     <nav class="legal-toc" aria-labelledby="legal-toc-title">
       <h2 class="legend text-ink-soft" id="legal-toc-title">{{ t.legal.toc }}</h2>

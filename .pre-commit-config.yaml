@@ -36,7 +36,7 @@ repos:
     hooks:
       - id: changelog-lint
         name: release-note fragments
-        entry: python -m apps.core.changelog_lint
+        entry: python scripts/ci/changelog_lint.py
         language: system
         files: ^changelog\.d/
         pass_filenames: false

@@ -163,6 +163,24 @@ class OneEntryPerWriteTests(BackstageTestCase):
         self.assertEqual(AuditLog.objects.filter(action="project.publish").count(), 3)
         self.assertEqual(Project.objects.filter(pk__in=[p.pk for p in projects], is_published=True).count(), 3)
 
+    def test_admin_publish_action_writes_the_admin_history_and_the_trail(self) -> None:
+        from django.contrib.admin.models import LogEntry
+        from django.contrib.auth import get_user_model
+
+        admin_user = get_user_model().objects.create_superuser("root", "root@example.test", "a-long-test-password")
+        self.client.force_login(admin_user)
+        projects = list(Project.objects.all()[:2])
+        Project.objects.filter(pk__in=[p.pk for p in projects]).update(is_published=False)
+        response = self.client.post(
+            reverse("admin:projects_project_changelist"),
+            {"action": "publish", "_selected_action": [p.pk for p in projects]},
+        )
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(Project.objects.filter(pk__in=[p.pk for p in projects], is_published=True).count(), 2)
+        entries = AuditLog.objects.filter(action="project.publish", actor=admin_user)
+        self.assertEqual(entries.count(), 2)
+        self.assertEqual(LogEntry.objects.filter(user=admin_user).count(), 2)
+
     def test_failed_write_leaves_no_entry(self) -> None:
         response = self.client.post(
             reverse("backstage:legal_document", args=[LegalDocument.objects.first().pk]),

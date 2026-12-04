@@ -12,8 +12,6 @@ leak, say), and a leaked `SECRET_KEY` alone must not open them.
 
 A **box** is `v1.<key id>.<base64url(nonce ‖ AES-GCM ciphertext ‖ tag)>`, with a context string as
 associated data (`backstage-totp:<user id>`): a box copied to another row does not open there.
-
-This module imports nothing from the app's models, so settings files may import `DEV_TOTP_KEY`.
 """
 
 from __future__ import annotations
@@ -31,8 +29,6 @@ from django.core.exceptions import ImproperlyConfigured
 MIN_KEY_LENGTH = 43
 #: A long key made of a handful of characters ("aaaa…", "abab…") is not random: refuse it.
 MIN_DISTINCT_CHARACTERS = 16
-#: Development and test settings only; the deploy check refuses it.
-DEV_TOTP_KEY = "dev-only-backstage-totp-key-not-a-secret-0123456789"
 VERSION = "v1"
 NONCE_BYTES = 12
 

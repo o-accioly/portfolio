@@ -2,9 +2,12 @@
    The same enamel, grooves, lamps and keys as the public site, set for work instead of a show:
    fixed rem type (no clamp), Hanken Grotesk for everything you read, the extended Anybody only for
    silk-screened legends and the page title, the well as the sidebar, yellow as "on / selected",
-   red as the action. Panels are divided by grooves; nothing but keys and toasts casts a shadow. */
+   red as the action. Panels are divided by grooves; nothing but keys and toasts casts a shadow.
+   One class per part, reused by every screen through `templates/backstage/components/`.
+   Its own cascade layer, after the site's components (`theme/app.css`): a backstage part refines a
+   desk part without doubling classes, and Tailwind utilities still win over both. */
 
-@layer components {
+@layer backstage {
   /* ------------------------------------------------------------ shell */
 
   .bs-body {
@@ -22,8 +25,7 @@
     grid-template-columns: var(--bs-side) minmax(0, 1fr);
     min-height: 100svh;
   }
-  /* `.well` sets `position: relative` later in the cascade: these selectors name both classes. */
-  .bs-side.well {
+  .bs-side {
     position: sticky;
     top: 0;
     display: flex;
@@ -157,9 +159,14 @@
     border-bottom: 1px solid var(--groove-a);
     box-shadow: 0 1px 0 var(--groove-b);
   }
-  /* This sheet loads before the site's own parts: overrides of `.key` carry the class twice. */
-  .key.bs-menu-key {
+  .bs-menu-key {
     display: none;
+  }
+  .bs-top-keys {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: auto;
   }
   .bs-crumbs {
     display: flex;
@@ -176,6 +183,53 @@
     color: var(--ink);
     text-decoration: underline;
   }
+  .bs-crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.15rem 0.3rem;
+    min-width: 0;
+    font-size: 0.875rem;
+  }
+  .bs-crumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+  .bs-crumbs [aria-current="page"] {
+    color: var(--ink);
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 22ch;
+  }
+  .bs-crumb-sep {
+    display: inline-flex;
+    opacity: 0.6;
+  }
+  .bs-kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.4rem;
+    height: 1.35rem;
+    padding: 0 0.3rem;
+    border: 1px solid var(--groove-a);
+    border-bottom-width: 2px;
+    border-radius: 3px;
+    background: var(--face-down);
+    color: var(--ink-soft);
+    font-family: inherit;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    white-space: nowrap;
+  }
+  .bs-palette-key .bs-kbd {
+    margin-left: 0.15rem;
+  }
   .bs-head {
     display: flex;
     flex-wrap: wrap;
@@ -183,6 +237,16 @@
     justify-content: space-between;
     gap: 0.75rem 1.5rem;
     margin-bottom: 1.25rem;
+  }
+  .bs-head-text {
+    min-width: 0;
+  }
+  .bs-head-status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.9rem;
+    margin-top: 0.5rem;
   }
   .bs-title {
     font-family: var(--font-display);
@@ -192,6 +256,25 @@
     line-height: 1.1;
     letter-spacing: -0.01em;
     overflow-wrap: anywhere;
+  }
+  .bs-count-badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.9rem;
+    height: 1.6rem;
+    margin-left: 0.35rem;
+    padding: 0 0.45rem;
+    border: 1px solid var(--groove-a);
+    border-radius: 3px;
+    background: var(--face-down);
+    color: var(--ink-soft);
+    font-family: var(--font-sans, inherit);
+    font-size: 0.8125rem;
+    font-stretch: 100%;
+    font-weight: 600;
+    letter-spacing: 0;
+    vertical-align: 0.3em;
+    box-shadow: inset 0 1px 0 var(--groove-a);
   }
   .bs-lede {
     margin-top: 0.35rem;
@@ -253,48 +336,19 @@
     overflow-wrap: anywhere;
   }
 
-  /* The readout strip: one row of values cut by grooves, not a row of cards. */
-  .bs-readout {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-    border: 1px solid var(--groove-a);
-    border-radius: 3px;
-    background: var(--face-up);
-    box-shadow: inset 0 1px 0 var(--groove-b);
-  }
-  .bs-readout > div {
-    display: grid;
-    gap: 0.2rem;
-    padding: 0.9rem 1rem;
-    border-right: 1px solid var(--groove-a);
-  }
-  .bs-readout > div:last-child {
-    border-right: 0;
-  }
-  .bs-readout-value {
-    font-size: 1.375rem;
-    font-weight: 650;
-    line-height: 1.2;
-  }
 
   /* ------------------------------------------------------------ keys (console sizes) */
 
-  .key.bs-key {
-    min-height: 2.5rem;
-    padding: 0.45rem 0.85rem;
-    font-size: 0.6875rem;
-  }
-  .bs-key[disabled],
   .key[disabled] {
     opacity: 0.45;
     cursor: not-allowed;
     transform: none;
   }
-  .key.key-danger {
+  .key-danger {
     border-color: color-mix(in oklab, var(--cap-red) 60%, var(--groove-a));
     color: color-mix(in oklab, var(--cap-red) 78%, var(--ink));
   }
-  .key.key-danger:hover {
+  .key-danger:hover {
     background: color-mix(in oklab, var(--cap-red) 14%, var(--face-up));
   }
   .bs-link {
@@ -417,22 +471,6 @@
   }
   .bs-form-grid .bs-wide {
     grid-column: 1 / -1;
-  }
-  .bs-form-actions {
-    position: sticky;
-    bottom: 0;
-    z-index: 20;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 0.6rem;
-    margin-top: 1.25rem;
-    padding: 0.75rem 0;
-    background: color-mix(in oklab, var(--face) 92%, transparent);
-    backdrop-filter: blur(6px);
-    border-top: 1px solid var(--groove-a);
-    box-shadow: inset 0 1px 0 var(--groove-b);
   }
   .bs-honeypot {
     position: absolute !important;
@@ -565,6 +603,17 @@
     background: var(--face-down);
     color: var(--ink);
   }
+  a.bs-chip {
+    color: var(--ink);
+    text-decoration: none;
+    padding-right: 0.45rem;
+  }
+  a.bs-chip:hover {
+    background: var(--face-down);
+  }
+  a.bs-chip .bs-icon {
+    color: var(--ink-soft);
+  }
   .bs-count {
     margin-left: auto;
     color: var(--ink-soft);
@@ -630,15 +679,6 @@
   [aria-sort="descending"] .bs-sort {
     color: var(--ink);
   }
-  .bs-thumb {
-    width: 4.5rem;
-    height: 2.8rem;
-    border-radius: 2px;
-    background: var(--well);
-    object-fit: cover;
-    object-position: top;
-    box-shadow: inset 0 0 0 1px var(--well-groove);
-  }
   .bs-status {
     display: inline-flex;
     align-items: center;
@@ -681,6 +721,37 @@
     display: flex;
     gap: 0.4rem;
   }
+  .bs-pager-keys li {
+    display: flex;
+  }
+  .bs-pager-keys .key {
+    min-width: 2.75rem;
+  }
+  .bs-pager-keys .key[aria-current="page"] {
+    background: var(--face-down);
+    box-shadow: inset 0 1px 2px var(--groove-a);
+  }
+  .bs-pager-keys .key[aria-current="page"] .lamp {
+    --cap: var(--cap-yellow);
+  }
+  .bs-pager-keys .key[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .bs-pager-gap {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    color: var(--ink-soft);
+  }
+  .bs-seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .bs-seg .key > .lamp {
+    --cap: var(--cap-yellow);
+  }
 
   .bs-empty {
     display: grid;
@@ -692,9 +763,44 @@
     font-weight: 650;
     font-size: 1.0625rem;
   }
+  .bs-empty-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 0.25rem;
+    border-radius: 3px;
+    background: var(--well);
+    color: var(--cap-yellow);
+    box-shadow: inset 0 0 0 1px var(--well-groove);
+  }
+  .bs-empty[data-variant="ok"] .bs-empty-icon,
+  .bs-empty[data-variant="nodata"] .bs-empty-icon {
+    color: var(--well-soft);
+  }
+  .bs-empty > .bs-muted {
+    max-width: 52ch;
+  }
+  .bs-empty > .key {
+    margin-top: 0.35rem;
+  }
+  .bs-empty-compact {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.85rem;
+    padding: 1.1rem 1rem;
+  }
+  .bs-empty-compact .bs-empty-icon {
+    grid-row: span 2;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0;
+  }
+  .bs-empty-compact .bs-empty-title {
+    font-size: 0.9375rem;
+  }
 
   /* The bulk bar: the selection's own strip, in the well, stuck to the bottom of the list. */
-  .bs-bulk.well {
+  .bs-bulk {
     position: sticky;
     bottom: 0.75rem;
     z-index: 25;
@@ -712,7 +818,13 @@
   }
   .bs-bulk-count {
     margin-right: auto;
+    color: var(--well-ink);
     font-weight: 600;
+  }
+  .bs-bulk-div {
+    width: 1px;
+    align-self: stretch;
+    background: var(--well-groove);
   }
 
   /* ------------------------------------------------------------ toasts */
@@ -822,14 +934,6 @@
     --cap: var(--cap-yellow);
     align-self: center;
   }
-  .bs-quick {
-    display: grid;
-    gap: 0.5rem;
-    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-  }
-  .bs-quick .key {
-    justify-content: flex-start;
-  }
 
   /* ------------------------------------------------------------ media */
 
@@ -902,8 +1006,7 @@
     --cap: var(--cap-yellow);
   }
   /* A static capture is "on" too, in the panel's own ink: only an upload lights the signal. */
-  .bs-kind[data-source="static"] .lamp,
-  .bs-status .lamp.lamp-static {
+  .bs-kind[data-source="static"] .lamp {
     --cap: var(--ink-soft);
   }
   .bs-kind form {
@@ -967,6 +1070,16 @@
   }
   .bs-disclose > summary:hover {
     background: color-mix(in oklab, var(--face-up) 70%, var(--face));
+  }
+
+  /* A video waiting for the media worker, under its device. */
+  .bs-job {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.8125rem;
+  }
+  .bs-danger-fold > summary .lamp {
+    margin-right: 0.15rem;
   }
 
   /* ------------------------------------------------------------ permission matrix */
@@ -1143,100 +1256,6 @@
   .bs-auth-body .bs-disclose > summary:hover {
     background: transparent;
     color: var(--well-ink);
-  }
-
-  /* ------------------------------------------------------------ narrow screens */
-
-  /* ============================================================ the component layer
-     Diapasão's backstage anatomy (page head with count and actions, KPIs with context, quick
-     actions, attention strip, list → detail with row links, floating bulk bar, sticky action bar,
-     danger zone, confirmation dialog, command palette) in the desk's own materials: panels cut
-     by grooves, the well, keys, lamps. One class per part, reused by every screen through
-     `templates/backstage/components/`. */
-
-  /* ------------------------------------------------------------ page head and top bar */
-
-  .bs-head-text {
-    min-width: 0;
-  }
-  .bs-head-status {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem 0.9rem;
-    margin-top: 0.5rem;
-  }
-  .bs-count-badge {
-    display: inline-grid;
-    place-items: center;
-    min-width: 1.9rem;
-    height: 1.6rem;
-    margin-left: 0.35rem;
-    padding: 0 0.45rem;
-    border: 1px solid var(--groove-a);
-    border-radius: 3px;
-    background: var(--face-down);
-    color: var(--ink-soft);
-    font-family: var(--font-sans, inherit);
-    font-size: 0.8125rem;
-    font-stretch: 100%;
-    font-weight: 600;
-    letter-spacing: 0;
-    vertical-align: 0.3em;
-    box-shadow: inset 0 1px 0 var(--groove-a);
-  }
-  .bs-top-keys {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-left: auto;
-  }
-  .bs-crumbs ol {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.15rem 0.3rem;
-    min-width: 0;
-    font-size: 0.875rem;
-  }
-  .bs-crumbs li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    min-width: 0;
-  }
-  .bs-crumbs [aria-current="page"] {
-    color: var(--ink);
-    font-weight: 600;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    max-width: 22ch;
-  }
-  .bs-crumb-sep {
-    display: inline-flex;
-    opacity: 0.6;
-  }
-  .bs-kbd {
-    display: inline-grid;
-    place-items: center;
-    min-width: 1.4rem;
-    height: 1.35rem;
-    padding: 0 0.3rem;
-    border: 1px solid var(--groove-a);
-    border-bottom-width: 2px;
-    border-radius: 3px;
-    background: var(--face-down);
-    color: var(--ink-soft);
-    font-family: inherit;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    text-transform: none;
-    white-space: nowrap;
-  }
-  .bs-palette-key .bs-kbd {
-    margin-left: 0.15rem;
   }
 
   /* ------------------------------------------------------------ KPIs: a number never stands alone */
@@ -1422,95 +1441,12 @@
     top: 4.5rem;
   }
 
-  /* ------------------------------------------------------------ chips, pager, segmented keys */
-
-  a.bs-chip {
-    color: var(--ink);
-    text-decoration: none;
-    padding-right: 0.45rem;
-  }
-  a.bs-chip:hover {
-    background: var(--face-down);
-  }
-  a.bs-chip .bs-icon {
-    color: var(--ink-soft);
-  }
-  .bs-pager-keys li {
-    display: flex;
-  }
-  .bs-pager-keys .key {
-    min-width: 2.75rem;
-  }
-  .bs-pager-keys .key[aria-current="page"] {
-    background: var(--face-down);
-    box-shadow: inset 0 1px 2px var(--groove-a);
-  }
-  .bs-pager-keys .key[aria-current="page"] .lamp {
-    --cap: var(--cap-yellow);
-  }
-  .bs-pager-keys .key[aria-disabled="true"] {
-    opacity: 0.45;
-    cursor: default;
-  }
-  .bs-pager-gap {
-    display: grid;
-    place-items: center;
-    width: 1.5rem;
-    color: var(--ink-soft);
-  }
-  .bs-seg {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-  .bs-seg .key > .lamp {
-    --cap: var(--cap-yellow);
-  }
-
-  /* ------------------------------------------------------------ empty states: what happened, then what to do */
-
-  .bs-empty-icon {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    margin-bottom: 0.25rem;
-    border-radius: 3px;
-    background: var(--well);
-    color: var(--cap-yellow);
-    box-shadow: inset 0 0 0 1px var(--well-groove);
-  }
-  .bs-empty[data-variant="ok"] .bs-empty-icon,
-  .bs-empty[data-variant="nodata"] .bs-empty-icon {
-    color: var(--well-soft);
-  }
-  .bs-empty > .bs-muted {
-    max-width: 52ch;
-  }
-  .bs-empty > .key {
-    margin-top: 0.35rem;
-  }
-  .bs-empty-compact {
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 0.85rem;
-    padding: 1.1rem 1rem;
-  }
-  .bs-empty-compact .bs-empty-icon {
-    grid-row: span 2;
-    width: 2.5rem;
-    height: 2.5rem;
-    margin: 0;
-  }
-  .bs-empty-compact .bs-empty-title {
-    font-size: 0.9375rem;
-  }
-
   /* ------------------------------------------------------------ forms: required mark, action bar, danger zone */
 
   .bs-req {
     color: color-mix(in oklab, var(--cap-red) 80%, var(--ink));
   }
-  .bs-actionbar.well {
+  .bs-actionbar {
     position: sticky;
     bottom: 0.75rem;
     z-index: 25;
@@ -1589,17 +1525,6 @@
     color: var(--ink);
   }
 
-  /* ------------------------------------------------------------ bulk bar: the selection's own strip */
-
-  .bs-bulk-div {
-    width: 1px;
-    align-self: stretch;
-    background: var(--well-groove);
-  }
-  .bs-bulk-count {
-    color: var(--well-ink);
-  }
-
   /* ------------------------------------------------------------ confirmation dialog */
 
   .bs-modal {
@@ -1638,12 +1563,12 @@
     gap: 0.5rem;
     margin-top: 0.25rem;
   }
-  .bs-modal .key.key-danger {
+  .bs-modal .key-danger {
     background: color-mix(in oklab, var(--cap-red) 85%, var(--well));
     border-color: transparent;
     color: var(--well-ink);
   }
-  .bs-modal .key.key-danger[data-tone="primary"] {
+  .bs-modal .key-danger[data-tone="primary"] {
     background: var(--cap-yellow);
     color: var(--marker);
   }
@@ -1757,16 +1682,6 @@
     gap: 0.25rem;
   }
 
-  /* A video waiting for the media worker, under its device. */
-  .bs-job {
-    display: grid;
-    gap: 0.25rem;
-    font-size: 0.8125rem;
-  }
-  .bs-danger-fold > summary .lamp {
-    margin-right: 0.15rem;
-  }
-
   /* ------------------------------------------------------------ career lanes and charts */
 
   .bs-chart {
@@ -1829,64 +1744,14 @@
     white-space: nowrap;
   }
 
-  @media (max-width: 56rem) {
-    .bs-kpis {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.5rem;
-    }
-    .bs-kpi {
-      padding: 0.75rem;
-    }
-    .bs-kpi-value {
-      font-size: 1.375rem;
-    }
-    /* Two keys a row on a phone: the label is enough, the line of context waits for a wider screen. */
-    .bs-navcards {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.5rem;
-    }
-    .bs-navcard {
-      gap: 0.6rem;
-      min-height: 3.25rem;
-      padding: 0.5rem 0.6rem 0.5rem 0.5rem;
-    }
-    .bs-navcard-icon {
-      width: 2.1rem;
-      height: 2.1rem;
-    }
-    .bs-navcard-label {
-      font-size: 0.875rem;
-      line-height: 1.25;
-    }
-    .bs-navcard-desc {
-      display: none;
-    }
-    .bs-crumbs ol > li:not(:last-child) {
-      display: none;
-    }
-    .bs-crumbs ol > li:last-child .bs-crumb-sep {
-      display: none;
-    }
-    .bs-palette {
-      margin-top: 0.75rem;
-      max-height: calc(100svh - 1.5rem);
-    }
-    .bs-palette-sub {
-      display: none;
-    }
-    .bs-actionbar.well {
-      bottom: 0.5rem;
-    }
-    .bs-stack tbody .bs-open {
-      display: none;
-    }
-    .bs-sticky {
-      position: static;
-    }
-    .bs-head {
-      align-items: flex-start;
-    }
+
+  /* A lamp in a row that carries a bus shows the bus colour, as on the desk (`theme/app.css`). This
+     layer outranks the desk, so the rule is restated last, after the console's own lamp colours. */
+  [data-bus] .lamp:not([data-bus]) {
+    --cap: inherit;
   }
+
+  /* ------------------------------------------------------------ narrow screens */
 
   @media (max-width: 70rem) {
     .bs-split {
@@ -1907,7 +1772,7 @@
     .bs-shell {
       grid-template-columns: minmax(0, 1fr);
     }
-    .bs-side.well {
+    .bs-side {
       position: fixed;
       inset: 0 auto 0 0;
       z-index: 50;
@@ -1931,7 +1796,7 @@
       display: block;
       background: rgb(0 0 0 / 0.4);
     }
-    .key.bs-menu-key {
+    .bs-menu-key {
       display: inline-flex;
     }
     .bs-title {
@@ -1981,24 +1846,67 @@
     .bs-stack tbody :is(.bs-thumb-cell, .bs-hide-sm) {
       display: none;
     }
-    .bs-readout {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .bs-readout > div {
-      border-right: 0;
-      border-bottom: 1px solid var(--groove-a);
-    }
-    .bs-readout > div:nth-child(odd) {
-      border-right: 1px solid var(--groove-a);
-    }
-    .bs-readout-value {
-      font-size: 1.125rem;
-    }
     .bs-feed > li {
       grid-template-columns: auto minmax(0, 1fr);
     }
     .bs-feed > li > :last-child {
       grid-column: 2;
+    }
+    .bs-kpis {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .bs-kpi {
+      padding: 0.75rem;
+    }
+    .bs-kpi-value {
+      font-size: 1.375rem;
+    }
+    /* Two keys a row on a phone: the label is enough, the line of context waits for a wider screen. */
+    .bs-navcards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .bs-navcard {
+      gap: 0.6rem;
+      min-height: 3.25rem;
+      padding: 0.5rem 0.6rem 0.5rem 0.5rem;
+    }
+    .bs-navcard-icon {
+      width: 2.1rem;
+      height: 2.1rem;
+    }
+    .bs-navcard-label {
+      font-size: 0.875rem;
+      line-height: 1.25;
+    }
+    .bs-navcard-desc {
+      display: none;
+    }
+    .bs-crumbs ol > li:not(:last-child) {
+      display: none;
+    }
+    .bs-crumbs ol > li:last-child .bs-crumb-sep {
+      display: none;
+    }
+    .bs-palette {
+      margin-top: 0.75rem;
+      max-height: calc(100svh - 1.5rem);
+    }
+    .bs-palette-sub {
+      display: none;
+    }
+    .bs-actionbar {
+      bottom: 0.5rem;
+    }
+    .bs-stack tbody .bs-open {
+      display: none;
+    }
+    .bs-sticky {
+      position: static;
+    }
+    .bs-head {
+      align-items: flex-start;
     }
   }
 

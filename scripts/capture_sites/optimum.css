@@ -1,0 +1,4 @@
+/* Floating WhatsApp button and the cookie bar float over the page. */
+a.fixed.bg-whatsapp-green, a.fixed[href*="wa.me"], a.fixed[href*="whatsapp"], #cookie-banner { display: none !important; }
+/* The office map embed renders blank in a headless capture; an empty box is worse than none. */
+footer iframe[src*="google.com/maps"] { display: none !important; }

@@ -30,27 +30,27 @@ colors:
 typography:
   display-1:
     fontFamily: "Anybody, Arial Narrow, sans-serif"
-    fontSize: "clamp(2.125rem, calc((min(100vw - 2 * var(--gutter), 96rem) - 1.5rem) / (var(--chars, 23) * 0.76)), 5.5rem)"
+    fontSize: "clamp(2.125rem, calc((min(100vw - 2 * var(--gutter), 96rem) - 1.5rem) / (var(--chars, 23) * 0.76)), 4.5rem)"
     fontWeight: 800
     lineHeight: 0.94
     letterSpacing: "-0.02em"
     fontVariation: "'wdth' 122"
   display-2:
     fontFamily: "Anybody, Arial Narrow, sans-serif"
-    fontSize: "clamp(1.875rem, 1.1rem + 2.7vw, 3.375rem)"
+    fontSize: "clamp(1.625rem, 1.1rem + 1.6vw, 2.625rem)"
     fontWeight: 800
     lineHeight: 1
     letterSpacing: "-0.015em"
     fontVariation: "'wdth' 122"
   display-3:
     fontFamily: "Anybody, Arial Narrow, sans-serif"
-    fontSize: "clamp(1.125rem, 1rem + 0.5vw, 1.375rem)"
+    fontSize: "clamp(1.0625rem, 1rem + 0.3vw, 1.25rem)"
     fontWeight: 700
     lineHeight: 1.15
     fontVariation: "'wdth' 116"
   lead:
     fontFamily: "Hanken Grotesk, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem)"
+    fontSize: "clamp(1rem, 0.97rem + 0.15vw, 1.0625rem)"
     fontWeight: 400
     lineHeight: 1.55
   body:
@@ -86,7 +86,8 @@ rounded:
   lamp: "50%"
 spacing:
   gutter: "clamp(1rem, 4vw, 3.5rem)"
-  band: "clamp(3.5rem, 8vw, 7rem)"
+  band: "clamp(2.5rem, 5vw, 4.5rem)"
+  band-head: "clamp(1.25rem, 2.5vw, 2rem) top, clamp(2rem, 4vw, 3rem) bottom"
   band-inner: "96rem"
   bridge: "3.5rem"
   key-min: "2.75rem"
@@ -214,16 +215,16 @@ Um painel frio azul-acinzentado com tinta quase preta, um poço petróleo com ti
 **Character:** A Anybody estendida e pesada faz a serigrafia e os títulos de um equipamento; a Hanken Grotesk lê bem em texto corrido; a Mynerve é a única letra com mão, e por isso só escreve em fita ou nome de projeto.
 
 ### Hierarchy
-- **Display 1** (800, largura 122%, tamanho calculado do comprimento da frase até 5.5rem, 0.94): a frase do monitor. Uma por página. `--chars` recebe o número de caracteres para a frase caber numa linha no desktop em qualquer idioma.
-- **Display 2** (800, largura 122%, clamp de 1.875rem a 3.375rem, 1): título de cada faixa de página e da etapa em cena no patch bay.
-- **Display 3** (700, largura 116%, clamp de 1.125rem a 1.375rem, 1.15): nome de trilha na trajetória, rótulo de unidade de rack, subtítulos da página de projeto.
-- **Lead** (400, clamp de 1.0625rem a 1.1875rem, 1.55, no máximo 62ch): o parágrafo que acompanha um título.
+- **Display 1** (800, largura 122%, tamanho calculado do comprimento da frase até 4.5rem, 0.94): a frase do monitor. Uma por página. `--chars` recebe o número de caracteres para a frase caber numa linha no desktop em qualquer idioma.
+- **Display 2** (800, largura 122%, clamp de 1.625rem a 2.625rem, 1): título de cada faixa de página e da etapa em cena no patch bay.
+- **Display 3** (700, largura 116%, clamp de 1.0625rem a 1.25rem, 1.15): nome de trilha na trajetória, rótulo de unidade de rack, subtítulos da página de projeto.
+- **Lead** (400, clamp de 1rem a 1.0625rem, 1.55, no máximo 62ch): o parágrafo que acompanha um título.
 - **Body** (400, 1rem, 1.55): texto corrido. Rótulos de linha da matriz e partes do rack usam peso 500 em 0.875rem a 0.9375rem.
 - **Legend** (600, largura 118%, 0.6875rem, 0.1em, caixa alta): rótulo de painel. Navegação, leitura do monitor, papel e data na faixa, cabeçalho de grupo da matriz, nome de etapa no conector, termos da ficha técnica.
 - **Key** (650, largura 116%, 0.75rem, 0.08em, caixa alta; 0.6875rem na tecla pequena): texto de tecla.
-- **Hand** (Mynerve 400, linha 1; 1.2rem a 1.6rem na fita, 1.625rem na etiqueta da faixa, até 6rem no título da página de projeto): nome de projeto escrito a caneta.
+- **Hand** (Mynerve 400, linha 1; 1.2rem a 1.6rem na fita, 1.625rem na etiqueta da faixa, até 4rem no título da página de projeto): nome de projeto escrito a caneta.
 
-A assinatura do rodapé é um caso à parte: Anybody 850 com largura 150%, de 2.5rem a 6rem. Números que se alinham usam `tabular` (algarismos tabulares e alinhados).
+A assinatura do rodapé é um caso à parte: Anybody 850 com largura 150%, de 2.25rem a 4rem. Números que se alinham usam `tabular` (algarismos tabulares e alinhados).
 
 ### Named Rules
 **A Regra da Legenda.** A legenda rotula um painel, um controle ou um dado. Ela não vira subtítulo em cima de título.
@@ -234,7 +235,7 @@ A assinatura do rodapé é um caso à parte: Anybody 850 com largura 150%, de 2.
 
 ## Layout
 
-A página é uma pilha de faixas de largura total (`band`: respiro vertical de 3.5rem a 7rem, margem lateral `--gutter` de 1rem a 3.5rem), cada uma com miolo centrado de até 96rem (`band-inner`). As faixas alternam `face`, `face-up` e poço, e a divisão entre elas é sulco ou troca de plano. O cabeçalho (ponte) é fixo no alto, com 3.5rem de altura.
+A página é uma pilha de faixas de largura total (`band`: respiro vertical de 2.5rem a 4.5rem, margem lateral `--gutter` de 1rem a 3.5rem), cada uma com miolo centrado de até 96rem (`band-inner`). As faixas alternam `face`, `face-up` e poço, e a divisão entre elas é sulco ou troca de plano. O cabeçalho (ponte) é fixo no alto, com 3.5rem de altura.
 
 Primeira tela da home: a frase atravessa o poço numa linha só; abaixo, uma coluna estreita à esquerda (texto, ações e, no pé, o seletor de monitor) e o monitor ocupando três quartos (`0.5fr / 1.5fr`); fechando, a fita de ponta a ponta, que sangra 1rem além da margem e avança sobre a faixa seguinte. A partir de 64rem a largura do monitor é calculada pela altura da janela para que monitor, controles e fita caibam numa tela; a coluna esquerda ocupa `0.72fr` para o nome do autor caber numa linha.
 
@@ -277,7 +278,7 @@ A fita é um retângulo sem raio, sempre levemente torta (tira a -0.45°, etique
 Tudo que se aperta é tecla: curta, serigrafada, com curso de 1px.
 - **Shape:** canto de 5px, borda de 1px em `groove-a`, altura mínima de 2.75rem, texto no estilo `key`.
 - **Primary (`key-primary`):** fundo `cap-red`, texto branco. A ação principal da cena (abrir o projeto em cena, ver no ar).
-- **Padrão (`key`):** fundo `face-up`, tinta `ink`. Sobre o painel e sobre a faixa vermelha de contato.
+- **Padrão (`key`):** fundo `face-up`, tinta `ink`. Sobre o painel e sobre a faixa vermelha de contato. Na faixa de contato a ação principal (falar no LinkedIn) é a tecla escura `key-well`, as outras são `key`, e o diapasão de 440 Hz é uma `key-small` na mesma linha.
 - **No poço (`key-well`):** fundo `well-up`, tinta `well-ink`, borda `well-groove`.
 - **Pequena (`key-small`):** 2.25rem de altura, texto em 0.6875rem. Idioma, luz, solo, pausa do monitor.
 - **Hover / Focus:** o fundo escurece misturando 14% a 20% da tinta (`color-mix` em oklab); pressionada desce 1px e troca a sombra por um rebaixo interno, em 140ms com `--ease-out`.
@@ -335,24 +336,32 @@ projeto, o tipo, o endereço no ar e o formato.
 `.services`: uma linha por barramento, separada por sulco, em três colunas no desktop: legenda com lâmpada,
 título em `display-3` com o texto, e "No ar em" com etiquetas de fita (`.tape-link`) dos projetos onde aquilo
 roda. Na página de Tecnologias a mesma linha traz o porquê e as tecnologias como etiquetas gravadas
-(`.service-skills`: 0.8125rem, aro em `groove-a`, fundo rebaixado).
+(`.service-skills`: 0.8125rem, aro em `groove-a`, fundo rebaixado). Empilhada (abaixo de 64rem), a legenda
+do barramento vai para o fim da linha "No ar em", com a lâmpada, e nunca fica solta entre duas linhas.
+Na home os barramentos são uma grade de três por dois (`.services-grid`): lâmpada e título em `display-3`,
+e as etiquetas dos projetos; o texto fica para a página de Tecnologias.
 
 ### Par de telas
 `.pair`: o print grande num notebook (tampa com base e entalhe) ou num monitor (pescoço e pé), e o celular
 encostado na frente, no canto inferior direito. Tudo em `cqw`, com sombra de objeto solto. A tela é o print
-inteiro, preso pelo topo; sob o cursor ou com foco, a página rola até o fim no tempo do próprio print. Aparece
-na página de Projetos (uma por produto) e na galeria "As telas." da página de projeto, que mostra cada
-página capturada com legenda e link para a página inteira.
+inteiro, preso pelo topo. Enquanto o par está na tela, ele toca sozinho (`reel.js`): a página rola até o fim
+no tempo do próprio print, segura um instante e a próxima página do mesmo produto entra por cima num fade
+de 450ms, até voltar à capa. Só a página seguinte é baixada, e só quando é a próxima. Uma tecla pequena no
+canto inferior esquerdo pausa; sem JavaScript, com movimento reduzido ou economia de dados, fica a capa
+parada. Aparece na página de Projetos (uma por produto, percorrendo todas as páginas) e na galeria "As
+telas." da página de projeto (cada par rola a sua página e volta), com legenda e link para a página inteira.
 
 ### Páginas internas
 Projetos, Sobre e Tecnologias abrem com trilha (`.crumbs`: legenda, barra como separador, página atual em
-`ink-soft`) e o título em `display-1` numa linha. Na página de Projetos cada produto é uma `.entry` de largura
+`ink-soft`) e o título em `display-1` numa linha, numa faixa de cabeça (`band-head`) com respiro curto sob a
+ponte. Títulos de seção com o texto de apoio ao lado usam `.section-head`. Na página de projeto, o monitor
+fica no poço com uma coluna lateral (`.stage-grid`) que reúne a leitura, o seletor de tamanho e a nota. Na página de Projetos cada produto é uma `.entry` de largura
 total que alterna `face` e `face-up` e troca o lado do par de telas. Perguntas frequentes (`.faq`) são
 `details` separados por sulco, com o mesmo chevron do rack. O link de navegação da página atual mantém o fio
-vermelho aceso (`aria-current="page"`). O rodapé lista as páginas e todos os projetos.
+vermelho aceso (`aria-current="page"` na própria página, `"true"` na seção, como Projetos dentro da página de um projeto). O rodapé lista as páginas e todos os projetos.
 
 ### Assinatura
-`.wordmark` no rodapé: "oAccioly" em Anybody com largura 150%, o verbo em `cap-yellow` e, numa etiqueta de fita, o que a empresa faz. As letras alargam uma depois da outra, como faders subindo. Junto com a placa do cabeçalho, é onde o nome da empresa e o nome do autor aparecem juntos.
+`.wordmark` no rodapé (de 2.25rem a 4rem): "oAccioly" em Anybody com largura 150%, o verbo em `cap-yellow` e, numa etiqueta de fita, o que a empresa faz. As letras alargam uma depois da outra, como faders subindo. Junto com a placa do cabeçalho, é onde o nome da empresa e o nome do autor aparecem juntos.
 
 ### Ícones
 Uma família desenhada, só pela tag `{% icon %}`: grade de 24, traço de 1.75, pontas redondas, cor do texto.

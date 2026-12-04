@@ -1,7 +1,7 @@
 // Backstage console: small additions on top of pages that already work without JavaScript.
 // No inline handlers, no eval, no HTML strings: the strict CSP stays untouched.
 // - menu: the sidebar as a drawer on narrow screens;
-// - light: the same auto / light / dark choice as the public site ("studio-light");
+// - light: the public site's own auto / light / dark key (static/js/light.js);
 // - tabs: language tabs (all panels stay stacked without JS);
 // - lists: search and filters swap only the results region (HX-Request partial), keeping history;
 // - bulk: selection count in an aria-live region, the bulk bar shows only with a selection;
@@ -11,10 +11,7 @@
 // - unsaved: a form with `data-bs-track` says when it has unsaved changes and warns before leaving;
 // - palette: Ctrl/Cmd+K or "/" opens the command palette; "N" presses the page's "New" key;
 // - upload preview: a local preview of the chosen image (data: URL, allowed by img-src).
-
-const LIGHT_KEY = "studio-light";
-const LIGHT_ORDER = ["auto", "light", "dark"];
-const LIGHT_LABEL = { auto: "Auto", light: "Light", dark: "Dark" };
+import { initLight } from "../js/light.js";
 
 function initMenu() {
   const shell = document.querySelector("[data-shell]");
@@ -33,36 +30,6 @@ function initMenu() {
       set(false);
       toggle.focus();
     }
-  });
-}
-
-function initLight() {
-  const button = document.querySelector("[data-light]");
-  if (!button) return;
-  let mode = "auto";
-  try {
-    const stored = localStorage.getItem(LIGHT_KEY);
-    if (stored === "light" || stored === "dark") mode = stored;
-  } catch {
-    // Storage may be blocked; the choice then lasts for this page.
-  }
-  const apply = () => {
-    const root = document.documentElement;
-    if (mode === "auto") delete root.dataset.theme;
-    else root.dataset.theme = mode;
-    button.querySelector("[data-light-text]").textContent = LIGHT_LABEL[mode];
-    button.setAttribute("aria-label", `Light: ${LIGHT_LABEL[mode].toLowerCase()}`);
-  };
-  apply();
-  button.addEventListener("click", () => {
-    mode = LIGHT_ORDER[(LIGHT_ORDER.indexOf(mode) + 1) % LIGHT_ORDER.length];
-    try {
-      if (mode === "auto") localStorage.removeItem(LIGHT_KEY);
-      else localStorage.setItem(LIGHT_KEY, mode);
-    } catch {
-      // see above
-    }
-    apply();
   });
 }
 
@@ -265,8 +232,6 @@ function initBulk(root = document) {
   });
 }
 
-// ---- confirmation and upload preview ---------------------------------------------------------
-
 // ---- confirmation dialog ------------------------------------------------------------------
 
 /** Ask in the console's dialog; resolves true on "Confirm". Falls back to the browser's own. */
@@ -301,7 +266,7 @@ export function bsConfirm(message, { title = "Are you sure?", ok = "Confirm", to
 
 function confirmSpec(form, submitter) {
   const source = submitter?.dataset.bsConfirm ? submitter : form;
-  const message = source.dataset.bsConfirm || source.dataset.confirm;
+  const message = source.dataset.bsConfirm;
   if (!message) return null;
   return {
     message,
@@ -332,11 +297,6 @@ function initConfirm() {
       form.dataset.confirmed = "1";
       form.requestSubmit(submitter && submitter.form === form ? submitter : undefined);
     });
-  });
-  document.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-confirm-click]");
-    // eslint-disable-next-line no-alert
-    if (button && !window.confirm(button.dataset.confirmClick)) event.preventDefault();
   });
   // Type-to-confirm pages: the delete key wakes up only when the word matches.
   document.querySelectorAll("[data-confirm-word]").forEach((input) => {

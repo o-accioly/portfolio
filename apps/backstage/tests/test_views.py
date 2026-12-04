@@ -73,7 +73,6 @@ class ProjectListTests(BackstageTestCase):
             return len(queries)
 
         before = count()
-        base = Project.objects.first()
         for index in range(12):
             Project.objects.create(
                 slug=f"extra-{index}",
@@ -87,7 +86,6 @@ class ProjectListTests(BackstageTestCase):
         self.client.get(reverse("backstage:projects"))
         self.assertEqual(count(), before)
         self.assertLessEqual(before, 14)
-        self.assertTrue(base)
 
     def test_reviewer_cannot_bulk_publish(self) -> None:
         self.sign_in("reviewer")

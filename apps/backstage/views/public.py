@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import csv
-from datetime import datetime, time, timedelta
+from datetime import timedelta
 from typing import Any
 
 from django.db import transaction
@@ -15,37 +15,35 @@ from django.views.generic import TemplateView
 
 from apps.analytics.models import DailyStat
 from apps.consent.models import ConsentRecord
+from apps.core import periods
 from apps.core.text import csv_cell
 
 from ..audit import record_audit
-from ..listing import BackstageListView, Filter
+from ..listing import BackstageListView, Filter, period_filter
 from ..mixins import Gated
 
 EXPORT_LIMIT = 50_000
 
 
-def since(days: int) -> datetime:
-    """Midnight (local time) `days - 1` days ago: "7 days" includes today."""
-    start = timezone.localdate() - timedelta(days=days - 1)
-    return timezone.make_aware(datetime.combine(start, time.min))
-
-
 def daily_series(days: int) -> list[dict[str, Any]]:
     """Human page views per day for the last `days` days, oldest first, with a bar height in %."""
-    today = timezone.localdate()
-    start = today - timedelta(days=days - 1)
+    start = periods.start_day(days)
     rows = dict(
         DailyStat.objects.filter(day__gte=start, is_bot=False)
         .values("day")
         .annotate(total=Sum("views"))
         .values_list("day", "total")
     )
-    series = [{"day": start + timedelta(days=i), "views": rows.get(start + timedelta(days=i), 0)} for i in range(days)]
+    return scaled(
+        [{"day": start + timedelta(days=i), "views": rows.get(start + timedelta(days=i), 0)} for i in range(days)]
+    )
+
+
+def scaled(series: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """`series` with each day's bar `height` as a share of the busiest day."""
     peak = max((item["views"] for item in series), default=0) or 1
-    for item in series:
-        # A CSS value built here: templates would localise the decimal mark (CLAUDE.md, rule 5).
-        item["height"] = f"{round(item['views'] / peak * 100, 1)}%"
-    return series
+    # Built here as a string: a template would localise the float's decimal mark (`12,5%` in pt-BR).
+    return [{**item, "height": f"{round(item['views'] / peak * 100, 1)}%"} for item in series]
 
 
 def period_trend(now: int, before: int, days: int) -> str:
@@ -61,13 +59,15 @@ class AnalyticsView(Gated, TemplateView):
     template_name = "backstage/analytics.html"
     title = "Audience"
     nav_key = "analytics"
-    PERIODS = {"7": 7, "30": 30, "90": 90}
+    #: The periods of the chart: `periods.CHOICES` without "today", which has no trend to show.
+    PERIODS = tuple(choice for choice in periods.CHOICES if choice[0] != "1")
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
-        period = self.request.GET.get("days") if self.request.GET.get("days") in self.PERIODS else "30"
-        days = self.PERIODS[period]
-        start = timezone.localdate() - timedelta(days=days - 1)
+        requested = self.request.GET.get("days", "")
+        period = requested if requested in dict(self.PERIODS) else "30"
+        days = int(period)
+        start = periods.start_day(days)
         human = DailyStat.objects.filter(day__gte=start, is_bot=False)
 
         def top(field: str, limit: int = 8) -> list[dict[str, Any]]:
@@ -107,7 +107,7 @@ class AnalyticsView(Gated, TemplateView):
         )
         context.update(
             period=period,
-            periods=[{"value": k, "label": f"{v} days", "current": k == period} for k, v in self.PERIODS.items()],
+            periods=[{"value": value, "label": label, "current": value == period} for value, label in self.PERIODS],
             series=daily_series(days),
             total=total,
             bots=bots,
@@ -148,12 +148,7 @@ class ConsentListView(BackstageListView):
             ],
             apply=lambda qs, value: qs.filter(policy_version=value),
         ),
-        Filter(
-            param="period",
-            label="Period",
-            choices=lambda: [("1", "Today"), ("7", "7 days"), ("30", "30 days"), ("90", "90 days")],
-            apply=lambda qs, value: qs.filter(created_at__gte=since(int(value))),
-        ),
+        period_filter("created_at"),
     )
     sorts = {"when": ("When", "created_at"), "action": ("Action", "action")}
     default_sort = "-when"

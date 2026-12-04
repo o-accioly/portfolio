@@ -24,7 +24,7 @@ from django.conf import settings
 from django.db import models
 from django.http import HttpRequest
 
-from apps.consent.services import client_ip
+from apps.core.http import client_ip
 
 from .models import AuditLog
 
@@ -94,7 +94,7 @@ def request_id(request: HttpRequest | None) -> str:
     value = getattr(request, "_backstage_request_id", None)
     if value is None:
         value = secrets.token_hex(8)
-        request._backstage_request_id = value  # type: ignore[attr-defined]
+        request._backstage_request_id = value  # type: ignore[attr-defined]  # per-request memo
     return value
 
 
@@ -140,7 +140,8 @@ def snapshot(instance: models.Model, fields: Iterable[str]) -> dict[str, Any]:
         if field.many_to_many:
             data[name] = sorted(str(obj) for obj in getattr(instance, name).all()) if instance.pk else []
         else:
-            data[name] = _plain(getattr(instance, field.attname if field.is_relation else name))
+            # A foreign key by its id (`attname`): reading the related row would cost a query.
+            data[name] = _plain(getattr(instance, field.attname if isinstance(field, models.Field) else name))
     return data
 
 

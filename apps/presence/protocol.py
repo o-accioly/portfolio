@@ -3,7 +3,7 @@
 Client to server (JSON objects, `t` is the kind):
 
     {"t": "join", "path": "/pt-br/projects/x/", "lang": "pt-br"}   first message, exactly once
-    {"t": "move", "a": "projetos", "x": 0.42, "y": 0.13}            pointer inside anchor `a`
+    {"t": "move", "a": "projects", "x": 0.42, "y": 0.13}            pointer inside anchor `a`
     {"t": "leave"}                                                  pointer left the window
     {"t": "ping"}                                                   heartbeat, every ~15 s
 

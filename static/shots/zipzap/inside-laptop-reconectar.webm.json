@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-reconectar.mp4",
+  "duration": 26.76,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 263922,
+    "mp4": 329962,
+    "small_webm": 111684,
+    "small_mp4": 128652
+  },
+  "sha256": {
+    "webm": "d1495d6c235ae2d5db6adcf0405c89a493bfce980df62281fa659eff2c33cb19",
+    "mp4": "3a780af229c80e3a88c9cf834ef00c52e0865e80f040c4c2bff7463c21206296",
+    "small_webm": "af2884ab4e334b9460ba779fdd806a832059d618eeba831db783564d5bfa8ef7",
+    "small_mp4": "304600c375616aefe261bb3877c62ca816de4ff4b272b9d5faf5d55054235fbd",
+    "poster": "b4b771a921e45e21422bbe8d22b851742cb2f695c9a82bd44bb31ce17eefda41"
+  }
+}

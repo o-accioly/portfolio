@@ -1,0 +1,4 @@
+/* Floating WhatsApp button and the cookie card float over the page. */
+a.fixed[href*="wa.me"], a[href*="wa.me"].fixed, #dp-cookie { display: none !important; }
+/* The product page's phone buy bar overflows a 390 px screen on the live site (its button ends at 407 px). */
+form.fixed.bottom-0 { display: none !important; }

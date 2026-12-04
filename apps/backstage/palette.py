@@ -1,7 +1,6 @@
 """The command palette (Ctrl/Cmd+K or `/`): every screen, action and record a member may open.
 
-Diapasão's global search indexes its navigation registry, its "New X" actions and the records the
-member may see. The same three sources here, filtered by the member's permissions:
+Three sources, filtered by the member's permissions:
 
 - **Go to**: the sidebar registry (`navigation.py`), with each entry's `hint` words;
 - **Create**: `SHORTCUTS`, also the dashboard's quick actions, each behind the codename it needs;
@@ -9,8 +8,8 @@ member may see. The same three sources here, filtered by the member's permission
 
 The palette is rendered into the page and filtered in the browser: there is no search endpoint to
 gate, and nothing reaches the page that the member could not open from the menu. Records are built
-once per content version (`apps.core.cache`) plus the legal documents' own version, so a warm page
-pays no query for them; the permission filter runs on every request.
+once per content version (`apps.core.cache`), so a warm page pays no query for them; the permission
+filter runs on every request.
 """
 
 from __future__ import annotations
@@ -90,9 +89,7 @@ def _records() -> dict[str, list[dict[str, Any]]]:
 
 
 def records() -> dict[str, list[dict[str, Any]]]:
-    from apps.legal.selectors import data_version as legal_version
-
-    return cached(f"backstage:palette:legal-v{legal_version()}", _records, language="backstage")
+    return cached("backstage:palette", _records, language="backstage")
 
 
 def groups(access: Access) -> list[dict[str, Any]]:

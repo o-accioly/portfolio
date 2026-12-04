@@ -11,7 +11,7 @@ from django.utils.translation import override
 from modeltranslation.admin import TabbedTranslationAdmin
 
 from apps.core.admin import BaseAdmin
-from apps.home.seo import person_slug
+from apps.site.seo import person_slug
 
 from .models import CareerTrack, Profile
 

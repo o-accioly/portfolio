@@ -160,7 +160,7 @@ def get_store() -> Store:
     """Redis when the channel layer is Redis (several processes); memory when it is in-memory."""
     global _store  # one store per process
     if _store is None:
-        backend = settings.CHANNEL_LAYERS["default"]["BACKEND"]
+        backend = str(settings.CHANNEL_LAYERS["default"]["BACKEND"])
         if backend.endswith("InMemoryChannelLayer"):
             _store = MemoryStore()
         else:

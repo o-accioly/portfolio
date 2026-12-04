@@ -2,6 +2,7 @@
 // The form already works without this file (it posts and comes back); this only adds.
 // Announces every saved choice as a `consent:change` event on document, which analytics.js
 // listens to: measurement starts or stops in the same page, without a reload.
+import { keepFocusClear } from "./overlay.js";
 
 const dialog = document.querySelector("[data-consent]");
 
@@ -51,20 +52,7 @@ if (dialog) {
     });
   }
 
-  // The notice is non-modal: the page behind it stays reachable, so a control focused under it
-  // scrolls up clear of it instead of staying hidden (WCAG 2.4.11).
-  document.addEventListener("focusin", (event) => {
-    const target = event.target;
-    if (!isOpen() || dialog.contains(target) || !(target instanceof Element)) return;
-    const box = target.getBoundingClientRect();
-    const points = [
-      [box.left + box.width / 2, box.top + box.height / 2],
-      [box.left + 2, box.bottom - 2],
-      [box.right - 2, box.bottom - 2],
-    ];
-    if (!points.some(([x, y]) => dialog.contains(document.elementFromPoint(x, y)))) return;
-    scrollBy({ top: box.bottom - dialog.getBoundingClientRect().top + 12, behavior: "instant" });
-  });
+  keepFocusClear(dialog);
 
   closeKey?.addEventListener("click", close);
   dialog.addEventListener("keydown", (event) => {

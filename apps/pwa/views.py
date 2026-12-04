@@ -20,9 +20,9 @@ from django.utils import translation
 from django.views.decorators.cache import cache_control
 from django.views.decorators.http import require_safe
 
-from apps.home import seo
-from apps.home.content import get_content
 from apps.profile import selectors
+from apps.site import seo
+from apps.site.content import get_content
 
 from .assets import LANGUAGES, STATIC_DIR, offline_urls, precache
 

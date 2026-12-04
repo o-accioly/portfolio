@@ -1,0 +1,5 @@
+{% comment %}Section heading with its lead beside it on wide screens. Context: id, title, lead, [note] (a sentence before the lead), [well] (inside the dark well).{% endcomment %}
+<div class="section-head">
+  <h2 class="display-2" id="{{ id }}">{{ title }}</h2>
+  {% if lead %}<p class="lead {% if well %}text-well-soft{% else %}text-ink-soft{% endif %}">{% if note %}{{ note }} {% endif %}{{ lead }}</p>{% endif %}
+</div>

@@ -2,7 +2,7 @@ from django.apps import AppConfig
 
 
 class HomeConfig(AppConfig):
-    """The public pages: home, the author, the stack, plus SEO, sitemap and the page copy."""
+    """The public pages: home, the author, the stack, the 404 and the machine-readable files."""
 
     name = "apps.home"
     label = "home"

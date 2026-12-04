@@ -7,7 +7,8 @@ from typing import Any
 
 from django.contrib import messages
 from django.db import transaction
-from django.db.models import Count
+from django.db.models import Count, Model
+from django.forms import ModelForm
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
@@ -73,7 +74,7 @@ class SkillsView(Gated, TemplateView):
 class _SkillFormView(AuditedFormMixin, Gated):
     module = "skills"
     write_action = "edit"
-    model = Skill
+    model: type[Model] = Skill
     template_name = "backstage/form_page.html"
     nav_key = "skills"
 
@@ -87,7 +88,7 @@ class _SkillFormView(AuditedFormMixin, Gated):
 
 
 class SkillEditView(_SkillFormView, UpdateView):
-    form_class = SkillForm
+    form_class: type[ModelForm] = SkillForm
     audit_action = "skill.edit"
 
     def get_title(self) -> str:
@@ -146,7 +147,8 @@ class ProfileView(AuditedFormMixin, Gated, UpdateView):
 
 
 def timeline(tracks: list[CareerTrack], today: date | None = None) -> dict[str, Any]:
-    """Each track's lane as `--left` / `--width` percentages, built here (CLAUDE.md, rule 5)."""
+    """Each track's lane as `--left` / `--width` percentages, built here as strings: a template would
+    localise the float's decimal mark (`12,5%` in pt-BR) and break the style."""
     today = today or timezone.localdate()
     if not tracks:
         return {"rows": [], "years": []}

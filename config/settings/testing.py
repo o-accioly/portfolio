@@ -7,7 +7,7 @@ service container for it.
 import tempfile
 from pathlib import Path
 
-from apps.backstage.keys import DEV_TOTP_KEY
+from config.dev_keys import DEV_TOTP_KEY
 
 from .base import *
 from .base import DATABASES, STORAGES, env

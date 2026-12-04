@@ -51,17 +51,19 @@ jobs:
         run: ruff check .
       - name: Ruff (format)
         run: ruff format --check .
+      - name: Mypy (types)
+        run: mypy apps config
       - name: Release-note fragments
         env:
           BASE_REF: ${{ github.base_ref }}
           MERGE_BASE: ${{ github.event.merge_group.base_sha }}
         run: |
           if [ -n "$BASE_REF" ]; then
-            python -m apps.core.changelog_lint --base "origin/$BASE_REF"
+            python scripts/ci/changelog_lint.py --base "origin/$BASE_REF"
           elif [ -n "$MERGE_BASE" ]; then
-            python -m apps.core.changelog_lint --base "$MERGE_BASE"
+            python scripts/ci/changelog_lint.py --base "$MERGE_BASE"
           else
-            python -m apps.core.changelog_lint
+            python scripts/ci/changelog_lint.py
           fi
       - name: Public-repo guard (secrets, personal data, forbidden files, hard-coded values)
         env:

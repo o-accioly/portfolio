@@ -78,10 +78,10 @@ class PresenceTests(SimpleTestCase):
         self.assertIn(hello_a["name"], protocol.INSTRUMENTS)
         await drain(a)
 
-        await b.send_json_to({"t": "move", "a": "projetos", "x": 0.25, "y": 0.75})
+        await b.send_json_to({"t": "move", "a": "projects", "x": 0.25, "y": 0.75})
         move = await until(a, "move")
         self.assertEqual(
-            move, {"t": "move", **{k: hello_b[k] for k in ("id", "bus", "name")}, "a": "projetos", "x": 0.25, "y": 0.75}
+            move, {"t": "move", **{k: hello_b[k] for k in ("id", "bus", "name")}, "a": "projects", "x": 0.25, "y": 0.75}
         )
         # The mover does not get its own position back.
         self.assertFalse([m for m in await drain(b) if m["t"] == "move"])

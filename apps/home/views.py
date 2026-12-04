@@ -21,22 +21,19 @@ from django.views.decorators.http import require_safe
 from apps.profile import selectors as profile_selectors
 from apps.projects import selectors as project_selectors
 from apps.projects.devices import DEFAULT_DEVICE
+from apps.site import pages, seo
+from apps.site.content import get_content
+from apps.site.portrait import portrait
 from apps.skills import selectors as skill_selectors
-
-from . import pages, seo
-from .content import get_content
-from .portrait import portrait
 
 # ---- pages ------------------------------------------------------------------------------
 
 
 @require_safe
 def home(request: HttpRequest) -> HttpResponse:
-    content = get_content(get_language())
-    language = pages.active_language()
-    projects = pages.cards(content)
+    content, language, image = pages.start()
+    projects = project_selectors.project_cards()
     first = projects[0]
-    image = seo.og_image(f"home-{language}", language)
     context = {
         **pages.common(content),
         "projects": projects,
@@ -77,10 +74,8 @@ def person(request: HttpRequest, person: str) -> HttpResponse:
     """
     if person != seo.person_slug():
         raise Http404(person)
-    content = get_content(get_language())
-    language = pages.active_language()
+    content, language, image = pages.start()
     profile = profile_selectors.profile()
-    image = seo.og_image(f"home-{language}", language)
     title, description = content["meta"]["person_title"], content["meta"]["person_description"]
     context = {
         **pages.common(content),
@@ -116,10 +111,8 @@ def person(request: HttpRequest, person: str) -> HttpResponse:
 
 @require_safe
 def stack(request: HttpRequest) -> HttpResponse:
-    content = get_content(get_language())
-    language = pages.active_language()
-    projects = pages.cards(content)
-    image = seo.og_image(f"home-{language}", language)
+    content, language, image = pages.start()
+    projects = project_selectors.project_cards()
     title, description = content["meta"]["stack_title"], content["meta"]["stack_description"]
     context = {
         **pages.common(content),
@@ -185,7 +178,7 @@ PRIVATE_PATHS = ("/api/", "/ws/", "/admin/", "/offline/")
 @require_safe
 def robots(request: HttpRequest) -> HttpResponse:
     body = render_to_string(
-        "robots.txt",
+        "site/robots.txt",
         {"site_url": settings.SITE_URL, "ai_crawlers": AI_CRAWLERS, "private_paths": PRIVATE_PATHS},
     )
     return HttpResponse(body, content_type="text/plain; charset=utf-8")
@@ -195,7 +188,7 @@ def _llms_context(full: bool) -> dict[str, Any]:
     """English copy for answer engines, with links to every language."""
     with translation.override("en"):
         content = get_content("en")
-        projects = pages.cards(content)
+        projects = project_selectors.project_cards()
         urls = {
             "home": reverse("home:index"),
             "about": pages.person_url(),
@@ -231,11 +224,11 @@ def _llms_context(full: bool) -> dict[str, Any]:
 
 @require_safe
 def llms_txt(request: HttpRequest) -> HttpResponse:
-    body = render_to_string("llms.txt", _llms_context(full=False))
+    body = render_to_string("site/llms.txt", _llms_context(full=False))
     return HttpResponse(body, content_type="text/plain; charset=utf-8")
 
 
 @require_safe
 def llms_full_txt(request: HttpRequest) -> HttpResponse:
-    body = render_to_string("llms.txt", _llms_context(full=True))
+    body = render_to_string("site/llms.txt", _llms_context(full=True))
     return HttpResponse(body, content_type="text/plain; charset=utf-8")

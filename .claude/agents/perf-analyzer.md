@@ -29,8 +29,8 @@ rastreado, leia inteiro. Leia também os templates que iteram o que a view entre
 
 6. **Página quente volta ao banco (CRÍTICO).** View ou context processor que consulta model fora do
    `selectors.py` cacheado; teste `assertNumQueries(0)` ausente na página nova.
-7. **Invalidação incorreta (CRÍTICO).** Projeção nova lida de um model que não incrementa a versão no
-   `signals.py` (inclusive tabela de M2M e model relacionado); chave sem idioma; chave sem a versão; cache
+7. **Invalidação incorreta (CRÍTICO).** Projeção nova lida de um model que não incrementa a versão
+   (`invalidate_on_change` no `ready()` do app, inclusive tabela de M2M e model relacionado); chave sem idioma; chave sem a versão; cache
    de valor por usuário em chave global; `timeout=None` em dado que muda sem sinal.
 8. **Cálculo caro repetido (ATENÇÃO)** sem cache nem `@cached_property`.
 

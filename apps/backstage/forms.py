@@ -4,8 +4,9 @@ the bare field of a modeltranslation model follows the *active* language and is 
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from datetime import date
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from django import forms
 from django.contrib.auth import get_user_model, password_validation
@@ -28,25 +29,44 @@ from apps.projects.models import (
 from apps.skills.models import Skill, SkillGroup
 
 from . import permissions as perms
+from .access import Access, grantable
 from .models import Role
 
 LANGUAGES = (("en", "English"), ("pt_br", "Portuguese"), ("es", "Spanish"))
+
+
+def _model_choice(form: forms.BaseForm, name: str) -> forms.ModelChoiceField[Any]:
+    """`form.fields[name]` as the model choice field it is, to narrow its queryset per request."""
+    field = form.fields[name]
+    if not isinstance(field, forms.ModelChoiceField):
+        raise TypeError(f"{name} is not a model choice field")
+    return field
 
 
 def lang_fields(*names: str) -> list[str]:
     return [f"{name}_{code}" for name in names for code, _ in LANGUAGES]
 
 
-class TranslatedMixin:
+if TYPE_CHECKING:
+    _ModelForm = forms.ModelForm
+else:
+    _ModelForm = object  # a mixin: the model form it is combined with comes next in the MRO
+
+
+class TranslatedMixin(_ModelForm):
     """Groups a form's per-language fields for the language tabs; English (the source) is required."""
 
     translated: tuple[str, ...] = ()
 
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        self._require_source()
+
     def _require_source(self) -> None:
         """The English column is required wherever the model field itself is."""
-        model = self._meta.model  # type: ignore[attr-defined]
+        model = self._meta.model
         for name in self.translated:
-            field = self.fields.get(f"{name}_en")  # type: ignore[attr-defined]
+            field = self.fields.get(f"{name}_en")
             if field is not None and not model._meta.get_field(name).blank:
                 field.required = True
 
@@ -55,7 +75,7 @@ class TranslatedMixin:
             {
                 "code": code,
                 "label": label,
-                "fields": (fields := [self[f"{name}_{code}"] for name in self.translated]),  # type: ignore[index]
+                "fields": (fields := [self[f"{name}_{code}"] for name in self.translated]),
                 "invalid": any(bound.errors for bound in fields),
             }
             for code, label in LANGUAGES
@@ -63,7 +83,7 @@ class TranslatedMixin:
 
     def plain_fields(self) -> list[Any]:
         names = set(lang_fields(*self.translated))
-        return [bound for bound in self if bound.name not in names]  # type: ignore[attr-defined]
+        return [bound for bound in self if bound.name not in names]
 
 
 # ---- projects ---------------------------------------------------------------------------------
@@ -103,7 +123,6 @@ class ProjectForm(TranslatedMixin, forms.ModelForm):
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
-        self._require_source()
         if self.instance.pk:
             # The slug is in public URLs and in the static capture folder: fixed after creation.
             self.fields["slug"].disabled = True
@@ -113,14 +132,10 @@ class ProjectForm(TranslatedMixin, forms.ModelForm):
         """The skills picker, one fieldset per bus."""
         chosen = {str(v) for v in (self["skills"].value() or [])}
         groups: dict[int, dict[str, Any]] = {}
-        for skill in self.fields["skills"].queryset:
+        for skill in _model_choice(self, "skills").queryset or ():
             group = groups.setdefault(skill.group_id, {"key": skill.group.key, "label": skill.group.name, "skills": []})
             group["skills"].append({"pk": skill.pk, "label": skill.name, "checked": str(skill.pk) in chosen})
         return list(groups.values())
-
-
-class ProjectCreateForm(ProjectForm):
-    pass
 
 
 def _inline(model, fields: list[str], widgets: dict | None = None):
@@ -140,7 +155,7 @@ LayerFormSet = _inline(
 
 class BulkPublishForm(forms.Form):
     action = forms.ChoiceField(choices=[("publish", "Go live"), ("unpublish", "Take offline")])
-    ids = forms.ModelMultipleChoiceField(
+    ids: forms.ModelMultipleChoiceField[Project] = forms.ModelMultipleChoiceField(
         queryset=Project.objects.all(), error_messages={"required": "Choose at least one project."}
     )
 
@@ -158,13 +173,13 @@ class ScreenForm(TranslatedMixin, forms.ModelForm):
     def __init__(self, *args: Any, project: Project, **kwargs: Any) -> None:
         self.project = project
         super().__init__(*args, **kwargs)
-        self._require_source()
         if self.instance.pk:
             self.fields["section"].disabled = True
             self.fields["key"].disabled = True
 
     def clean(self) -> dict[str, Any]:
-        data = super().clean()
+        super().clean()
+        data = self.cleaned_data
         if not self.instance.pk and data.get("key") and data.get("section"):
             taken = ProjectScreen.objects.filter(
                 project=self.project, section=data["section"], key=data["key"]
@@ -180,10 +195,6 @@ class CaptionForm(TranslatedMixin, forms.ModelForm):
     class Meta:
         model = ProjectScreen
         fields = lang_fields("caption")
-
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
-        super().__init__(*args, **kwargs)
-        self._require_source()
 
 
 class UploadForm(forms.Form):
@@ -207,7 +218,6 @@ class SkillForm(TranslatedMixin, forms.ModelForm):
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
-        self._require_source()
         self.fields["key"].disabled = True
 
 
@@ -218,8 +228,9 @@ class SkillCreateForm(SkillForm):
         super().__init__(*args, **kwargs)
         self.fields["key"].disabled = False
         self.fields["key"].help_text = "Lower case, fixed once created: it names the technology in the seed."
-        self.fields["group"].queryset = SkillGroup.objects.order_by("position")
-        self.fields["group"].empty_label = None
+        group = _model_choice(self, "group")
+        group.queryset = SkillGroup.objects.order_by("position")
+        group.empty_label = None
 
 
 class SkillGroupForm(TranslatedMixin, forms.ModelForm):
@@ -229,10 +240,6 @@ class SkillGroupForm(TranslatedMixin, forms.ModelForm):
         model = SkillGroup
         fields = ["position", *lang_fields("name", "service_title", "service_body", "why")]
         widgets = {name: forms.Textarea(attrs={"rows": 4}) for name in lang_fields("service_body", "why")}
-
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
-        super().__init__(*args, **kwargs)
-        self._require_source()
 
 
 class ProfileForm(TranslatedMixin, forms.ModelForm):
@@ -267,16 +274,16 @@ class CareerTrackForm(TranslatedMixin, forms.ModelForm):
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
-        self._require_source()
-        self.fields["group"].queryset = SkillGroup.objects.order_by("position")
-        self.fields["group"].empty_label = None
-        self.fields["group"].label_from_instance = lambda group: group.name  # type: ignore[attr-defined]
+        group = _model_choice(self, "group")
+        group.queryset = SkillGroup.objects.order_by("position")
+        group.empty_label = None
         if self.instance.pk:
             self.fields["key"].disabled = True
             self.fields["key"].help_text = "Fixed once created: it names the track in the seed."
 
     def clean(self) -> dict[str, Any]:
-        data = super().clean()
+        super().clean()
+        data = self.cleaned_data
         start, end = data.get("start"), data.get("end")
         if start and end and end < start:
             self.add_error("end", "The end comes after the start.")
@@ -290,10 +297,6 @@ class LegalDocumentForm(TranslatedMixin, forms.ModelForm):
         model = LegalDocument
         fields = lang_fields("title", "summary")
         widgets = {name: forms.Textarea(attrs={"rows": 3}) for name in lang_fields("summary")}
-
-    def __init__(self, *args: Any, **kwargs: Any) -> None:
-        super().__init__(*args, **kwargs)
-        self._require_source()
 
 
 LegalSectionFormSet = inlineformset_factory(
@@ -336,7 +339,8 @@ class LegalPublishForm(forms.Form):
         return version
 
     def clean(self) -> dict[str, Any]:
-        data = super().clean()
+        super().clean()
+        data = self.cleaned_data
         doc = self.document
         if doc is None or "version" not in data or "effective_date" not in data:
             return data
@@ -346,12 +350,19 @@ class LegalPublishForm(forms.Form):
 
 
 class RedirectDeleteForm(forms.Form):
-    ids = forms.ModelMultipleChoiceField(
+    ids: forms.ModelMultipleChoiceField[SlugRedirect] = forms.ModelMultipleChoiceField(
         queryset=SlugRedirect.objects.all(), error_messages={"required": "Choose at least one address."}
     )
 
 
 # ---- team and roles -----------------------------------------------------------------------------
+
+
+def _granted(actor: Access, chosen: list[str], current: Iterable[str]) -> list[str]:
+    kept, refused = grantable(actor, chosen, current)
+    if refused:
+        raise ValidationError(f"You cannot grant what you do not have: {', '.join(refused)}.")
+    return kept
 
 
 class PermissionsField(forms.MultipleChoiceField):
@@ -382,14 +393,8 @@ class RoleForm(forms.ModelForm):
         return rank
 
     def clean_permissions(self) -> list[str]:
-        chosen = set(perms.clean_codenames(self.cleaned_data["permissions"]))
-        held = set(self.actor.permissions)
-        current = set(self.instance.permissions or []) if self.instance.pk else set()
-        beyond = sorted(chosen - held - current)
-        if beyond:
-            raise ValidationError(f"You cannot grant what you do not have: {', '.join(beyond)}.")
-        # Codenames the viewer does not hold are locked in the matrix (not posted): they stay as they were.
-        return perms.clean_codenames((chosen & held) | (current - held))
+        current = (self.instance.permissions or []) if self.instance.pk else []
+        return _granted(self.actor, self.cleaned_data["permissions"], current)
 
 
 User = get_user_model()
@@ -404,7 +409,7 @@ class MemberCreateForm(forms.Form):
 
     def __init__(self, *args: Any, roles, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
-        self.fields["role"].queryset = roles
+        _model_choice(self, "role").queryset = roles
 
     def clean_username(self) -> str:
         username = self.cleaned_data["username"].strip()
@@ -427,16 +432,10 @@ class MemberForm(forms.Form):
         self.actor = actor
         self.current_extra = set(current_extra or [])
         super().__init__(*args, **kwargs)
-        self.fields["role"].queryset = roles
+        _model_choice(self, "role").queryset = roles
 
     def clean_extra_permissions(self) -> list[str]:
-        chosen = set(perms.clean_codenames(self.cleaned_data["extra_permissions"]))
-        held = set(self.actor.permissions)
-        beyond = sorted(chosen - held - self.current_extra)
-        if beyond:
-            raise ValidationError(f"You cannot grant what you do not have: {', '.join(beyond)}.")
-        # Grants the viewer cannot hand out are shown locked (and not posted): keep them as they were.
-        return perms.clean_codenames((chosen & held) | (self.current_extra - held))
+        return _granted(self.actor, self.cleaned_data["extra_permissions"], self.current_extra)
 
     def clean_revoked_permissions(self) -> list[str]:
         return perms.clean_codenames(self.cleaned_data["revoked_permissions"])
@@ -504,7 +503,8 @@ class PasswordForm(forms.Form):
         return value
 
     def clean(self) -> dict[str, Any]:
-        data = super().clean()
+        super().clean()
+        data = self.cleaned_data
         new1, new2 = data.get("new1"), data.get("new2")
         if new1 and new2 and new1 != new2:
             self.add_error("new2", "The two passwords do not match.")

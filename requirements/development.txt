@@ -3,8 +3,8 @@
 daphne>=4.2,<5
 # lint, format, types, security
 ruff==0.17.6
-mypy>=1.18
-django-stubs[compatible-mypy]>=5.2
+mypy>=2.4,<3
+django-stubs[compatible-mypy]>=6.1,<7
 bandit[toml]>=1.8
 pip-audit>=2.9
 pre-commit>=4

@@ -87,24 +87,29 @@
     gap: 0.45rem;
     white-space: nowrap;
   }
-  @media (max-width: 30rem) {
+  /* On a phone the plate floats over the text: it shrinks to its two lamps (who is here, cursors on
+     or off). The count and the key's name stay for assistive tech. */
+  @media (max-width: 47.99rem) {
     .presence-chip {
-      gap: 0.4rem;
-      padding-left: 0.55rem;
+      gap: 0.35rem;
+      padding: 0.15rem 0.15rem 0.15rem 0.5rem;
     }
-    .presence-reading .legend {
-      letter-spacing: 0.05em;
+    .presence-toggle {
+      min-height: 2rem;
+      padding-inline: 0.6rem;
+    }
+    .presence-reading .legend,
+    .presence-toggle-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
   }
-  /* At 320 px the count wraps instead of pushing the toggle off the screen (WCAG 1.4.10). */
   .presence-chip {
     max-width: calc(100vw - 1.5rem);
-  }
-  @media (max-width: 24rem) {
-    .presence-reading {
-      min-width: 0;
-      white-space: normal;
-    }
   }
 
   @media (prefers-reduced-motion: no-preference) {

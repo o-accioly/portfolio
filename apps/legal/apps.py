@@ -8,6 +8,6 @@ class LegalConfig(AppConfig):
     default_auto_field = "django.db.models.BigAutoField"
 
     def ready(self) -> None:
-        from . import signals
+        from apps.core.cache import invalidate_on_change
 
-        signals.connect()
+        invalidate_on_change(*self.get_models())

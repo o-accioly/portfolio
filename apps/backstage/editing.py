@@ -8,24 +8,36 @@ are validated and saved in the same transaction; their changes are summarised pe
 
 from __future__ import annotations
 
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from django.contrib import messages
 from django.db import transaction
-from django.forms import BaseFormSet
+from django.forms import BaseInlineFormSet
 from django.http import HttpResponse, HttpResponseRedirect
 
 from .audit import diff, record_audit, snapshot
 
+if TYPE_CHECKING:
+    from django.views.generic.base import TemplateResponseMixin, View
+    from django.views.generic.edit import ModelFormMixin
 
-def formset_changes(prefix: str, formset: BaseFormSet) -> dict[str, list[Any]]:
+    class _EditView(TemplateResponseMixin, ModelFormMixin[Any, Any], View):
+        """What the mixin relies on: the generic create/update view it is combined with."""
+
+else:
+    _EditView = object
+
+FormSets = dict[str, BaseInlineFormSet]
+
+
+def formset_changes(prefix: str, formset: BaseInlineFormSet) -> dict[str, list[Any]]:
     """`{"<prefix>[n].<field>": [before, after]}` for changed rows, added and removed rows."""
     changes: dict[str, list[Any]] = {}
     for index, form in enumerate(formset.forms):
         if not form.has_changed():
             continue
         label = f"{prefix}[{index}]"
-        if formset.can_delete and formset._should_delete_form(form):
+        if form in formset.deleted_forms:
             if form.instance.pk:
                 changes[label] = [str(form.instance), None]
             continue
@@ -38,12 +50,12 @@ def formset_changes(prefix: str, formset: BaseFormSet) -> dict[str, list[Any]]:
     return changes
 
 
-class AuditedFormMixin:
+class AuditedFormMixin(_EditView):
     audit_action = ""
     audit_create_action = ""
     success_message = "Changes saved."
 
-    def get_formsets(self) -> dict[str, BaseFormSet]:
+    def get_formsets(self) -> FormSets:
         return {}
 
     def audited_fields(self, form) -> list[str]:
@@ -51,25 +63,25 @@ class AuditedFormMixin:
 
     def post(self, request, *args: Any, **kwargs: Any) -> HttpResponse:
         self.object = self.load_object()
-        form = self.get_form()  # type: ignore[attr-defined]
+        form = self.get_form()
         formsets = self.get_formsets()
         if form.is_valid() and all(fs.is_valid() for fs in formsets.values()):
             return self.save_all(form, formsets)
-        return self.render_to_response(self.get_context_data(form=form, formsets=formsets))  # type: ignore[attr-defined]
+        return self.render_to_response(self.get_context_data(form=form, formsets=formsets))
 
     def load_object(self):
         """The row being edited (None on a create view). Must apply the same scope as GET."""
-        return self.get_object() if "pk" in self.kwargs else None  # type: ignore[attr-defined]
+        return self.get_object() if "pk" in self.kwargs else None
 
     def before_save(self, form) -> None:
         """Hook to adjust `form.instance` before it is saved."""
 
-    def save_all(self, form, formsets: dict[str, BaseFormSet]) -> HttpResponse:
+    def save_all(self, form, formsets: FormSets) -> HttpResponse:
         creating = form.instance.pk is None
         if not creating and not form.has_changed() and not any(fs.has_changed() for fs in formsets.values()):
             # Nothing to write: no save (not even `updated_at`), so no audit entry either.
-            messages.info(self.request, "Nothing changed.")  # type: ignore[attr-defined]
-            return HttpResponseRedirect(self.get_success_url())  # type: ignore[attr-defined]
+            messages.info(self.request, "Nothing changed.")
+            return HttpResponseRedirect(self.get_success_url())
         fields = self.audited_fields(form)
         before = {} if creating else snapshot(type(form.instance).objects.get(pk=form.instance.pk), fields)
         with transaction.atomic():
@@ -81,6 +93,6 @@ class AuditedFormMixin:
                 changes.update(formset_changes(prefix, formset))
                 formset.save()
             action = self.audit_create_action if creating and self.audit_create_action else self.audit_action
-            record_audit(self.request, action, self.object, changes=changes)  # type: ignore[attr-defined]
-        messages.success(self.request, self.success_message)  # type: ignore[attr-defined]
-        return HttpResponseRedirect(self.get_success_url())  # type: ignore[attr-defined]
+            record_audit(self.request, action, self.object, changes=changes)
+        messages.success(self.request, self.success_message)
+        return HttpResponseRedirect(self.get_success_url())

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import re
+from typing import NoReturn
 
 from django.db import connection
 from django.http import Http404, HttpRequest, JsonResponse
@@ -35,6 +36,6 @@ def health(request: HttpRequest) -> JsonResponse:
     return JsonResponse({"status": "ok", "version": APP_VERSION, "commit": build_commit()})
 
 
-def admin_honeypot(request: HttpRequest, path: str = "") -> None:
+def admin_honeypot(request: HttpRequest, path: str = "") -> NoReturn:
     """`/admin/` exists only to be probed; the real admin lives at `DJANGO_ADMIN_URL`."""
     raise Http404

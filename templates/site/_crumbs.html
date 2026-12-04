@@ -1,0 +1,7 @@
+{% comment %}Breadcrumb trail. Context: t, trail (list of [label, url]), current (label of this page).{% endcomment %}
+<nav class="crumbs legend" aria-label="{{ t.nav.breadcrumb }}">
+  <ol>
+    {% for label, url in trail %}<li><a class="nav-link" href="{{ url }}">{{ label }}</a></li>{% endfor %}
+    <li><span aria-current="page">{{ current }}</span></li>
+  </ol>
+</nav>

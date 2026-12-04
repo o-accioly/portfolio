@@ -1,9 +1,8 @@
 """Read side of the legal pages: one cached dict per document and language.
 
-The cache key carries a version number that `signals.py` bumps whenever a document or section is
-saved or deleted, so an admin edit shows on the next request and an unchanged page costs no query.
-`[[token]]` placeholders are filled after the cache, from the profile and the settings, so a change
-of e-mail or CNPJ never needs a legal edit.
+Cached under the site's content version (`apps.core.cache`), so an admin edit shows on the next
+request and an unchanged page costs no query. `[[token]]` placeholders are filled after the cache,
+from the profile and the settings, so a change of e-mail or CNPJ never needs a legal edit.
 """
 
 from __future__ import annotations
@@ -11,30 +10,12 @@ from __future__ import annotations
 from typing import Any
 
 from django.conf import settings
-from django.core.cache import cache
 from django.utils.html import escape, format_html
 from django.utils.safestring import SafeString, mark_safe
-from django.utils.translation import get_language
+
+from apps.core.cache import cached
 
 from .models import LegalDocument
-
-VERSION_KEY = "legal:data-version"
-CACHE_SECONDS = 60 * 60 * 24
-
-
-def data_version() -> int:
-    version = cache.get(VERSION_KEY)
-    if version is None:
-        version = 1
-        cache.add(VERSION_KEY, version, timeout=None)
-    return version
-
-
-def bump_version() -> None:
-    try:
-        cache.incr(VERSION_KEY)
-    except ValueError:
-        cache.set(VERSION_KEY, 2, timeout=None)
 
 
 def _build(kind: str) -> dict[str, Any] | None:
@@ -57,13 +38,7 @@ def _build(kind: str) -> dict[str, Any] | None:
 
 def document(kind: str, language: str | None = None) -> dict[str, Any] | None:
     """The published document of this kind in the active language, or None."""
-    language = language or get_language() or settings.LANGUAGE_CODE
-    key = f"legal:v{data_version()}:{language}:{kind}"
-    value = cache.get(key)
-    if value is None:
-        value = _build(kind) or {}
-        cache.set(key, value, CACHE_SECONDS)
-    return value or None
+    return cached(f"legal:{kind}", lambda: _build(kind), language)
 
 
 def tokens(profile: Any) -> dict[str, str]:

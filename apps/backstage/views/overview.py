@@ -11,24 +11,27 @@ from django.urls import reverse
 from django.views.generic import TemplateView
 
 from apps.consent.models import ConsentRecord
+from apps.core import periods
 from apps.legal.models import LegalDocument
 from apps.projects.models import Project, ScreenAsset
 
 from ..audit import ACTIONS
-from ..listing import BackstageListView, Filter
+from ..listing import BackstageListView, Filter, period_filter
 from ..mixins import BackstageView, Gated
 from ..models import AuditLog, Membership
 from ..palette import shortcuts_for
 from ..templatetags.backstage import bytesize
-from .public import daily_series, period_trend, since
+from .public import daily_series, period_trend, scaled
+
+Stat = dict[str, Any]
+Alert = dict[str, str]
 
 
 class DashboardView(BackstageView, TemplateView):
     """Open to every member: each block shows only when the member may see what it summarises.
 
-    Diapasão's home order, kept on purpose: numbers with their context, quick actions, what needs
-    attention (only when something does), work lists, then the chart. People open the console to
-    act, not to admire it.
+    The order follows what people open the console for: numbers with their context, quick actions,
+    what needs attention (only when something does), work lists, then the chart.
     """
 
     template_name = "backstage/dashboard.html"
@@ -38,134 +41,147 @@ class DashboardView(BackstageView, TemplateView):
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
         can = self.access.can
-        stats: list[dict[str, Any]] = []
-        attention: list[dict[str, str]] = []
+        stats: list[Stat] = []
+        attention: list[Alert] = []
         if can("projects.view"):
-            projects = Project.objects.aggregate(
-                total=Count("pk"),
-                published=Count("pk", filter=Q(is_published=True)),
-                untranslated=Count(
-                    "pk",
-                    filter=Q(tagline_pt_br__in=["", None])
-                    | Q(tagline_es__in=["", None])
-                    | Q(problem_pt_br__in=["", None])
-                    | Q(problem_es__in=["", None]),
-                ),
-            )
-            # `exclude()` across the relation is a subquery: a project with any monitor screen is out.
-            blind = Project.objects.filter(is_published=True).exclude(screens__section="monitor").count()
-            offline = projects["total"] - projects["published"]
-            stats.append(
-                {
-                    "label": "Live projects",
-                    "value": projects["published"],
-                    "scope": f"of {projects['total']}",
-                    "hint": f"{offline} offline" if offline else "all of them live",
-                    "icon": "sliders",
-                    "url": reverse("backstage:projects") + "?published=1",
-                }
-            )
-            if projects["untranslated"]:
-                attention.append(
-                    {
-                        "text": f"{projects['untranslated']} project(s) fall back to English in Portuguese or Spanish.",
-                        "url": reverse("backstage:projects"),
-                        "action": "Review the texts",
-                    }
-                )
-            if blind:
-                attention.append(
-                    {
-                        "text": f"{blind} live project(s) have no page on the monitor.",
-                        "url": reverse("backstage:media") if can("media.view") else reverse("backstage:projects"),
-                        "action": "Add screens" if can("media.view") else "See the projects",
-                    }
-                )
+            self.projects_block(stats, attention, media=can("media.view"))
         if can("media.view"):
-            totals = ScreenAsset.objects.aggregate(n=Count("pk"), weight=Sum("bytes"))
+            stats.append(self.media_stat())
             context["recent_uploads"] = ScreenAsset.objects.select_related("screen__project").order_by(
                 "-created_at", "-pk"
             )[:5]
-            stats.append(
-                {
-                    "label": "Uploaded files",
-                    "value": totals["n"] or 0,
-                    "scope": "screens and videos",
-                    "hint": f"{bytesize(totals['weight'] or 0)} on disk",
-                    "icon": "image",
-                    "url": reverse("backstage:media"),
-                }
-            )
         if can("analytics.view"):
-            series = daily_series(14)
-            this_week, last_week = series[7:], series[:7]
-            total = sum(item["views"] for item in this_week)
-            previous = sum(item["views"] for item in last_week)
-            context["week"] = {"series": daily_series(7), "total": total}
-            stats.append(
-                {
-                    "label": "Views · 7 days",
-                    "value": total,
-                    "scope": "people only",
-                    "hint": period_trend(total, previous, 7),
-                    "icon": "chart",
-                    "url": reverse("backstage:analytics") + "?days=7",
-                }
-            )
+            stat, context["week"] = self.audience_block()
+            stats.append(stat)
         if can("consent.view"):
-            month = ConsentRecord.objects.filter(created_at__gte=since(30)).aggregate(
-                n=Count("pk"), accepted=Count("pk", filter=Q(categories__analytics=True))
-            )
-            share = (
-                f"{round(month['accepted'] / month['n'] * 100)}% accept analytics" if month["n"] else "no choices yet"
-            )
-            stats.append(
-                {
-                    "label": "Consent choices · 30 days",
-                    "value": month["n"],
-                    "scope": "anonymous",
-                    "hint": share,
-                    "icon": "check",
-                    "url": reverse("backstage:consent") + "?period=30",
-                }
-            )
+            stats.append(self.consent_stat())
         if can("legal.view"):
-            drafts = LegalDocument.objects.filter(is_published=False).count()
-            if drafts:
-                attention.append(
-                    {
-                        "text": f"{drafts} legal document(s) are not published: the site links to a missing page.",
-                        "url": reverse("backstage:legal"),
-                        "action": "Publish",
-                    }
-                )
+            attention.extend(self.legal_alerts())
         if can("team.view"):
-            members = Membership.objects.active().aggregate(
-                n=Count("pk"), without_2fa=Count("pk", filter=Q(user__backstage_totp__isnull=True))
-            )
-            stats.append(
-                {
-                    "label": "People with access",
-                    "value": members["n"],
-                    "scope": "plus the owners",
-                    "hint": f"{members['without_2fa']} without 2FA" if members["without_2fa"] else "all with 2FA",
-                    "icon": "users",
-                    "url": reverse("backstage:team"),
-                }
-            )
-            if members["without_2fa"]:
-                attention.append(
-                    {
-                        "text": f"{members['without_2fa']} member(s) have not set up the second factor yet.",
-                        "url": reverse("backstage:team") + "?active=1",
-                        "action": "See the team",
-                    }
-                )
+            self.team_block(stats, attention)
         if can("audit.view"):
             context["recent"] = AuditLog.objects.order_by("-created_at", "-pk")[:8]
             context["action_labels"] = ACTIONS
         context.update(stats=stats, attention=attention, shortcuts=shortcuts_for(self.access, limit=6))
         return context
+
+    def projects_block(self, stats: list[Stat], attention: list[Alert], *, media: bool) -> None:
+        projects = Project.objects.aggregate(
+            total=Count("pk"),
+            published=Count("pk", filter=Q(is_published=True)),
+            untranslated=Count(
+                "pk",
+                filter=Q(tagline_pt_br__in=["", None])
+                | Q(tagline_es__in=["", None])
+                | Q(problem_pt_br__in=["", None])
+                | Q(problem_es__in=["", None]),
+            ),
+        )
+        # `exclude()` across the relation is a subquery: a project with any monitor screen is out.
+        blind = Project.objects.filter(is_published=True).exclude(screens__section="monitor").count()
+        offline = projects["total"] - projects["published"]
+        stats.append(
+            {
+                "label": "Live projects",
+                "value": projects["published"],
+                "scope": f"of {projects['total']}",
+                "hint": f"{offline} offline" if offline else "all of them live",
+                "icon": "sliders",
+                "url": reverse("backstage:projects") + "?published=1",
+            }
+        )
+        if projects["untranslated"]:
+            attention.append(
+                {
+                    "text": f"{projects['untranslated']} project(s) fall back to English in Portuguese or Spanish.",
+                    "url": reverse("backstage:projects"),
+                    "action": "Review the texts",
+                }
+            )
+        if blind:
+            attention.append(
+                {
+                    "text": f"{blind} live project(s) have no page on the monitor.",
+                    "url": reverse("backstage:media") if media else reverse("backstage:projects"),
+                    "action": "Add screens" if media else "See the projects",
+                }
+            )
+
+    def media_stat(self) -> Stat:
+        totals = ScreenAsset.objects.aggregate(n=Count("pk"), weight=Sum("bytes"))
+        return {
+            "label": "Uploaded files",
+            "value": totals["n"] or 0,
+            "scope": "screens and videos",
+            "hint": f"{bytesize(totals['weight'] or 0)} on disk",
+            "icon": "image",
+            "url": reverse("backstage:media"),
+        }
+
+    def audience_block(self) -> tuple[Stat, dict[str, Any]]:
+        """The week's stat and its chart, from one query over the last fourteen days."""
+        series = daily_series(14)
+        this_week, last_week = series[7:], series[:7]
+        total = sum(item["views"] for item in this_week)
+        previous = sum(item["views"] for item in last_week)
+        stat = {
+            "label": "Views · 7 days",
+            "value": total,
+            "scope": "people only",
+            "hint": period_trend(total, previous, 7),
+            "icon": "chart",
+            "url": reverse("backstage:analytics") + "?days=7",
+        }
+        return stat, {"series": scaled(this_week), "total": total}
+
+    def consent_stat(self) -> Stat:
+        month = ConsentRecord.objects.filter(created_at__gte=periods.since(30)).aggregate(
+            n=Count("pk"), accepted=Count("pk", filter=Q(categories__analytics=True))
+        )
+        share = f"{round(month['accepted'] / month['n'] * 100)}% accept analytics" if month["n"] else "no choices yet"
+        return {
+            "label": "Consent choices · 30 days",
+            "value": month["n"],
+            "scope": "anonymous",
+            "hint": share,
+            "icon": "check",
+            "url": reverse("backstage:consent") + "?period=30",
+        }
+
+    def legal_alerts(self) -> list[Alert]:
+        drafts = LegalDocument.objects.filter(is_published=False).count()
+        if not drafts:
+            return []
+        return [
+            {
+                "text": f"{drafts} legal document(s) are not published: the site links to a missing page.",
+                "url": reverse("backstage:legal"),
+                "action": "Publish",
+            }
+        ]
+
+    def team_block(self, stats: list[Stat], attention: list[Alert]) -> None:
+        members = Membership.objects.active().aggregate(
+            n=Count("pk"), without_2fa=Count("pk", filter=Q(user__backstage_totp__isnull=True))
+        )
+        stats.append(
+            {
+                "label": "People with access",
+                "value": members["n"],
+                "scope": "plus the owners",
+                "hint": f"{members['without_2fa']} without 2FA" if members["without_2fa"] else "all with 2FA",
+                "icon": "users",
+                "url": reverse("backstage:team"),
+            }
+        )
+        if members["without_2fa"]:
+            attention.append(
+                {
+                    "text": f"{members['without_2fa']} member(s) have not set up the second factor yet.",
+                    "url": reverse("backstage:team") + "?active=1",
+                    "action": "See the team",
+                }
+            )
 
 
 def _actor_choices() -> list[tuple[str, str]]:
@@ -197,12 +213,7 @@ class AuditListView(BackstageListView):
             choices=lambda: sorted(ACTIONS.items(), key=lambda item: item[1]),
             apply=lambda qs, value: qs.filter(action=value),
         ),
-        Filter(
-            param="period",
-            label="Period",
-            choices=lambda: [("1", "Today"), ("7", "7 days"), ("30", "30 days"), ("90", "90 days")],
-            apply=lambda qs, value: qs.filter(created_at__gte=since(int(value))),
-        ),
+        period_filter("created_at"),
     )
     sorts = {"when": ("When", "created_at")}
     default_sort = "-when"

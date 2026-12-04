@@ -25,7 +25,7 @@ from django.views.decorators.http import require_POST
 
 from apps.consent import services as consent_services
 from apps.consent import state
-from apps.consent.views import same_origin
+from apps.core.http import same_origin
 
 from . import classify
 from .models import PageView
@@ -37,9 +37,11 @@ ID_PATTERN = re.compile(r"^[a-f0-9]{32}$")
 
 
 def _int(value: object, low: int, high: int) -> int:
+    if not isinstance(value, int | float | str):
+        return low
     try:
-        number = int(value)  # type: ignore[call-overload]
-    except (TypeError, ValueError):
+        number = int(value)
+    except (OverflowError, ValueError):
         return low
     return max(low, min(high, number))
 
@@ -66,7 +68,7 @@ def beacon(request: HttpRequest) -> HttpResponse:
     if declared > MAX_BYTES or len(request.body) > MAX_BYTES:
         return JsonResponse({"error": "too-large"}, status=413)
     choice = state.current(request)
-    if not (choice and choice.analytics and choice.visitor_id):
+    if not (choice and choice.measures):
         return HttpResponse(status=204)  # no consent: accepted and dropped, nothing stored
     limit, window = RATE_LIMIT
     if consent_services.rate_limited("beacon", choice.visitor_id, limit, window):

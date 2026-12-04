@@ -1,0 +1,41 @@
+"""The screen reel: every page of a product, in order, for the pairs that play by themselves."""
+
+import json
+
+from django.core.cache import cache
+from django.test import TestCase
+from django.utils import translation
+
+from apps.projects import selectors
+
+
+class ReelTests(TestCase):
+    def setUp(self) -> None:
+        cache.clear()
+
+    def test_card_reel_lists_every_page_cover_first_on_one_device(self) -> None:
+        with translation.override("en"):
+            card = next(p for p in selectors.project_cards() if p["slug"] == "diapasao")
+        reel = json.loads(card["reel"])
+        large = card["large"]
+        self.assertEqual(len(reel), len(card["shots"][large.device]))
+        self.assertEqual(reel[0]["l"]["src"], large.full)
+        self.assertEqual(reel[0]["p"]["src"], card["phone"].full)
+        for page in reel:
+            self.assertIn(f"/{large.device}-", page["l"]["src"])
+            self.assertLessEqual(page["l"]["pan"], 0)
+            self.assertGreater(page["l"]["dur"], 0)
+
+    def test_each_screen_pair_carries_a_reel_of_its_own_page(self) -> None:
+        with translation.override("en"):
+            detail = selectors.project_detail("diapasao")
+        for pair in detail["pairs"]:
+            reel = json.loads(pair["reel"])
+            self.assertEqual(len(reel), 1)
+            if pair["large"]:
+                self.assertEqual(reel[0]["l"]["src"], pair["large"].full)
+
+    def test_projects_page_renders_reel_data_and_its_pause_key(self) -> None:
+        response = self.client.get("/en/projects/")
+        self.assertContains(response, "data-reel=")
+        self.assertContains(response, "data-reel-toggle")

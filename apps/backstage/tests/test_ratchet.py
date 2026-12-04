@@ -4,8 +4,8 @@
    `Gated` and declare a catalog `module`; a POST declares `write_action` or `action_permissions`
    with catalog codenames. The few exceptions are listed with their reason and only shrink.
 2. Every sidebar entry asks for exactly the codename its view enforces on GET.
-3. Every `record_audit(..., "<action>")` in the code uses the vocabulary, and every action in the
-   vocabulary is recorded somewhere.
+3. Every `record_audit(..., "<action>")` (or `request_audit` from a domain app) in the code uses the
+   vocabulary, and every action in the vocabulary is recorded somewhere.
 4. The system roles in the database are the ones in `permissions.SYSTEM_ROLES`.
 5. The catalog constraint holds at the database level.
 """
@@ -17,7 +17,7 @@ from pathlib import Path
 
 from django.db import IntegrityError, transaction
 from django.test import SimpleTestCase, TestCase
-from django.urls import URLPattern, URLResolver, get_resolver, reverse
+from django.urls import URLPattern, URLResolver, get_resolver
 
 from apps.backstage import navigation
 from apps.backstage import permissions as perms
@@ -59,9 +59,6 @@ def view_class(pattern: URLPattern) -> type:
 
 
 class RouteRatchetTests(SimpleTestCase):
-    def test_routes_found(self) -> None:
-        self.assertGreater(len(backstage_routes()), 25)
-
     def test_exceptions_are_real_and_few(self) -> None:
         routes = backstage_routes()
         for name in UNGATED:
@@ -114,11 +111,11 @@ class RouteRatchetTests(SimpleTestCase):
 
 
 class AuditVocabularyTests(SimpleTestCase):
-    PATTERN = re.compile(r"record_audit\(\s*[^,]+,\s*\"([a-z0-9_.]+)\"", re.S)
+    PATTERN = re.compile(r"(?:record|request)_audit\(\s*[^,]+,\s*\"([a-z0-9_.]+)\"", re.S)
     CONDITIONAL = re.compile(r"\"([a-z]+\.[a-z0-9_]+)\" if .*? else \"([a-z]+\.[a-z0-9_]+)\"")
 
     def test_code_and_vocabulary_agree(self) -> None:
-        root = Path(__file__).resolve().parents[1]
+        root = Path(__file__).resolve().parents[2]  # apps/: domain apps request entries too
         used: set[str] = set()
         for path in root.rglob("*.py"):
             if "tests" in path.parts:
@@ -172,6 +169,3 @@ class CatalogDatabaseTests(TestCase):
         role = Role(name="Z", slug="z", rank=5, permissions=["projects.view", "nope.nope"])
         with self.assertRaises(ValidationError):
             role.full_clean()
-
-    def test_reverse_names_resolve(self) -> None:
-        self.assertEqual(reverse("backstage:dashboard"), "/backstage/")

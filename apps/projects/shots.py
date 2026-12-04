@@ -1,7 +1,7 @@
 """Screenshots on disk, described by `static/shots/manifest.json`, and uploads that replace them.
 
-`scripts/capture.py` writes the manifest (image sizes per project, device and page), so the
-site never opens an image at request time. A shot scrolls inside its device by a share of its
+`scripts/capture.py` writes the manifest (image sizes per project, device and page, and a note on
+where each image came from), so the site never opens an image at request time. A shot scrolls inside its device by a share of its
 own height; that share depends only on the two aspect ratios, so it is computed here once.
 
 Files uploaded in the backstage (`ScreenAsset`) arrive as an `Assets` index built by the caller
@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from functools import cache
+from typing import Any
 
 from django.conf import settings
 from django.templatetags.static import static
@@ -136,7 +137,33 @@ def shots_for(slug: str, assets: Assets | None = None) -> dict[str, list[Shot]]:
 VIDEO_KINDS = {"webm": "video_webm", "mp4": "video_mp4", "small_webm": "small_webm", "small_mp4": "small_mp4"}
 
 
-def _inside_upload(name: str, device: str, uploaded: dict[str, AssetRef], base: dict) -> dict | None:
+def static_files(slug: str) -> dict[tuple[str, str], dict[tuple[str, str], AssetRef]]:
+    """The static captures of a project in the shape of `Assets`: `{(section, screen): {(device, kind): ref}}`.
+
+    Videos carry no size in the manifest (`width` and `height` are 0).
+    """
+    found: dict[tuple[str, str], dict[tuple[str, str], AssetRef]] = {}
+    entry = _manifest().get(slug, {})
+    for page, devices in entry.get("pages", {}).items():
+        files = found.setdefault((MONITOR, page), {})
+        for device, sizes in devices.items():
+            if "full" in sizes:
+                files[(device, "full")] = AssetRef(static(f"shots/{slug}/{device}-{page}-full.webp"), *sizes["full"])
+            if "top" in sizes:
+                files[(device, "cover")] = AssetRef(static(f"shots/{slug}/{device}-{page}.webp"), *sizes["top"])
+    for item in entry.get("inside", []):
+        files = found.setdefault((INSIDE, item.get("name", "")), {})
+        device = item.get("device", "laptop")
+        files[(device, "full")] = AssetRef(static(f"shots/{slug}/{item['file']}"), *item["size"])
+        for key, name in item.get("video", {}).items():
+            if key in VIDEO_KINDS:
+                files[(device, VIDEO_KINDS[key])] = AssetRef(static(f"shots/{slug}/{name}"))
+    return found
+
+
+def _inside_upload(
+    name: str, device: str, uploaded: dict[str, AssetRef], base: dict[str, Any]
+) -> dict[str, Any] | None:
     """`base` (the static item, or an empty one) with the uploaded files of the same screen on top.
 
     Uploaded recordings replace the static ones as a set: a large upload is never paired with a static
@@ -154,7 +181,7 @@ def _inside_upload(name: str, device: str, uploaded: dict[str, AssetRef], base: 
     return shot
 
 
-def inside_shots(slug: str, assets: Assets | None = None) -> list[dict[str, str | int]]:
+def inside_shots(slug: str, assets: Assets | None = None) -> list[dict[str, Any]]:
     """Hand-picked screens from behind a login (`inside-*.webp`), when the author added any.
 
     A screen may come with a recording (`.webm` / `.mp4` of the same name, and `.small.webm` /
@@ -162,6 +189,7 @@ def inside_shots(slug: str, assets: Assets | None = None) -> list[dict[str, str 
     screen replace the static ones; an inside screen that exists only as uploads is appended in screen
     order.
     """
+    assets = assets or {}
     shots = []
     seen: set[str] = set()
     for item in _manifest().get(slug, {}).get("inside", []):
@@ -176,9 +204,11 @@ def inside_shots(slug: str, assets: Assets | None = None) -> list[dict[str, str 
             "device": device,
             **{key: static(f"shots/{slug}/{video[key]}") if key in video else "" for key in VIDEO_KINDS},
         }
-        shots.append(_inside_upload(name, device, _uploaded(assets, INSIDE, name, device), base))
+        shot = _inside_upload(name, device, _uploaded(assets, INSIDE, name, device), base)
+        if shot is not None:  # always, with a static base
+            shots.append(shot)
         seen.add(name)
-    for section, name in assets or {}:
+    for section, name in assets:
         if section != INSIDE or name in seen:
             continue
         devices = {dev for dev, _ in assets[(section, name)]}

@@ -5,7 +5,7 @@ An entry the person cannot open is not drawn. The route ratchet test checks that
 that answers 403 nor hides one that would open.
 
 The same registry feeds the breadcrumb (a page under an entry gets the entry as its parent) and the
-command palette's "Go to" group (`palette.py`), as Diapasão's `SIDEBARS` feeds its global search.
+command palette's "Go to" group (`palette.py`), so a screen is added in one place.
 Each entry may carry `hint`: words the palette also matches ("users" finds Team).
 """
 

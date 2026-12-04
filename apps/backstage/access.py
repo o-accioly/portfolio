@@ -4,7 +4,7 @@
 resolved codenames and the rank. `None` means "no access", and the console then behaves as if it
 did not exist (404).
 
-The rank guard stops privilege escalation, in the same spirit as Diapasão's `authority_level`:
+The rank guard stops privilege escalation:
 
 - nobody changes their own role, permissions or status;
 - a member manages only members whose rank is strictly below their own (a superuser outranks all);
@@ -18,13 +18,15 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Any
 
+from django.contrib.auth.models import User
+
 from . import permissions as perms
 from .models import Membership, Role
 
 
 @dataclass(frozen=True)
 class Access:
-    user: Any
+    user: User
     membership: Membership | None
     permissions: frozenset[str]
     rank: int
@@ -39,12 +41,6 @@ class Access:
 
     def can(self, codename: str) -> bool:
         return codename in self.permissions
-
-    def can_any(self, codenames: Iterable[str]) -> bool:
-        return any(code in self.permissions for code in codenames)
-
-    def can_module(self, module: str) -> bool:
-        return f"{module}.view" in self.permissions
 
     @property
     def perms(self) -> MemberPerms:
@@ -68,7 +64,7 @@ class _ModulePerms:
 
 
 class MemberPerms:
-    """The template side of `Access.can`, the same shape as Diapasão's `perms_backstage`.
+    """The template side of `Access.can`.
 
     `perms_backstage.<module>.<action>` is True or False; an unknown module or action is False, never
     an error, so a typo hides a control instead of showing one. Templates hide every control the
@@ -115,17 +111,20 @@ def can_manage_member(actor: Access, target: Membership) -> bool:
     return rank_of(target) < actor.rank
 
 
-def can_assign_role(actor: Access, role: Role) -> bool:
-    return actor.can("team.manage") and role.rank <= actor.rank
-
-
 def can_edit_role(actor: Access, role: Role) -> bool:
     return actor.can("team.manage") and not role.is_system and role.rank < actor.rank
 
 
-def ungrantable(actor: Access, codenames: Iterable[str]) -> list[str]:
-    """Codenames in `codenames` that `actor` does not hold and therefore cannot hand out."""
-    return sorted(set(codenames) - set(actor.permissions))
+def grantable(actor: Access, chosen: Iterable[str], current: Iterable[str]) -> tuple[list[str], list[str]]:
+    """`(kept, refused)` when `actor` submits `chosen` codenames over the `current` ones.
+
+    Codenames the actor does not hold are shown locked and are not posted, so they keep their current
+    state; a newly chosen one the actor does not hold is refused.
+    """
+    chosen_set, current_set = set(perms.clean_codenames(chosen)), set(current)
+    held = actor.permissions
+    refused = sorted(chosen_set - held - current_set)
+    return perms.clean_codenames((chosen_set & held) | (current_set - held)), refused
 
 
 def manageable_members(actor: Access):

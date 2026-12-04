@@ -15,7 +15,6 @@
 const SMALL = "(max-width: 700px)";
 const NEAR = "100% 0px"; // one viewport above and below
 const READY_TIMEOUT = 8000;
-const HAVE_FUTURE_DATA = 3;
 
 export function initInside() {
   const videos = [...document.querySelectorAll("[data-inside-video]")];
@@ -102,7 +101,7 @@ export function initInside() {
   function play(video) {
     const s = state.get(video);
     const allowed = s.wanted || (auto && !s.stopped);
-    if (!allowed || (observing && !s.visible && !s.wanted) || video.readyState < HAVE_FUTURE_DATA) return;
+    if (!allowed || (observing && !s.visible && !s.wanted) || video.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) return;
     video.play().catch(() => {
       s.wanted = false;
       reflect(video);

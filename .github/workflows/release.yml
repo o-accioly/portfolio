@@ -1,6 +1,6 @@
 # Release: pushing the tag vX.Y.Z (on main) deploys the images CI already built for that commit.
 # Nothing is rebuilt here: what was tested, scanned and attested in ci.yml is what goes live.
-#   guard    the tag is vX.Y.Z, on main, and pyproject.toml / CHANGELOG.md agree (apps.core.release_guard).
+#   guard    the tag is vX.Y.Z, on main, and pyproject.toml / CHANGELOG.md agree (scripts/ci/release_guard.py).
 #   promote  waits for ghcr.io/o-accioly/portfolio{,-worker}:sha-<commit>, verifies their provenance
 #            (built by ci.yml on main from this commit), scans the digests and tags them :vX.Y.Z.
 #   deploy   (environment `production`) points Dokploy at the two digests, deploys, waits for the
@@ -65,7 +65,7 @@ jobs:
             echo "::error::Run this workflow from the tag itself: gh workflow run release.yml --ref $TAG -f tag=$TAG"
             exit 1
           fi
-          python -m apps.core.release_guard --tag "$TAG" >> "$GITHUB_OUTPUT"
+          python scripts/ci/release_guard.py --tag "$TAG" >> "$GITHUB_OUTPUT"
           {
             echo "tag=$TAG"
             echo "sha=$(git rev-list -n 1 "$TAG")"

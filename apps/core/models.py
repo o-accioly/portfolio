@@ -43,7 +43,7 @@ class SingletonModel(models.Model):
 
     @classmethod
     def get_solo(cls):
-        obj, _ = cls.objects.get_or_create(pk=cls.singleton_id)
+        obj, _ = cls._default_manager.get_or_create(pk=cls.singleton_id)
         return obj
 
 

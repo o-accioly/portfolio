@@ -1,19 +1,14 @@
 {% extends "base.html" %}
-{% load console %}
+{% load icons %}
 
 {% block content %}
 {# ---------------------------------------------------------------- title #}
-<section class="band pt-8! pb-12!" aria-labelledby="stack-title">
+<section class="band band-head" aria-labelledby="stack-title">
   <div class="band-inner">
-    <nav class="crumbs legend" aria-label="{{ t.nav.breadcrumb }}">
-      <ol>
-        <li><a class="nav-link" href="{% url 'home:index' %}">{{ t.nav.home }}</a></li>
-        <li><span aria-current="page">{{ t.nav.stack }}</span></li>
-      </ol>
-    </nav>
-    <h1 class="display-1 mt-8" id="stack-title" style="--chars: 14">{{ t.stack.title }}</h1>
-    <p class="lead mt-6 text-ink-soft">{{ t.stack.lead }}</p>
-    <ul class="mt-10 flex flex-wrap gap-2" aria-label="{{ t.stack.title }}">
+    {% include "site/_crumbs.html" with trail=crumbs current=t.nav.stack %}
+    <h1 class="display-1 mt-5" id="stack-title" style="--chars: {{ t.stack.title|length }}">{{ t.stack.title }}</h1>
+    <p class="lead mt-4 text-ink-soft">{{ t.stack.lead }}</p>
+    <ul class="mt-6 flex flex-wrap gap-2" aria-label="{{ t.stack.title }}">
       {% for row in services %}
       <li><a class="key key-small" href="#bus-{{ row.bus }}" data-bus="{{ row.bus }}"><span class="lamp" data-on="true"></span>{{ row.label }}</a></li>
       {% endfor %}
@@ -22,7 +17,7 @@
 </section>
 
 {# ---------------------------------------------------------------- buses #}
-<section class="band groove pt-12!" aria-labelledby="services-title">
+<section class="band band-tight-top groove" aria-labelledby="services-title">
   <div class="band-inner">
     {# The rows are h3; this keeps the outline h1 > h2 > h3 without a second visible title. #}
     <h2 class="sr-only" id="services-title">{{ t.services.title }}</h2>
@@ -39,6 +34,7 @@
       {% if repo_url %}
       <div class="mt-3 flex flex-wrap gap-3">
         <a class="key key-well" href="{{ repo_url }}" rel="noopener">{% icon "github" 16 %}{{ t.stack.repo }}</a>
+        <a class="key key-well" href="{{ repo_url }}/blob/main/docs/how-i-work.md" rel="noopener">{{ t.stack.method }}{% icon "arrow-up-right" 16 %}</a>
       </div>
       {% endif %}
     </div>
@@ -46,21 +42,20 @@
 </section>
 
 {# ---------------------------------------------------------------- routing matrix #}
-<section class="band groove bg-face-up" id="habilidades" aria-labelledby="skills-title">
+<section class="band groove bg-face-up" id="skills" aria-labelledby="skills-title">
   <div class="band-inner">
-    <h2 class="display-2" id="skills-title">{{ t.skills.title }}</h2>
-    <p class="lead mt-4 text-ink-soft">{{ t.skills.lead }}</p>
+    {% include "site/_section_head.html" with id="skills-title" title=t.skills.title lead=t.skills.lead %}
 
-    <div class="mt-10 flex flex-wrap gap-2" role="group" aria-label="{{ t.skills.solo }}">
+    <div class="solo-keys flex flex-wrap gap-2" role="group" aria-label="{{ t.skills.solo }}">
       <button class="key key-small" type="button" data-solo="" aria-pressed="true"><span class="lamp" data-bus="data"></span>{{ t.skills.all }}</button>
       {% for project in projects %}
       <button class="key key-small" type="button" data-solo="{{ project.slug }}" aria-pressed="false">
-        <span class="lamp" data-bus="data"></span><span class="tabular text-ink-soft">{{ project.code }}</span>{{ project.name }}
+        <span class="lamp" data-bus="data"></span><span class="tabular text-ink-soft">{{ project.code }}</span><span class="solo-name">{{ project.name }}</span>
       </button>
       {% endfor %}
     </div>
 
-    <div class="matrix mt-10" data-matrix data-reveal="lamps" style="--cols: {{ projects|length }}">
+    <div class="matrix mt-8" data-matrix data-reveal="lamps" style="--cols: {{ projects|length }}">
       {% for group in matrix %}
       <div data-bus="{{ group.bus }}">
         <div class="mx-head">

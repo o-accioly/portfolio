@@ -57,12 +57,13 @@ def chart(today=None) -> dict[str, Any]:
                 "label_x": f"{index * BAR_STEP + 5:.0f}",
             }
         )
-    top = list(
+    routes = (
         DailyStat.objects.filter(day__gte=start, is_bot=False)
         .values("route")
         .annotate(total=Sum("views"))
         .order_by("-total")[:10]
     )
+    top: list[dict[str, Any]] = [dict(row) for row in routes]
     top_peak = max([row["total"] for row in top] + [1])
     for row in top:
         row["width"] = f"{row['total'] / top_peak * 100:.1f}%"

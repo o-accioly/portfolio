@@ -15,6 +15,7 @@ from django.utils.translation import override
 from django.views.generic import CreateView, TemplateView, UpdateView
 
 from apps.projects.models import Project, SlugRedirect
+from apps.projects.services import set_published
 from apps.skills.models import SkillGroup
 
 from ..audit import record_audit
@@ -24,7 +25,6 @@ from ..forms import (
     FactFormSet,
     HighlightFormSet,
     LayerFormSet,
-    ProjectCreateForm,
     ProjectForm,
     RedirectDeleteForm,
 )
@@ -79,20 +79,7 @@ class ProjectListView(BackstageListView):
             messages.error(request, "Choose at least one project and an action.")
             return HttpResponseRedirect(back)
         publish = form.cleaned_data["action"] == "publish"
-        changed = 0
-        with transaction.atomic():
-            for project in Project.objects.select_for_update().filter(pk__in=[p.pk for p in form.cleaned_data["ids"]]):
-                if project.is_published == publish:
-                    continue
-                project.is_published = publish
-                project.save(update_fields=["is_published", "updated_at"])
-                record_audit(
-                    request,
-                    "project.publish" if publish else "project.unpublish",
-                    project,
-                    changes={"is_published": [not publish, publish]},
-                )
-                changed += 1
+        changed = len(set_published(form.cleaned_data["ids"], publish, request))
         state = "live" if publish else "offline"
         if changed:
             messages.success(request, f"{changed} project(s) now {state}.")
@@ -129,7 +116,7 @@ class _ProjectFormView(AuditedFormMixin, Gated):
 class ProjectCreateView(_ProjectFormView, CreateView):
     read_action = "add"
     write_action = "add"
-    form_class = ProjectCreateForm
+    form_class = ProjectForm
     title = "New project"
     audit_create_action = "project.add"
     audit_action = "project.add"
@@ -168,17 +155,7 @@ class ProjectPublishView(Gated, TemplateView):
 
     def post(self, request: HttpRequest, pk: int) -> HttpResponse:
         publish = request.POST.get("state") == "on"
-        with transaction.atomic():
-            project = get_object_or_404(Project.objects.select_for_update(), pk=pk)
-            if project.is_published != publish:
-                project.is_published = publish
-                project.save(update_fields=["is_published", "updated_at"])
-                record_audit(
-                    request,
-                    "project.publish" if publish else "project.unpublish",
-                    project,
-                    changes={"is_published": [not publish, publish]},
-                )
+        set_published([get_object_or_404(Project, pk=pk)], publish, request)
         messages.success(request, "Project live." if publish else "Project offline.")
         return HttpResponseRedirect(reverse("backstage:project", args=[pk]))
 
@@ -210,7 +187,7 @@ class ProjectDeleteView(Gated, TemplateView):
             object=self.object,
             consequences=[
                 "The project leaves the site and the list at once.",
-                f"Highlights, facts, layers and {self.object.screen_total} screen(s) are deleted with it.",
+                f"Highlights, facts, layers and {self.object.screen_total} screen(s) are deleted with it.",  # type: ignore[attr-defined]  # annotated in get_object
                 "Files uploaded through the backstage are removed from disk. Static captures stay.",
             ],
             cancel_url=reverse("backstage:project", args=[self.object.pk]),

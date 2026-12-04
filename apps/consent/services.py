@@ -12,22 +12,14 @@ import hmac
 import time
 
 from django.conf import settings
-from django.core.cache import cache
 from django.http import HttpRequest
+
+from apps.core.cache import count_hit
+from apps.core.http import client_ip
 
 from . import state
 from .models import USER_AGENT_LENGTH, ConsentRecord
 from .signals import consent_withdrawn
-
-
-def client_ip(request: HttpRequest) -> str:
-    """The visitor's IP behind Cloudflare and Traefik: Cloudflare's header, then the first
-    X-Forwarded-For hop, then the socket. Only ever hashed, never stored."""
-    for header in ("HTTP_CF_CONNECTING_IP", "HTTP_X_FORWARDED_FOR"):
-        value = request.META.get(header, "")
-        if value:
-            return value.split(",")[0].strip()[:45]
-    return request.META.get("REMOTE_ADDR", "") or ""
 
 
 def hash_ip(ip: str) -> str:
@@ -43,14 +35,7 @@ def rate_limited(scope: str, key: str, limit: int, window: int) -> bool:
 
     Returns True once `limit` hits have been seen for `key` in the current `window` seconds."""
     bucket = int(time.time() // window)
-    cache_key = f"ratelimit:{scope}:{key}:{bucket}"
-    if cache.add(cache_key, 1, timeout=window + 1):
-        return False
-    try:
-        hits = cache.incr(cache_key)
-    except ValueError:  # expired between add and incr
-        cache.set(cache_key, 1, timeout=window + 1)
-        return False
+    hits = count_hit(f"ratelimit:{scope}:{key}:{bucket}", window + 1)
     return bool(hits) and hits > limit  # None: the cache is down, fail open
 
 
@@ -62,7 +47,7 @@ def decide(request: HttpRequest, *, choice: str, analytics: bool) -> state.Choic
         analytics = True
     elif choice == "reject":
         analytics = False
-    had_analytics = bool(previous and previous.analytics and previous.visitor_id)
+    had_analytics = bool(previous and previous.measures)
 
     action = choice
     if had_analytics and not analytics:
@@ -90,5 +75,5 @@ def decide(request: HttpRequest, *, choice: str, analytics: bool) -> state.Choic
     )
     if had_analytics and not analytics and previous:
         consent_withdrawn.send(sender=ConsentRecord, visitor_id=previous.visitor_id)
-    request._consent_choice = decided  # type: ignore[attr-defined]
+    request._consent_choice = decided  # type: ignore[attr-defined]  # per-request memo (`state.current`)
     return decided

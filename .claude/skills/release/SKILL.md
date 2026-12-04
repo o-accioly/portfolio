@@ -18,7 +18,7 @@ release continua sendo do autor, a menos que ele peça.
   `pyproject.toml` (`commit=false`, `tag=false`: quem commita e taggeia é esta skill).
 - `bump-my-version` precisa de `--allow-dirty` depois do `towncrier build`.
 - Nível: `minor` com `feature` ou `removal` no ciclo; `patch` com o resto; `major` só com o autor.
-- A guarda `python -m apps.core.release_guard --tag vX.Y.Z` recusa tag fora do formato, fora de
+- A guarda `python scripts/ci/release_guard.py --tag vX.Y.Z` recusa tag fora do formato, fora de
   `origin/main`, com versão diferente no `pyproject.toml` ou sem seção no `CHANGELOG.md`, e imprime a tag
   anterior: o **alvo de rollback**.
 - **Constrói uma vez, promove o digest.** O `ci.yml` publica, a cada push na `main`, as imagens
@@ -54,7 +54,7 @@ Sem fragmento pendente, não há o que lançar: confirme com o autor. Release em
 ```bash
 .venv/bin/towncrier build --version X.Y.Z --draft        # revise: voz do visitante, sem jargão
 .venv/bin/towncrier build --version X.Y.Z --yes          # escreve o CHANGELOG.md e apaga os fragmentos
-.venv/bin/python -m apps.core.changelog_lint
+.venv/bin/python scripts/ci/changelog_lint.py
 ```
 
 ### 3. Versão
@@ -80,7 +80,7 @@ Siga a skill `pr` a partir do passo 5 (`/audit` é N0 aqui), com o changelog da 
 git fetch origin main --tags --quiet
 git show origin/main:pyproject.toml | grep -m1 '^version'      # o merge trouxe X.Y.Z?
 git tag -a vX.Y.Z -m "vX.Y.Z" origin/main
-.venv/bin/python -m apps.core.release_guard --tag vX.Y.Z       # guarde o previous= (rollback)
+.venv/bin/python scripts/ci/release_guard.py --tag vX.Y.Z       # guarde o previous= (rollback)
 git diff --quiet <previous> vX.Y.Z -- docker-compose.yml || echo "compose mudou: autor cola no Dokploy"
 gh run list --workflow ci.yml --branch main --limit 1          # CI da main verde para esse commit?
 git push origin vX.Y.Z                                         # dispara o workflow Release
@@ -95,7 +95,7 @@ curl -fsS -A portfolio-release https://oacciolyfaz.com/health/      # version X.
 ```
 - `promote` esperando `sha-<commit>`: o CI da `main` ainda roda ou falhou para esse commit (espera até 25 min).
 - `deploy` vermelho: o workflow já tentou o rollback; leia o passo "Roll back" e confira o `/health/`.
-  Sem alvo de rollback (primeira release do fluxo): siga "Rollback à mão" no `README.md`.
+  Sem alvo de rollback (primeira release do fluxo): siga "Manual rollback" em `docs/operations.md`.
 - Redeploy ou volta para uma release anterior: `gh workflow run release.yml --ref vA.B.C -f tag=vA.B.C`.
 - Nunca chame a API do Dokploy na mão sem o autor pedir (skill `dokploy`, sempre o do oAccioly), e nunca
   imprima a resposta: ela traz o ambiente com os segredos.

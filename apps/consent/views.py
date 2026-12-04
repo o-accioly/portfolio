@@ -3,7 +3,7 @@
 CSRF design. Visitors have no session and the site sets no CSRF cookie for them (the cookie policy
 promises that only the admin gets one), so Django's token check cannot apply here without handing
 every visitor a `csrftoken` cookie. The endpoint is exempt from it and protected instead by an
-origin check, the defence the Fetch Metadata spec was made for:
+origin check (`apps.core.http.same_origin`), the defence the Fetch Metadata spec was made for:
 
 - `Sec-Fetch-Site` (sent by every current browser on every request) must be `same-origin`;
 - a browser that does not send it must send an `Origin` equal to this site's origin.
@@ -17,27 +17,18 @@ analytics beacon (`apps.analytics.views`).
 
 from __future__ import annotations
 
-from django.conf import settings
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect, JsonResponse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
+from apps.core.http import client_ip, same_origin
+
 from . import services, state
 
 CHOICES = ("accept", "reject", "custom")
 RATE_LIMIT = (20, 60)  # hits per seconds, per IP hash
-
-
-def same_origin(request: HttpRequest) -> bool:
-    site = request.headers.get("Sec-Fetch-Site")
-    if site is not None:
-        return site == "same-origin"
-    origin = request.headers.get("Origin")
-    if not origin or origin == "null":
-        return False
-    return origin in {f"{request.scheme}://{request.get_host()}", *settings.CSRF_TRUSTED_ORIGINS}
 
 
 def wants_json(request: HttpRequest) -> bool:
@@ -60,7 +51,7 @@ def submit(request: HttpRequest) -> HttpResponse:
     if not same_origin(request):
         return JsonResponse({"error": "cross-origin"}, status=403)
     limit, window = RATE_LIMIT
-    if services.rate_limited("consent", services.hash_ip(services.client_ip(request)), limit, window):
+    if services.rate_limited("consent", services.hash_ip(client_ip(request)), limit, window):
         return JsonResponse({"error": "rate-limited"}, status=429, headers={"Retry-After": str(window)})
     choice = request.POST.get("choice", "")
     if choice not in CHOICES:

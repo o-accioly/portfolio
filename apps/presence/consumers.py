@@ -129,6 +129,8 @@ class PresenceConsumer(AsyncJsonWebsocketConsumer):
 
     async def _move(self, position: dict[str, Any]) -> None:
         room = self.room
+        if room is None:  # a move before the join: nobody to tell
+            return
         if not self.on_stage:
             # A full page: try for a freed cursor slot now and then, never on every move.
             now = time.monotonic()
@@ -143,6 +145,8 @@ class PresenceConsumer(AsyncJsonWebsocketConsumer):
 
     async def _heartbeat(self) -> None:
         room = self.room
+        if room is None:
+            return
         await self.store.add(self.address, self.peer.id)
         await self.store.add(site_set(), self.peer.id)
         await self.store.add(room_set(room.digest), self.peer.id)

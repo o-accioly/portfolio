@@ -1,6 +1,122 @@
 {
  "desbravador": {
   "pages": {
+   "home": {
+    "desktop": {
+     "full": [
+      1600,
+      1028
+     ],
+     "top": [
+      1920,
+      1080
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      1261
+     ],
+     "top": [
+      1440,
+      900
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      2262
+     ],
+     "top": [
+      585,
+      1266
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      1738
+     ],
+     "top": [
+      1230,
+      1770
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      771
+     ],
+     "top": [
+      2560,
+      1080
+     ]
+    }
+   },
+   "extrator": {
+    "desktop": {
+     "full": [
+      1600,
+      1442
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      1810
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      2532
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      3100
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      1056
+     ]
+    }
+   },
+   "execucoes": {
+    "desktop": {
+     "full": [
+      1600,
+      2128
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      2561
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      2532
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      3334
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      1596
+     ]
+    }
+   },
    "dados": {
     "desktop": {
      "full": [
@@ -17,7 +133,39 @@
     "phone": {
      "full": [
       390,
-      844
+      2532
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      1269
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      675
+     ]
+    }
+   },
+   "caixa-de-entrada": {
+    "desktop": {
+     "full": [
+      1600,
+      900
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      900
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      1252
      ]
     },
     "tablet": {
@@ -33,156 +181,210 @@
      ]
     }
    },
-   "execucoes": {
+   "assistente": {
     "desktop": {
      "full": [
       1600,
-      1457
+      1160
      ]
     },
     "laptop": {
      "full": [
       1440,
-      1748
+      1412
      ]
     },
     "phone": {
      "full": [
       390,
-      2232
+      2004
      ]
     },
     "tablet": {
      "full": [
       820,
-      2145
+      1612
      ]
     },
     "ultrawide": {
      "full": [
       1600,
-      1092
-     ]
-    }
-   },
-   "extrator": {
-    "desktop": {
-     "full": [
-      1600,
-      1062
-     ]
-    },
-    "laptop": {
-     "full": [
-      1440,
-      1275
-     ]
-    },
-    "phone": {
-     "full": [
-      390,
-      1747
-     ]
-    },
-    "tablet": {
-     "full": [
-      820,
-      1363
-     ]
-    },
-    "ultrawide": {
-     "full": [
-      1600,
-      797
-     ]
-    }
-   },
-   "home": {
-    "desktop": {
-     "full": [
-      1600,
-      900
-     ],
-     "top": [
-      1920,
-      1080
-     ]
-    },
-    "laptop": {
-     "full": [
-      1440,
-      900
-     ],
-     "top": [
-      1440,
-      900
-     ]
-    },
-    "phone": {
-     "full": [
-      390,
-      844
-     ],
-     "top": [
-      585,
-      1266
-     ]
-    },
-    "tablet": {
-     "full": [
-      820,
-      1180
-     ],
-     "top": [
-      1230,
-      1770
-     ]
-    },
-    "ultrawide": {
-     "full": [
-      1600,
-      675
-     ],
-     "top": [
-      2560,
-      1080
-     ]
-    }
-   },
-   "painel": {
-    "desktop": {
-     "full": [
-      1600,
-      1028
-     ]
-    },
-    "laptop": {
-     "full": [
-      1440,
-      1233
-     ]
-    },
-    "phone": {
-     "full": [
-      390,
-      2046
-     ]
-    },
-    "tablet": {
-     "full": [
-      820,
-      1534
-     ]
-    },
-    "ultrawide": {
-     "full": [
-      1600,
-      771
+      870
      ]
     }
    }
   },
-  "inside": []
+  "inside": [
+   {
+    "file": "inside-laptop-extrator.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "extrator",
+    "video": {
+     "webm": "inside-laptop-extrator.webm",
+     "mp4": "inside-laptop-extrator.mp4",
+     "small_webm": "inside-laptop-extrator.small.webm",
+     "small_mp4": "inside-laptop-extrator.small.mp4",
+     "bytes": {
+      "webm": 337123,
+      "mp4": 445791,
+      "small_webm": 131281,
+      "small_mp4": 168424
+     },
+     "duration": 29.4
+    }
+   }
+  ],
+  "sources": {
+   "desktop-assistente-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/assistente/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:45:13.089Z"
+   },
+   "desktop-caixa-de-entrada-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/inbox/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:45:00.982Z"
+   },
+   "desktop-dados-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/data/?extractor=catalogo-emporio-serra-azul captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:45:10.397Z"
+   },
+   "desktop-execucoes-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/runs/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:45:07.691Z"
+   },
+   "desktop-extrator-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/extractors/catalogo-emporio-serra-azul/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:45:04.102Z"
+   },
+   "desktop-home-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/dashboard/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:44:58.827Z"
+   },
+   "desktop-home.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/dashboard/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:44:58.496Z"
+   },
+   "inside-laptop-extrator.webp": {
+    "prompt": "Sourced, not generated: a screen recording of Desbravador running locally from a fresh clone with a fictional workspace: a new extractor for an invented coffee roaster (.example domain) is created, analysed and test-run by the product's own demonstration simulator (no site fetched, no AI called), then its extracted rows are opened, recorded on 2026-12-04 at 1280x800.",
+    "createdAt": "2026-12-04T12:39:58.327Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-extrator.mp4, taken by scripts/compress_media.py."
+   },
+   "laptop-assistente-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/assistente/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:45:28.730Z"
+   },
+   "laptop-caixa-de-entrada-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/inbox/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:45:18.001Z"
+   },
+   "laptop-dados-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/data/?extractor=catalogo-emporio-serra-azul captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:45:26.359Z"
+   },
+   "laptop-execucoes-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/runs/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:45:24.186Z"
+   },
+   "laptop-extrator-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/extractors/catalogo-emporio-serra-azul/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:45:21.079Z"
+   },
+   "laptop-home-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/dashboard/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:45:15.883Z"
+   },
+   "laptop-home.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/dashboard/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:45:15.619Z"
+   },
+   "phone-assistente-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/assistente/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:46:14.738Z"
+   },
+   "phone-caixa-de-entrada-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/inbox/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:45:58.124Z"
+   },
+   "phone-dados-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/data/?extractor=catalogo-emporio-serra-azul captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:46:11.173Z"
+   },
+   "phone-execucoes-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/runs/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:46:06.833Z"
+   },
+   "phone-extrator-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/extractors/catalogo-emporio-serra-azul/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:46:02.625Z"
+   },
+   "phone-home-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/dashboard/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:45:55.074Z"
+   },
+   "phone-home.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/dashboard/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:45:53.946Z"
+   },
+   "tablet-assistente-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/assistente/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:45:50.523Z"
+   },
+   "tablet-caixa-de-entrada-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/inbox/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:45:35.139Z"
+   },
+   "tablet-dados-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/data/?extractor=catalogo-emporio-serra-azul captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:45:47.291Z"
+   },
+   "tablet-execucoes-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/runs/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:45:43.870Z"
+   },
+   "tablet-extrator-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/extractors/catalogo-emporio-serra-azul/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:45:39.225Z"
+   },
+   "tablet-home-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/dashboard/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:45:32.321Z"
+   },
+   "tablet-home.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/dashboard/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:45:31.224Z"
+   },
+   "ultrawide-assistente-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/assistente/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:44:55.651Z"
+   },
+   "ultrawide-caixa-de-entrada-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/inbox/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:44:43.749Z"
+   },
+   "ultrawide-dados-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/data/?extractor=catalogo-emporio-serra-azul captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:44:53.252Z"
+   },
+   "ultrawide-execucoes-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/runs/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:44:50.258Z"
+   },
+   "ultrawide-extrator-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/extractors/catalogo-emporio-serra-azul/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:44:47.169Z"
+   },
+   "ultrawide-home-full.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/dashboard/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:44:41.265Z"
+   },
+   "ultrawide-home.webp": {
+    "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/dashboard/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:44:40.767Z"
+   }
+  }
  },
  "diapasao": {
   "pages": {
@@ -350,10 +552,10 @@
      "small_webm": "inside-laptop-atendimento.small.webm",
      "small_mp4": "inside-laptop-atendimento.small.mp4",
      "bytes": {
-      "webm": 532876,
-      "mp4": 610037,
-      "small_webm": 219217,
-      "small_mp4": 250030
+      "webm": 571511,
+      "mp4": 645747,
+      "small_webm": 227155,
+      "small_mp4": 249244
      },
      "duration": 38.32
     }
@@ -394,12 +596,12 @@
      "small_webm": "inside-laptop-fatura.small.webm",
      "small_mp4": "inside-laptop-fatura.small.mp4",
      "bytes": {
-      "webm": 904816,
-      "mp4": 1449700,
-      "small_webm": 371289,
-      "small_mp4": 552815
+      "webm": 447048,
+      "mp4": 563368,
+      "small_webm": 161083,
+      "small_mp4": 203640
      },
-     "duration": 63.36
+     "duration": 25.36
     }
    },
    {
@@ -416,12 +618,12 @@
      "small_webm": "inside-laptop-mercadolivre.small.webm",
      "small_mp4": "inside-laptop-mercadolivre.small.mp4",
      "bytes": {
-      "webm": 436408,
-      "mp4": 661669,
-      "small_webm": 186581,
-      "small_mp4": 277192
+      "webm": 570646,
+      "mp4": 711932,
+      "small_webm": 211347,
+      "small_mp4": 254988
      },
-     "duration": 36.64
+     "duration": 31.72
     }
    },
    {
@@ -467,8 +669,167 @@
      },
      "duration": 55.32
     }
+   },
+   {
+    "file": "inside-phone-loja.webp",
+    "size": [
+     720,
+     1558
+    ],
+    "device": "phone",
+    "name": "loja",
+    "video": {
+     "webm": "inside-phone-loja.webm",
+     "mp4": "inside-phone-loja.mp4",
+     "small_webm": "inside-phone-loja.small.webm",
+     "small_mp4": "inside-phone-loja.small.mp4",
+     "bytes": {
+      "webm": 534413,
+      "mp4": 530621,
+      "small_webm": 372904,
+      "small_mp4": 278713
+     },
+     "duration": 13.52
+    }
    }
-  ]
+  ],
+  "sources": {
+   "desktop-assistente-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/assistente-de-ia/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:15:26.405Z"
+   },
+   "desktop-crm-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/crm/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:15:12.534Z"
+   },
+   "desktop-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:15:05.886Z"
+   },
+   "desktop-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:15:04.465Z"
+   },
+   "desktop-loja-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/loja-virtual/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:15:19.379Z"
+   },
+   "inside-laptop-atendimento.webp": {
+    "prompt": "Edited on 2026-12-04: the contact phone number in the conversation-details panel (15.1-22.1 s) is blurred.",
+    "createdAt": "2026-12-04T12:42:52.625Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-atendimento.mp4, taken by apps.projects.video."
+   },
+   "inside-laptop-crm.webp": {
+    "prompt": "Sourced, not generated: poster frame of a Diapas\u00e3o marketing recording of the real back office in the demo store Casa do Som (fictional data), published on diapasao.com; copied from diapasao/static/marketing/video/crm.webp on the main branch (commit e445e5777, 2026-12-01).",
+    "createdAt": "2026-12-03T05:41:32.604Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-crm.webm, taken by scripts/compress_media.py."
+   },
+   "inside-laptop-fatura.webp": {
+    "prompt": "Trimmed on 2026-12-04 to 27.8-53.15 s of the 63 s recording (paid invoices, an invoice with its payment and fiscal note, the fiscal-notes list).",
+    "createdAt": "2026-12-04T12:53:57.580Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-fatura.mp4, taken by apps.projects.video."
+   },
+   "inside-laptop-mercadolivre.webp": {
+    "prompt": "Edited on 2026-12-04: the static competitor modal was cut from 11.2 s to 16.1 s.",
+    "createdAt": "2026-12-04T12:41:59.250Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-mercadolivre.mp4, taken by apps.projects.video."
+   },
+   "inside-laptop-pdv.webp": {
+    "prompt": "Sourced, not generated: poster frame of a Diapas\u00e3o marketing recording of the real back office in the demo store Casa do Som (fictional data), published on diapasao.com; copied from diapasao/static/marketing/video/pdv.webp on the main branch (commit e445e5777, 2026-12-01).",
+    "createdAt": "2026-12-03T05:41:32.678Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-pdv.webm, taken by scripts/compress_media.py."
+   },
+   "inside-laptop-produtos.webp": {
+    "prompt": "Sourced, not generated: poster frame of a Diapas\u00e3o marketing recording of the real back office in the demo store Casa do Som (fictional data), published on diapasao.com; copied from diapasao/static/marketing/video/produtos.webp on the main branch (commit e445e5777, 2026-12-01).",
+    "createdAt": "2026-12-03T05:41:32.703Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-produtos.webm, taken by scripts/compress_media.py."
+   },
+   "inside-phone-loja.webp": {
+    "prompt": "Sourced, not generated: phone navigation (390x844 viewport at DPR 2) of the public site https://diapasao.com/, from the home through the menu to the Loja virtual page, recorded frame by frame on 2026-12-04 with scripted eased scrolling; the trial bar, the WhatsApp button and the cookie card are hidden.",
+    "createdAt": "2026-12-04T12:49:59.044Z",
+    "poster": "Frame at 0.0 s of the recording inside-phone-loja.mp4, taken by apps.projects.video."
+   },
+   "laptop-assistente-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/assistente-de-ia/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:15:54.303Z"
+   },
+   "laptop-crm-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/crm/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:15:42.547Z"
+   },
+   "laptop-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:15:36.435Z"
+   },
+   "laptop-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:15:35.368Z"
+   },
+   "laptop-loja-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/loja-virtual/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:15:48.425Z"
+   },
+   "phone-assistente-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/assistente-de-ia/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:16:53.559Z"
+   },
+   "phone-crm-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/crm/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:16:40.830Z"
+   },
+   "phone-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:16:34.432Z"
+   },
+   "phone-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:16:33.551Z"
+   },
+   "phone-loja-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/loja-virtual/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:16:47.282Z"
+   },
+   "tablet-assistente-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/assistente-de-ia/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:16:23.792Z"
+   },
+   "tablet-crm-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/crm/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:16:10.987Z"
+   },
+   "tablet-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:16:04.588Z"
+   },
+   "tablet-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:16:02.951Z"
+   },
+   "tablet-loja-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/loja-virtual/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:16:17.227Z"
+   },
+   "ultrawide-assistente-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/assistente-de-ia/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:14:56.273Z"
+   },
+   "ultrawide-crm-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/crm/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:14:44.130Z"
+   },
+   "ultrawide-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:14:37.913Z"
+   },
+   "ultrawide-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:14:36.599Z"
+   },
+   "ultrawide-loja-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/loja-virtual/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:14:50.258Z"
+   }
+  }
  },
  "duetto": {
   "pages": {
@@ -503,16 +864,6 @@
       1266
      ]
     },
-    "tablet": {
-     "full": [
-      820,
-      5900
-     ],
-     "top": [
-      1230,
-      1770
-     ]
-    },
     "ultrawide": {
      "full": [
       1600,
@@ -543,12 +894,6 @@
       2532
      ]
     },
-    "tablet": {
-     "full": [
-      820,
-      3362
-     ]
-    },
     "ultrawide": {
      "full": [
       1600,
@@ -557,7 +902,85 @@
     }
    }
   },
-  "inside": []
+  "inside": [
+   {
+    "file": "inside-phone-produto.webp",
+    "size": [
+     720,
+     1558
+    ],
+    "device": "phone",
+    "name": "produto",
+    "video": {
+     "webm": "inside-phone-produto.webm",
+     "mp4": "inside-phone-produto.mp4",
+     "small_webm": "inside-phone-produto.small.webm",
+     "small_mp4": "inside-phone-produto.small.mp4",
+     "bytes": {
+      "webm": 605918,
+      "mp4": 631439,
+      "small_webm": 379337,
+      "small_mp4": 347244
+     },
+     "duration": 14.76
+    }
+   }
+  ],
+  "sources": {
+   "desktop-categoria-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://duettomusical.com.br/categoria/mesa-de-som/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:22:11.316Z"
+   },
+   "desktop-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://duettomusical.com.br/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:21:20.714Z"
+   },
+   "desktop-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://duettomusical.com.br/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:21:19.102Z"
+   },
+   "inside-phone-produto.webp": {
+    "prompt": "Sourced, not generated: phone navigation (390x844 viewport at DPR 2) of the public store https://duettomusical.com.br/, from the home to the Instrumentos de cordas category and a product page, recorded frame by frame on 2026-12-04 with scripted eased scrolling; the WhatsApp button, the cookie card and the overflowing phone buy bar are hidden, and the hero carousel is held on the store's own slide.",
+    "createdAt": "2026-12-04T12:50:50.183Z",
+    "poster": "Frame at 0.0 s of the recording inside-phone-produto.mp4, taken by apps.projects.video."
+   },
+   "laptop-categoria-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://duettomusical.com.br/categoria/mesa-de-som/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:22:21.052Z"
+   },
+   "laptop-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://duettomusical.com.br/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:21:31.412Z"
+   },
+   "laptop-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://duettomusical.com.br/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:21:30.066Z"
+   },
+   "phone-categoria-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://duettomusical.com.br/categoria/mesa-de-som/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:22:30.166Z"
+   },
+   "phone-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://duettomusical.com.br/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:21:42.489Z"
+   },
+   "phone-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://duettomusical.com.br/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:21:41.140Z"
+   },
+   "ultrawide-categoria-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://duettomusical.com.br/categoria/mesa-de-som/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:22:04.024Z"
+   },
+   "ultrawide-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://duettomusical.com.br/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:21:09.303Z"
+   },
+   "ultrawide-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://duettomusical.com.br/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:21:07.106Z"
+   }
+  }
  },
  "explorando-gramado": {
   "pages": {
@@ -765,7 +1188,134 @@
      "duration": 15.28
     }
    }
-  ]
+  ],
+  "sources": {
+   "desktop-busca-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/busca/ captured on 2026-12-03 at the desktop viewport.",
+    "createdAt": "2026-12-03T05:38:22.391Z"
+   },
+   "desktop-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/ captured on 2026-12-03 at the desktop viewport.",
+    "createdAt": "2026-12-03T05:38:08.189Z"
+   },
+   "desktop-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/ captured on 2026-12-03 at the desktop viewport.",
+    "createdAt": "2026-12-03T05:38:07.012Z"
+   },
+   "desktop-passeio-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/produto/vinhos-queijos-chocolates/ captured on 2026-12-03 at the desktop viewport.",
+    "createdAt": "2026-12-03T05:38:18.760Z"
+   },
+   "desktop-roteiros-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/pagina/roteiros/ captured on 2026-12-03 at the desktop viewport.",
+    "createdAt": "2026-12-03T05:38:11.875Z"
+   },
+   "desktop-transfers-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/pagina/transfers/ captured on 2026-12-03 at the desktop viewport.",
+    "createdAt": "2026-12-03T05:38:15.031Z"
+   },
+   "inside-laptop-landing.webp": {
+    "prompt": "Sourced, not generated: poster frame of a screen recording of the public site https://explorandogramado.diapasao.com/, recorded on 2026-12-03 at 1280x800.",
+    "createdAt": "2026-12-03T05:40:55.841Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-landing.mp4, taken by scripts/compress_media.py."
+   },
+   "laptop-busca-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/busca/ captured on 2026-12-03 at the laptop viewport.",
+    "createdAt": "2026-12-03T05:38:41.511Z"
+   },
+   "laptop-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/ captured on 2026-12-03 at the laptop viewport.",
+    "createdAt": "2026-12-03T05:38:27.515Z"
+   },
+   "laptop-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/ captured on 2026-12-03 at the laptop viewport.",
+    "createdAt": "2026-12-03T05:38:26.705Z"
+   },
+   "laptop-passeio-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/produto/vinhos-queijos-chocolates/ captured on 2026-12-03 at the laptop viewport.",
+    "createdAt": "2026-12-03T05:38:37.842Z"
+   },
+   "laptop-roteiros-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/pagina/roteiros/ captured on 2026-12-03 at the laptop viewport.",
+    "createdAt": "2026-12-03T05:38:31.010Z"
+   },
+   "laptop-transfers-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/pagina/transfers/ captured on 2026-12-03 at the laptop viewport.",
+    "createdAt": "2026-12-03T05:38:34.156Z"
+   },
+   "phone-busca-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/busca/ captured on 2026-12-03 at the phone viewport.",
+    "createdAt": "2026-12-03T05:39:21.843Z"
+   },
+   "phone-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/ captured on 2026-12-03 at the phone viewport.",
+    "createdAt": "2026-12-03T05:39:07.459Z"
+   },
+   "phone-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/ captured on 2026-12-03 at the phone viewport.",
+    "createdAt": "2026-12-03T05:39:06.862Z"
+   },
+   "phone-passeio-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/produto/vinhos-queijos-chocolates/ captured on 2026-12-03 at the phone viewport.",
+    "createdAt": "2026-12-03T05:39:17.935Z"
+   },
+   "phone-roteiros-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/pagina/roteiros/ captured on 2026-12-03 at the phone viewport.",
+    "createdAt": "2026-12-03T05:39:10.872Z"
+   },
+   "phone-transfers-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/pagina/transfers/ captured on 2026-12-03 at the phone viewport.",
+    "createdAt": "2026-12-03T05:39:14.143Z"
+   },
+   "tablet-busca-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/busca/ captured on 2026-12-03 at the tablet viewport.",
+    "createdAt": "2026-12-03T05:39:02.613Z"
+   },
+   "tablet-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/ captured on 2026-12-03 at the tablet viewport.",
+    "createdAt": "2026-12-03T05:38:47.012Z"
+   },
+   "tablet-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/ captured on 2026-12-03 at the tablet viewport.",
+    "createdAt": "2026-12-03T05:38:45.968Z"
+   },
+   "tablet-passeio-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/produto/vinhos-queijos-chocolates/ captured on 2026-12-03 at the tablet viewport.",
+    "createdAt": "2026-12-03T05:38:58.167Z"
+   },
+   "tablet-roteiros-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/pagina/roteiros/ captured on 2026-12-03 at the tablet viewport.",
+    "createdAt": "2026-12-03T05:38:50.831Z"
+   },
+   "tablet-transfers-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/pagina/transfers/ captured on 2026-12-03 at the tablet viewport.",
+    "createdAt": "2026-12-03T05:38:54.173Z"
+   },
+   "ultrawide-busca-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/busca/ captured on 2026-12-03 at the ultrawide viewport.",
+    "createdAt": "2026-12-03T05:38:02.614Z"
+   },
+   "ultrawide-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/ captured on 2026-12-03 at the ultrawide viewport.",
+    "createdAt": "2026-12-03T05:37:48.305Z"
+   },
+   "ultrawide-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/ captured on 2026-12-03 at the ultrawide viewport.",
+    "createdAt": "2026-12-03T05:37:47.082Z"
+   },
+   "ultrawide-passeio-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/produto/vinhos-queijos-chocolates/ captured on 2026-12-03 at the ultrawide viewport.",
+    "createdAt": "2026-12-03T05:37:59.050Z"
+   },
+   "ultrawide-roteiros-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/pagina/roteiros/ captured on 2026-12-03 at the ultrawide viewport.",
+    "createdAt": "2026-12-03T05:37:52.116Z"
+   },
+   "ultrawide-transfers-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://explorandogramado.diapasao.com/pagina/transfers/ captured on 2026-12-03 at the ultrawide viewport.",
+    "createdAt": "2026-12-03T05:37:55.353Z"
+   }
+  }
  },
  "kaya-board": {
   "pages": {
@@ -773,7 +1323,7 @@
     "desktop": {
      "full": [
       1600,
-      3226
+      1114
      ],
      "top": [
       1920,
@@ -783,7 +1333,7 @@
     "laptop": {
      "full": [
       1440,
-      3871
+      1337
      ],
      "top": [
       1440,
@@ -793,7 +1343,7 @@
     "phone": {
      "full": [
       390,
-      4220
+      1626
      ],
      "top": [
       585,
@@ -803,7 +1353,7 @@
     "tablet": {
      "full": [
       820,
-      4823
+      1552
      ],
      "top": [
       1230,
@@ -813,7 +1363,7 @@
     "ultrawide": {
      "full": [
       1600,
-      2419
+      836
      ],
      "top": [
       2560,
@@ -837,7 +1387,7 @@
     "phone": {
      "full": [
       390,
-      1182
+      1312
      ]
     },
     "tablet": {
@@ -850,38 +1400,6 @@
      "full": [
       1600,
       675
-     ]
-    }
-   },
-   "pacientes": {
-    "desktop": {
-     "full": [
-      1600,
-      1098
-     ]
-    },
-    "laptop": {
-     "full": [
-      1440,
-      1317
-     ]
-    },
-    "phone": {
-     "full": [
-      390,
-      1541
-     ]
-    },
-    "tablet": {
-     "full": [
-      820,
-      1484
-     ]
-    },
-    "ultrawide": {
-     "full": [
-      1600,
-      823
      ]
     }
    },
@@ -901,13 +1419,13 @@
     "phone": {
      "full": [
       390,
-      1174
+      1259
      ]
     },
     "tablet": {
      "full": [
       820,
-      1362
+      1386
      ]
     },
     "ultrawide": {
@@ -933,13 +1451,13 @@
     "phone": {
      "full": [
       390,
-      2526
+      2532
      ]
     },
     "tablet": {
      "full": [
       820,
-      2524
+      2553
      ]
     },
     "ultrawide": {
@@ -953,7 +1471,7 @@
     "desktop": {
      "full": [
       1600,
-      2700
+      2427
      ]
     },
     "laptop": {
@@ -977,39 +1495,7 @@
     "ultrawide": {
      "full": [
       1600,
-      2025
-     ]
-    }
-   },
-   "entrar": {
-    "desktop": {
-     "full": [
-      1600,
-      900
-     ]
-    },
-    "laptop": {
-     "full": [
-      1440,
-      900
-     ]
-    },
-    "phone": {
-     "full": [
-      390,
-      844
-     ]
-    },
-    "tablet": {
-     "full": [
-      820,
-      1180
-     ]
-    },
-    "ultrawide": {
-     "full": [
-      1600,
-      675
+      1820
      ]
     }
    }
@@ -1095,15 +1581,157 @@
      "small_webm": "inside-laptop-backstage.small.webm",
      "small_mp4": "inside-laptop-backstage.small.mp4",
      "bytes": {
-      "webm": 259081,
-      "mp4": 442809,
-      "small_webm": 94947,
-      "small_mp4": 136341
+      "webm": 254710,
+      "mp4": 492855,
+      "small_webm": 106784,
+      "small_mp4": 156286
      },
-     "duration": 15.44
+     "duration": 20.0
     }
    }
-  ]
+  ],
+  "sources": {
+   "desktop-ambiente-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T13:08:04.684Z"
+   },
+   "desktop-console-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/backstage/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T13:10:53.794Z"
+   },
+   "desktop-eventos-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/backstage/eventos/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T13:10:08.341Z"
+   },
+   "desktop-home-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T13:08:02.373Z"
+   },
+   "desktop-home.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T13:08:02.037Z"
+   },
+   "desktop-precos-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/acompanhamento-precos/?p=hist-preco captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T13:08:06.952Z"
+   },
+   "inside-laptop-backstage.webp": {
+    "prompt": "Sourced, not generated: a screen recording of the Kaya Board backstage running locally from its repository on an empty database with only fictional brands, people and events seeded for this capture (the people online are throwaway browser sessions of fictional users kept open during the recording), recorded on 2026-12-04 at 1280x800.",
+    "createdAt": "2026-12-04T13:11:54.622Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-backstage.mp4, taken by scripts/compress_media.py."
+   },
+   "inside-laptop-filtro.webp": {
+    "prompt": "Sourced, not generated: poster frame of a screen recording of the Kaya Board running locally from its repository on an empty database with only fictional brands, people and events seeded for this capture; panel data are the repository's synthetic samples with brand and company names replaced by invented ones, recorded on 2026-12-03 at 1280x800.",
+    "createdAt": "2026-12-03T05:36:16.113Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-filtro.webm, taken by scripts/compress_media.py."
+   },
+   "inside-laptop-landing.webp": {
+    "prompt": "Sourced, not generated: poster frame of a screen recording of the public landing https://kayabiz.com/ (customer names hidden), recorded on 2026-12-03 at 1280x800.",
+    "createdAt": "2026-12-03T05:37:17.229Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-landing.mp4, taken by scripts/compress_media.py."
+   },
+   "inside-laptop-painel.webp": {
+    "prompt": "Sourced, not generated: poster frame of a screen recording of the Kaya Board running locally from its repository on an empty database with only fictional brands, people and events seeded for this capture; panel data are the repository's synthetic samples with brand and company names replaced by invented ones, recorded on 2026-12-03 at 1280x800.",
+    "createdAt": "2026-12-03T05:37:38.564Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-painel.webm, taken by scripts/compress_media.py."
+   },
+   "laptop-ambiente-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T13:08:12.439Z"
+   },
+   "laptop-console-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/backstage/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T13:10:57.268Z"
+   },
+   "laptop-eventos-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/backstage/eventos/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T13:10:15.478Z"
+   },
+   "laptop-home-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T13:08:10.554Z"
+   },
+   "laptop-home.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T13:08:10.290Z"
+   },
+   "laptop-precos-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/acompanhamento-precos/?p=hist-preco captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T13:08:14.699Z"
+   },
+   "phone-ambiente-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T13:08:34.606Z"
+   },
+   "phone-console-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/backstage/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T13:11:07.052Z"
+   },
+   "phone-eventos-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/backstage/eventos/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T13:10:32.777Z"
+   },
+   "phone-home-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T13:08:31.253Z"
+   },
+   "phone-home.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T13:08:30.035Z"
+   },
+   "phone-precos-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/acompanhamento-precos/?p=hist-preco captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T13:08:38.265Z"
+   },
+   "tablet-ambiente-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T13:08:22.168Z"
+   },
+   "tablet-console-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/backstage/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T13:11:01.900Z"
+   },
+   "tablet-eventos-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/backstage/eventos/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T13:10:24.199Z"
+   },
+   "tablet-home-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T13:08:19.352Z"
+   },
+   "tablet-home.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T13:08:18.203Z"
+   },
+   "tablet-precos-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/acompanhamento-precos/?p=hist-preco captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T13:08:25.877Z"
+   },
+   "ultrawide-ambiente-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T13:07:56.313Z"
+   },
+   "ultrawide-console-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/backstage/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T13:10:50.381Z"
+   },
+   "ultrawide-eventos-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/backstage/eventos/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T13:10:02.075Z"
+   },
+   "ultrawide-home-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T13:07:54.325Z"
+   },
+   "ultrawide-home.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T13:07:53.954Z"
+   },
+   "ultrawide-precos-full.webp": {
+    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/acompanhamento-precos/?p=hist-preco captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T13:07:58.566Z"
+   }
+  }
  },
  "kayadoc": {
   "pages": {
@@ -1111,7 +1739,7 @@
     "desktop": {
      "full": [
       1600,
-      3727
+      3328
      ],
      "top": [
       1920,
@@ -1121,7 +1749,7 @@
     "laptop": {
      "full": [
       1440,
-      4472
+      3358
      ],
      "top": [
       1440,
@@ -1141,7 +1769,7 @@
     "tablet": {
      "full": [
       820,
-      5066
+      4309
      ],
      "top": [
       1230,
@@ -1151,7 +1779,7 @@
     "ultrawide": {
      "full": [
       1600,
-      2795
+      2496
      ],
      "top": [
       2560,
@@ -1224,7 +1852,93 @@
     }
    }
   },
-  "inside": []
+  "inside": [],
+  "sources": {
+   "desktop-funcionalidades-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/funcionalidades/ captured on 2026-11-21 by scripts/capture.py at the desktop viewport.",
+    "createdAt": "2026-11-21T05:40:58.311Z"
+   },
+   "desktop-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the desktop viewport.",
+    "createdAt": "2026-11-21T05:28:20.187Z",
+    "edited": "2026-12-04: the testimonials band (named doctors with photos) was cut out of the capture."
+   },
+   "desktop-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the desktop viewport.",
+    "createdAt": "2026-11-21T05:28:20.205Z"
+   },
+   "desktop-planos-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/planos/ captured on 2026-11-21 by scripts/capture.py at the desktop viewport.",
+    "createdAt": "2026-11-21T05:40:58.322Z"
+   },
+   "laptop-funcionalidades-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/funcionalidades/ captured on 2026-11-21 by scripts/capture.py at the laptop viewport.",
+    "createdAt": "2026-11-21T05:40:58.333Z"
+   },
+   "laptop-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the laptop viewport.",
+    "createdAt": "2026-11-21T05:28:20.223Z",
+    "edited": "2026-12-04: the testimonials band (named doctors with photos) was cut out of the capture; the video block, captured black, too."
+   },
+   "laptop-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the laptop viewport.",
+    "createdAt": "2026-11-21T05:28:20.243Z"
+   },
+   "laptop-planos-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/planos/ captured on 2026-11-21 by scripts/capture.py at the laptop viewport.",
+    "createdAt": "2026-11-21T05:40:58.345Z"
+   },
+   "phone-funcionalidades-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/funcionalidades/ captured on 2026-11-21 by scripts/capture.py at the phone viewport.",
+    "createdAt": "2026-11-21T05:40:58.358Z"
+   },
+   "phone-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the phone viewport.",
+    "createdAt": "2026-11-21T05:28:20.263Z"
+   },
+   "phone-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the phone viewport.",
+    "createdAt": "2026-11-21T05:28:20.280Z"
+   },
+   "phone-planos-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/planos/ captured on 2026-11-21 by scripts/capture.py at the phone viewport.",
+    "createdAt": "2026-11-21T05:40:58.370Z"
+   },
+   "tablet-funcionalidades-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/funcionalidades/ captured on 2026-11-21 by scripts/capture.py at the tablet viewport.",
+    "createdAt": "2026-11-21T05:40:58.383Z"
+   },
+   "tablet-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the tablet viewport.",
+    "createdAt": "2026-11-21T05:28:20.296Z",
+    "edited": "2026-12-04: the testimonials band (named doctors with photos) was cut out of the capture."
+   },
+   "tablet-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the tablet viewport.",
+    "createdAt": "2026-11-21T05:28:20.312Z"
+   },
+   "tablet-planos-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/planos/ captured on 2026-11-21 by scripts/capture.py at the tablet viewport.",
+    "createdAt": "2026-11-21T05:40:58.396Z"
+   },
+   "ultrawide-funcionalidades-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/funcionalidades/ captured on 2026-11-21 by scripts/capture.py at the ultrawide viewport.",
+    "createdAt": "2026-11-21T05:40:58.408Z"
+   },
+   "ultrawide-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the ultrawide viewport.",
+    "createdAt": "2026-11-21T05:28:20.327Z",
+    "edited": "2026-12-04: the testimonials band (named doctors with photos) was cut out of the capture."
+   },
+   "ultrawide-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the ultrawide viewport.",
+    "createdAt": "2026-11-21T05:28:20.346Z"
+   },
+   "ultrawide-planos-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/planos/ captured on 2026-11-21 by scripts/capture.py at the ultrawide viewport.",
+    "createdAt": "2026-11-21T05:40:58.420Z"
+   }
+  }
  },
  "kayaeducation": {
   "pages": {
@@ -1232,256 +1946,7 @@
     "desktop": {
      "full": [
       1600,
-      1158
-     ],
-     "top": [
-      1600,
-      900
-     ]
-    },
-    "laptop": {
-     "full": [
-      1440,
-      1390
-     ],
-     "top": [
-      1440,
-      900
-     ]
-    },
-    "phone": {
-     "full": [
-      390,
-      1863
-     ],
-     "top": [
-      390,
-      844
-     ]
-    },
-    "tablet": {
-     "full": [
-      820,
-      1445
-     ],
-     "top": [
-      820,
-      1180
-     ]
-    },
-    "ultrawide": {
-     "full": [
-      1600,
-      869
-     ],
-     "top": [
-      1600,
-      675
-     ]
-    }
-   },
-   "aula": {
-    "desktop": {
-     "full": [
-      1600,
-      900
-     ]
-    },
-    "laptop": {
-     "full": [
-      1440,
-      1036
-     ]
-    },
-    "phone": {
-     "full": [
-      390,
-      1154
-     ]
-    },
-    "tablet": {
-     "full": [
-      820,
-      1180
-     ]
-    },
-    "ultrawide": {
-     "full": [
-      1600,
-      675
-     ]
-    }
-   },
-   "conteudo": {
-    "desktop": {
-     "full": [
-      1600,
-      900
-     ]
-    },
-    "laptop": {
-     "full": [
-      1440,
-      1034
-     ]
-    },
-    "phone": {
-     "full": [
-      390,
-      1603
-     ]
-    },
-    "tablet": {
-     "full": [
-      820,
-      1180
-     ]
-    },
-    "ultrawide": {
-     "full": [
-      1600,
-      764
-     ]
-    }
-   },
-   "engajamento": {
-    "desktop": {
-     "full": [
-      1600,
-      900
-     ]
-    },
-    "laptop": {
-     "full": [
-      1440,
-      969
-     ]
-    },
-    "phone": {
-     "full": [
-      390,
-      1407
-     ]
-    },
-    "tablet": {
-     "full": [
-      820,
-      1261
-     ]
-    },
-    "ultrawide": {
-     "full": [
-      1600,
-      675
-     ]
-    }
-   },
-   "entrar": {
-    "desktop": {
-     "full": [
-      1600,
-      900
-     ]
-    },
-    "laptop": {
-     "full": [
-      1440,
-      900
-     ]
-    },
-    "phone": {
-     "full": [
-      390,
-      844
-     ]
-    },
-    "tablet": {
-     "full": [
-      820,
-      1180
-     ]
-    },
-    "ultrawide": {
-     "full": [
-      1600,
-      675
-     ]
-    }
-   },
-   "painel": {
-    "desktop": {
-     "full": [
-      1600,
-      1281
-     ]
-    },
-    "laptop": {
-     "full": [
-      1440,
-      1537
-     ]
-    },
-    "phone": {
-     "full": [
-      390,
-      929
-     ]
-    },
-    "tablet": {
-     "full": [
-      820,
-      2133
-     ]
-    },
-    "ultrawide": {
-     "full": [
-      1600,
-      961
-     ]
-    }
-   },
-   "trilha": {
-    "desktop": {
-     "full": [
-      1600,
-      900
-     ]
-    },
-    "laptop": {
-     "full": [
-      1440,
-      900
-     ]
-    },
-    "phone": {
-     "full": [
-      390,
-      844
-     ]
-    },
-    "tablet": {
-     "full": [
-      820,
-      1180
-     ]
-    },
-    "ultrawide": {
-     "full": [
-      1600,
-      675
-     ]
-    }
-   }
-  },
-  "inside": []
- },
- "kayamind": {
-  "pages": {
-   "home": {
-    "desktop": {
-     "full": [
-      1600,
-      2584
+      2018
      ],
      "top": [
       1920,
@@ -1491,7 +1956,7 @@
     "laptop": {
      "full": [
       1440,
-      3074
+      2422
      ],
      "top": [
       1440,
@@ -1511,7 +1976,7 @@
     "tablet": {
      "full": [
       820,
-      3622
+      2950
      ],
      "top": [
       1230,
@@ -1521,7 +1986,394 @@
     "ultrawide": {
      "full": [
       1600,
-      1979
+      1514
+     ],
+     "top": [
+      2560,
+      1080
+     ]
+    }
+   },
+   "aula": {
+    "desktop": {
+     "full": [
+      1600,
+      2700
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      2700
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      2532
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      3511
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      2025
+     ]
+    }
+   },
+   "trilha": {
+    "desktop": {
+     "full": [
+      1600,
+      1002
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      1203
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      1606
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      1211
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      752
+     ]
+    }
+   },
+   "painel": {
+    "desktop": {
+     "full": [
+      1600,
+      1888
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      2266
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      2532
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      2926
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      1416
+     ]
+    }
+   },
+   "engajamento": {
+    "desktop": {
+     "full": [
+      1600,
+      1734
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      2081
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      2532
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      2811
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      1301
+     ]
+    }
+   },
+   "conteudo": {
+    "desktop": {
+     "full": [
+      1600,
+      1522
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      2044
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      2532
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      2113
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      1322
+     ]
+    }
+   }
+  },
+  "inside": [
+   {
+    "file": "inside-laptop-aula.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "aula",
+    "video": {
+     "webm": "inside-laptop-aula.webm",
+     "mp4": "inside-laptop-aula.mp4",
+     "small_webm": "inside-laptop-aula.small.webm",
+     "small_mp4": "inside-laptop-aula.small.mp4",
+     "bytes": {
+      "webm": 576348,
+      "mp4": 707374,
+      "small_webm": 231895,
+      "small_mp4": 266237
+     },
+     "duration": 28.44
+    }
+   }
+  ],
+  "sources": {
+   "desktop-aula-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/aulas/7e4e5d6a-d1e9-40d4-8631-41a53beee349/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:34:01.372Z"
+   },
+   "desktop-conteudo-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/conteudo/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:42:08.933Z"
+   },
+   "desktop-engajamento-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/engajamento/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:42:03.429Z"
+   },
+   "desktop-home-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:33:51.173Z"
+   },
+   "desktop-home.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:33:50.353Z"
+   },
+   "desktop-painel-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:41:58.072Z"
+   },
+   "desktop-trilha-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/trilhas/prescricao-de-exercicio-fisico/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:33:55.714Z"
+   },
+   "inside-laptop-aula.webp": {
+    "prompt": "Sourced, not generated: a screen recording of KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' seeded for this capture: a student opens a course, reads a lesson and marks it complete, recorded on 2026-12-04 at 1280x800.",
+    "createdAt": "2026-12-04T12:44:57.902Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-aula.mp4, taken by scripts/compress_media.py."
+   },
+   "laptop-aula-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/aulas/7e4e5d6a-d1e9-40d4-8631-41a53beee349/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:34:17.487Z"
+   },
+   "laptop-conteudo-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/conteudo/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:42:25.385Z"
+   },
+   "laptop-engajamento-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/engajamento/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:42:19.824Z"
+   },
+   "laptop-home-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:34:07.076Z"
+   },
+   "laptop-home.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:34:06.524Z"
+   },
+   "laptop-painel-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:42:14.613Z"
+   },
+   "laptop-trilha-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/trilhas/prescricao-de-exercicio-fisico/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:34:11.565Z"
+   },
+   "phone-aula-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/aulas/7e4e5d6a-d1e9-40d4-8631-41a53beee349/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:34:59.779Z"
+   },
+   "phone-conteudo-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/conteudo/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:43:05.407Z"
+   },
+   "phone-engajamento-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/engajamento/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:42:58.953Z"
+   },
+   "phone-home-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:34:46.768Z"
+   },
+   "phone-home.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:34:44.505Z"
+   },
+   "phone-painel-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/ captured on 2026-12-04 at the phone viewport, clamped to the device width because the page overflows it.",
+    "createdAt": "2026-12-04T12:42:52.757Z"
+   },
+   "phone-trilha-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/trilhas/prescricao-de-exercicio-fisico/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:34:53.179Z"
+   },
+   "tablet-aula-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/aulas/7e4e5d6a-d1e9-40d4-8631-41a53beee349/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:34:37.835Z"
+   },
+   "tablet-conteudo-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/conteudo/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:42:45.241Z"
+   },
+   "tablet-engajamento-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/engajamento/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:42:38.799Z"
+   },
+   "tablet-home-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:34:25.415Z"
+   },
+   "tablet-home.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:34:23.542Z"
+   },
+   "tablet-painel-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:42:32.306Z"
+   },
+   "tablet-trilha-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/trilhas/prescricao-de-exercicio-fisico/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:34:30.899Z"
+   },
+   "ultrawide-aula-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/aulas/7e4e5d6a-d1e9-40d4-8631-41a53beee349/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:33:45.046Z"
+   },
+   "ultrawide-conteudo-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/conteudo/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:41:52.037Z"
+   },
+   "ultrawide-engajamento-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/engajamento/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:41:45.981Z"
+   },
+   "ultrawide-home-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:33:33.881Z"
+   },
+   "ultrawide-home.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:33:32.961Z"
+   },
+   "ultrawide-painel-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:41:40.512Z"
+   },
+   "ultrawide-trilha-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/trilhas/prescricao-de-exercicio-fisico/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:33:38.669Z"
+   }
+  }
+ },
+ "kayamind": {
+  "pages": {
+   "home": {
+    "desktop": {
+     "full": [
+      1600,
+      2225
+     ],
+     "top": [
+      1920,
+      1080
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      2644
+     ],
+     "top": [
+      1440,
+      900
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      3645
+     ],
+     "top": [
+      585,
+      1266
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      3120
+     ],
+     "top": [
+      1230,
+      1770
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      1710
      ],
      "top": [
       2560,
@@ -1562,7 +2414,69 @@
     }
    }
   },
-  "inside": []
+  "inside": [],
+  "sources": {
+   "desktop-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:29:08.880Z"
+   },
+   "desktop-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:29:07.567Z"
+   },
+   "desktop-relatorios-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/relatorios/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:29:18.059Z"
+   },
+   "laptop-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:29:25.924Z"
+   },
+   "laptop-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:29:24.809Z"
+   },
+   "laptop-relatorios-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/relatorios/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:29:32.650Z"
+   },
+   "phone-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:29:58.272Z"
+   },
+   "phone-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:29:57.002Z"
+   },
+   "phone-relatorios-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/relatorios/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:30:05.165Z"
+   },
+   "tablet-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:29:41.416Z"
+   },
+   "tablet-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:29:39.904Z"
+   },
+   "tablet-relatorios-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/relatorios/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:29:48.878Z"
+   },
+   "ultrawide-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:28:52.142Z"
+   },
+   "ultrawide-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:28:50.652Z"
+   },
+   "ultrawide-relatorios-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/relatorios/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:29:00.873Z"
+   }
+  }
  },
  "optimum": {
   "pages": {
@@ -1570,7 +2484,7 @@
     "desktop": {
      "full": [
       1600,
-      3734
+      2599
      ],
      "top": [
       1920,
@@ -1580,7 +2494,7 @@
     "laptop": {
      "full": [
       1440,
-      4481
+      3119
      ],
      "top": [
       1440,
@@ -1590,7 +2504,7 @@
     "phone": {
      "full": [
       390,
-      4220
+      3152
      ],
      "top": [
       585,
@@ -1600,7 +2514,7 @@
     "tablet": {
      "full": [
       820,
-      5358
+      3170
      ],
      "top": [
       1230,
@@ -1610,7 +2524,7 @@
     "ultrawide": {
      "full": [
       1600,
-      2801
+      1949
      ],
      "top": [
       2560,
@@ -1618,11 +2532,11 @@
      ]
     }
    },
-   "quem-somos": {
+   "documentos": {
     "desktop": {
      "full": [
       1600,
-      2256
+      2217
      ]
     },
     "laptop": {
@@ -1640,13 +2554,13 @@
     "tablet": {
      "full": [
       820,
-      3540
+      2761
      ]
     },
     "ultrawide": {
      "full": [
       1600,
-      1692
+      1662
      ]
     }
    },
@@ -1654,13 +2568,13 @@
     "desktop": {
      "full": [
       1600,
-      1839
+      1748
      ]
     },
     "laptop": {
      "full": [
       1440,
-      2207
+      2098
      ]
     },
     "phone": {
@@ -1672,18 +2586,100 @@
     "tablet": {
      "full": [
       820,
-      2904
+      2837
      ]
     },
     "ultrawide": {
      "full": [
       1600,
-      1379
+      1311
      ]
     }
    }
   },
-  "inside": []
+  "inside": [],
+  "sources": {
+   "desktop-calculadora-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/calculadora/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:34:14.141Z"
+   },
+   "desktop-documentos-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/documentos/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:34:09.494Z"
+   },
+   "desktop-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:34:03.381Z"
+   },
+   "desktop-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:34:02.009Z"
+   },
+   "laptop-calculadora-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/calculadora/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:34:35.049Z"
+   },
+   "laptop-documentos-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/documentos/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:34:29.495Z"
+   },
+   "laptop-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:34:22.484Z"
+   },
+   "laptop-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:34:20.659Z"
+   },
+   "phone-calculadora-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/calculadora/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:35:14.437Z"
+   },
+   "phone-documentos-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/documentos/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:35:08.465Z"
+   },
+   "phone-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:35:01.792Z"
+   },
+   "phone-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:35:00.820Z"
+   },
+   "tablet-calculadora-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/calculadora/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:34:54.147Z"
+   },
+   "tablet-documentos-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/documentos/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:34:48.808Z"
+   },
+   "tablet-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:34:43.352Z"
+   },
+   "tablet-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:34:41.815Z"
+   },
+   "ultrawide-calculadora-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/calculadora/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:33:53.152Z"
+   },
+   "ultrawide-documentos-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/documentos/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:33:47.848Z"
+   },
+   "ultrawide-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:33:40.631Z"
+   },
+   "ultrawide-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:33:38.660Z"
+   }
+  }
  },
  "sabo": {
   "pages": {
@@ -1775,36 +2771,108 @@
     "desktop": {
      "full": [
       1600,
-      1497
+      2658
      ]
     },
     "laptop": {
      "full": [
       1440,
-      1762
+      3328
      ]
     },
     "phone": {
      "full": [
       390,
-      2532
-     ]
-    },
-    "tablet": {
-     "full": [
-      820,
-      2684
+      4424
      ]
     },
     "ultrawide": {
      "full": [
       1600,
-      1122
+      1994
      ]
     }
    }
   },
-  "inside": []
+  "inside": [],
+  "sources": {
+   "desktop-consultas-full.webp": {
+    "prompt": "Sourced, not generated: Sabo running locally from its repository with a fictitious market database (invented brands, importers and volumes, built for this capture) and the default admin user of its compose file. The answers are the agent's real output over that database. Captured on 2026-11-21 at the desktop viewport.",
+    "createdAt": "2026-11-21T16:56:33.798Z"
+   },
+   "desktop-custo-full.webp": {
+    "prompt": "Sourced, not generated: Sabo, the author's data-analysis chat agent, running locally with a fictitious market database and fictional usage seeded for this capture (page /uso/) captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:24:24.157Z"
+   },
+   "desktop-home-full.webp": {
+    "prompt": "Sourced, not generated: Sabo running locally from its repository with a fictitious market database (invented brands, importers and volumes, built for this capture) and the default admin user of its compose file. The answers are the agent's real output over that database. Captured on 2026-11-21 at the desktop viewport.",
+    "createdAt": "2026-11-21T16:56:28.993Z"
+   },
+   "desktop-home.webp": {
+    "prompt": "Sourced, not generated: Sabo running locally from its repository with a fictitious market database (invented brands, importers and volumes, built for this capture) and the default admin user of its compose file. The answers are the agent's real output over that database. Captured on 2026-11-21 at the desktop viewport.",
+    "createdAt": "2026-11-21T16:56:28.993Z"
+   },
+   "laptop-consultas-full.webp": {
+    "prompt": "Sourced, not generated: Sabo running locally from its repository with a fictitious market database (invented brands, importers and volumes, built for this capture) and the default admin user of its compose file. The answers are the agent's real output over that database. Captured on 2026-11-21 at the laptop viewport.",
+    "createdAt": "2026-11-21T16:56:46.979Z"
+   },
+   "laptop-custo-full.webp": {
+    "prompt": "Sourced, not generated: Sabo, the author's data-analysis chat agent, running locally with a fictitious market database and fictional usage seeded for this capture (page /uso/) captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:24:31.241Z"
+   },
+   "laptop-home-full.webp": {
+    "prompt": "Sourced, not generated: Sabo running locally from its repository with a fictitious market database (invented brands, importers and volumes, built for this capture) and the default admin user of its compose file. The answers are the agent's real output over that database. Captured on 2026-11-21 at the laptop viewport.",
+    "createdAt": "2026-11-21T16:56:42.188Z"
+   },
+   "laptop-home.webp": {
+    "prompt": "Sourced, not generated: Sabo running locally from its repository with a fictitious market database (invented brands, importers and volumes, built for this capture) and the default admin user of its compose file. The answers are the agent's real output over that database. Captured on 2026-11-21 at the laptop viewport.",
+    "createdAt": "2026-11-21T16:56:42.188Z"
+   },
+   "phone-consultas-full.webp": {
+    "prompt": "Sourced, not generated: Sabo running locally from its repository with a fictitious market database (invented brands, importers and volumes, built for this capture) and the default admin user of its compose file. The answers are the agent's real output over that database. Captured on 2026-11-21 at the phone viewport.",
+    "createdAt": "2026-11-21T16:57:13.775Z"
+   },
+   "phone-custo-full.webp": {
+    "prompt": "Sourced, not generated: Sabo, the author's data-analysis chat agent, running locally with a fictitious market database and fictional usage seeded for this capture (page /uso/) captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:24:45.743Z"
+   },
+   "phone-home-full.webp": {
+    "prompt": "Sourced, not generated: Sabo running locally from its repository with a fictitious market database (invented brands, importers and volumes, built for this capture) and the default admin user of its compose file. The answers are the agent's real output over that database. Captured on 2026-11-21 at the phone viewport.",
+    "createdAt": "2026-11-21T16:57:08.958Z"
+   },
+   "phone-home.webp": {
+    "prompt": "Sourced, not generated: Sabo running locally from its repository with a fictitious market database (invented brands, importers and volumes, built for this capture) and the default admin user of its compose file. The answers are the agent's real output over that database. Captured on 2026-11-21 at the phone viewport.",
+    "createdAt": "2026-11-21T16:57:08.958Z"
+   },
+   "tablet-consultas-full.webp": {
+    "prompt": "Sourced, not generated: Sabo running locally from its repository with a fictitious market database (invented brands, importers and volumes, built for this capture) and the default admin user of its compose file. The answers are the agent's real output over that database. Captured on 2026-11-21 at the tablet viewport.",
+    "createdAt": "2026-11-21T16:57:00.355Z"
+   },
+   "tablet-home-full.webp": {
+    "prompt": "Sourced, not generated: Sabo running locally from its repository with a fictitious market database (invented brands, importers and volumes, built for this capture) and the default admin user of its compose file. The answers are the agent's real output over that database. Captured on 2026-11-21 at the tablet viewport.",
+    "createdAt": "2026-11-21T16:56:55.491Z"
+   },
+   "tablet-home.webp": {
+    "prompt": "Sourced, not generated: Sabo running locally from its repository with a fictitious market database (invented brands, importers and volumes, built for this capture) and the default admin user of its compose file. The answers are the agent's real output over that database. Captured on 2026-11-21 at the tablet viewport.",
+    "createdAt": "2026-11-21T16:56:55.492Z"
+   },
+   "ultrawide-consultas-full.webp": {
+    "prompt": "Sourced, not generated: Sabo running locally from its repository with a fictitious market database (invented brands, importers and volumes, built for this capture) and the default admin user of its compose file. The answers are the agent's real output over that database. Captured on 2026-11-21 at the ultrawide viewport.",
+    "createdAt": "2026-11-21T16:56:20.428Z"
+   },
+   "ultrawide-custo-full.webp": {
+    "prompt": "Sourced, not generated: Sabo, the author's data-analysis chat agent, running locally with a fictitious market database and fictional usage seeded for this capture (page /uso/) captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:24:16.765Z"
+   },
+   "ultrawide-home-full.webp": {
+    "prompt": "Sourced, not generated: Sabo running locally from its repository with a fictitious market database (invented brands, importers and volumes, built for this capture) and the default admin user of its compose file. The answers are the agent's real output over that database. Captured on 2026-11-21 at the ultrawide viewport.",
+    "createdAt": "2026-11-21T16:56:15.626Z"
+   },
+   "ultrawide-home.webp": {
+    "prompt": "Sourced, not generated: Sabo running locally from its repository with a fictitious market database (invented brands, importers and volumes, built for this capture) and the default admin user of its compose file. The answers are the agent's real output over that database. Captured on 2026-11-21 at the ultrawide viewport.",
+    "createdAt": "2026-11-21T16:56:15.626Z"
+   }
+  }
  },
  "standup": {
   "pages": {
@@ -1812,7 +2880,7 @@
     "desktop": {
      "full": [
       1600,
-      908
+      901
      ],
      "top": [
       1920,
@@ -1822,7 +2890,7 @@
     "laptop": {
      "full": [
       1440,
-      909
+      969
      ],
      "top": [
       1440,
@@ -1832,7 +2900,7 @@
     "phone": {
      "full": [
       390,
-      1236
+      1193
      ],
      "top": [
       585,
@@ -1842,7 +2910,7 @@
     "ultrawide": {
      "full": [
       1600,
-      681
+      676
      ],
      "top": [
       2560,
@@ -1854,25 +2922,25 @@
     "desktop": {
      "full": [
       1600,
-      954
+      948
      ]
     },
     "laptop": {
      "full": [
       1440,
-      1006
+      1042
      ]
     },
     "phone": {
      "full": [
       390,
-      1653
+      1751
      ]
     },
     "ultrawide": {
      "full": [
       1600,
-      716
+      901
      ]
     }
    },
@@ -1880,25 +2948,25 @@
     "desktop": {
      "full": [
       1600,
-      954
+      1712
      ]
     },
     "laptop": {
      "full": [
       1440,
-      1014
+      1030
      ]
     },
     "phone": {
      "full": [
       390,
-      1127
+      1277
      ]
     },
     "ultrawide": {
      "full": [
       1600,
-      716
+      1163
      ]
     }
    },
@@ -1906,48 +2974,154 @@
     "desktop": {
      "full": [
       1600,
-      908
+      1286
      ]
     },
     "laptop": {
      "full": [
       1440,
-      909
+      1570
      ]
     },
     "phone": {
      "full": [
       390,
-      1303
+      2019
      ]
     },
     "ultrawide": {
      "full": [
       1600,
-      681
+      964
      ]
     }
    }
   },
-  "inside": []
+  "inside": [
+   {
+    "file": "inside-laptop-daily.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "daily",
+    "video": {
+     "webm": "inside-laptop-daily.webm",
+     "mp4": "inside-laptop-daily.mp4",
+     "small_webm": "inside-laptop-daily.small.webm",
+     "small_mp4": "inside-laptop-daily.small.mp4",
+     "bytes": {
+      "webm": 413145,
+      "mp4": 593901,
+      "small_webm": 162091,
+      "small_mp4": 226003
+     },
+     "duration": 26.44
+    }
+   }
+  ],
+  "sources": {
+   "desktop-ata-full.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /ata/rMVel1N3, captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:33:31.474Z"
+   },
+   "desktop-daily-full.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /daily/mCWwHkOT, captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:33:19.889Z"
+   },
+   "desktop-home-full.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /, captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:32:57.132Z"
+   },
+   "desktop-home.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /, captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:32:55.998Z"
+   },
+   "desktop-operacional-full.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /operacional/mkfEINeq, captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:38:38.249Z"
+   },
+   "inside-laptop-daily.webp": {
+    "prompt": "Sourced, not generated: a screen recording of Standup running locally from its repository with the fictional company \"Est\u00fadio Aurora\" (invented people and dailies seeded for this capture): Marina fills her Friday daily while a second fictitious member, Rafael, connected to the same daily from another browser, adds his own items live, page /daily/mCWwHkOT, recorded on 2026-12-04 at 1280x800.",
+    "createdAt": "2026-12-04T12:56:17.931Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-daily.mp4, taken by scripts/compress_media.py."
+   },
+   "laptop-ata-full.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /ata/rMVel1N3, captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:34:18.995Z"
+   },
+   "laptop-daily-full.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /daily/mCWwHkOT, captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:34:07.532Z"
+   },
+   "laptop-home-full.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /, captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:33:45.660Z"
+   },
+   "laptop-home.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /, captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:33:44.581Z"
+   },
+   "laptop-operacional-full.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /operacional/mkfEINeq, captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:33:56.722Z"
+   },
+   "phone-ata-full.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /ata/rMVel1N3, captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:35:57.083Z"
+   },
+   "phone-daily-full.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /daily/mCWwHkOT, captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:35:44.834Z"
+   },
+   "phone-home-full.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /, captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:35:21.010Z"
+   },
+   "phone-home.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /, captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:35:19.952Z"
+   },
+   "phone-operacional-full.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /operacional/mkfEINeq, captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:35:32.930Z"
+   },
+   "ultrawide-ata-full.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /ata/rMVel1N3, captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:32:42.594Z"
+   },
+   "ultrawide-daily-full.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /daily/mCWwHkOT, captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:32:31.430Z"
+   },
+   "ultrawide-home-full.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /, captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:32:08.507Z"
+   },
+   "ultrawide-home.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /, captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:32:07.363Z"
+   },
+   "ultrawide-operacional-full.webp": {
+    "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /operacional/mkfEINeq, captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:37:32.136Z"
+   }
+  }
  },
  "zipzap": {
   "pages": {
-   "conversas": {
-    "laptop": {
+   "home": {
+    "desktop": {
      "full": [
-      1440,
+      1600,
       900
+     ],
+     "top": [
+      1920,
+      1080
      ]
     },
-    "phone": {
-     "full": [
-      390,
-      844
-     ]
-    }
-   },
-   "home": {
     "laptop": {
      "full": [
       1440,
@@ -1961,29 +3135,61 @@
     "phone": {
      "full": [
       390,
-      2063
+      2115
      ],
      "top": [
+      585,
+      1266
+     ]
+    }
+   },
+   "conversas": {
+    "desktop": {
+     "full": [
+      1600,
+      900
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      900
+     ]
+    },
+    "phone": {
+     "full": [
       390,
       844
      ]
     }
    },
    "instancia": {
+    "desktop": {
+     "full": [
+      1600,
+      900
+     ]
+    },
     "laptop": {
      "full": [
       1440,
-      967
+      1017
      ]
     },
     "phone": {
      "full": [
       390,
-      1513
+      1553
      ]
     }
    },
    "webhooks": {
+    "desktop": {
+     "full": [
+      1600,
+      900
+     ]
+    },
     "laptop": {
      "full": [
       1440,
@@ -1998,6 +3204,96 @@
     }
    }
   },
-  "inside": []
+  "inside": [
+   {
+    "file": "inside-laptop-reconectar.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "reconectar",
+    "video": {
+     "webm": "inside-laptop-reconectar.webm",
+     "mp4": "inside-laptop-reconectar.mp4",
+     "small_webm": "inside-laptop-reconectar.small.webm",
+     "small_mp4": "inside-laptop-reconectar.small.mp4",
+     "bytes": {
+      "webm": 263922,
+      "mp4": 329962,
+      "small_webm": 111684,
+      "small_mp4": 128652
+     },
+     "duration": 26.76
+    }
+   }
+  ],
+  "sources": {
+   "desktop-conversas-full.webp": {
+    "prompt": "Sourced, not generated: ZipZap running locally from its repository with the WhatsApp simulator and the repository's own synthetic demonstration seed (scripts/screens/demo-seed.sql, fictional store, contacts and messages); every phone number on screen is masked with zeros. Page http://127.0.0.1:8098/painel/conversas?abrir=1 captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T13:14:22.134Z"
+   },
+   "desktop-home-full.webp": {
+    "prompt": "Sourced, not generated: ZipZap running locally from its repository with the WhatsApp simulator and the repository's own synthetic demonstration seed (scripts/screens/demo-seed.sql, fictional store, contacts and messages); every phone number on screen is masked with zeros. Page http://127.0.0.1:8098/painel captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T13:13:24.143Z"
+   },
+   "desktop-home.webp": {
+    "prompt": "Sourced, not generated: ZipZap running locally from its repository with the WhatsApp simulator and the repository's own synthetic demonstration seed (scripts/screens/demo-seed.sql, fictional store, contacts and messages); every phone number on screen is masked with zeros. Page http://127.0.0.1:8098/painel captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T13:13:23.934Z"
+   },
+   "desktop-instancia-full.webp": {
+    "prompt": "Sourced, not generated: ZipZap running locally from its repository with the WhatsApp simulator and the repository's own synthetic demonstration seed (scripts/screens/demo-seed.sql, fictional store, contacts and messages); every phone number on screen is masked with zeros. Page http://127.0.0.1:8098/painel/instancias/aaaaaaaa-0000-7000-8000-000000000001?aba=conexao captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T13:13:26.034Z"
+   },
+   "desktop-webhooks-full.webp": {
+    "prompt": "Sourced, not generated: ZipZap running locally from its repository with the WhatsApp simulator and the repository's own synthetic demonstration seed (scripts/screens/demo-seed.sql, fictional store, contacts and messages); every phone number on screen is masked with zeros. Page http://127.0.0.1:8098/painel/webhooks captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T13:13:30.033Z"
+   },
+   "inside-laptop-reconectar.webp": {
+    "prompt": "Sourced, not generated: a screen recording of the ZipZap panel running locally from its repository with the WhatsApp simulator (no real WhatsApp connection) and the repository's synthetic demonstration seed; the contact and messages are fictional and every phone number on screen is masked with zeros, recorded on 2026-12-04 at 1280x800.",
+    "createdAt": "2026-12-04T13:16:12.763Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-reconectar.mp4, taken by scripts/compress_media.py."
+   },
+   "laptop-conversas-full.webp": {
+    "prompt": "Sourced, not generated: ZipZap running locally from its repository with the WhatsApp simulator and the repository's own synthetic demonstration seed (scripts/screens/demo-seed.sql, fictional store, contacts and messages); every phone number on screen is masked with zeros. Page http://127.0.0.1:8098/painel/conversas?abrir=1 captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T13:14:24.389Z"
+   },
+   "laptop-home-full.webp": {
+    "prompt": "Sourced, not generated: ZipZap running locally from its repository with the WhatsApp simulator and the repository's own synthetic demonstration seed (scripts/screens/demo-seed.sql, fictional store, contacts and messages); every phone number on screen is masked with zeros. Page http://127.0.0.1:8098/painel captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T13:13:32.961Z"
+   },
+   "laptop-home.webp": {
+    "prompt": "Sourced, not generated: ZipZap running locally from its repository with the WhatsApp simulator and the repository's own synthetic demonstration seed (scripts/screens/demo-seed.sql, fictional store, contacts and messages); every phone number on screen is masked with zeros. Page http://127.0.0.1:8098/painel captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T13:13:32.654Z"
+   },
+   "laptop-instancia-full.webp": {
+    "prompt": "Sourced, not generated: ZipZap running locally from its repository with the WhatsApp simulator and the repository's own synthetic demonstration seed (scripts/screens/demo-seed.sql, fictional store, contacts and messages); every phone number on screen is masked with zeros. Page http://127.0.0.1:8098/painel/instancias/aaaaaaaa-0000-7000-8000-000000000001?aba=conexao captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T13:13:35.261Z"
+   },
+   "laptop-webhooks-full.webp": {
+    "prompt": "Sourced, not generated: ZipZap running locally from its repository with the WhatsApp simulator and the repository's own synthetic demonstration seed (scripts/screens/demo-seed.sql, fictional store, contacts and messages); every phone number on screen is masked with zeros. Page http://127.0.0.1:8098/painel/webhooks captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T13:13:39.307Z"
+   },
+   "phone-conversas-full.webp": {
+    "prompt": "Sourced, not generated: ZipZap running locally from its repository with the WhatsApp simulator and the repository's own synthetic demonstration seed (scripts/screens/demo-seed.sql, fictional store, contacts and messages); every phone number on screen is masked with zeros. Page http://127.0.0.1:8098/painel/conversas?abrir=1 captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T13:14:30.659Z"
+   },
+   "phone-home-full.webp": {
+    "prompt": "Sourced, not generated: ZipZap running locally from its repository with the WhatsApp simulator and the repository's own synthetic demonstration seed (scripts/screens/demo-seed.sql, fictional store, contacts and messages); every phone number on screen is masked with zeros. Page http://127.0.0.1:8098/painel captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T13:13:55.626Z"
+   },
+   "phone-home.webp": {
+    "prompt": "Sourced, not generated: ZipZap running locally from its repository with the WhatsApp simulator and the repository's own synthetic demonstration seed (scripts/screens/demo-seed.sql, fictional store, contacts and messages); every phone number on screen is masked with zeros. Page http://127.0.0.1:8098/painel captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T13:13:54.519Z"
+   },
+   "phone-instancia-full.webp": {
+    "prompt": "Sourced, not generated: ZipZap running locally from its repository with the WhatsApp simulator and the repository's own synthetic demonstration seed (scripts/screens/demo-seed.sql, fictional store, contacts and messages); every phone number on screen is masked with zeros. Page http://127.0.0.1:8098/painel/instancias/aaaaaaaa-0000-7000-8000-000000000001?aba=conexao captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T13:13:58.755Z"
+   },
+   "phone-webhooks-full.webp": {
+    "prompt": "Sourced, not generated: ZipZap running locally from its repository with the WhatsApp simulator and the repository's own synthetic demonstration seed (scripts/screens/demo-seed.sql, fictional store, contacts and messages); every phone number on screen is masked with zeros. Page http://127.0.0.1:8098/painel/webhooks captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T13:14:04.101Z"
+   }
+  }
  }
 }

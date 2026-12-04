@@ -92,8 +92,9 @@ class GroupFilter(admin.SimpleListFilter):
         )
 
     def queryset(self, request, queryset):
-        if self.value() and self.value().isdigit():
-            return queryset.filter(groups__pk=int(self.value()))
+        value = self.value()
+        if value and value.isdigit():
+            return queryset.filter(groups__pk=int(value))
         return queryset
 
 
@@ -321,11 +322,11 @@ class GroupAdmin(BaseAdmin, DjangoGroupAdmin):
 
     @admin.display(description="permissions", ordering="permission_count")
     def permission_total(self, obj: Group) -> int:
-        return obj.permission_count  # type: ignore[attr-defined]
+        return obj.permission_count  # type: ignore[attr-defined]  # annotated by get_queryset
 
     @admin.display(description="people", ordering="member_count")
     def member_total(self, obj: Group) -> int:
-        return obj.member_count  # type: ignore[attr-defined]
+        return obj.member_count  # type: ignore[attr-defined]  # annotated by get_queryset
 
 
 # ---- the backstage's own tables (read-only) ----------------------------------------------------
@@ -350,7 +351,7 @@ class RoleAdmin(ReadOnlyAdmin):
 
     @admin.display(description="people", ordering="member_count")
     def member_total(self, obj: Role) -> int:
-        return obj.member_count  # type: ignore[attr-defined]
+        return obj.member_count  # type: ignore[attr-defined]  # annotated by get_queryset
 
     @admin.display(description="permissions, by module")
     def grants(self, obj: Role) -> str:
@@ -475,10 +476,11 @@ class LogEntryAdmin(ReadOnlyAdmin):
 
     @admin.display(description="object", ordering="object_repr")
     def object_link(self, obj: LogEntry) -> str:
-        if obj.action_flag == DELETION or not obj.content_type_id:
+        kind = obj.content_type
+        if obj.action_flag == DELETION or kind is None:
             return obj.object_repr
         try:
-            url = reverse(f"admin:{obj.content_type.app_label}_{obj.content_type.model}_change", args=[obj.object_id])
+            url = reverse(f"admin:{kind.app_label}_{kind.model}_change", args=[obj.object_id])
         except NoReverseMatch:
             return obj.object_repr
         return format_html('<a href="{}">{}</a>', url, obj.object_repr)

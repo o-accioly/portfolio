@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-extrator.mp4",
+  "duration": 29.4,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 337123,
+    "mp4": 445791,
+    "small_webm": 131281,
+    "small_mp4": 168424
+  },
+  "sha256": {
+    "webm": "93dbf78b2706d1870e0183627baff9f422af9ab57a03c0c236bbf5162b119800",
+    "mp4": "810552000108d0c3b474af838acdd97ccbc77d4df6465ad0992d1e8ef6747aff",
+    "small_webm": "e90aff06b460cd9c44fd262f6afafe257939a926a9500067265457bac78d7e7d",
+    "small_mp4": "30df53441fd8cc068fe706f11a7f802a3dabc63cf004945ddf2128dce473db6b",
+    "poster": "d30df89729b37f393650d1ab5199e4753f0dc3c1f570923ec9a08533fbc17cea"
+  }
+}

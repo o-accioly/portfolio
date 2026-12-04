@@ -6,7 +6,7 @@ allowed-tools: Read, Write, Glob, Bash
 
 # Fragmento towncrier
 
-**Mudança visível deixa um fragmento.** A catraca `python -m apps.core.changelog_lint --base origin/main`
+**Mudança visível deixa um fragmento.** A catraca `python scripts/ci/changelog_lint.py --base origin/main`
 (etapa `changelog` do CI e do `scripts/ci/local_ci.sh`) reprova a branch que muda `apps/`, `templates/`,
 `static/`, `theme/` ou `config/` sem fragmento, e o fragmento fora da regra.
 
@@ -69,7 +69,7 @@ Um fragmento por assunto que a pessoa perceberia. Correções que só fazem sent
 ## Conferir
 
 ```bash
-.venv/bin/python -m apps.core.changelog_lint                     # os fragmentos
-.venv/bin/python -m apps.core.changelog_lint --base origin/main  # e a presença na branch
+.venv/bin/python scripts/ci/changelog_lint.py                     # os fragmentos
+.venv/bin/python scripts/ci/changelog_lint.py --base origin/main  # e a presença na branch
 ```
 O `CHANGELOG.md` é gerado pelo towncrier no `/release`: nunca se edita à mão.
