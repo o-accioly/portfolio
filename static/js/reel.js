@@ -7,7 +7,7 @@
 
 const EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
 const FADE_MS = 450;
-const HOLD_MS = 1200;
+const HOLD_MS = 1600; // also the time the next page has to arrive
 const SLOTS = ["l", "p"];
 
 export function initReel() {
@@ -104,7 +104,9 @@ function player(pair) {
     return run(image.animate(frames, { duration, easing: EASE, fill: "forwards" }));
   }
 
+  // Only for a reel someone is watching: called once the current page has been on screen a while.
   function preload(page) {
+    if (!playing()) return;
     SLOTS.forEach((slot) => {
       if (page?.[slot]) new Image().src = page[slot].src;
     });
@@ -115,9 +117,10 @@ function player(pair) {
       const page = pages[index];
       await gate();
       await Promise.all(SLOTS.map((slot) => show(slot, page[slot])));
-      if (pages.length > 1) preload(pages[(index + 1) % pages.length]);
       await gate();
       await Promise.all(SLOTS.map((slot) => pan(slot, page[slot])));
+      // The page scrolled to its end while on screen: now the next one is worth fetching.
+      if (pages.length > 1) preload(pages[(index + 1) % pages.length]);
       await hold(HOLD_MS);
       // One page only: scroll back up instead of cutting to the top.
       if (pages.length === 1) {

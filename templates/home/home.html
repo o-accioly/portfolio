@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load icons %}
+{% load static icons %}
 
 {% block content %}
 {# ---------------------------------------------------------------- monitor #}
@@ -155,6 +155,11 @@
     </dl>
   </div>
 </section>
+{% endblock %}
+
+{% block head_extra %}
+{# The monitor's module is imported on demand (app.js); fetch it alongside the entry point. #}
+<link rel="modulepreload" href="{% static 'js/stage.js' %}">
 {% endblock %}
 
 {% block scripts %}
