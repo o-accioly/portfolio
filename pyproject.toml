@@ -1,6 +1,6 @@
 [project]
 name = "portfolio"
-version = "2.0.1"
+version = "2.1.0"
 description = "Portfólio de Gabriel Accioly: Django, Postgres, Redis, Channels e Tailwind CSS."
 requires-python = ">=3.12"
 
@@ -121,7 +121,7 @@ showcontent = false
 # bump-my-version: the version above is the release (read by apps.core.version)
 # ---------------------------------------------------------------------------
 [tool.bumpversion]
-current_version = "2.0.1"
+current_version = "2.1.0"
 commit = false
 tag = false
 
