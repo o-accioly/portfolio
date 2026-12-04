@@ -105,6 +105,13 @@ jobs:
           # each image before attesting it, so an image can exist for a while without its attestation:
           # wait for both, or the verification below fails on a release that is fine.
           deadline=$((SECONDS + 1500))
+          # Provenance only (the SBOM attestation may come first); the last API error is kept for the log.
+          attested() {
+            local count
+            count="$(gh api "repos/$GITHUB_REPOSITORY/attestations/$1?predicate_type=https%3A%2F%2Fslsa.dev%2Fprovenance%2Fv1" \
+              --jq '.attestations | length' 2>"$RUNNER_TEMP/attestation.err")" || count=0
+            [[ "$count" =~ ^[0-9]+$ ]] && [ "$count" -ge 1 ]
+          }
           for pair in "web=$IMAGE_WEB" "worker=$IMAGE_WORKER"; do
             role="${pair%%=*}"
             image="${pair#*=}"
@@ -117,14 +124,9 @@ jobs:
               echo "waiting for $image:sha-$SHA"
               sleep 20
             done
-            attested() {
-              local count
-              count="$(gh api "repos/$GITHUB_REPOSITORY/attestations/$1" --jq '.attestations | length' 2>/dev/null)" || count=0
-              [[ "$count" =~ ^[0-9]+$ ]] && [ "$count" -ge 1 ]
-            }
             until attested "$digest"; do
               if [ "$SECONDS" -ge "$deadline" ]; then
-                echo "::error::$image@$digest has no attestation. Did the publish job finish on main?"
+                echo "::error::$image@$digest has no provenance attestation. Did the publish job finish on main? Last API answer: $(head -c 300 "$RUNNER_TEMP/attestation.err")"
                 exit 1
               fi
               echo "waiting for the attestation of $image@$digest"
