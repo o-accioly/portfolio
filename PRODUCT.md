@@ -8,14 +8,13 @@ web
 
 ## Stack
 
-Definida pelo autor: **Django + Tailwind CSS**. O resto foi delegado ("siga o caminho que achar melhor"):
-Django 6 servindo templates, Tailwind v4 pela CLI standalone (`django-tailwind-cli`, sem Node no projeto),
-JavaScript em módulos ES sem bundler, i18n nativo do Django, WhiteNoise para estáticos. Repositório público
-no GitHub.
+Django 6 servindo templates, Postgres, Redis e Channels; Tailwind v4 pela CLI standalone
+(`django-tailwind-cli`, sem Node no projeto); JavaScript em módulos ES sem bundler; WhiteNoise para
+estáticos. Repositório público no GitHub.
 
 ## Users
 
-Dois públicos com o mesmo peso (confirmado em 2026-11-21):
+Dois públicos com o mesmo peso:
 
 - **Quem contrata para vaga.** Recrutador técnico, líder de engenharia ou fundador avaliando um
   Forward Deployed Engineer / engenheiro full-stack sênior, inclusive fora do Brasil. Chega por um link no
@@ -48,42 +47,24 @@ construídos, hospedados e mantidos pela mesma pessoa, e o próprio repositório
 
 ## Capabilities and Constraints
 
-- **Projetos mostrados:** Diapasão (diapasao.com), KayaDoc
-  (kayadoc.com.br), Kaya Mind (kayamind.com), Kaya Board (kayabiz.com), KayaEducation
-  (kayaeducation.com.br), Desbravador, Sabo,
-  ZipZap, Duetto Musical (duettomusical.com.br), Optimum Capital (optimumcapital.com.br) e Standup. Cada
-  um abre uma camada de detalhe com prints em mockups de dispositivos. O ZipZap mostra o painel real com
-  dados sintéticos (notebook e celular), o KayaEducation mostra a área do aluno e o painel de uma marca de teste com a trilha de demonstração, o Desbravador mostra o projeto de demonstração embutido nos cinco
-  tamanhos e o Diapasão tem as gravações do painel na loja demo Casa do Som. O Sabo e o Standup não têm
-  página pública: o monitor mostra cada um rodando localmente. No Sabo, o agente responde de verdade sobre
-  uma base de mercado fictícia (marcas, importadores e volumes inventados; o banco real nunca aparece). O Kaya
-  Dashboard mostra o ambiente de uma marca fictícia e o console da equipe (sem relatório do Power BI
-  carregado); no celular fica só a tela pública de login, porque o layout logado quebra em 390 px. No
-  Standup, a empresa fictícia "Estúdio Aurora" aparece em monitor, notebook e celular; o tablet fica
-  desativado porque o layout do produto quebra em 820 px.
-- **Mockups em vários formatos:** monitor ultrawide, monitor comum, notebook, tablet e celular, para
-  mostrar responsividade e a navegação de cada produto.
-- **Páginas (desde 2026-11-21, a pedido do autor: "separa mais as páginas"):** Início, Projetos
-  (`/projects/`), uma página por projeto, Gabriel Accioly (`/gabriel-accioly/`, a página do autor, que substituiu `/about/`) e Tecnologias (`/stack/`), nos três idiomas. A
-  faixa de contato fecha todas as páginas.
-- **Busca e IA:** o autor quer ser achado por "Gabriel Accioly", "oAccioly" e "oAccioly Faz", e quer os
-  projetos achados pelo nome. Todo texto vem do servidor; cada página tem título e descrição próprios,
-  canonical, `hreflang`, Open Graph com imagem e JSON-LD que liga a pessoa, a empresa e o site pelo mesmo
-  `@id`. `robots.txt` libera buscadores e assistentes de IA; `/llms.txt` e `/llms-full.txt` resumem o site
-  em inglês para modelos de linguagem.
-- **Idioma automático:** inglês (fonte e padrão), português e espanhol, escolhido pelo idioma do navegador, com
-  troca manual.
-- **Tema automático:** claro ou escuro conforme o sistema do visitante, com troca manual.
-- **Prints:** só páginas públicas são capturadas por script (`scripts/capture.py`). Telas atrás de login
-  entram depois, escolhidas pelo autor, e nunca com dado de cliente real.
-- **Segunda rodada, combinada com o autor:** capturar as telas internas dos produtos privados, com login
-  ou rodando localmente e populando dados de demonstração realistas.
-- **Sabo:** é o agente analista de mercado da Kaya (repositório `agent-kayaboard`, na conta
-  `oaccioly-kaya`); não é o assistente do Diapasão, que tem o mesmo nome.
-- **Fita crepe:** o autor quer textura real e vai enviar uma foto ou scan; até lá a fita é uma cor chapada.
-- **Em aberto:** e-mail ou outro contato público além de LinkedIn e GitHub; o endereço exato do site no
-  domínio da oAccioly Faz; o papel do autor em kayamind.com; ano de início do KayaDoc, do Kaya Board
-  e do Sabo.
+- **Projetos mostrados:** Diapasão, Explorando Gramado, KayaDoc, Kaya Mind, Kaya Board, KayaEducation,
+  Desbravador, Sabo, ZipZap, Duetto Musical, Optimum Capital e Standup. Cada um tem página própria com o
+  problema, o que foi construído, as tecnologias e as telas reais em mockups de dispositivo.
+- **Telas internas só com dado de demonstração.** Produto atrás de login aparece rodando num ambiente com
+  empresa ou marca fictícia (ZipZap, KayaEducation, Desbravador, Diapasão na loja demo Casa do Som, Sabo,
+  Standup, Kaya Board). Tamanho de tela em que o layout do produto quebra fica desativado em vez de
+  mostrado quebrado.
+- **Mockups em cinco formatos:** monitor ultrawide, monitor, notebook, tablet e celular, para mostrar
+  responsividade e navegação de cada produto.
+- **Páginas:** Início, Projetos, uma página por projeto, Gabriel Accioly (a página do autor) e
+  Tecnologias, nos três idiomas, mais termos de uso e privacidade. A faixa de contato fecha todas as
+  páginas.
+- **Busca e IA:** o site deve ser achado por "Gabriel Accioly", "oAccioly" e "oAccioly Faz", e cada projeto
+  pelo nome. Cada página tem título, descrição, canonical, `hreflang`, Open Graph com imagem e JSON-LD que
+  liga a pessoa, a empresa e o site pelo mesmo `@id`; `/llms.txt` resume o site para modelos de linguagem.
+- **Idioma e tema automáticos:** inglês (fonte e padrão), português e espanhol pelo navegador; claro ou
+  escuro pelo sistema; os dois com troca manual.
+- **Sabo** é o agente analista de mercado da Kaya Mind, não o assistente do Diapasão, que tem o mesmo nome.
 
 ## Brand Commitments
 
@@ -91,13 +72,13 @@ construídos, hospedados e mantidos pela mesma pessoa, e o próprio repositório
 - Marca e hospedagem: **oAccioly Faz** (OACCIOLY FAZ LTDA, CNPJ 65.469.093/0001-43, Pouso Alegre, MG), a
   empresa do autor, em cujo domínio o site fica. O nome da empresa e o nome do autor aparecem juntos e
   animados: a placa do cabeçalho alterna entre os dois e o rodapé assina "oAccioly faz".
-- Pedido do autor: nada simples ou genérico; movimento, 3D e motion graphics como linguagem do site;
-  qualidade no nível do site do Diapasão.
+- Nada simples ou genérico: movimento, 3D e motion graphics são a linguagem do site, no nível de
+  acabamento do site do Diapasão.
 - Voz: direta, adulta, concreta. Fala de resultado e mostra a tela real.
 
 ## Evidence on Hand
 
-Do LinkedIn do autor (lido em 2026-11-21) e dos repositórios locais:
+Do LinkedIn do autor e dos próprios produtos:
 
 - Programa desde 2017 (freelance desde janeiro de 2017), mais de 8 anos.
 - **Diapasão** (fundador, desde jun/2025): SaaS de varejo multi-tenant com 2 lojas e 20 usuários; estoque,
@@ -112,7 +93,6 @@ Do LinkedIn do autor (lido em 2026-11-21) e dos repositórios locais:
   runtimes em Node e Go).
 - **B2W Energia Solar** (2021 a 2026): Volt-x, automação de financiamento solar entre vários bancos.
 - **Formação:** Tecnólogo em Ciência de Dados, Cruzeiro do Sul Virtual (2020 a 2022).
-- Prints públicos em `static/shots/`.
 
 Não existe e não se inventa: depoimentos, logos de clientes, números de receita, métricas de performance.
 
