@@ -10,8 +10,8 @@ entry), so the row, its file and the record of who did it land together or not a
 An uploaded video (WebM or MP4) is only validated in the request and queued (`enqueue`): the original
 waits in a `TranscodeJob` until `manage.py media_worker` converts it and calls `finish`, which writes
 five assets in one transaction (the large WebM and MP4, their phone copies and a fresh poster, so the
-recording and its still always match), closes the job and drops the original. `store` with a video
-kind converts on the spot (needs ffmpeg; used outside the web process).
+recording and its still always match), closes the job and drops the original. `store` takes images
+only.
 """
 
 from __future__ import annotations
@@ -25,11 +25,10 @@ from django.core.files.base import ContentFile
 from django.core.files.storage import default_storage
 from django.core.files.uploadedfile import UploadedFile
 from django.db import transaction
-from django.db.models import Count, Sum
 from django.utils import timezone
 
 from . import uploads
-from .models import AssetKind, ProjectScreen, ScreenAsset, TranscodeJob, remove_file_on_commit
+from .models import UPLOADED_VIDEO_KINDS, AssetKind, ProjectScreen, ScreenAsset, TranscodeJob, remove_file_on_commit
 
 AfterWrite = Callable[[ScreenAsset, dict[str, list[Any]]], None]
 
@@ -53,7 +52,7 @@ def _put(screen: ProjectScreen, device: str, kind: str, processed: uploads.Proce
     asset.bytes = processed.size
     asset.sha256 = processed.sha256
     asset.file.save("upload", ContentFile(processed.content), save=False)
-    written.append(asset.file.name)
+    written.append(asset.file.name or "")
     asset.save()
     remove_file_on_commit(old_name)
     return asset, before
@@ -82,15 +81,11 @@ def _forget(written: list[str]) -> None:
 
 
 def store(screen: ProjectScreen, device: str, kind: str, upload: UploadedFile, then: AfterWrite) -> ScreenAsset:
-    """Validate `upload` and make it the `kind` file of `screen` on `device` (replacing any previous one).
-
-    A video is converted here and also replaces the other renditions and the poster of that screen and
-    device; the backstage queues videos with `enqueue` instead, so the web process never runs ffmpeg.
-    """
-    processed = uploads.process(upload, kind)  # ValidationError before any write
-    files = {AssetKind(kind): processed}
-    if kind in uploads.UPLOADED_VIDEO_KINDS:
-        files = uploads.transcode(processed)  # ValidationError before any write, too
+    """Validate an image `upload` and make it the `kind` file of `screen` on `device` (replacing any
+    previous one). A video goes through `enqueue`: the web process never runs ffmpeg."""
+    if kind in UPLOADED_VIDEO_KINDS:
+        raise ValidationError("A video is converted by the media worker: queue it instead.", code="kind")
+    files = {AssetKind(kind): uploads.process(upload, kind)}  # ValidationError before any write
     written: list[str] = []
     try:
         with transaction.atomic():
@@ -109,7 +104,7 @@ def enqueue(
     screen: ProjectScreen, device: str, kind: str, upload: UploadedFile, user: Any, then: JobWrite
 ) -> TranscodeJob:
     """Validate an uploaded video and queue it for the worker (replacing a queued or failed one)."""
-    if kind not in uploads.UPLOADED_VIDEO_KINDS:
+    if kind not in UPLOADED_VIDEO_KINDS:
         raise ValidationError("Only a WebM or MP4 video is converted.", code="kind")
     processed = uploads.process(upload, kind)  # magic bytes, extension and size, before any write
     new_name = ""
@@ -130,7 +125,7 @@ def enqueue(
             )
             job.extension = processed.extension
             job.original.save("upload", ContentFile(processed.content), save=False)
-            new_name = job.original.name
+            new_name = job.original.name or ""
             job.save()
             then(
                 job, {"original": [None, {"bytes": job.bytes, "sha256": job.sha256[:16]}], "status": [None, "pending"]}
@@ -170,14 +165,8 @@ def finish(job: TranscodeJob, files: dict[AssetKind, uploads.ProcessedFile], the
 
 
 def remove(asset: ScreenAsset, then: AfterWrite) -> None:
-    """Delete `asset`; its file goes after the commit (see `models._asset_deleted`)."""
+    """Delete `asset`; its file goes after the commit (see `signals.asset_deleted`)."""
     with transaction.atomic():
         before = describe(asset)
         then(asset, {"file": [before, None]})
         asset.delete()
-
-
-def total_bytes() -> tuple[int, int]:
-    """How many uploaded files there are and how much they weigh."""
-    totals = ScreenAsset.objects.aggregate(count=Count("pk"), weight=Sum("bytes"))
-    return totals["count"] or 0, totals["weight"] or 0

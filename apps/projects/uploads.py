@@ -32,7 +32,7 @@ from django.core.files.uploadedfile import UploadedFile
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 from . import video
-from .models import AssetKind
+from .models import DERIVED_KINDS, IMAGE_KINDS, UPLOADED_VIDEO_KINDS, AssetKind
 
 MB = 1024 * 1024
 IMAGE_MAX_BYTES = 15 * MB
@@ -58,7 +58,6 @@ RENDITION_KINDS = {
     "small_webm": AssetKind.SMALL_WEBM,
     "small_mp4": AssetKind.SMALL_MP4,
 }
-UPLOADED_VIDEO_KINDS = frozenset({AssetKind.VIDEO_WEBM, AssetKind.VIDEO_MP4})
 
 IMAGE_FORMATS = {"PNG": {"png"}, "JPEG": {"jpg", "jpeg"}, "WEBP": {"webp"}}
 MP4_BRANDS = {b"isom", b"iso2", b"iso4", b"iso5", b"iso6", b"mp41", b"mp42", b"avc1", b"M4V ", b"dash"}
@@ -144,9 +143,9 @@ def process_image(upload: UploadedFile, kind: str) -> ProcessedFile:
             with Image.open(io.BytesIO(data), formats=[detected]) as image:
                 image.seek(0)  # an animated file contributes its first frame only
                 image.load()
-                image = ImageOps.exif_transpose(image)
-                mode = "RGBA" if image.mode in {"RGBA", "LA", "PA"} or "transparency" in image.info else "RGB"
-                pixels = image.convert(mode)
+                upright = ImageOps.exif_transpose(image)
+                mode = "RGBA" if upright.mode in {"RGBA", "LA", "PA"} or "transparency" in upright.info else "RGB"
+                pixels = upright.convert(mode)
     except ValidationError:
         raise
     except (UnidentifiedImageError, Image.DecompressionBombError, Image.DecompressionBombWarning, OSError, ValueError):
@@ -195,8 +194,8 @@ def converted(result: video.Result) -> dict[AssetKind, ProcessedFile]:
 
 
 def transcode(
-    content: bytes | ProcessedFile,
-    extension: str = "",
+    content: bytes,
+    extension: str,
     *,
     speed: video.Speed = video.ARCHIVE,
     timeout: float = TRANSCODE_TIMEOUT,
@@ -205,8 +204,6 @@ def transcode(
 
     Runs in `manage.py media_worker`, never in a web request: the web process has no ffmpeg.
     """
-    if isinstance(content, ProcessedFile):
-        content, extension = content.content, content.extension
     with video.workspace() as folder:
         source = folder / f"source.{extension}"
         source.write_bytes(content)
@@ -222,10 +219,10 @@ def process(upload: UploadedFile, kind: str) -> ProcessedFile:
 
     A video comes back validated but not yet converted: the worker does that (`media.enqueue`).
     """
-    if kind in {AssetKind.SMALL_WEBM, AssetKind.SMALL_MP4}:
+    if kind in DERIVED_KINDS:
         raise ValidationError("This file is made from the uploaded video; upload the video instead.", code="kind")
     if kind in UPLOADED_VIDEO_KINDS:
         return process_video(upload, kind)
-    if kind in {AssetKind.FULL, AssetKind.COVER, AssetKind.POSTER}:
+    if kind in IMAGE_KINDS:
         return process_image(upload, kind)
     raise ValidationError("Unknown file type.", code="kind")

@@ -22,12 +22,12 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, get_user_model, login, logout, update_session_auth_hash
 from django.contrib.auth.hashers import check_password
 from django.db import transaction
-from django.http import Http404, HttpRequest, HttpResponse, HttpResponseRedirect
+from django.http import Http404, HttpRequest, HttpResponse, HttpResponseBase, HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse, reverse_lazy
 from django.views.generic import FormView, TemplateView, View
 
-from apps.consent.services import client_ip
+from apps.core.http import client_ip
 
 from .. import keys, security
 from ..access import access_for
@@ -63,7 +63,7 @@ def _who(request: HttpRequest):
     """The person in the middle of signing in: the pending one, or someone signed in elsewhere."""
     pending = request.session.get(PENDING_KEY)
     if isinstance(pending, dict) and time.time() - pending.get("at", 0) < PENDING_SECONDS:
-        user = get_user_model().objects.filter(pk=pending.get("user"), is_active=True).first()
+        user = get_user_model().objects.filter(pk=int(pending.get("user") or 0), is_active=True).first()
         if user is not None and access_for(user) is not None:
             return user, pending
     request.session.pop(PENDING_KEY, None)
@@ -159,7 +159,7 @@ class LoginView(ConsoleView, FormView):
 class VerifyView(ConsoleView, TemplateView):
     template_name = "backstage/auth/verify.html"
 
-    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponseBase:
         self.person, self.pending = _who(request)
         return super().dispatch(request, *args, **kwargs)
 
@@ -198,11 +198,11 @@ class VerifyView(ConsoleView, TemplateView):
                 return _finish(request, user, self.pending, action="auth.recovery_used")
             return self._wrong(request, user, recovery_form=form)
 
-        form = CodeForm(request.POST)
+        code_form = CodeForm(request.POST)
         device = TotpDevice.objects.get(user=user)
-        if form.is_valid() and security.verify_device(device, form.cleaned_data["code"]):
+        if code_form.is_valid() and security.verify_device(device, code_form.cleaned_data["code"]):
             return _finish(request, user, self.pending)
-        return self._wrong(request, user, form=form)
+        return self._wrong(request, user, form=code_form)
 
     def _wrong(self, request: HttpRequest, user, **forms: Any) -> HttpResponse:
         try:
@@ -221,7 +221,7 @@ class VerifyView(ConsoleView, TemplateView):
 class EnrolView(ConsoleView, TemplateView):
     template_name = "backstage/auth/enrol.html"
 
-    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponseBase:
         self.person, self.pending = _who(request)
         return super().dispatch(request, *args, **kwargs)
 
@@ -325,21 +325,22 @@ class AccountView(BackstageView, FormView):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
-        device = TotpDevice.objects.filter(user=self.request.user).first()
-        context.update(device=device, left=security.recovery_left(self.request.user))
+        user = self.access.user
+        context.update(device=TotpDevice.objects.filter(user=user).first(), left=security.recovery_left(user))
         return context
 
     def form_valid(self, form: CodeForm) -> HttpResponse:
         """New recovery codes, after a fresh authenticator code."""
-        device = TotpDevice.objects.filter(user=self.request.user).first()
+        user = self.access.user
+        device = TotpDevice.objects.filter(user=user).first()
         if device is None or not security.verify_device(device, form.cleaned_data["code"]):
             form.add_error("code", "Wrong or already used code.")
             return self.form_invalid(form)
         with transaction.atomic():
-            codes = security.new_recovery_codes(self.request.user)
-            record_audit(self.request, "auth.recovery_renewed", self.request.user)
+            codes = security.new_recovery_codes(user)
+            record_audit(self.request, "auth.recovery_renewed", user)
         self.request.session[RECOVERY_SHOW_KEY] = {
-            "user": self.request.user.pk,
+            "user": user.pk,
             "codes": codes,
             "next": reverse("backstage:account"),
         }
@@ -357,7 +358,7 @@ class PasswordView(BackstageView, FormView):
         return {**super().get_form_kwargs(), "user": self.request.user}
 
     def form_valid(self, form: PasswordForm) -> HttpResponse:
-        user = self.request.user
+        user = self.access.user
         with transaction.atomic():
             user.set_password(form.cleaned_data["new1"])
             user.save(update_fields=["password"])

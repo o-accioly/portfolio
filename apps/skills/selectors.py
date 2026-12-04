@@ -7,7 +7,7 @@ from typing import Any
 from django.utils.translation import get_language
 
 from apps.core.cache import cached
-from apps.home.content import get_content
+from apps.site.content import get_content
 
 from .models import Skill, SkillGroup
 

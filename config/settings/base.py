@@ -64,6 +64,7 @@ INSTALLED_APPS = [
     "apps.skills",
     "apps.profile",
     "apps.projects",
+    "apps.site",
     "apps.home",
     "apps.legal",
     "apps.consent",
@@ -108,7 +109,7 @@ TEMPLATES = [
                 "django.template.context_processors.csp",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
-                "apps.core.context_processors.site",
+                "apps.site.context_processors.site",
                 "apps.consent.context_processors.consent",
             ],
         },
@@ -249,12 +250,12 @@ WHITENOISE_SKIP_COMPRESS_EXTENSIONS = ["jpg", "jpeg", "png", "gif", "webp", "avi
 
 # Tailwind v4 through the standalone CLI: no Node in the project.
 TAILWIND_CLI_VERSION = "4.3.5"
-TAILWIND_CLI_SRC_CSS = "theme/app.css"
-TAILWIND_CLI_DIST_CSS = "css/app.css"
+# Two stylesheets: the public site, and the backstage (the site plus the console's layer).
+TAILWIND_CLI_CSS_MAP = [("theme/app.css", "css/app.css"), ("theme/backstage.css", "css/backstage.css")]
 
 # --- Security --------------------------------------------------------------------------
 
-SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+SECURE_PROXY_SSL_HEADER: tuple[str, str] | None = ("HTTP_X_FORWARDED_PROTO", "https")
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
@@ -283,7 +284,7 @@ SECURE_CSP = {
 }
 
 # Every powerful browser API is off; the site needs none of them.
-PERMISSIONS_POLICY = {
+PERMISSIONS_POLICY: dict[str, list[str]] = {
     feature: []
     for feature in (
         "accelerometer",

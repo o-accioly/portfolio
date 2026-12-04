@@ -12,8 +12,8 @@ from django.test import TestCase, override_settings
 from django.utils import translation
 
 from apps.core.version import APP_VERSION
-from apps.home.content import get_content
 from apps.pwa.views import worker_config
+from apps.site.content import get_content
 
 SW_SOURCE = Path(settings.BASE_DIR) / "static" / "pwa" / "sw.js"
 LANGUAGES = ("pt-br", "en", "es")

@@ -21,14 +21,18 @@ from apps.projects.devices import DEVICES
 from apps.skills import selectors as skill_selectors
 
 from . import seo
+from .content import get_content
 
 
 def active_language() -> str:
     return get_language() or settings.LANGUAGE_CODE
 
 
-def cards(content: dict[str, Any]) -> list[dict[str, Any]]:
-    return project_selectors.project_cards()
+def start(image_key: str = "") -> tuple[dict[str, Any], str, str]:
+    """What every public page begins with: the copy, the language and the share image (the home card
+    of the language unless `image_key` names another)."""
+    language = active_language()
+    return get_content(language), language, seo.og_image(image_key or f"home-{language}", language)
 
 
 def timeline(content: dict[str, Any]) -> dict[str, Any]:
@@ -76,6 +80,8 @@ def common(content: dict[str, Any]) -> dict[str, Any]:
     return {
         "t": content,
         "about_url": about,
+        # The trail every inner page starts from; projects pages extend it (`crumbs`).
+        "crumbs": [(content["nav"]["home"], reverse("home:index"))],
         "entities": seo.entities(content, language, about, profile, skills, employers(content)),
         "og_locale": content["meta"]["og_locale"],
     }

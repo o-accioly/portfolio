@@ -41,6 +41,7 @@ import sys
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
+from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parents[2]
 ALLOW_FILE = Path(__file__).with_name("check_diff_allow.txt")
@@ -144,7 +145,7 @@ FORBIDDEN_FILES: tuple[tuple[str, str], ...] = (
     (r"^staticfiles/|^media/|(^|/)htmlcov/|(^|/)\.coverage$", "collected static, uploads or coverage output"),
     (r"^\.impeccable/(review|decision)/|^\.impeccable/config\.local\.json$", "local design-review capture"),
     (r"^\.claude/settings\.local\.json$", "local agent settings (personal permissions and paths)"),
-    (r"^static/css/app\.css$", "generated stylesheet (built by `manage.py tailwind build`)"),
+    (r"^static/css/(app|backstage)\.css$", "generated stylesheet (built by `manage.py tailwind build`)"),
     (r"^\.django_tailwind_cli/", "downloaded Tailwind binary"),
 )
 FORBIDDEN_RE = tuple((re.compile(pattern), why) for pattern, why in FORBIDDEN_FILES)
@@ -171,7 +172,8 @@ PLACEHOLDER = re.compile(
     r"(?i)(change[_-]?me|troque|your[_-]|seu[_-]|exemplo|example|placeholder|dummy|fake|not-a-secret|"
     r"test-only|ci-only|xxx+|\*{3,}|\.\.\.|<[a-z_ -]+>|\$\{|\{\{|%\(|os\.environ|env\()"
 )
-SECRET_PATTERNS: tuple[tuple[str, str], ...] = (
+# (regex, what it is, whether a test file may carry it)
+SECRET_PATTERNS: tuple[tuple[str, str] | tuple[str, str, bool], ...] = (
     (r"sk_(live|test)_[A-Za-z0-9]{20,}", "payment gateway secret key"),
     (r"pk_live_[A-Za-z0-9]{20,}", "payment gateway live key"),
     (r"(?<![A-Z0-9])AKIA[0-9A-Z]{16}(?![A-Z0-9])", "AWS access key"),
@@ -182,14 +184,23 @@ SECRET_PATTERNS: tuple[tuple[str, str], ...] = (
     (r"xox[baprs]-[0-9A-Za-z-]{10,}", "Slack token"),
     (r"AIza[0-9A-Za-z_-]{35}", "Google API key"),
     (r"sk-(ant-|proj-)?[A-Za-z0-9_-]{32,}", "AI provider API key"),
-    (r"(?i)(password|passwd|senha)\s*[:=]\s*['\"][^'\"\s]{8,}['\"]", "password in plain text"),
+    # A test user's password is the scenario of the test, not a credential.
+    (r"(?i)(password|passwd|senha)\s*[:=]\s*['\"][^'\"\s]{8,}['\"]", "password in plain text", True),
     (
         r"(?i)(secret_key|api_key|api_token|access_token|auth_token|client_secret|private_key|webhook_secret)"
         r"\s*[:=]\s*['\"][^'\"\s]{16,}['\"]",
         "key or token in plain text",
     ),
 )
-SECRET_RE = tuple((re.compile(pattern), why) for pattern, why in SECRET_PATTERNS)
+
+
+class SecretPattern(NamedTuple):
+    regex: re.Pattern[str]
+    why: str
+    allowed_in_tests: bool = False
+
+
+SECRET_RE = tuple(SecretPattern(re.compile(spec[0]), *spec[1:]) for spec in SECRET_PATTERNS)
 DSN = re.compile(r"\b[a-z][a-z0-9+.-]*://(?P<user>[^/\s:@'\"]+):(?P<password>[^@\s'\"/]+)@(?P<host>[^/\s:'\"?#]+)")
 LOCAL_HOSTS = re.compile(r"^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[?::1\]?|[\w-]+\.(test|example|invalid|localhost))$")
 ENV_SECRET = re.compile(
@@ -212,11 +223,11 @@ def looks_random(token: str) -> bool:
 
 def check_secrets(path: str, number: int, text: str) -> Iterator[Finding]:
     placeholder = bool(PLACEHOLDER.search(text))
-    for pattern, why in SECRET_RE:
-        if pattern.search(text) and not placeholder:
-            if why == "password in plain text" and is_test(path):
-                continue  # a test user's password is the scenario, not a credential
-            yield Finding(path, number, "secret", f"{why}: read it from the environment", text)
+    for secret in SECRET_RE:
+        if secret.regex.search(text) and not placeholder:
+            if secret.allowed_in_tests and is_test(path):
+                continue
+            yield Finding(path, number, "secret", f"{secret.why}: read it from the environment", text)
             return
     for match in DSN.finditer(text):
         password, host = match["password"], match["host"]

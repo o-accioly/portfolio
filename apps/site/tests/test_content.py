@@ -5,7 +5,7 @@ from typing import Any
 
 from django.test import SimpleTestCase
 
-from apps.home.content import get_content
+from apps.site.content import get_content
 
 # English is the source; the others must mirror its structure and placeholders.
 LANGUAGES = ("en", "pt-br", "es")

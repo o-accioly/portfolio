@@ -6,7 +6,6 @@ import io
 import shutil
 import tempfile
 from pathlib import Path
-from unittest import mock
 
 from django.core.cache import cache
 from django.core.exceptions import ValidationError
@@ -241,10 +240,12 @@ class StorageTests(TestCase):
             ]
         }
         converted["poster"] = uploads.ProcessedFile(content=image_bytes("WEBP"), extension="webp", width=120, height=80)
-        transcode = mock.patch.object(uploads, "transcode", return_value=converted)
-        with self.captureOnCommitCallbacks(execute=True), transcode:
+        with self.captureOnCommitCallbacks(execute=True):
             asset = media.store(screen, "laptop", "full", upload("a.png", image_bytes()), then=self.record)
-            video = media.store(screen, "laptop", "video_webm", upload("a.webm", WEBM, "video/webm"), then=self.record)
+            job = media.enqueue(
+                screen, "laptop", "video_webm", upload("a.webm", WEBM, "video/webm"), None, then=self.record
+            )
+            video = media.finish(job, converted, then=self.record)
         with translation.override("en"):
             inside = selectors.project_detail("zipzap")["inside"]
         item = next(shot for shot in inside if shot["name"] == "novo")

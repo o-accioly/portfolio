@@ -37,6 +37,8 @@ from django.db import transaction
 from django.utils import timezone
 from django.utils.safestring import SafeString, mark_safe
 
+from apps.core.cache import count_hit
+
 from . import keys
 from .models import RecoveryCode, TotpDevice
 
@@ -87,14 +89,7 @@ def login_failed(username: str, ip_hash: str) -> bool:
     locked_now = False
     try:
         for index, (key, limit) in enumerate(_limits(username, ip_hash)):
-            if store.add(key, 1, timeout=window):
-                hits = 1
-            else:
-                try:
-                    hits = store.incr(key)
-                except ValueError:  # expired between add and incr
-                    store.set(key, 1, timeout=window)
-                    hits = 1
+            hits = count_hit(key, window, store)
             if index == 0 and hits == limit:
                 locked_now = True
     except Exception as error:
@@ -110,15 +105,8 @@ def login_succeeded(username: str, ip_hash: str) -> None:
 
 def code_attempt(user_pk: int) -> int:
     """Count a wrong second-factor code for this user; returns how many in the window."""
-    store = caches["security"]
-    key = _key("code", str(user_pk))
     try:
-        if store.add(key, 1, timeout=settings.BACKSTAGE_LOCKOUT_SECONDS):
-            return 1
-        return int(store.incr(key))
-    except ValueError:
-        store.set(key, 1, timeout=settings.BACKSTAGE_LOCKOUT_SECONDS)
-        return 1
+        return int(count_hit(_key("code", str(user_pk)), settings.BACKSTAGE_LOCKOUT_SECONDS, caches["security"]))
     except Exception as error:
         raise ThrottleUnavailable from error
 

@@ -8,7 +8,7 @@ from django.conf import settings
 from django.http import HttpRequest
 from django.utils.translation import get_language
 
-from apps.home.content import get_content
+from apps.site.content import get_content
 
 from . import state
 

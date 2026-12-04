@@ -2,7 +2,7 @@
 
 The only WebSocket on the site carries live-cursor messages of under 100 bytes; uvicorn's default
 accepts 16 MiB frames, which a script could use to make a worker buffer garbage. The consumer also
-refuses anything over `protocol.MAX_MESSAGE_CHARS`, but by then the frame is already in memory.
+refuses anything over `apps.presence.protocol.MAX_MESSAGE_CHARS`, but by then the frame is already in memory.
 """
 
 from uvicorn_worker import UvicornWorker

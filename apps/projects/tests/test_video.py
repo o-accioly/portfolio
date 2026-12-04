@@ -19,7 +19,8 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import SimpleTestCase, TestCase, override_settings
 from django.utils import translation
 
-from apps.projects import media, selectors, shots, uploads, video
+from apps.backstage.models import AuditLog
+from apps.projects import media, selectors, shots, uploads, video, worker
 from apps.projects.models import Project, ProjectScreen, ScreenAsset
 
 HAS_FFMPEG = video.available()
@@ -192,7 +193,7 @@ class GuardTests(SimpleTestCase):
                 content=b"\x1a\x45\xdf\xa3webm", extension="webm", width=None, height=None
             )
             with self.assertRaisesMessage(ValidationError, "not installed"):
-                uploads.transcode(processed)
+                uploads.transcode(processed.content, processed.extension)
 
     def test_phone_copies_cannot_be_uploaded_by_hand(self) -> None:
         upload = SimpleUploadedFile("a.webm", b"\x1a\x45\xdf\xa3webm", content_type="video/webm")
@@ -304,31 +305,41 @@ class UploadTests(TestCase):
         self.addCleanup(shutil.rmtree, self.root, True)
         self.project = Project.objects.get(slug="zipzap")
         self.screen = ProjectScreen.objects.create(project=self.project, section="inside", key="gravado", caption="Rec")
-        self.audited: list[dict] = []
+
+    def convert(self, content: bytes) -> str:
+        """Upload `content` as an MP4 and let the worker convert it; returns the job's status."""
+        upload = SimpleUploadedFile("clip.mp4", content, content_type="video/mp4")
+        media.enqueue(self.screen, "laptop", "video_mp4", upload, None, then=lambda j, c: None)
+        with self.captureOnCommitCallbacks(execute=True):
+            return worker.run(worker.claim())
+
+    def test_store_refuses_a_video(self) -> None:
+        upload = SimpleUploadedFile("a.mp4", b"\x00" * 64, content_type="video/mp4")
+        with self.assertRaises(ValidationError):
+            media.store(self.screen, "laptop", "video_mp4", upload, then=lambda a, c: None)
+        self.assertFalse(ScreenAsset.objects.exists())
 
     def test_an_uploaded_video_lands_as_five_assets_and_one_audit_entry(self) -> None:
         with video.workspace() as folder:
             content = make_clip(folder, "clip.mp4").read_bytes()
-        upload = SimpleUploadedFile("clip.mp4", content, content_type="video/mp4")
-        with self.captureOnCommitCallbacks(execute=True):
-            asset = media.store(self.screen, "laptop", "video_mp4", upload, then=lambda a, c: self.audited.append(c))
+        self.assertEqual(self.convert(content), "done")
+        asset = ScreenAsset.objects.get(screen=self.screen, device="laptop", kind="video_mp4")
         kinds = set(ScreenAsset.objects.filter(screen=self.screen).values_list("kind", flat=True))
         self.assertEqual(kinds, {"video_mp4", "video_webm", "small_webm", "small_mp4", "poster"})
         self.assertEqual(asset.kind, "video_mp4")
         self.assertNotEqual(asset.sha256, uploads.ProcessedFile(content, "mp4", None, None).sha256)  # re-encoded
-        (changes,) = self.audited
+        changes = AuditLog.objects.get(action="media.upload").changes
         self.assertEqual(set(changes["renditions"][1]), {"video_webm", "small_webm", "small_mp4", "poster"})
         with translation.override("en"):
             item = next(s for s in selectors.project_detail("zipzap")["inside"] if s["name"] == "gravado")
         self.assertTrue(item["small_webm"].startswith("/media/") or item["small_webm"].startswith("http"))
         self.assertTrue(item["src"])  # the generated poster is the still
 
-    def test_unreadable_video_writes_nothing(self) -> None:
+    def test_unreadable_video_writes_no_asset(self) -> None:
         bad = b"\x00\x00\x00\x20ftypisom\x00\x00\x02\x00isomiso2avc1mp41" + b"\x00" * 400
-        with self.assertRaises(ValidationError):
-            media.store(self.screen, "laptop", "video_mp4", SimpleUploadedFile("a.mp4", bad), then=lambda a, c: None)
+        self.assertEqual(self.convert(bad), "pending")  # back in the queue for another attempt
         self.assertFalse(ScreenAsset.objects.exists())
-        self.assertEqual([p for p in Path(self.root).rglob("*") if p.is_file()], [])
+        self.assertEqual([p for p in (Path(self.root) / "projects").rglob("*") if p.is_file()], [])
 
 
 class PageTests(TestCase):
@@ -349,7 +360,7 @@ class PageTests(TestCase):
             self.assertRegex(
                 markup, r'<source data-src="[^"]+\.small\.webm" type="video/webm" media="\(max-width: 700px\)">'
             )
-            self.assertRegex(markup, r'<source data-src="[^"]+inside-laptop-[a-z]+\.webm" type="video/webm">')
+            self.assertRegex(markup, r'<source data-src="[^"]+inside-(laptop|phone)-[a-z]+\.webm" type="video/webm">')
         posters = re.findall(r"<img\b[^>]*data-inside-poster[^>]*>", html)
         self.assertEqual(len(posters), len(videos))
         for poster in posters:

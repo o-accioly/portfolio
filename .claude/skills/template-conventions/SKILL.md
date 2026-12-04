@@ -1,6 +1,6 @@
 ---
 name: template-conventions
-description: 'Convenções de template do portfólio (Sala de Mixagem): cor só por token com light-dark(), vocabulário da mesa de theme/app.css, comentário {# #} numa linha (nunca <!-- -->), style="" só com propriedade custom (--x) calculada no Python, script só de módulo ou com nonce, sem handler inline, ícone por {% icon %}, texto dos três idiomas vindo de content/, imagem leve com alt. Use ao criar ou editar .html em templates/, theme/ ou static/js/.'
+description: 'Convenções de template do portfólio (Sala de Mixagem): cor só por token com light-dark(), vocabulário da mesa de theme/desk.css, comentário {# #} numa linha (nunca <!-- -->), style="" só com propriedade custom (--x) calculada no Python, script só de módulo ou com nonce, sem handler inline, ícone por {% icon %}, texto dos três idiomas vindo de content/, imagem leve com alt. Use ao criar ou editar .html em templates/, theme/ ou static/js/.'
 allowed-tools: Read, Grep, Glob
 ---
 
@@ -14,7 +14,7 @@ um diretório por app.
 
 ```django
 {# certo #}  <div class="bg-well text-well-ink">
-{# certo #}  .meter { background: var(--face-down); }   {# em theme/app.css #}
+{# certo #}  .meter { background: var(--face-down); }   {# em theme/desk.css #}
 {# ERRADO #} <div class="bg-[#1d2b33]">   <span class="dark:text-white">
 ```
 Tema se resolve em `light-dark()` no token (A Regra do Token): variante `dark:` para cor que já tem token
@@ -23,8 +23,8 @@ não entra. Cor de tampa só carregando barramento (`data-bus` → `--cap`), aç
 
 ## 2. Peça antes de markup novo
 
-Reuse o vocabulário da mesa de `theme/app.css` (painel, sulco, poço, fita, legenda, lâmpada, medidor,
-fader, tecla, patch bay — lista em `rules/frontend.md`). Peça repetida vira classe em `theme/app.css` ou
+Reuse o vocabulário da mesa de `theme/desk.css` (painel, sulco, poço, fita, legenda, lâmpada, medidor,
+fader, tecla, patch bay — lista em `rules/frontend.md`). Peça repetida vira classe em `theme/desk.css` ou
 numa folha de `theme/components/` da funcionalidade, nunca utilitário copiado em cinco lugares. Card com
 sombra não existe neste mundo: divisão é sulco.
 

@@ -9,8 +9,8 @@ from django.urls import reverse
 from django.utils import translation
 from django.utils.html import escape
 
-from apps.home.seo import person_slug
 from apps.profile.models import Profile
+from apps.site.seo import person_slug
 
 LANGUAGES = ("pt-br", "en", "es")
 LD = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)

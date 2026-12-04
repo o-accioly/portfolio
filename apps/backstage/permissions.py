@@ -5,14 +5,14 @@ single source: role and member grants are validated against it (in `clean()` and
 check constraint generated from it), the navigation and every view declare one of its codenames, and
 the route ratchet test (`tests/test_ratchet.py`) fails when a screen escapes it.
 
-Resolution, the same as Diapasão's tenancy (`Membership.effective_permissions`):
+Resolution (`Membership.effective_permissions`):
 
     owner (superuser)  -> every codename in the catalog
     member             -> (role.permissions ∪ extra) − revoked, ∩ catalog
     inactive / none    -> nothing
 
 Hierarchy is a number (`rank`): a member manages only members and roles strictly below their own rank,
-assigns roles at or below it, and grants only codenames they hold themselves (see `rank.py`).
+assigns roles at or below it, and grants only codenames they hold themselves (see `access.py`).
 """
 
 from __future__ import annotations

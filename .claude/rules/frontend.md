@@ -33,10 +33,10 @@ do sistema só a pedido do autor.
 
 ## Convenções
 
-- Tailwind para layout e espaçamento; peça da mesa repetida vira classe em `theme/app.css`.
+- Tailwind para layout e espaçamento; peça da mesa repetida vira classe em `theme/desk.css`.
 - Cor sempre por token (`var(--…)` ou utilitário `text-ink`, `bg-well`…), nunca hex no template.
 - Tema por `light-dark()` nos tokens; não escreva variante `dark:` para cor que já tem token.
-- Ícone só pela tag `{% icon %}` (`portfolio/templatetags/console.py`), um traço, uma família.
+- Ícone só pela tag `{% icon %}` (`apps/home/templatetags/icons.py`), um traço, uma família.
 - JavaScript só acrescenta: a página renderiza e navega sem ele. Estado em atributo (`aria-pressed`,
   `data-*`), movimento no CSS.
 - Movimento novo entra dentro de `@media (prefers-reduced-motion: no-preference)` e parte de um estado já

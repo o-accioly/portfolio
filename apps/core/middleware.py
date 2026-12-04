@@ -28,7 +28,7 @@ class AdminContentSecurityPolicyMiddleware:
     def __call__(self, request: HttpRequest) -> HttpResponse:
         response = self.get_response(request)
         if request.path.startswith(self.prefix):
-            response._csp_config = ADMIN_CSP  # type: ignore[attr-defined]
+            response._csp_config = ADMIN_CSP
             # robots.txt cannot name the secret path (it is public), so the pages say it themselves.
             response.headers["X-Robots-Tag"] = "noindex, nofollow"
         return response

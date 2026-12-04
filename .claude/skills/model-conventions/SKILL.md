@@ -36,10 +36,14 @@ arquivo). O seed é **público**: nenhum dado de cliente, e-mail, telefone ou do
 
 ## 4. Cache e sinal
 
-Views não consultam models: leem de `selectors.py`, que cacheia cada projeção por idioma sob uma chave de
-versão (`<app>:data-version`). O `signals.py` do app incrementa a versão em `post_save`, `post_delete` e
+Views não consultam models: leem de `selectors.py`, que cacheia cada projeção por idioma com
+`apps.core.cache.cached`, sob a versão única do conteúdo do site. O `ready()` do app chama
+`invalidate_on_change(*self.get_models(), m2m=...)`, que incrementa a versão em `post_save`, `post_delete` e
 `m2m_changed` (com `dispatch_uid`). **Model novo que alimenta uma projeção entra nesse laço**, inclusive
-tabela intermediária de M2M — senão a edição no admin não aparece até o cache expirar. Teste: editar e ver a
+tabela intermediária de M2M — senão a edição no admin não aparece até o cache expirar. Outros receptores
+ficam no `signals.py` do app, ligados por `signals.connect()` no `ready()` (nunca na importação do
+`models.py`); um app de domínio que precisa de auditoria chama `apps.core.audit.request_audit`, nunca o
+backstage direto. Teste: editar e ver a
 mudança na requisição seguinte; página quente com `assertNumQueries(0)`.
 
 ## 5. Dado de quem visita (LGPD)

@@ -8,13 +8,13 @@ console that must look like it is not there. Console paths keep their plain 404.
 
 from __future__ import annotations
 
-from django.http import HttpRequest, HttpResponse
+from django.http import HttpRequest, HttpResponseBase
 from django.middleware.locale import LocaleMiddleware
 from django.urls import reverse
 
 
 class ConsoleAwareLocaleMiddleware(LocaleMiddleware):
-    def process_response(self, request: HttpRequest, response: HttpResponse) -> HttpResponse:
+    def process_response(self, request: HttpRequest, response: HttpResponseBase) -> HttpResponseBase:
         if response.status_code == 404 and request.path_info.startswith(reverse("backstage:dashboard")):
             return response
         return super().process_response(request, response)

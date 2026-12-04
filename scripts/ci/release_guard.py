@@ -1,6 +1,6 @@
 """Gate before a production deploy (stdlib only, runs on the CI runner).
 
-    python -m apps.core.release_guard --tag v1.2.0
+    python scripts/ci/release_guard.py --tag v1.2.0
 
 Refuses to deploy unless:
 - the tag looks like `vX.Y.Z`;

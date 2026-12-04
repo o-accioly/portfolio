@@ -55,7 +55,8 @@ class PortfolioSitemap(Sitemap):
     def priority(self, item: Item) -> float:
         return PRIORITY.get(item[0], 0.7)
 
-    def get_urls(self, page: int = 1, site: Any = None, protocol: str | None = None) -> list[dict[str, Any]]:
+    def get_urls(self, page: int | str = 1, site: Any = None, protocol: str | None = None) -> list[dict[str, Any]]:
         # No `django.contrib.sites` here: the public origin comes from SITE_URL.
         scheme, _, domain = settings.SITE_URL.partition("://")
-        return super().get_urls(page=page, site=SimpleNamespace(domain=domain, name=domain), protocol=scheme)
+        origin = SimpleNamespace(domain=domain, name=domain)
+        return super().get_urls(page=page, site=origin, protocol=scheme)  # type: ignore[arg-type]  # only `.domain` is read

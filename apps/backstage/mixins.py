@@ -19,13 +19,13 @@ from __future__ import annotations
 
 import json
 import time
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import urlencode
 
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import logout
-from django.http import Http404, HttpRequest, HttpResponse, HttpResponseRedirect
+from django.http import Http404, HttpRequest, HttpResponse, HttpResponseBase, HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
 from django.utils import translation
@@ -76,19 +76,25 @@ def shell_context(access: Access, nav_key: str) -> dict[str, Any]:
     }
 
 
+if TYPE_CHECKING:
+    from django.views import View as _View
+else:
+    _View = object  # a mixin: the generic view it is combined with supplies `dispatch`
+
+
 @method_decorator(never_cache, name="dispatch")
-class ConsoleView:
+class ConsoleView(_View):
     """Headers for every console response, signed in or not, and the hook for the gates below."""
 
     def gate(self, request: HttpRequest) -> HttpResponse | None:
         """A response that stops the request here, or None to let the view run."""
         return None
 
-    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponseBase:
         # The console speaks English (the project's source language) whatever the browser asks
         # for; rendering happens inside, so dates, numbers and the translated fields follow it too.
         with translation.override("en"):
-            response = self.gate(request) or super().dispatch(request, *args, **kwargs)  # type: ignore[misc]
+            response = self.gate(request) or super().dispatch(request, *args, **kwargs)
             if hasattr(response, "render") and not getattr(response, "is_rendered", True):
                 response.render()
         add_never_cache_headers(response)
@@ -124,7 +130,7 @@ class BackstageView(ConsoleView):
         if membership is not None and membership.must_change_password and not self.allow_pending_password:
             return HttpResponseRedirect(reverse("backstage:password"))
         self.access = access
-        request.backstage = access  # type: ignore[attr-defined]
+        request.backstage = access  # type: ignore[attr-defined]  # per-request attribute, read by the templates
         return None
 
     @staticmethod
@@ -141,7 +147,7 @@ class BackstageView(ConsoleView):
         return False
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
-        context = super().get_context_data(**kwargs)  # type: ignore[misc]
+        context = super().get_context_data(**kwargs)  # type: ignore[misc]  # from the generic view mixed in
         context.update(shell_context(self.access, self.nav_key))
         context.update(page_title=self.get_title(), crumbs=self.get_crumbs())
         return context
@@ -156,7 +162,7 @@ class BackstageView(ConsoleView):
         entry: a project's editor gets "Projects", the projects list gets nothing.
         """
         item = navigation.entry(self.nav_key)
-        match = getattr(self.request, "resolver_match", None)  # type: ignore[attr-defined]
+        match = getattr(self.request, "resolver_match", None)
         if item is None or (match is not None and match.view_name == item["route"]):
             return []
         return [(item["label"], reverse(item["route"]))]

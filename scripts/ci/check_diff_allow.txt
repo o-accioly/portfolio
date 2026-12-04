@@ -9,10 +9,6 @@
 # Development settings are never loaded in production (`check --deploy` runs on production settings).
 config/settings/development.py:debug-true  # development settings only
 
-# Release tooling is a CLI run on the CI runner: printing is its interface.
-apps/core/changelog_lint.py:debug-print  # CLI output of the release-note ratchet
-apps/core/release_guard.py:debug-print  # CLI output read by the release workflow ($GITHUB_OUTPUT)
-
 # Throwaway credentials of service containers that only listen on loopback (dev) or inside the runner (CI).
 docker-compose.dev.yml:secret-env:POSTGRES_PASSWORD: portfolio$  # loopback-only dev database
 .github/workflows/ci.yml:secret-env:POSTGRES_PASSWORD: portfolio$  # CI service container, destroyed with the job

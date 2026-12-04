@@ -67,7 +67,7 @@ class LegalDocumentAdmin(BaseAdmin, TabbedTranslationAdmin):
 
     @admin.display(description="sections", ordering="section_count")
     def section_total(self, obj: LegalDocument) -> int:
-        return obj.section_count  # type: ignore[attr-defined]
+        return obj.section_count  # type: ignore[attr-defined]  # annotated by get_queryset
 
     def view_on_site(self, obj: LegalDocument) -> str:
         with override("en"):

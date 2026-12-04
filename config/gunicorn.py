@@ -5,7 +5,7 @@ import os
 bind = "0.0.0.0:8000"
 # Uvicorn worker with WebSocket frames capped at 4 KiB (uvicorn defaults to 16 MiB): the live
 # cursors never send more than a few hundred bytes.
-worker_class = "apps.presence.worker.PresenceUvicornWorker"
+worker_class = "config.workers.PresenceUvicornWorker"
 workers = int(os.environ.get("GUNICORN_WORKERS", "2"))
 # WebSockets stay open: with uvicorn the timeout only applies to the worker heartbeat.
 timeout = int(os.environ.get("GUNICORN_TIMEOUT", "60"))

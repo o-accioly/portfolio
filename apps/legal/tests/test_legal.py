@@ -1,6 +1,7 @@
 import json
 import re
 
+from django.apps import apps
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
 from django.db import connection
@@ -9,6 +10,8 @@ from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 from django.utils import translation
 
+from apps.core.seed import getter
+from apps.legal import seed
 from apps.legal.models import LegalDocument, LegalSection
 from apps.legal.sanitize import clean_html
 from apps.profile.selectors import profile
@@ -133,3 +136,39 @@ class LegalAdminTests(TestCase):
         document = LegalDocument.objects.get(kind="privacy")
         response = self.client.get(reverse("admin:legal_legaldocument_change", args=[document.pk]))
         self.assertEqual(response.status_code, 200)
+
+
+class SeedTests(TestCase):
+    def test_load_keeps_every_language_whatever_language_is_active(self) -> None:
+        def by_language(stem: str) -> dict[str, str]:
+            return {"en": f"{stem} en", "pt-br": f"{stem} pt", "es": f"{stem} es"}
+
+        data = {
+            "documents": [
+                {
+                    "kind": "terms",
+                    "version": "9",
+                    "effective_date": "2026-01-01",
+                    "title": by_language("Title"),
+                    "summary": by_language("Summary"),
+                    "sections": [
+                        {
+                            "anchor": "seed-test",
+                            "heading": by_language("Heading"),
+                            "body": {"en": "<p>en</p>", "pt-br": "<p>pt<script>x()</script></p>", "es": "<p>es</p>"},
+                        }
+                    ],
+                }
+            ]
+        }
+        # The bare modeltranslation field writes to the active language's column: loading under
+        # pt-BR must not overwrite the Portuguese text with the English one.
+        with translation.override("pt-br"):
+            seed.load(getter("legal", apps.get_model), data)
+        document = LegalDocument.objects.get(kind="terms")
+        self.assertEqual(
+            (document.title_en, document.title_pt_br, document.title_es), ("Title en", "Title pt", "Title es")
+        )
+        section = document.sections.get(anchor="seed-test")
+        self.assertEqual(section.heading_pt_br, "Heading pt")
+        self.assertEqual(section.body_pt_br, "<p>pt</p>")

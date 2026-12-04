@@ -1,6 +1,6 @@
 """Ratchet for release-note fragments (stdlib only, runs in CI before Django is set up).
 
-    python -m apps.core.changelog_lint [--base origin/main]
+    python scripts/ci/changelog_lint.py [--base origin/main]
 
 Checks every fragment in `changelog.d/`:
 - the name is `<kebab-slug>.<type>.md` with a known type;

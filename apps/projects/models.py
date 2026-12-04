@@ -10,11 +10,12 @@ from __future__ import annotations
 import secrets
 
 from django.conf import settings
+from django.contrib.postgres.aggregates import JSONBAgg
 from django.core.files.storage import default_storage
 from django.core.validators import MaxValueValidator, MinValueValidator, RegexValidator
 from django.db import models, transaction
 from django.db.models import Prefetch, Q
-from django.db.models.signals import post_delete, pre_save
+from django.db.models.functions import JSONObject
 from django.utils import timezone
 
 from apps.core.models import OrderedModel, TimeStampedModel, lines
@@ -46,7 +47,7 @@ class ProjectQuerySet(models.QuerySet["Project"]):
         return self.prefetch_related(
             Prefetch("skills", queryset=Skill.objects.with_group()),
             "highlights",
-            "screens",
+            Prefetch("screens", queryset=ProjectScreen.objects.with_assets()),
         )
 
     def for_detail(self) -> ProjectQuerySet:
@@ -157,8 +158,31 @@ class ProjectLayer(OrderedModel):
         return lines(self.parts)
 
 
+class ProjectScreenQuerySet(models.QuerySet["ProjectScreen"]):
+    def with_assets(self) -> ProjectScreenQuerySet:
+        """Each screen with `asset_rows`: its uploaded files as a JSON list, so a listing keeps a
+        fixed number of queries however many files there are."""
+        return self.annotate(
+            asset_rows=JSONBAgg(
+                JSONObject(
+                    device="assets__device",
+                    kind="assets__kind",
+                    file="assets__file",
+                    width="assets__width",
+                    height="assets__height",
+                ),
+                filter=Q(assets__isnull=False),
+                default=[],
+            )
+        )
+
+
 class ProjectScreen(OrderedModel):
-    """The caption of a captured page. The images themselves are files in `static/shots/<slug>/`."""
+    """A captured page of a project and its caption.
+
+    Its files are the static captures in `static/shots/<slug>/` or, per device and kind, a
+    `ScreenAsset` uploaded in the backstage, which wins over the static file.
+    """
 
     class Section(models.TextChoices):
         MONITOR = "monitor", "Page on the monitor"
@@ -168,6 +192,8 @@ class ProjectScreen(OrderedModel):
     section = models.CharField("where it appears", max_length=10, choices=Section, default=Section.MONITOR)
     key = models.SlugField("file", max_length=40, help_text="Page name in the file name (`laptop-<name>-full.webp`).")
     caption = models.CharField("caption", max_length=120)
+
+    objects = ProjectScreenQuerySet.as_manager()
 
     class Meta(OrderedModel.Meta):
         verbose_name = "screen"
@@ -200,6 +226,15 @@ class AssetKind(models.TextChoices):
     SMALL_MP4 = "small_mp4", "MP4 video for phones"
 
 
+#: Still images, re-encoded as WebP on upload.
+IMAGE_KINDS = frozenset({AssetKind.FULL, AssetKind.COVER, AssetKind.POSTER})
+#: The recordings a person uploads; the worker converts each one.
+UPLOADED_VIDEO_KINDS = frozenset({AssetKind.VIDEO_WEBM, AssetKind.VIDEO_MP4})
+#: The phone renditions the worker writes from an uploaded recording, never uploaded by hand.
+DERIVED_KINDS = frozenset({AssetKind.SMALL_WEBM, AssetKind.SMALL_MP4})
+VIDEO_KINDS = UPLOADED_VIDEO_KINDS | DERIVED_KINDS
+
+
 DEVICE_KEYS = [device.key for device in DEVICES]
 
 
@@ -213,8 +248,6 @@ class ScreenAsset(TimeStampedModel):
     """
 
     Kind = AssetKind
-    IMAGE_KINDS = frozenset({AssetKind.FULL, AssetKind.COVER, AssetKind.POSTER})
-    VIDEO_KINDS = frozenset({AssetKind.VIDEO_WEBM, AssetKind.VIDEO_MP4, AssetKind.SMALL_WEBM, AssetKind.SMALL_MP4})
     #: Set by the upload pipeline before saving; read by `asset_upload_to`.
     extension = "bin"
 
@@ -244,7 +277,7 @@ class ScreenAsset(TimeStampedModel):
 
     @property
     def is_video(self) -> bool:
-        return self.kind in self.VIDEO_KINDS
+        return self.kind in VIDEO_KINDS
 
 
 def job_upload_to(instance: TranscodeJob, filename: str) -> str:
@@ -311,23 +344,10 @@ class TranscodeJob(TimeStampedModel):
         return f"{self.screen} · {self.device} · {self.get_status_display()}"
 
 
-def _job_deleted(sender, instance: TranscodeJob, **kwargs) -> None:
-    remove_file_on_commit(instance.original.name)
-
-
-def remove_file_on_commit(name: str) -> None:
+def remove_file_on_commit(name: str | None) -> None:
     """Delete a stored file once the surrounding transaction commits (never on a rollback)."""
     if name:
         transaction.on_commit(lambda: default_storage.delete(name))
-
-
-def _asset_deleted(sender, instance: ScreenAsset, **kwargs) -> None:
-    # Also covers cascades (a screen or a project removed): the row goes, its file follows.
-    remove_file_on_commit(instance.file.name)
-
-
-post_delete.connect(_asset_deleted, sender=ScreenAsset, dispatch_uid="projects-screen-asset-file")
-post_delete.connect(_job_deleted, sender=TranscodeJob, dispatch_uid="projects-transcode-job-file")
 
 
 class SlugRedirect(TimeStampedModel):
@@ -345,17 +365,3 @@ class SlugRedirect(TimeStampedModel):
 
     def __str__(self) -> str:
         return f"{self.old_slug} → {self.project.slug}"
-
-
-def _remember_old_slug(sender, instance: Project, **kwargs) -> None:
-    """Before a slug changes, record the old one so `/projects/<old>/` redirects to the new page."""
-    if not instance.pk:
-        return
-    old = Project.objects.filter(pk=instance.pk).values_list("slug", flat=True).first()
-    if old and old != instance.slug:
-        SlugRedirect.objects.update_or_create(old_slug=old, defaults={"project": instance})
-    # A slug taken back by the project (or reused) is a page again, not a redirect.
-    SlugRedirect.objects.filter(old_slug=instance.slug).delete()
-
-
-pre_save.connect(_remember_old_slug, sender=Project, dispatch_uid="projects-remember-old-slug")

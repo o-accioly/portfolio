@@ -21,6 +21,8 @@ from django.db.models import Q, QuerySet
 from django.http import QueryDict
 from django.views.generic import ListView
 
+from apps.core import periods
+
 from .mixins import Gated, is_partial
 
 SEARCH_MAX = 100
@@ -41,6 +43,16 @@ def boolean_filter(param: str, label: str, lookup: str, yes: str = "Yes", no: st
         label=label,
         choices=lambda: [("1", yes), ("0", no)],
         apply=lambda qs, value: qs.filter(**{lookup: value == "1"}),
+    )
+
+
+def period_filter(lookup: str) -> Filter:
+    """`?period=` over a datetime field: the shared `periods.CHOICES`."""
+    return Filter(
+        param="period",
+        label="Period",
+        choices=lambda: periods.CHOICES,
+        apply=lambda qs, value: qs.filter(**{f"{lookup}__gte": periods.since(int(value))}),
     )
 
 

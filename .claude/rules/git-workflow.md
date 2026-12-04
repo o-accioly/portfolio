@@ -55,7 +55,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ## O que nunca entra
 
 `.env` e variações (só `.env.example`), dump, banco SQLite, chave, `.venv`, `staticfiles/`, `media/`,
-`static/css/app.css` (gerado), `.impeccable/review/`, `.claude/settings.local.json`. O
+`static/css/app.css` e `backstage.css` (gerados), `.impeccable/review/`, `.claude/settings.local.json`. O
 `scripts/ci/check_diff.py` barra antes do commit; o `.gitignore` é a primeira linha, não a única.
 
 ## Histórico

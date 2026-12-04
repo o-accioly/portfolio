@@ -10,6 +10,8 @@ from __future__ import annotations
 from django.conf import settings
 from django.core.checks import Error, Tags, register
 
+from config.dev_keys import DEV_TOTP_KEY
+
 from . import keys
 
 
@@ -31,7 +33,7 @@ def check_totp_keys_deploy(app_configs=None, **kwargs) -> list[Error]:
     raw = getattr(settings, "BACKSTAGE_TOTP_KEYS", None)
     if isinstance(raw, str):
         raw = raw.split(",")
-    if any(str(key).strip() == keys.DEV_TOTP_KEY for key in raw or ()):
+    if any(str(key).strip() == DEV_TOTP_KEY for key in raw or ()):
         return [
             Error(
                 "BACKSTAGE_TOTP_KEYS uses the development key.",

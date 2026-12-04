@@ -23,11 +23,12 @@ from django.utils.translation import override
 from modeltranslation.admin import TabbedTranslationAdmin, TranslationStackedInline, TranslationTabularInline
 
 from apps.core.admin import BaseAdmin, ReadOnlyAdmin, confirm_action, period_filter
-from apps.core.cache import bump_version
 from apps.skills.models import Skill
 
 from .devices import DEFAULT_DEVICE
 from .models import (
+    IMAGE_KINDS,
+    VIDEO_KINDS,
     LayerKind,
     Project,
     ProjectFact,
@@ -38,6 +39,7 @@ from .models import (
     SlugRedirect,
     TranscodeJob,
 )
+from .services import set_published
 from .shots import shots_for
 
 
@@ -108,9 +110,9 @@ class MediaTypeFilter(admin.SimpleListFilter):
 
     def queryset(self, request, queryset):
         if self.value() == "image":
-            return queryset.filter(kind__in=ScreenAsset.IMAGE_KINDS)
+            return queryset.filter(kind__in=IMAGE_KINDS)
         if self.value() == "video":
-            return queryset.filter(kind__in=ScreenAsset.VIDEO_KINDS)
+            return queryset.filter(kind__in=VIDEO_KINDS)
         return queryset
 
 
@@ -143,7 +145,7 @@ class LayerKindAdmin(BaseAdmin, TabbedTranslationAdmin):
 
     @admin.display(description="projects", ordering="usage_count")
     def usage(self, obj: LayerKind) -> int:
-        return obj.usage_count  # type: ignore[attr-defined]
+        return obj.usage_count  # type: ignore[attr-defined]  # annotated by get_queryset
 
 
 class HighlightInline(TranslationTabularInline):
@@ -289,19 +291,17 @@ class ProjectAdmin(BaseAdmin, TabbedTranslationAdmin):
 
     @admin.display(description="technologies", ordering="skill_total_count")
     def skill_total(self, obj: Project) -> int:
-        return obj.skill_total_count  # type: ignore[attr-defined]
+        return obj.skill_total_count  # type: ignore[attr-defined]  # annotated by get_queryset
 
     @admin.display(description="screens", ordering="screen_total_count")
     def screen_total(self, obj: Project) -> int:
-        return obj.screen_total_count  # type: ignore[attr-defined]
+        return obj.screen_total_count  # type: ignore[attr-defined]  # annotated by get_queryset
 
     # ---- actions --------------------------------------------------------------------------
 
     @admin.action(description="Publish the selected projects", permissions=["change"])
     def publish(self, request: HttpRequest, queryset: QuerySet[Project]) -> None:
-        changed = list(queryset.filter(is_published=False))
-        Project.objects.filter(pk__in=[p.pk for p in changed]).update(is_published=True)
-        bump_version()  # update() sends no signal
+        changed = set_published(queryset.filter(is_published=False), True, request)
         self.log_bulk_change(request, changed, "Published from the list.")
         self.message_user(request, f"{len(changed)} project(s) published.", messages.SUCCESS)
 
@@ -321,9 +321,7 @@ class ProjectAdmin(BaseAdmin, TabbedTranslationAdmin):
         )
         if page is not None:
             return page
-        changed = list(live)
-        Project.objects.filter(pk__in=[p.pk for p in changed]).update(is_published=False)
-        bump_version()
+        changed = set_published(live, False, request)
         self.log_bulk_change(request, changed, "Taken offline from the list.")
         self.message_user(request, f"{len(changed)} project(s) taken offline.", messages.WARNING)
         return None
@@ -382,7 +380,7 @@ class ProjectScreenAdmin(BaseAdmin, TabbedTranslationAdmin):
 
     @admin.display(description="uploaded files", ordering="asset_count")
     def asset_total(self, obj: ProjectScreen) -> int:
-        return obj.asset_count  # type: ignore[attr-defined]
+        return obj.asset_count  # type: ignore[attr-defined]  # annotated by get_queryset
 
     def view_on_site(self, obj: ProjectScreen) -> str:
         with override("en"):

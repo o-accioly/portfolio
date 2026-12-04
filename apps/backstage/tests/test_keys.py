@@ -14,6 +14,7 @@ from django.urls import reverse
 
 from apps.backstage import checks, keys, security
 from apps.backstage.models import TotpDevice
+from config.dev_keys import DEV_TOTP_KEY
 
 from .base import PASSWORD, BackstageTestCase
 
@@ -126,7 +127,7 @@ class KeyCheckTests(SimpleTestCase):
                 self.assertFalse(any(key in error for error in errors), "a message quotes the key")
 
     def test_deploy_check_refuses_the_development_key(self) -> None:
-        with override_settings(BACKSTAGE_TOTP_KEYS=[keys.DEV_TOTP_KEY]):
+        with override_settings(BACKSTAGE_TOTP_KEYS=[DEV_TOTP_KEY]):
             self.assertEqual([e.id for e in checks.check_totp_keys_deploy()], ["backstage.E002"])
         with override_settings(BACKSTAGE_TOTP_KEYS=[new_key()]):
             self.assertEqual(checks.check_totp_keys_deploy(), [])

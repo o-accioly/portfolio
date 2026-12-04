@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import secrets
 import time
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from datetime import UTC, datetime
 
 from django.conf import settings
@@ -53,8 +53,10 @@ class Choice:
     def categories(self) -> dict[str, bool]:
         return {"necessary": True, "analytics": self.analytics}
 
-    def with_analytics(self, analytics: bool) -> Choice:
-        return replace(self, analytics=analytics)
+    @property
+    def measures(self) -> bool:
+        """Measurement is on and has a visitor id to file the reading under."""
+        return self.analytics and bool(self.visitor_id)
 
 
 def max_age_seconds() -> int:
@@ -85,18 +87,13 @@ def current(request: HttpRequest) -> Choice | None:
     request so the middleware, the context processor and the views read the cookie once."""
     if not hasattr(request, "_consent_choice"):
         choice = read(request)
-        request._consent_choice = choice if choice and choice.is_current else None  # type: ignore[attr-defined]
-    return request._consent_choice  # type: ignore[attr-defined]
-
-
-def analytics_allowed(request: HttpRequest) -> bool:
-    choice = current(request)
-    return bool(choice and choice.analytics and choice.visitor_id)
+        request._consent_choice = choice if choice and choice.is_current else None  # type: ignore[attr-defined]  # memo
+    return request._consent_choice  # type: ignore[attr-defined]  # per-request memo, set above
 
 
 def write(response: HttpResponse, choice: Choice, *, secure: bool) -> None:
     payload = {"id": choice.anon_id, "v": choice.version, "t": choice.timestamp, "a": int(choice.analytics)}
-    if choice.analytics and choice.visitor_id:
+    if choice.measures:
         payload["vid"] = choice.visitor_id
     response.set_cookie(
         CONSENT_COOKIE,

@@ -21,7 +21,7 @@ CARD_LANGUAGES = ("pt-br", "en", "es")
 
 def card(request: HttpRequest, key: str) -> HttpResponse:
     if key == "logo":
-        return render(request, "og_card.html", {"kind": "logo"})
+        return render(request, "site/og_card.html", {"kind": "logo"})
     if key.startswith("home-"):
         language = key.removeprefix("home-")
         if language not in CARD_LANGUAGES:
@@ -32,7 +32,7 @@ def card(request: HttpRequest, key: str) -> HttpResponse:
             profile = profile_selectors.profile()
             return render(
                 request,
-                "og_card.html",
+                "site/og_card.html",
                 {
                     "kind": "home",
                     "t": content,
@@ -48,6 +48,6 @@ def card(request: HttpRequest, key: str) -> HttpResponse:
         profile = profile_selectors.profile()
         return render(
             request,
-            "og_card.html",
+            "site/og_card.html",
             {"kind": "project", "project": view, "author": profile.name, "brand": profile.brand_name},
         )

@@ -2,14 +2,10 @@
 
 from django.db import migrations
 
-
-def forwards(apps, schema_editor):
-    from apps.legal.seed import load
-
-    load(lambda name: apps.get_model("legal", name))
+from apps.core.seed import migration_loader
 
 
 class Migration(migrations.Migration):
     dependencies = [("legal", "0001_initial")]
 
-    operations = [migrations.RunPython(forwards, migrations.RunPython.noop)]
+    operations = [migrations.RunPython(migration_loader("legal"), migrations.RunPython.noop)]

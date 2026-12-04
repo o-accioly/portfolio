@@ -3,8 +3,8 @@ from django.urls import reverse
 from django.utils import translation
 from django.utils.html import escape
 
-from apps.home.content import get_content
 from apps.projects.models import Project
+from apps.site.content import get_content
 
 LANGUAGES = ("pt-br", "en", "es")
 
