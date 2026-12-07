@@ -11,7 +11,7 @@
 # To try the stack locally, build the images and pass their ids (README, "Publicar").
 services:
   db:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-portfolio}
@@ -73,7 +73,7 @@ services:
   # The app runs as uid 1000 and a fresh named volume belongs to root: hand the folder over once
   # per deploy (only the top folder; everything inside is written by the app itself).
   media-init:
-    image: nginx:1.28-alpine
+    image: nginx:1.31-alpine
     user: "0"
     entrypoint: ["chown", "1000:1000", "/app/media"]
     volumes:
@@ -133,7 +133,7 @@ services:
   # Uploaded screens, read-only: only random-named .webp/.webm/.mp4 under /media/projects/<slug>/
   # are served (anything else is 404), never listed, never sniffed, never run as a page.
   media:
-    image: nginx:1.28-alpine
+    image: nginx:1.31-alpine
     restart: unless-stopped
     read_only: true
     tmpfs:
