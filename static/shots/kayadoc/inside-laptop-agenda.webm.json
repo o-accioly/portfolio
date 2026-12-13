@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-agenda.mp4",
+  "duration": 11.67,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 147374,
+    "mp4": 176782,
+    "small_webm": 62258,
+    "small_mp4": 70998
+  },
+  "sha256": {
+    "webm": "ac6268d027320321a2bca1bf7d12455d18781c458ada1ed14a2778adcad1d255",
+    "mp4": "41771e9bae0c98f7fe21a01ebecc1d7d0b216ddd1fdeeb1e3a2424714a90db51",
+    "small_webm": "575d7fdd61ceb00b2c11ddc0bf7352fa0bfaf7bf658fd48fd9d1e8a83a6b3f66",
+    "small_mp4": "4fea3cf5637b037ad2e30b8715a6054b4c17a80feedd14358051b3f8d5096680",
+    "poster": "ca906219b9e8403e14e1ce64da4049f4184ecfb26d811e56423061f8d4cad34e"
+  }
+}

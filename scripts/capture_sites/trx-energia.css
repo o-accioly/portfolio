@@ -1,0 +1,2 @@
+/* Keep contact details outside the public showcase of the service and visit flow. */
+a[href^="tel:"], a[href^="mailto:"], footer { display: none !important; }

@@ -1,0 +1,23 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-indicadores.mp4",
+  "duration": 6.8,
+  "poster_at": 0.0,
+  "kept": [
+    "mp4"
+  ],
+  "capped": [],
+  "bytes": {
+    "webm": 64736,
+    "mp4": 167360,
+    "small_webm": 27439,
+    "small_mp4": 76340
+  },
+  "sha256": {
+    "webm": "9ada0f938d90fcf169506c29f376eb0e7b64721e7925da0d11eed422def99f7b",
+    "mp4": "f72fef01f633f4559ba167fd04f39212dc2fb2f29e23e0b39b47ba18b641b487",
+    "small_webm": "ef3dbc68cdff46c6c713c007a04324446d4ab7bcb62476836503eb830ba55b25",
+    "small_mp4": "35c770b35248fa205fa03c44adf7d5072c7a41fdd6bf01134f8c220d84f0aca1",
+    "poster": "1e9a5ee43a968908f0079a5bdd59c1c3248773ae881b5fa1da386f07347e2ccd"
+  }
+}

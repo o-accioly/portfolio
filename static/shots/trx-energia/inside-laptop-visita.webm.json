@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-visita.mp4",
+  "duration": 8.08,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 108089,
+    "mp4": 146367,
+    "small_webm": 43644,
+    "small_mp4": 55650
+  },
+  "sha256": {
+    "webm": "6ccaaba9a5ef3f2cdfd48a73200550491b2b0ba60628866f7a82557e23e5528e",
+    "mp4": "3fdbb09247802099b50056851c1393003858563c9957df4a84e73de7f769eb1e",
+    "small_webm": "af0dbe3c04bdf3f1125c5f2f1b7f6022079d9f1dc82e5354129ea7e88a5ba261",
+    "small_mp4": "3ecb279f6c2fb94357cca7df43536a12cfa72fb950380eeff976bb3ff16151cc",
+    "poster": "c43ad400a30dace1d35ef5708de934876d3e83312c5347712fcc968081fcd962"
+  }
+}

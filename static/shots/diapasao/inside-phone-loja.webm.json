@@ -1,23 +1,21 @@
 {
   "settings": 1,
   "source": "inside-phone-loja.mp4",
-  "duration": 13.52,
+  "duration": 10.0,
   "poster_at": 0.0,
   "kept": [],
-  "capped": [
-    "small_webm"
-  ],
+  "capped": [],
   "bytes": {
-    "webm": 534413,
-    "mp4": 530621,
-    "small_webm": 372904,
-    "small_mp4": 278713
+    "webm": 220698,
+    "mp4": 298696,
+    "small_webm": 158538,
+    "small_mp4": 164632
   },
   "sha256": {
-    "webm": "3e10b6376f407438871efb6c0c035213d4ab6d751b28571145f5a40d782700ff",
-    "mp4": "86254f889ce7fa953c575ff650ee79abf79bb7bc8b953b8c17abc557f7e1c527",
-    "small_webm": "b18b81e5160b569518f55ede8fd3f3cbe79b88933936bba319e056744225ff96",
-    "small_mp4": "3904b2645edb08066ac092a99752e8f1da36749abea937b7c55252cb345e66bc",
-    "poster": "b403f4a8c8848220d8f38fe08023d2e63febc936d218b669099f7d6ed2acc3a3"
+    "webm": "6a0e1a0e6e1a3e941cc922dcc36d9a47abd957f3f5ad450f7d7e7a94ed5c505c",
+    "mp4": "b4ad782739c8cda1552b682fdc332eee7c13e79b76ba0149cc5113433967ef89",
+    "small_webm": "f2d685f835b822dc11e2217a309dcd6c67b131dfead526e54f83269c47a05a76",
+    "small_mp4": "933eb651357efe020c7715e27ab3fb7e4b7ab3053bb03415dedb3e9f99f8a2c5",
+    "poster": "07f53628b75ca178d493cffc572624f63d46c009c3fff90a94951e0f2cfe5675"
   }
 }

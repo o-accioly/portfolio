@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-transcricao.mp4",
+  "duration": 6.75,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 46612,
+    "mp4": 72098,
+    "small_webm": 21008,
+    "small_mp4": 26672
+  },
+  "sha256": {
+    "webm": "edf04c54ffd26ecab17402e568d8a7590db715aae3abd46d76559608381e666f",
+    "mp4": "a0605b1d589c7e33ed7a22ebffe614f735d67d5a0d3347201ad99d3f5e6127ca",
+    "small_webm": "627aa6d502884e5f90847f5d69dd06b2a7fbd1a2bed29c333c8f4be18c33a4cd",
+    "small_mp4": "7e6ba821f01d89460f0f941f64d77e275bc8a3358547e9746b91629c8a269ab7",
+    "poster": "8258b6a557b39d28aed3fe37596f57eec95027492c894f35738e055ca0fcdd3c"
+  }
+}

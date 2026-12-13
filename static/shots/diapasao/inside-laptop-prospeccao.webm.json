@@ -1,0 +1,23 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-prospeccao.mp4",
+  "duration": 8.0,
+  "poster_at": 0.0,
+  "kept": [
+    "webm"
+  ],
+  "capped": [],
+  "bytes": {
+    "webm": 51106,
+    "mp4": 141941,
+    "small_webm": 43473,
+    "small_mp4": 54784
+  },
+  "sha256": {
+    "webm": "15992c7b2514ebce15fbbbfff1dfff683683c67eb6ff03fe8a97628dcca797a1",
+    "mp4": "9f39f6e13f054e8386c241d9a0407f7afa3399c299803fbfa87bdd7474f14628",
+    "small_webm": "a5575bdf0022314ecaf6a80b898360cb14e5f9a1a295d282ef844f82418068e6",
+    "small_mp4": "b295baf4238b373c091fe39dca2d11bd79a370dc0b11c95b14db8b3adb4b01b3",
+    "poster": "5caa5842aba1ab35a3f37a395fb254f8aa61b525d4e01c38c6465d7326955ad0"
+  }
+}

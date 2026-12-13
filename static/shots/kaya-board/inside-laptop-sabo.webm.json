@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-sabo.mp4",
+  "duration": 7.17,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 79833,
+    "mp4": 111100,
+    "small_webm": 33126,
+    "small_mp4": 39845
+  },
+  "sha256": {
+    "webm": "08c8e84f0936b1b38d81ca1e7068c1e23f5f1cfb4c74e2e7ea5694e0468d4cb0",
+    "mp4": "1f7e80f4419a692ea547374fda634a91e0b87dee29e7868bc89404cce8ad341f",
+    "small_webm": "178ca377af301e430c1d1cae4b5bde7ee3b14e5e16b7487034f2d2d9655b01d0",
+    "small_mp4": "bcdbcef7df9d970b1051a476bede90df96908df88290716cc884877cb3544072",
+    "poster": "175552a31e5c35ee935385a699fdb2dcbda2b6fef4ca5805e52628238ad8bd15"
+  }
+}

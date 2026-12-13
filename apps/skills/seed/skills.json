@@ -422,6 +422,17 @@
    }
   },
   {
+   "key": "threejs",
+   "group": "ui",
+   "position": 6,
+   "is_build_tool": false,
+   "name": {
+    "en": "Three.js",
+    "pt-br": "Three.js",
+    "es": "Three.js"
+   }
+  },
+  {
    "key": "claude_code",
    "group": "ai",
    "position": 0,
@@ -617,6 +628,17 @@
     "en": "Dolibarr",
     "pt-br": "Dolibarr",
     "es": "Dolibarr"
+   }
+  },
+  {
+   "key": "livekit",
+   "group": "integ",
+   "position": 8,
+   "is_build_tool": false,
+   "name": {
+    "en": "LiveKit",
+    "pt-br": "LiveKit",
+    "es": "LiveKit"
    }
   }
  ]

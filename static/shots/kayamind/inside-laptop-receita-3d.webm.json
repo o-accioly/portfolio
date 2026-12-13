@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-receita-3d.mp4",
+  "duration": 11.5,
+  "poster_at": 9.2,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 76726,
+    "mp4": 114626,
+    "small_webm": 63330,
+    "small_mp4": 73593
+  },
+  "sha256": {
+    "webm": "e7e3cc028e617d04ee5db4a086902e7049515db6476a89e29b4db545e65e38d4",
+    "mp4": "69e131adc3134abf1cc80111345f1080d84ff31469d615883baf3c1ef990389c",
+    "small_webm": "3873c1fe290fc87a2a45aa1bb9b0486fc3d73ecf2f04d40ba44aae40e2ba20fe",
+    "small_mp4": "43073f46294a86fd62b87a23faa2c372d3010627113637c4a9579cf25ba3d048",
+    "poster": "7a29bf2e3632cc6a0b896bfe1857c8188267e6f7e1beb7739a13e73edd9a0d91"
+  }
+}

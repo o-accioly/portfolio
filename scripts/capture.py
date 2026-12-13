@@ -48,6 +48,11 @@ SITES: dict[str, dict[str, str]] = {
         "loja": "https://diapasao.com/loja-virtual/",
         "assistente": "https://diapasao.com/assistente-de-ia/",
     },
+    "trx-energia": {
+        "home": "https://www.trxenergia.com.br/",
+        "manutencao": "https://www.trxenergia.com.br/pagina/manutencao-de-geradores/",
+        "visita": "https://www.trxenergia.com.br/pagina/visita-tecnica/",
+    },
     "kayadoc": {
         "home": "https://kayadoc.com.br/",
         "funcionalidades": "https://kayadoc.com.br/recursos/",
@@ -81,18 +86,26 @@ SITES: dict[str, dict[str, str]] = {
 # over SITES.
 # Their screens come from local demonstrations with fictional companies (docs/content.md).
 DEMO_ORDER: dict[str, list[str]] = {
+    "diapasao": ["home", "crm", "loja", "assistente", "locacao", "prospeccao"],
+    "kayadoc": ["home", "agenda", "indicadores", "funcionalidades", "planos"],
+    "kayamind": ["home", "receita-3d", "relatorios"],
     "desbravador": ["home", "extrator", "execucoes", "dados", "caixa-de-entrada", "assistente"],
-    "kaya-board": ["home", "panorama", "ambiente", "precos", "console", "eventos"],
-    "kayaeducation": ["home", "aluno", "aula", "trilha", "painel", "engajamento", "conteudo"],
+    "kaya-board": ["home", "panorama", "sabo", "ambiente", "precos", "console", "eventos"],
+    "kayaeducation": ["home", "sala-ao-vivo", "aluno", "aula", "trilha", "painel", "engajamento", "conteudo"],
+    "kaya-flash": ["home", "videos"],
     "sabo": ["home", "consultas", "custo"],
-    "standup": ["home", "operacional", "daily", "ata"],
+    "standup": ["home", "reuniao", "transcricao", "operacional", "daily", "ata"],
     "zipzap": ["home", "conversas", "instancia", "webhooks"],
 }
 
 # Order of the "inside" gallery (recordings and stills); names not listed follow, alphabetically.
 INSIDE_ORDER: dict[str, list[str]] = {
-    "kaya-board": ["landing", "painel", "filtro", "backstage"],
-    "kayaeducation": ["landing", "aula"],
+    "diapasao": ["pdv", "locacao", "prospeccao", "atendimento", "crm", "produtos", "fatura", "mercadolivre", "loja"],
+    "kayadoc": ["agenda", "indicadores", "landing"],
+    "kaya-board": ["painel", "sabo", "filtro", "backstage", "landing"],
+    "kayaeducation": ["sala-ao-vivo", "aula", "landing"],
+    "kayamind": ["receita-3d", "landing"],
+    "standup": ["reuniao", "transcricao", "daily"],
 }
 
 # Per project, what a capture leaves out or settles first: `capture_sites/<slug>.css` is injected

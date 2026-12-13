@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-sala-ao-vivo.mp4",
+  "duration": 5.79,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 46180,
+    "mp4": 51645,
+    "small_webm": 22019,
+    "small_mp4": 24290
+  },
+  "sha256": {
+    "webm": "93ab3f46a30040e231e58ad06dc50b61657bee9f9127b317839b2d89735655aa",
+    "mp4": "14d7b68e4a8c84da1584efcccd883a8120f338bccd024c6c5a7725043390d403",
+    "small_webm": "258f6aa687313cb02685321441a9ab780ac53d2875f8ba46f54f2ef3cce620e4",
+    "small_mp4": "1738c173318e10aefc9e6bc9dfac125c13713c1c47d530635d01bd6c6ac0d32b",
+    "poster": "ecdc603ec0db5445be3d4bae3376165c82700360c231293e8b6c122a1cf4b20f"
+  }
+}
