@@ -268,6 +268,7 @@ CONTENT = {
         "runs": "Where it runs",
         "facts": "Spec sheet",
         "architecture": "Architecture",
+        "related": "Related projects",
         "explore_demo": "Explore the demo",
         "explore_screens": "View screens",
         "layers_lead": "Expand a layer to see how its technologies work together.",

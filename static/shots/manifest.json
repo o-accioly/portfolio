@@ -535,9 +535,91 @@
       2025
      ]
     }
+   },
+   "locacao": {
+    "laptop": {
+     "full": [
+      1280,
+      800
+     ]
+    }
+   },
+   "prospeccao": {
+    "laptop": {
+     "full": [
+      1280,
+      800
+     ]
+    }
    }
   },
   "inside": [
+   {
+    "file": "inside-laptop-pdv.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "pdv",
+    "video": {
+     "webm": "inside-laptop-pdv.webm",
+     "mp4": "inside-laptop-pdv.mp4",
+     "small_webm": "inside-laptop-pdv.small.webm",
+     "small_mp4": "inside-laptop-pdv.small.mp4",
+     "bytes": {
+      "webm": 241868,
+      "mp4": 285311,
+      "small_webm": 101929,
+      "small_mp4": 118214
+     },
+     "duration": 13.3
+    }
+   },
+   {
+    "file": "inside-laptop-locacao.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "locacao",
+    "video": {
+     "webm": "inside-laptop-locacao.webm",
+     "mp4": "inside-laptop-locacao.mp4",
+     "small_webm": "inside-laptop-locacao.small.webm",
+     "small_mp4": "inside-laptop-locacao.small.mp4",
+     "bytes": {
+      "webm": 93677,
+      "mp4": 131818,
+      "small_webm": 37253,
+      "small_mp4": 51246
+     },
+     "duration": 8.85
+    }
+   },
+   {
+    "file": "inside-laptop-prospeccao.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "prospeccao",
+    "video": {
+     "webm": "inside-laptop-prospeccao.webm",
+     "mp4": "inside-laptop-prospeccao.mp4",
+     "small_webm": "inside-laptop-prospeccao.small.webm",
+     "small_mp4": "inside-laptop-prospeccao.small.mp4",
+     "bytes": {
+      "webm": 51106,
+      "mp4": 141941,
+      "small_webm": 43473,
+      "small_mp4": 54784
+     },
+     "duration": 8.0
+    }
+   },
    {
     "file": "inside-laptop-atendimento.webp",
     "size": [
@@ -552,12 +634,12 @@
      "small_webm": "inside-laptop-atendimento.small.webm",
      "small_mp4": "inside-laptop-atendimento.small.mp4",
      "bytes": {
-      "webm": 571511,
-      "mp4": 645747,
-      "small_webm": 227155,
-      "small_mp4": 249244
+      "webm": 119678,
+      "mp4": 166205,
+      "small_webm": 49935,
+      "small_mp4": 61345
      },
-     "duration": 38.32
+     "duration": 9.7
     }
    },
    {
@@ -574,78 +656,12 @@
      "small_webm": "inside-laptop-crm.small.webm",
      "small_mp4": "inside-laptop-crm.small.mp4",
      "bytes": {
-      "webm": 492864,
-      "mp4": 841446,
-      "small_webm": 204460,
-      "small_mp4": 311511
+      "webm": 74501,
+      "mp4": 144766,
+      "small_webm": 32954,
+      "small_mp4": 55447
      },
-     "duration": 37.32
-    }
-   },
-   {
-    "file": "inside-laptop-fatura.webp",
-    "size": [
-     1280,
-     800
-    ],
-    "device": "laptop",
-    "name": "fatura",
-    "video": {
-     "webm": "inside-laptop-fatura.webm",
-     "mp4": "inside-laptop-fatura.mp4",
-     "small_webm": "inside-laptop-fatura.small.webm",
-     "small_mp4": "inside-laptop-fatura.small.mp4",
-     "bytes": {
-      "webm": 447048,
-      "mp4": 563368,
-      "small_webm": 161083,
-      "small_mp4": 203640
-     },
-     "duration": 25.36
-    }
-   },
-   {
-    "file": "inside-laptop-mercadolivre.webp",
-    "size": [
-     1280,
-     800
-    ],
-    "device": "laptop",
-    "name": "mercadolivre",
-    "video": {
-     "webm": "inside-laptop-mercadolivre.webm",
-     "mp4": "inside-laptop-mercadolivre.mp4",
-     "small_webm": "inside-laptop-mercadolivre.small.webm",
-     "small_mp4": "inside-laptop-mercadolivre.small.mp4",
-     "bytes": {
-      "webm": 570646,
-      "mp4": 711932,
-      "small_webm": 211347,
-      "small_mp4": 254988
-     },
-     "duration": 31.72
-    }
-   },
-   {
-    "file": "inside-laptop-pdv.webp",
-    "size": [
-     1280,
-     800
-    ],
-    "device": "laptop",
-    "name": "pdv",
-    "video": {
-     "webm": "inside-laptop-pdv.webm",
-     "mp4": "inside-laptop-pdv.mp4",
-     "small_webm": "inside-laptop-pdv.small.webm",
-     "small_mp4": "inside-laptop-pdv.small.mp4",
-     "bytes": {
-      "webm": 904271,
-      "mp4": 958270,
-      "small_webm": 393638,
-      "small_mp4": 399193
-     },
-     "duration": 53.8
+     "duration": 9.7
     }
    },
    {
@@ -662,12 +678,56 @@
      "small_webm": "inside-laptop-produtos.small.webm",
      "small_mp4": "inside-laptop-produtos.small.mp4",
      "bytes": {
-      "webm": 855890,
-      "mp4": 1189020,
-      "small_webm": 346240,
-      "small_mp4": 458261
+      "webm": 191520,
+      "mp4": 222845,
+      "small_webm": 76129,
+      "small_mp4": 83322
      },
-     "duration": 55.32
+     "duration": 13.3
+    }
+   },
+   {
+    "file": "inside-laptop-fatura.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "fatura",
+    "video": {
+     "webm": "inside-laptop-fatura.webm",
+     "mp4": "inside-laptop-fatura.mp4",
+     "small_webm": "inside-laptop-fatura.small.webm",
+     "small_mp4": "inside-laptop-fatura.small.mp4",
+     "bytes": {
+      "webm": 151215,
+      "mp4": 189447,
+      "small_webm": 62879,
+      "small_mp4": 75592
+     },
+     "duration": 13.3
+    }
+   },
+   {
+    "file": "inside-laptop-mercadolivre.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "mercadolivre",
+    "video": {
+     "webm": "inside-laptop-mercadolivre.webm",
+     "mp4": "inside-laptop-mercadolivre.mp4",
+     "small_webm": "inside-laptop-mercadolivre.small.webm",
+     "small_mp4": "inside-laptop-mercadolivre.small.mp4",
+     "bytes": {
+      "webm": 78503,
+      "mp4": 99431,
+      "small_webm": 33748,
+      "small_mp4": 41270
+     },
+     "duration": 9.7
     }
    },
    {
@@ -684,150 +744,168 @@
      "small_webm": "inside-phone-loja.small.webm",
      "small_mp4": "inside-phone-loja.small.mp4",
      "bytes": {
-      "webm": 534413,
-      "mp4": 530621,
-      "small_webm": 372904,
-      "small_mp4": 278713
+      "webm": 220698,
+      "mp4": 298696,
+      "small_webm": 158538,
+      "small_mp4": 164632
      },
-     "duration": 13.52
+     "duration": 10.0
     }
    }
   ],
   "sources": {
    "desktop-assistente-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/assistente-de-ia/ captured on 2026-12-04 at the desktop viewport.",
-    "createdAt": "2026-12-04T12:15:26.405Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/assistente-de-ia/ captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T16:23:24.694Z"
    },
    "desktop-crm-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/crm/ captured on 2026-12-04 at the desktop viewport.",
-    "createdAt": "2026-12-04T12:15:12.534Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/crm/ captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T16:23:12.445Z"
    },
    "desktop-home-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the desktop viewport.",
-    "createdAt": "2026-12-04T12:15:05.886Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T16:23:06.265Z"
    },
    "desktop-home.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the desktop viewport.",
-    "createdAt": "2026-12-04T12:15:04.465Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T16:23:05.017Z"
    },
    "desktop-loja-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/loja-virtual/ captured on 2026-12-04 at the desktop viewport.",
-    "createdAt": "2026-12-04T12:15:19.379Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/loja-virtual/ captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T16:23:18.552Z"
    },
    "inside-laptop-atendimento.webp": {
-    "prompt": "Edited on 2026-12-04: the contact phone number in the conversation-details panel (15.1-22.1 s) is blurred.",
-    "createdAt": "2026-12-04T12:42:52.625Z",
-    "poster": "Frame at 0.0 s of the recording inside-laptop-atendimento.mp4, taken by apps.projects.video."
+    "prompt": "Recorded on December 13, 2026 in the real Diapas\u00e3o app (revision d60c3b03c, v3.145.0), using the local, separately seeded Casa do Som demo store and fictional data. Opened the fictional store's WhatsApp inbox and selected three seeded customer conversations. Contact details masked for publication.",
+    "createdAt": "2026-12-13T16:45:16.086Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-atendimento.mp4, taken by scripts/compress_media.py."
    },
    "inside-laptop-crm.webp": {
-    "prompt": "Sourced, not generated: poster frame of a Diapas\u00e3o marketing recording of the real back office in the demo store Casa do Som (fictional data), published on diapasao.com; copied from diapasao/static/marketing/video/crm.webp on the main branch (commit e445e5777, 2026-12-01).",
-    "createdAt": "2026-12-03T05:41:32.604Z",
-    "poster": "Frame at 0.0 s of the recording inside-laptop-crm.webm, taken by scripts/compress_media.py."
+    "prompt": "Recorded on December 13, 2026 in the real Diapas\u00e3o app (revision d60c3b03c, v3.145.0), using the local, separately seeded Casa do Som demo store and fictional data. Opened the sales kanban and moved a seeded contact to the client stage.",
+    "createdAt": "2026-12-13T16:46:07.786Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-crm.mp4, taken by scripts/compress_media.py."
    },
    "inside-laptop-fatura.webp": {
-    "prompt": "Trimmed on 2026-12-04 to 27.8-53.15 s of the 63 s recording (paid invoices, an invoice with its payment and fiscal note, the fiscal-notes list).",
-    "createdAt": "2026-12-04T12:53:57.580Z",
-    "poster": "Frame at 0.0 s of the recording inside-laptop-fatura.mp4, taken by apps.projects.video."
+    "prompt": "Recorded on December 13, 2026 in the real Diapas\u00e3o app (revision d60c3b03c, v3.145.0), using the local, separately seeded Casa do Som demo store and fictional data. Opened the paid-invoice list and inspected the payments and simulated fiscal notes of a seeded invoice.",
+    "createdAt": "2026-12-13T16:45:52.568Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-fatura.mp4, taken by scripts/compress_media.py."
+   },
+   "inside-laptop-locacao.webp": {
+    "prompt": "Recorded on December 13, 2026 in the real Diapas\u00e3o app (revision d60c3b03c, v3.145.0), using the local, separately seeded Casa do Som demo store and fictional data. Opened equipment availability, inspected an equipment/day cell and viewed the rental reservations.",
+    "createdAt": "2026-12-13T16:46:04.900Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-locacao.mp4, taken by scripts/compress_media.py."
    },
    "inside-laptop-mercadolivre.webp": {
-    "prompt": "Edited on 2026-12-04: the static competitor modal was cut from 11.2 s to 16.1 s.",
-    "createdAt": "2026-12-04T12:41:59.250Z",
-    "poster": "Frame at 0.0 s of the recording inside-laptop-mercadolivre.mp4, taken by apps.projects.video."
+    "prompt": "Recorded on December 13, 2026 in the real Diapas\u00e3o app (revision d60c3b03c, v3.145.0), using the local, separately seeded Casa do Som demo store and fictional data. Inspected the marketplace radar, filtered trending products, and opened the store's listings. Local fixtures supplied marketplace information.",
+    "createdAt": "2026-12-13T16:46:06.334Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-mercadolivre.mp4, taken by scripts/compress_media.py."
    },
    "inside-laptop-pdv.webp": {
-    "prompt": "Sourced, not generated: poster frame of a Diapas\u00e3o marketing recording of the real back office in the demo store Casa do Som (fictional data), published on diapasao.com; copied from diapasao/static/marketing/video/pdv.webp on the main branch (commit e445e5777, 2026-12-01).",
-    "createdAt": "2026-12-03T05:41:32.678Z",
-    "poster": "Frame at 0.0 s of the recording inside-laptop-pdv.webm, taken by scripts/compress_media.py."
+    "prompt": "Recorded on December 13, 2026 in the real Diapas\u00e3o app (revision d60c3b03c, v3.145.0), using the local, separately seeded Casa do Som demo store and fictional data. Opened the demo counter, added a guitar and distortion pedal to the shopping cart, and opened the checkout sheet.",
+    "createdAt": "2026-12-13T16:45:56.862Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-pdv.mp4, taken by scripts/compress_media.py."
    },
    "inside-laptop-produtos.webp": {
-    "prompt": "Sourced, not generated: poster frame of a Diapas\u00e3o marketing recording of the real back office in the demo store Casa do Som (fictional data), published on diapasao.com; copied from diapasao/static/marketing/video/produtos.webp on the main branch (commit e445e5777, 2026-12-01).",
-    "createdAt": "2026-12-03T05:41:32.703Z",
-    "poster": "Frame at 0.0 s of the recording inside-laptop-produtos.webm, taken by scripts/compress_media.py."
+    "prompt": "Recorded on December 13, 2026 in the real Diapas\u00e3o app (revision d60c3b03c, v3.145.0), using the local, separately seeded Casa do Som demo store and fictional data. Opened the instrument catalog, selected a sample guitar, and inspected product variants and inventory.",
+    "createdAt": "2026-12-13T16:45:37.707Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-produtos.mp4, taken by scripts/compress_media.py."
+   },
+   "inside-laptop-prospeccao.webp": {
+    "prompt": "Recorded on December 13, 2026 in the real Diapas\u00e3o app (revision d60c3b03c, v3.145.0), using the local, separately seeded Casa do Som demo store and fictional data. Opened the prospecting dashboard, outreach queue and opportunities. The demo tenant has automatic sending disabled.",
+    "createdAt": "2026-12-13T16:45:11.077Z",
+    "poster": "Frame at 0.0 s of the recording inside-laptop-prospeccao.mp4, taken by scripts/compress_media.py."
    },
    "inside-phone-loja.webp": {
-    "prompt": "Sourced, not generated: phone navigation (390x844 viewport at DPR 2) of the public site https://diapasao.com/, from the home through the menu to the Loja virtual page, recorded frame by frame on 2026-12-04 with scripted eased scrolling; the trial bar, the WhatsApp button and the cookie card are hidden.",
-    "createdAt": "2026-12-04T12:49:59.044Z",
-    "poster": "Frame at 0.0 s of the recording inside-phone-loja.mp4, taken by apps.projects.video."
+    "prompt": "Recorded the public home, opened its mobile navigation and followed the Loja virtual link at https://diapasao.com/ on December 13, 2026. The public-page capture used a 390 \u00d7 844 CSS-pixel phone viewport with a 2\u00d7 pixel ratio.",
+    "createdAt": "2026-12-13T16:26:54.821Z",
+    "poster": "Frame at 0.0 s of the recording inside-phone-loja.mp4, taken by scripts/compress_media.py."
    },
    "laptop-assistente-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/assistente-de-ia/ captured on 2026-12-04 at the laptop viewport.",
-    "createdAt": "2026-12-04T12:15:54.303Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/assistente-de-ia/ captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T16:21:52.440Z"
    },
    "laptop-crm-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/crm/ captured on 2026-12-04 at the laptop viewport.",
-    "createdAt": "2026-12-04T12:15:42.547Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/crm/ captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T16:21:40.599Z"
    },
    "laptop-home-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the laptop viewport.",
-    "createdAt": "2026-12-04T12:15:36.435Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T16:21:34.646Z"
    },
    "laptop-home.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the laptop viewport.",
-    "createdAt": "2026-12-04T12:15:35.368Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T16:21:33.678Z"
+   },
+   "laptop-locacao-full.webp": {
+    "prompt": "Full viewport of the product, frame 3.80 s of inside-laptop-locacao.mp4. Source and demo context are recorded alongside its gallery poster.",
+    "createdAt": "2026-12-13T16:46:21.082+00:00"
    },
    "laptop-loja-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/loja-virtual/ captured on 2026-12-04 at the laptop viewport.",
-    "createdAt": "2026-12-04T12:15:48.425Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/loja-virtual/ captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T16:21:46.446Z"
+   },
+   "laptop-prospeccao-full.webp": {
+    "prompt": "Full viewport of the product, frame 4.10 s of inside-laptop-prospeccao.mp4. Source and demo context are recorded alongside its gallery poster.",
+    "createdAt": "2026-12-13T16:46:21.363+00:00"
    },
    "phone-assistente-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/assistente-de-ia/ captured on 2026-12-04 at the phone viewport.",
-    "createdAt": "2026-12-04T12:16:53.559Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/assistente-de-ia/ captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T16:21:51.778Z"
    },
    "phone-crm-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/crm/ captured on 2026-12-04 at the phone viewport.",
-    "createdAt": "2026-12-04T12:16:40.830Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/crm/ captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T16:21:40.214Z"
    },
    "phone-home-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the phone viewport.",
-    "createdAt": "2026-12-04T12:16:34.432Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T16:21:34.342Z"
    },
    "phone-home.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the phone viewport.",
-    "createdAt": "2026-12-04T12:16:33.551Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T16:21:33.670Z"
    },
    "phone-loja-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/loja-virtual/ captured on 2026-12-04 at the phone viewport.",
-    "createdAt": "2026-12-04T12:16:47.282Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/loja-virtual/ captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T16:21:46.037Z"
    },
    "tablet-assistente-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/assistente-de-ia/ captured on 2026-12-04 at the tablet viewport.",
-    "createdAt": "2026-12-04T12:16:23.792Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/assistente-de-ia/ captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T16:21:53.962Z"
    },
    "tablet-crm-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/crm/ captured on 2026-12-04 at the tablet viewport.",
-    "createdAt": "2026-12-04T12:16:10.987Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/crm/ captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T16:21:41.807Z"
    },
    "tablet-home-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the tablet viewport.",
-    "createdAt": "2026-12-04T12:16:04.588Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T16:21:35.632Z"
    },
    "tablet-home.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the tablet viewport.",
-    "createdAt": "2026-12-04T12:16:02.951Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T16:21:34.370Z"
    },
    "tablet-loja-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/loja-virtual/ captured on 2026-12-04 at the tablet viewport.",
-    "createdAt": "2026-12-04T12:16:17.227Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/loja-virtual/ captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T16:21:47.902Z"
    },
    "ultrawide-assistente-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/assistente-de-ia/ captured on 2026-12-04 at the ultrawide viewport.",
-    "createdAt": "2026-12-04T12:14:56.273Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/assistente-de-ia/ captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T16:22:20.684Z"
    },
    "ultrawide-crm-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/crm/ captured on 2026-12-04 at the ultrawide viewport.",
-    "createdAt": "2026-12-04T12:14:44.130Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/crm/ captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T16:22:08.462Z"
    },
    "ultrawide-home-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the ultrawide viewport.",
-    "createdAt": "2026-12-04T12:14:37.913Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T16:22:01.954Z"
    },
    "ultrawide-home.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-04 at the ultrawide viewport.",
-    "createdAt": "2026-12-04T12:14:36.599Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/ captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T16:22:00.630Z"
    },
    "ultrawide-loja-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/loja-virtual/ captured on 2026-12-04 at the ultrawide viewport.",
-    "createdAt": "2026-12-04T12:14:50.258Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/loja-virtual/ captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T16:22:14.565Z"
    }
   }
  },
@@ -1403,6 +1481,14 @@
      ]
     }
    },
+   "sabo": {
+    "laptop": {
+     "full": [
+      1280,
+      800
+     ]
+    }
+   },
    "ambiente": {
     "desktop": {
      "full": [
@@ -1534,28 +1620,6 @@
   },
   "inside": [
    {
-    "file": "inside-laptop-landing.webp",
-    "size": [
-     1280,
-     800
-    ],
-    "device": "laptop",
-    "name": "landing",
-    "video": {
-     "webm": "inside-laptop-landing.webm",
-     "mp4": "inside-laptop-landing.mp4",
-     "small_webm": "inside-laptop-landing.small.webm",
-     "small_mp4": "inside-laptop-landing.small.mp4",
-     "bytes": {
-      "webm": 360515,
-      "mp4": 366475,
-      "small_webm": 160522,
-      "small_mp4": 141949
-     },
-     "duration": 10.8
-    }
-   },
-   {
     "file": "inside-laptop-painel.webp",
     "size": [
      1280,
@@ -1575,6 +1639,28 @@
       "small_mp4": 123062
      },
      "duration": 17.6
+    }
+   },
+   {
+    "file": "inside-laptop-sabo.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "sabo",
+    "video": {
+     "webm": "inside-laptop-sabo.webm",
+     "mp4": "inside-laptop-sabo.mp4",
+     "small_webm": "inside-laptop-sabo.small.webm",
+     "small_mp4": "inside-laptop-sabo.small.mp4",
+     "bytes": {
+      "webm": 79833,
+      "mp4": 111100,
+      "small_webm": 33126,
+      "small_mp4": 39845
+     },
+     "duration": 7.17
     }
    },
    {
@@ -1619,6 +1705,28 @@
       "small_mp4": 212240
      },
      "duration": 22.6
+    }
+   },
+   {
+    "file": "inside-laptop-landing.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "landing",
+    "video": {
+     "webm": "inside-laptop-landing.webm",
+     "mp4": "inside-laptop-landing.mp4",
+     "small_webm": "inside-laptop-landing.small.webm",
+     "small_mp4": "inside-laptop-landing.small.mp4",
+     "bytes": {
+      "webm": 360515,
+      "mp4": 366475,
+      "small_webm": 160522,
+      "small_mp4": 141949
+     },
+     "duration": 10.8
     }
    }
   ],
@@ -1671,6 +1779,11 @@
     "createdAt": "2026-12-13T15:34:00.364Z",
     "poster": "Opening frame (0.0 s) of inside-laptop-painel.mp4."
    },
+   "inside-laptop-sabo.webp": {
+    "prompt": "Screen recording of the public Sabo demonstration at kayabiz.com, with illustrative data.",
+    "createdAt": "2026-12-13T16:31:12+00:00",
+    "poster": "Opening frame of inside-laptop-sabo.mp4."
+   },
    "laptop-ambiente-full.webp": {
     "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/ captured on 2026-12-04 at the laptop viewport.",
     "createdAt": "2026-12-04T13:08:12.439Z"
@@ -1698,6 +1811,10 @@
    "laptop-precos-full.webp": {
     "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/acompanhamento-precos/?p=hist-preco captured on 2026-12-04 at the laptop viewport.",
     "createdAt": "2026-12-04T13:08:14.699Z"
+   },
+   "laptop-sabo-full.webp": {
+    "prompt": "Full viewport of the product, frame 4.65 s of inside-laptop-sabo.mp4. Source and demo context are recorded alongside its gallery poster.",
+    "createdAt": "2026-12-13T16:46:20.662+00:00"
    },
    "phone-ambiente-full.webp": {
     "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/ captured on 2026-12-04 at the phone viewport.",
@@ -1785,6 +1902,201 @@
    }
   }
  },
+ "kaya-flash": {
+  "pages": {
+   "home": {
+    "desktop": {
+     "full": [
+      1600,
+      2250
+     ],
+     "top": [
+      1920,
+      1080
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      2250
+     ],
+     "top": [
+      1440,
+      900
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      2110
+     ],
+     "top": [
+      585,
+      1266
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      2950
+     ],
+     "top": [
+      1230,
+      1770
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      1688
+     ],
+     "top": [
+      2560,
+      1080
+     ]
+    }
+   },
+   "videos": {
+    "desktop": {
+     "full": [
+      1600,
+      900
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      900
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      844
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      1180
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      675
+     ]
+    }
+   }
+  },
+  "inside": [
+   {
+    "file": "inside-phone-feed.webp",
+    "size": [
+     390,
+     844
+    ],
+    "device": "phone",
+    "name": "feed",
+    "video": {
+     "webm": "inside-phone-feed.webm",
+     "mp4": "inside-phone-feed.mp4",
+     "small_webm": "inside-phone-feed.small.webm",
+     "small_mp4": "inside-phone-feed.small.mp4",
+     "bytes": {
+      "webm": 143553,
+      "mp4": 316518,
+      "small_webm": 143553,
+      "small_mp4": 204572
+     },
+     "duration": 11.79
+    }
+   }
+  ],
+  "sources": {
+   "desktop-home-full.webp": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Tela do feed Pra voc\u00ea com a s\u00e9rie de paisagens. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:26:06.684Z"
+   },
+   "desktop-home.webp": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Tela do feed Pra voc\u00ea com a s\u00e9rie de paisagens. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:26:05.801Z"
+   },
+   "desktop-videos-full.webp": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Modo de v\u00eddeos em tela cheia aberto a partir do carrossel. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:26:08.148Z"
+   },
+   "inside-phone-feed.mp4": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Escolha de editoria, rolagem do feed com carregamento por lotes e troca de v\u00eddeos verticais. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:27:48.856Z"
+   },
+   "inside-phone-feed.small.mp4": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Escolha de editoria, rolagem do feed com carregamento por lotes e troca de v\u00eddeos verticais. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:27:48.857Z"
+   },
+   "inside-phone-feed.small.webm": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Escolha de editoria, rolagem do feed com carregamento por lotes e troca de v\u00eddeos verticais. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:27:48.856Z"
+   },
+   "inside-phone-feed.webm": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Escolha de editoria, rolagem do feed com carregamento por lotes e troca de v\u00eddeos verticais. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:27:48.854Z"
+   },
+   "inside-phone-feed.webp": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Escolha de editoria, rolagem do feed com carregamento por lotes e troca de v\u00eddeos verticais. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:32:26.118Z",
+    "poster": "Quadro selecionado aos 2.1 s da grava\u00e7\u00e3o inside-phone-feed.mp4, extra\u00eddo com FFmpeg."
+   },
+   "laptop-home-full.webp": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Tela do feed Pra voc\u00ea com a s\u00e9rie de paisagens. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:26:10.321Z"
+   },
+   "laptop-home.webp": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Tela do feed Pra voc\u00ea com a s\u00e9rie de paisagens. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:26:09.727Z"
+   },
+   "laptop-videos-full.webp": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Modo de v\u00eddeos em tela cheia aberto a partir do carrossel. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:26:11.636Z"
+   },
+   "phone-home-full.webp": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Tela do feed Pra voc\u00ea com a s\u00e9rie de paisagens. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:27:11.698Z"
+   },
+   "phone-home.webp": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Tela do feed Pra voc\u00ea com a s\u00e9rie de paisagens. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:27:11.028Z"
+   },
+   "phone-videos-full.webp": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Modo de v\u00eddeos em tela cheia aberto a partir do carrossel. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:27:13.621Z"
+   },
+   "tablet-home-full.webp": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Tela do feed Pra voc\u00ea com a s\u00e9rie de paisagens. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:27:07.692Z"
+   },
+   "tablet-home.webp": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Tela do feed Pra voc\u00ea com a s\u00e9rie de paisagens. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:27:06.987Z"
+   },
+   "tablet-videos-full.webp": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Modo de v\u00eddeos em tela cheia aberto a partir do carrossel. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:27:09.580Z"
+   },
+   "ultrawide-home-full.webp": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Tela do feed Pra voc\u00ea com a s\u00e9rie de paisagens. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:26:03.058Z"
+   },
+   "ultrawide-home.webp": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Tela do feed Pra voc\u00ea com a s\u00e9rie de paisagens. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:26:02.211Z"
+   },
+   "ultrawide-videos-full.webp": {
+    "prompt": "Kaya Mind Flash no Chrome local, em pt-BR. Feed editorial e recomenda\u00e7\u00e3o da aplica\u00e7\u00e3o oficial com 12 publica\u00e7\u00f5es, ilustra\u00e7\u00f5es e v\u00eddeos originais de demonstra\u00e7\u00e3o. Modo de v\u00eddeos em tela cheia aberto a partir do carrossel. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:26:04.378Z"
+   }
+  }
+ },
  "kayadoc": {
   "pages": {
    "home": {
@@ -1836,6 +2148,22 @@
      "top": [
       2560,
       1080
+     ]
+    }
+   },
+   "agenda": {
+    "laptop": {
+     "full": [
+      1280,
+      800
+     ]
+    }
+   },
+   "indicadores": {
+    "laptop": {
+     "full": [
+      1280,
+      800
      ]
     }
    },
@@ -1906,6 +2234,50 @@
   },
   "inside": [
    {
+    "file": "inside-laptop-agenda.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "agenda",
+    "video": {
+     "webm": "inside-laptop-agenda.webm",
+     "mp4": "inside-laptop-agenda.mp4",
+     "small_webm": "inside-laptop-agenda.small.webm",
+     "small_mp4": "inside-laptop-agenda.small.mp4",
+     "bytes": {
+      "webm": 147374,
+      "mp4": 176782,
+      "small_webm": 62258,
+      "small_mp4": 70998
+     },
+     "duration": 11.67
+    }
+   },
+   {
+    "file": "inside-laptop-indicadores.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "indicadores",
+    "video": {
+     "webm": "inside-laptop-indicadores.webm",
+     "mp4": "inside-laptop-indicadores.mp4",
+     "small_webm": "inside-laptop-indicadores.small.webm",
+     "small_mp4": "inside-laptop-indicadores.small.mp4",
+     "bytes": {
+      "webm": 64736,
+      "mp4": 167360,
+      "small_webm": 27439,
+      "small_mp4": 76340
+     },
+     "duration": 6.8
+    }
+   },
+   {
     "file": "inside-laptop-landing.webp",
     "size": [
      1280,
@@ -1945,10 +2317,24 @@
     "prompt": "Sourced, not generated: Kaya Doc public planos page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the desktop viewport.",
     "createdAt": "2026-12-13T15:32:56.579Z"
    },
+   "inside-laptop-agenda.webp": {
+    "prompt": "Official Kaya Doc fictional calendar demo distributed in static/videos/site/agenda.mp4 at revision 1755ed1.",
+    "createdAt": "2026-12-13T16:25:19+00:00",
+    "poster": "Opening frame of inside-laptop-agenda.mp4."
+   },
+   "inside-laptop-indicadores.webp": {
+    "prompt": "Official Kaya Doc fictional brand dashboard demo distributed in static/videos/marcas/performance.mp4 at revision 1755ed1.",
+    "createdAt": "2026-12-13T16:25:22+00:00",
+    "poster": "Opening frame of inside-laptop-indicadores.mp4."
+   },
    "inside-laptop-landing.webp": {
     "prompt": "Screen recording of the local render of the public Kaya Doc home from the official repository at 1755ed1 with an isolated demo database, captured in a clean browser session at 1280 \u00d7 800.",
     "createdAt": "2026-12-13T15:35:19.748Z",
     "poster": "Opening frame (0.0 s) of inside-laptop-landing.mp4."
+   },
+   "laptop-agenda-full.webp": {
+    "prompt": "Full viewport of the product, frame 5.20 s of inside-laptop-agenda.mp4. Source and demo context are recorded alongside its gallery poster.",
+    "createdAt": "2026-12-13T16:46:20.196+00:00"
    },
    "laptop-funcionalidades-full.webp": {
     "prompt": "Sourced, not generated: Kaya Doc public funcionalidades page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the laptop viewport.",
@@ -1961,6 +2347,10 @@
    "laptop-home.webp": {
     "prompt": "Sourced, not generated: Kaya Doc public home page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the laptop viewport.",
     "createdAt": "2026-12-13T15:32:45.787Z"
+   },
+   "laptop-indicadores-full.webp": {
+    "prompt": "Full viewport of the product, frame 3.80 s of inside-laptop-indicadores.mp4. Source and demo context are recorded alongside its gallery poster.",
+    "createdAt": "2026-12-13T16:46:20.380+00:00"
    },
    "laptop-planos-full.webp": {
     "prompt": "Sourced, not generated: Kaya Doc public planos page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the laptop viewport.",
@@ -2067,6 +2457,14 @@
      "top": [
       2560,
       1080
+     ]
+    }
+   },
+   "sala-ao-vivo": {
+    "laptop": {
+     "full": [
+      1366,
+      790
      ]
     }
    },
@@ -2265,25 +2663,25 @@
   },
   "inside": [
    {
-    "file": "inside-laptop-landing.webp",
+    "file": "inside-laptop-sala-ao-vivo.webp",
     "size": [
      1280,
-     800
+     740
     ],
     "device": "laptop",
-    "name": "landing",
+    "name": "sala-ao-vivo",
     "video": {
-     "webm": "inside-laptop-landing.webm",
-     "mp4": "inside-laptop-landing.mp4",
-     "small_webm": "inside-laptop-landing.small.webm",
-     "small_mp4": "inside-laptop-landing.small.mp4",
+     "webm": "inside-laptop-sala-ao-vivo.webm",
+     "mp4": "inside-laptop-sala-ao-vivo.mp4",
+     "small_webm": "inside-laptop-sala-ao-vivo.small.webm",
+     "small_mp4": "inside-laptop-sala-ao-vivo.small.mp4",
      "bytes": {
-      "webm": 412922,
-      "mp4": 482975,
-      "small_webm": 159659,
-      "small_mp4": 171625
+      "webm": 46180,
+      "mp4": 51645,
+      "small_webm": 22019,
+      "small_mp4": 24290
      },
-     "duration": 10.7
+     "duration": 5.79
     }
    },
    {
@@ -2306,6 +2704,28 @@
       "small_mp4": 300899
      },
      "duration": 31.04
+    }
+   },
+   {
+    "file": "inside-laptop-landing.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "landing",
+    "video": {
+     "webm": "inside-laptop-landing.webm",
+     "mp4": "inside-laptop-landing.mp4",
+     "small_webm": "inside-laptop-landing.small.webm",
+     "small_mp4": "inside-laptop-landing.small.mp4",
+     "bytes": {
+      "webm": 412922,
+      "mp4": 482975,
+      "small_webm": 159659,
+      "small_mp4": 171625
+     },
+     "duration": 10.7
     }
    }
   ],
@@ -2352,6 +2772,11 @@
     "createdAt": "2026-12-13T15:35:19.747Z",
     "poster": "Opening frame (0.0 s) of inside-laptop-landing.mp4."
    },
+   "inside-laptop-sala-ao-vivo.webp": {
+    "prompt": "Chrome session with two fictional participants in the real Kaya Education classroom and a local LiveKit server. The host advances slides and a student votes in a poll. Source revision 6ad7f0a.",
+    "createdAt": "2026-12-13T16:31:18.636+00:00",
+    "poster": "Opening frame of inside-laptop-sala-ao-vivo.mp4."
+   },
    "laptop-aluno-full.webp": {
     "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the laptop viewport.",
     "createdAt": "2026-12-04T12:34:07.076Z"
@@ -2379,6 +2804,10 @@
    "laptop-painel-full.webp": {
     "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/ captured on 2026-12-04 at the laptop viewport.",
     "createdAt": "2026-12-04T12:42:14.613Z"
+   },
+   "laptop-sala-ao-vivo-full.webp": {
+    "prompt": "Chrome session with two fictional participants in the real Kaya Education classroom and a local LiveKit server. The host advances slides and a student votes in a poll. Source revision 6ad7f0a.",
+    "createdAt": "2026-12-13T16:31:18.768+00:00"
    },
    "laptop-trilha-full.webp": {
     "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/trilhas/prescricao-de-exercicio-fisico/ captured on 2026-12-04 at the laptop viewport.",
@@ -2536,6 +2965,14 @@
      ]
     }
    },
+   "receita-3d": {
+    "laptop": {
+     "full": [
+      840,
+      528
+     ]
+    }
+   },
    "relatorios": {
     "desktop": {
      "full": [
@@ -2570,6 +3007,28 @@
    }
   },
   "inside": [
+   {
+    "file": "inside-laptop-receita-3d.webp",
+    "size": [
+     840,
+     528
+    ],
+    "device": "laptop",
+    "name": "receita-3d",
+    "video": {
+     "webm": "inside-laptop-receita-3d.webm",
+     "mp4": "inside-laptop-receita-3d.mp4",
+     "small_webm": "inside-laptop-receita-3d.small.webm",
+     "small_mp4": "inside-laptop-receita-3d.small.mp4",
+     "bytes": {
+      "webm": 76726,
+      "mp4": 114626,
+      "small_webm": 63330,
+      "small_mp4": 73593
+     },
+     "duration": 11.5
+    }
+   },
    {
     "file": "inside-laptop-landing.webp",
     "size": [
@@ -2611,6 +3070,27 @@
     "createdAt": "2026-12-13T15:35:19.746Z",
     "poster": "Opening frame (0.0 s) of inside-laptop-landing.mp4."
    },
+   "inside-laptop-receita-3d.mp4": {
+    "prompt": "Pr\u00e9via local em pt-BR do componente oficial de receitas da Kaya Mind no Chrome, usando WebGL/Three.js e o roteiro fict\u00edcio Creme de chocolate. Captura real do preparo em tr\u00eas etapas, com chocolate, leite e fouet. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:32:05.389Z"
+   },
+   "inside-laptop-receita-3d.small.mp4": {
+    "prompt": "Pr\u00e9via local em pt-BR do componente oficial de receitas da Kaya Mind no Chrome, usando WebGL/Three.js e o roteiro fict\u00edcio Creme de chocolate. Captura real do preparo em tr\u00eas etapas, com chocolate, leite e fouet. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:32:05.390Z"
+   },
+   "inside-laptop-receita-3d.small.webm": {
+    "prompt": "Pr\u00e9via local em pt-BR do componente oficial de receitas da Kaya Mind no Chrome, usando WebGL/Three.js e o roteiro fict\u00edcio Creme de chocolate. Captura real do preparo em tr\u00eas etapas, com chocolate, leite e fouet. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:32:05.389Z"
+   },
+   "inside-laptop-receita-3d.webm": {
+    "prompt": "Pr\u00e9via local em pt-BR do componente oficial de receitas da Kaya Mind no Chrome, usando WebGL/Three.js e o roteiro fict\u00edcio Creme de chocolate. Captura real do preparo em tr\u00eas etapas, com chocolate, leite e fouet. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:32:05.388Z"
+   },
+   "inside-laptop-receita-3d.webp": {
+    "prompt": "Pr\u00e9via local em pt-BR do componente oficial de receitas da Kaya Mind no Chrome, usando WebGL/Three.js e o roteiro fict\u00edcio Creme de chocolate. Captura real do preparo em tr\u00eas etapas, com chocolate, leite e fouet. Revis\u00e3o f852c81e7648050a71798295ad0000d37010fdce.",
+    "createdAt": "2026-12-13T16:32:26.286Z",
+    "poster": "Quadro selecionado aos 9.2 s da grava\u00e7\u00e3o inside-laptop-receita-3d.mp4, extra\u00eddo com FFmpeg."
+   },
    "laptop-home-full.webp": {
     "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-13 at the laptop viewport.",
     "createdAt": "2026-12-13T15:31:05.728Z"
@@ -2618,6 +3098,10 @@
    "laptop-home.webp": {
     "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-13 at the laptop viewport.",
     "createdAt": "2026-12-13T15:31:05.091Z"
+   },
+   "laptop-receita-3d-full.webp": {
+    "prompt": "Full viewport of the product, frame 9.25 s of inside-laptop-receita-3d.mp4. Source and demo context are recorded alongside its gallery poster.",
+    "createdAt": "2026-12-13T16:46:20.831+00:00"
    },
    "laptop-relatorios-full.webp": {
     "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/relatorios/ captured on 2026-12-13 at the laptop viewport.",
@@ -3101,6 +3585,22 @@
      ]
     }
    },
+   "reuniao": {
+    "laptop": {
+     "full": [
+      1366,
+      790
+     ]
+    }
+   },
+   "transcricao": {
+    "laptop": {
+     "full": [
+      1366,
+      790
+     ]
+    }
+   },
    "operacional": {
     "desktop": {
      "full": [
@@ -3182,6 +3682,50 @@
   },
   "inside": [
    {
+    "file": "inside-laptop-reuniao.webp",
+    "size": [
+     1280,
+     740
+    ],
+    "device": "laptop",
+    "name": "reuniao",
+    "video": {
+     "webm": "inside-laptop-reuniao.webm",
+     "mp4": "inside-laptop-reuniao.mp4",
+     "small_webm": "inside-laptop-reuniao.small.webm",
+     "small_mp4": "inside-laptop-reuniao.small.mp4",
+     "bytes": {
+      "webm": 60943,
+      "mp4": 87706,
+      "small_webm": 29041,
+      "small_mp4": 40965
+     },
+     "duration": 6.5
+    }
+   },
+   {
+    "file": "inside-laptop-transcricao.webp",
+    "size": [
+     1280,
+     740
+    ],
+    "device": "laptop",
+    "name": "transcricao",
+    "video": {
+     "webm": "inside-laptop-transcricao.webm",
+     "mp4": "inside-laptop-transcricao.mp4",
+     "small_webm": "inside-laptop-transcricao.small.webm",
+     "small_mp4": "inside-laptop-transcricao.small.mp4",
+     "bytes": {
+      "webm": 46612,
+      "mp4": 72098,
+      "small_webm": 21008,
+      "small_mp4": 26672
+     },
+     "duration": 6.75
+    }
+   },
+   {
     "file": "inside-laptop-daily.webp",
     "size": [
      1280,
@@ -3230,6 +3774,16 @@
     "createdAt": "2026-12-04T12:56:17.931Z",
     "poster": "Frame at 0.0 s of the recording inside-laptop-daily.mp4, taken by scripts/compress_media.py."
    },
+   "inside-laptop-reuniao.webp": {
+    "prompt": "Official Standup client and API with a local LiveKit server and two fictional users. One raises a hand and shares an original demo map. Source revision 5fe144d.",
+    "createdAt": "2026-12-13T16:31:32.024+00:00",
+    "poster": "Opening frame of inside-laptop-reuniao.mp4."
+   },
+   "inside-laptop-transcricao.webp": {
+    "prompt": "Official Standup UI and Django API, local revision 5fe144d, using four fictional utterances and demo minutes. Browser accessed the speaker filter and meeting summary. No external speech recognition was used for the recording.",
+    "createdAt": "2026-12-13T16:31:42.892+00:00",
+    "poster": "Opening frame of inside-laptop-transcricao.mp4."
+   },
    "laptop-ata-full.webp": {
     "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /ata/rMVel1N3, captured on 2026-12-04 at the laptop viewport.",
     "createdAt": "2026-12-04T12:34:18.995Z"
@@ -3249,6 +3803,14 @@
    "laptop-operacional-full.webp": {
     "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /operacional/mkfEINeq, captured on 2026-12-04 at the laptop viewport.",
     "createdAt": "2026-12-04T12:33:56.722Z"
+   },
+   "laptop-reuniao-full.webp": {
+    "prompt": "Official Standup client and API with a local LiveKit server and two fictional users. One raises a hand and shares an original demo map. Source revision 5fe144d.",
+    "createdAt": "2026-12-13T16:31:32.203+00:00"
+   },
+   "laptop-transcricao-full.webp": {
+    "prompt": "Official Standup UI and Django API, local revision 5fe144d, using four fictional utterances and demo minutes. Browser accessed the speaker filter and meeting summary. No external speech recognition was used for the recording.",
+    "createdAt": "2026-12-13T16:31:43.007+00:00"
    },
    "phone-ata-full.webp": {
     "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /ata/rMVel1N3, captured on 2026-12-04 at the phone viewport.",
@@ -3289,6 +3851,237 @@
    "ultrawide-operacional-full.webp": {
     "prompt": "Sourced, not generated: a screenshot of Standup running locally from its repository, showing only the fictional company \"Est\u00fadio Aurora\" (invented people, projects, dailies and minutes seeded for this capture), page /operacional/mkfEINeq, captured on 2026-12-04 at the ultrawide viewport.",
     "createdAt": "2026-12-04T12:37:32.136Z"
+   }
+  }
+ },
+ "trx-energia": {
+  "pages": {
+   "home": {
+    "desktop": {
+     "full": [
+      1600,
+      4500
+     ],
+     "top": [
+      1920,
+      1080
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      4500
+     ],
+     "top": [
+      1440,
+      900
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      4220
+     ],
+     "top": [
+      585,
+      1266
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      5900
+     ],
+     "top": [
+      1230,
+      1770
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      3375
+     ],
+     "top": [
+      2560,
+      1080
+     ]
+    }
+   },
+   "manutencao": {
+    "desktop": {
+     "full": [
+      1600,
+      1568
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      1881
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      2532
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      1964
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      1176
+     ]
+    }
+   },
+   "visita": {
+    "desktop": {
+     "full": [
+      1600,
+      1568
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      1881
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      2089
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      1999
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      1176
+     ]
+    }
+   }
+  },
+  "inside": [
+   {
+    "file": "inside-laptop-visita.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "visita",
+    "video": {
+     "webm": "inside-laptop-visita.webm",
+     "mp4": "inside-laptop-visita.mp4",
+     "small_webm": "inside-laptop-visita.small.webm",
+     "small_mp4": "inside-laptop-visita.small.mp4",
+     "bytes": {
+      "webm": 108089,
+      "mp4": 146367,
+      "small_webm": 43644,
+      "small_mp4": 55650
+     },
+     "duration": 8.08
+    }
+   }
+  ],
+  "sources": {
+   "desktop-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/ captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T16:22:42.292Z"
+   },
+   "desktop-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/ captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T16:22:40.596Z"
+   },
+   "desktop-manutencao-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/pagina/manutencao-de-geradores/ captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T16:22:45.370Z"
+   },
+   "desktop-visita-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/pagina/visita-tecnica/ captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T16:22:48.294Z"
+   },
+   "inside-laptop-visita.webp": {
+    "prompt": "Screen recording on www.trxenergia.com.br from the home page into the technical visit form. Two non-identifying options selected. No form submitted.",
+    "createdAt": "2026-12-13T16:25:34+00:00",
+    "poster": "Opening frame of inside-laptop-visita.mp4."
+   },
+   "laptop-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/ captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T16:22:41.608Z"
+   },
+   "laptop-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/ captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T16:22:40.360Z"
+   },
+   "laptop-manutencao-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/pagina/manutencao-de-geradores/ captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T16:22:44.738Z"
+   },
+   "laptop-visita-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/pagina/visita-tecnica/ captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T16:22:47.827Z"
+   },
+   "phone-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/ captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T16:22:41.401Z"
+   },
+   "phone-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/ captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T16:22:40.381Z"
+   },
+   "phone-manutencao-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/pagina/manutencao-de-geradores/ captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T16:22:44.967Z"
+   },
+   "phone-visita-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/pagina/visita-tecnica/ captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T16:22:48.013Z"
+   },
+   "tablet-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/ captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T16:22:54.877Z"
+   },
+   "tablet-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/ captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T16:22:53.155Z"
+   },
+   "tablet-manutencao-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/pagina/manutencao-de-geradores/ captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T16:22:58.008Z"
+   },
+   "tablet-visita-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/pagina/visita-tecnica/ captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T16:23:00.967Z"
+   },
+   "ultrawide-home-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/ captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T16:22:55.502Z"
+   },
+   "ultrawide-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/ captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T16:22:53.715Z"
+   },
+   "ultrawide-manutencao-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/pagina/manutencao-de-geradores/ captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T16:22:58.650Z"
+   },
+   "ultrawide-visita-full.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://www.trxenergia.com.br/pagina/visita-tecnica/ captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T16:23:01.839Z"
    }
   }
  },

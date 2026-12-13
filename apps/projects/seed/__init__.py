@@ -14,19 +14,23 @@ PLAIN_FIELDS = ("code", "name", "since", "url", "repo", "host", "demo_screens", 
 
 def load(get_model: GetModel, data: dict[str, Any]) -> None:
     LayerKind = get_model("LayerKind")
-    Project = get_model("Project")
-    Skill = get_model("skills.Skill")
     kinds = {}
     for row in data["layer_kinds"]:
         kinds[row["key"]], _ = LayerKind.objects.update_or_create(
             key=row["key"], defaults={"position": row["position"], **translated(row, "name")}
         )
+    load_projects(get_model, data["projects"], kinds)
+
+
+def load_projects(get_model: GetModel, rows: list[dict[str, Any]], kinds: dict[str, Any]) -> None:
+    Project = get_model("Project")
+    Skill = get_model("skills.Skill")
     skills = {skill.key: skill for skill in Skill.objects.all()}
     try:
         SlugRedirect = get_model("SlugRedirect")
     except LookupError:  # migration 0002 runs before the table exists; 0005 loads the redirects
         SlugRedirect = None
-    for row in data["projects"]:
+    for row in rows:
         previous = row.get("previous_slugs", [])
         # A renamed project: move the existing row to its new slug instead of creating a twin.
         if previous and not Project.objects.filter(slug=row["slug"]).exists():

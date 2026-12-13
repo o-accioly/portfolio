@@ -267,6 +267,7 @@ CONTENT = {
         "runs": "Onde roda",
         "facts": "Ficha",
         "architecture": "Arquitetura",
+        "related": "Projetos relacionados",
         "explore_demo": "Ver demonstração",
         "explore_screens": "Explorar telas",
         "layers_lead": "Abra uma camada para ver como suas tecnologias trabalham juntas.",

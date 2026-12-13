@@ -1,21 +1,21 @@
 {
   "settings": 1,
   "source": "inside-laptop-atendimento.mp4",
-  "duration": 38.32,
+  "duration": 9.7,
   "poster_at": 0.0,
   "kept": [],
   "capped": [],
   "bytes": {
-    "webm": 571511,
-    "mp4": 645747,
-    "small_webm": 227155,
-    "small_mp4": 249244
+    "webm": 119678,
+    "mp4": 166205,
+    "small_webm": 49935,
+    "small_mp4": 61345
   },
   "sha256": {
-    "webm": "5003ada7b35478e4eb7fc238f1d1c558f63e9377c33f429c6b729cc0738a4095",
-    "mp4": "dbb49642da85e1381187d4497a9da0154139a7d162ee5a6a6452b99e022afeb9",
-    "small_webm": "76a13cd076909cd4ba6de6c821e06c05c0c5c3c427eb789d623e7445d9fb3e4b",
-    "small_mp4": "ee71e36b74ea012ff8c7fb14108a6cae2f62c427c70e981273c5a41480520916",
-    "poster": "0cd3dff124e3b30fd7fc39569069e36e64385893310839ec62efa7aedf0a85cd"
+    "webm": "28c02afc74ada2cc0bc566685d208a366bf7181ff4d421135c44123c8a8eb2d4",
+    "mp4": "1f1d4b99c56ba9f52f8b7cc3314e17c7750cb12a7b2ed4ffad2897c0834794c6",
+    "small_webm": "2cde02a5b47860108e7da550ed2673ebfc91a53622ec7c0651807d4ccacd7fbd",
+    "small_mp4": "7851806982d6428a9952469536fec4bad8b3cbedda9211aba817e0134790606f",
+    "poster": "9d1f65ce98fba9747576f5e5788cf7ae64b3a234f63a7be54dd23d10fa2b07bf"
   }
 }

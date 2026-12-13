@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-reuniao.mp4",
+  "duration": 6.5,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 60943,
+    "mp4": 87706,
+    "small_webm": 29041,
+    "small_mp4": 40965
+  },
+  "sha256": {
+    "webm": "93a394c6ebf2e035fa61435aa647049452baeb422116f4b19dd5a4c9afba8b3f",
+    "mp4": "415740e21d229f78a1cb5305bc352380cf2af9b842f63ad734a9fdb0308cdf17",
+    "small_webm": "e22555dc1ccaa159f4e7a241ae85db1968038641897cbfcbcdfd994889713c9c",
+    "small_mp4": "d869fa20c1fcb998c36373af198fe9ded58d5e28da49adb43fec477179145c40",
+    "poster": "36246d2b53255f20ad49bcdf020f56302e9140434c6cfbbca5dfa258313f0ff7"
+  }
+}

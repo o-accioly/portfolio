@@ -1,21 +1,21 @@
 {
   "settings": 1,
   "source": "inside-laptop-mercadolivre.mp4",
-  "duration": 31.72,
+  "duration": 9.7,
   "poster_at": 0.0,
   "kept": [],
   "capped": [],
   "bytes": {
-    "webm": 570646,
-    "mp4": 711932,
-    "small_webm": 211347,
-    "small_mp4": 254988
+    "webm": 78503,
+    "mp4": 99431,
+    "small_webm": 33748,
+    "small_mp4": 41270
   },
   "sha256": {
-    "webm": "84bc4f1aeade463517a26c1445dde48af79f44ac9e0f4702d381bc845142ae1e",
-    "mp4": "f67a22206342bb84f7b0f296d8dc724f4d546743e9c5d0983496b8879f7ff29e",
-    "small_webm": "cdc960a15efa2f3ccfd4059697b419772bac96fd140f2ce6d903f6c9e53af0ef",
-    "small_mp4": "8b5a051c55481b091b6ebe60d26be1664f70fbf43cf98fa255c8e7a44e933b90",
-    "poster": "43e70e8b075b7e08d247df6873379a0c25352116a14e9a00aa94f7be84206d73"
+    "webm": "abac279e4dfd9e99c4d70be460b2aa6eeb2ae9695351d32e45ddc72561f29173",
+    "mp4": "6b9ec3709449e5e89edda254c47900513b3a39e7b46e8a0900551713b7a55d61",
+    "small_webm": "9e32aa2dd692692b696eafa058f85e4c98dde510297fbe7001c42ed0569504e5",
+    "small_mp4": "94eac26491260b686e62b0c924397717e33129684565ecbca17530dec932c7a4",
+    "poster": "661923f1eb3bf1b0a70ebf670d42caec053f7ff9ceb857fa35a39765a4144dbf"
   }
 }

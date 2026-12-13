@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-phone-feed.mp4",
+  "duration": 11.79,
+  "poster_at": 2.1,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 143553,
+    "mp4": 316518,
+    "small_webm": 143553,
+    "small_mp4": 204572
+  },
+  "sha256": {
+    "webm": "da1f348907d99bfa4cef2f35c967765af8b784366a2bfcd6c08efe83857996c0",
+    "mp4": "e8e3aa08f9f7157658fab9de9f7a5e0f1c66fc09833829a728866c8a2318f40c",
+    "small_webm": "da1f348907d99bfa4cef2f35c967765af8b784366a2bfcd6c08efe83857996c0",
+    "small_mp4": "7efaf59505c181146a664b39f2237e7557f4818795aba6472544868c9ab08b4d",
+    "poster": "50e45a1c9b72fb957a4887620bfb261a48f1980be3dc82ebeffb15e2e31cda7f"
+  }
+}

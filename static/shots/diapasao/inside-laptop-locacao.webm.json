@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-locacao.mp4",
+  "duration": 8.85,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 93677,
+    "mp4": 131818,
+    "small_webm": 37253,
+    "small_mp4": 51246
+  },
+  "sha256": {
+    "webm": "5daa1aa89960133b3fc3d37081fe78f237c13b1a27e5899f1644332e21ff71bd",
+    "mp4": "640822fffc7c097684dcf9a5ee06253b3e82c820a4db0a1c22088f94a31af092",
+    "small_webm": "30e84e54a8165f018927c19f8e3d5291e5c8b52629d7397295423dece76398d6",
+    "small_mp4": "3765406226ce9f27ec86b131359d50048283c1e7fd497f7d5db7e742b232b03e",
+    "poster": "0bfbb9740117ae54d67caba26d33dc224250487306386b6491b39d03e11fe153"
+  }
+}

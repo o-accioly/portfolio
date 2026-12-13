@@ -11,6 +11,12 @@ from apps.site import pages, seo
 from . import selectors
 from .devices import DEFAULT_DEVICE
 
+# These products share a portal or a storefront engine. Resolve siblings from the published catalogue.
+PRODUCT_FAMILIES = (
+    ("kayamind", "kaya-flash", "kayadoc", "kayaeducation", "kaya-board"),
+    ("diapasao", "trx-energia", "explorando-gramado"),
+)
+
 
 @require_safe
 def projects_index(request: HttpRequest) -> HttpResponse:
@@ -68,6 +74,7 @@ def project_detail(request: HttpRequest, slug: str) -> HttpResponse:
     content, language, image = pages.start(slug)
     projects = selectors.project_cards()
     index = next(i for i, p in enumerate(projects) if p["slug"] == slug)
+    siblings = next((family for family in PRODUCT_FAMILIES if slug in family), ())
     text = project["text"]
     title = content["meta"]["project_title"].format(name=project["name"], kind=text["kind"])
     description = content["meta"]["project_description"].format(tagline=text["tagline"], role=text["role"])
@@ -78,6 +85,7 @@ def project_detail(request: HttpRequest, slug: str) -> HttpResponse:
         "current_device": DEFAULT_DEVICE,
         "devices": pages.device_options(content),
         "stage_data": selectors.stage_data([project], content["hero"]["no_page"], content["hero"]["open"]),
+        "related": [p for p in projects if p["slug"] != slug and p["slug"] in siblings],
         "previous": projects[index - 1],
         "next": projects[(index + 1) % len(projects)],
         "page_title": title,
