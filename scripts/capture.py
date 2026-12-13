@@ -50,9 +50,11 @@ SITES: dict[str, dict[str, str]] = {
     },
     "kayadoc": {
         "home": "https://kayadoc.com.br/",
-        "funcionalidades": "https://kayadoc.com.br/funcionalidades/",
+        "funcionalidades": "https://kayadoc.com.br/recursos/",
         "planos": "https://kayadoc.com.br/planos/",
     },
+    "kaya-board": {"home": "https://kayabiz.com/"},
+    "kayaeducation": {"home": "https://kayaeducation.com.br/"},
     "kayamind": {
         "home": "https://kayamind.com/",
         "relatorios": "https://kayamind.com/relatorios/",
@@ -80,8 +82,8 @@ SITES: dict[str, dict[str, str]] = {
 # Their screens come from local demonstrations with fictional companies (docs/content.md).
 DEMO_ORDER: dict[str, list[str]] = {
     "desbravador": ["home", "extrator", "execucoes", "dados", "caixa-de-entrada", "assistente"],
-    "kaya-board": ["home", "ambiente", "precos", "console", "eventos"],
-    "kayaeducation": ["home", "aula", "trilha", "painel", "engajamento", "conteudo"],
+    "kaya-board": ["home", "panorama", "ambiente", "precos", "console", "eventos"],
+    "kayaeducation": ["home", "aluno", "aula", "trilha", "painel", "engajamento", "conteudo"],
     "sabo": ["home", "consultas", "custo"],
     "standup": ["home", "operacional", "daily", "ata"],
     "zipzap": ["home", "conversas", "instancia", "webhooks"],
@@ -90,6 +92,7 @@ DEMO_ORDER: dict[str, list[str]] = {
 # Order of the "inside" gallery (recordings and stills); names not listed follow, alphabetically.
 INSIDE_ORDER: dict[str, list[str]] = {
     "kaya-board": ["landing", "painel", "filtro", "backstage"],
+    "kayaeducation": ["landing", "aula"],
 }
 
 # Per project, what a capture leaves out or settles first: `capture_sites/<slug>.css` is injected
@@ -144,6 +147,7 @@ REJECT_LABELS = (
     "Rejeitar",
     "Rejeitar todos",
     "Apenas necessários",
+    "Só os necessários",
     "Somente necessários",
     "Apenas essenciais",
     "Somente essenciais",

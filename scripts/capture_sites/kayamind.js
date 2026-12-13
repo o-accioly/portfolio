@@ -1,14 +1,10 @@
 (name) => {
-  // The latest blog posts carry news photos of real people (crowds, group shots) and celebrity names.
-  const heading = [...document.querySelectorAll('h1, h2, h3')].find(h => /últimas publicações/i.test(h.innerText));
-  const section = heading && heading.closest('.elementor-top-section, section');
-  if (!section) return 'no blog section';
-  const hidden = [section];
-  let next = section.nextElementSibling;
-  while (next && !/\S/.test(next.innerText.replace(/\s+/g, '')) === false && next.querySelector('article, .elementor-post, .elementor-posts-container, [class*="loop"], [class*="post"]') && hidden.length < 3) {
-    hidden.push(next);
-    next = next.nextElementSibling;
+  // End the public home tour after the product directory, before the news and recipe feeds.
+  if (name !== "home") return;
+  const directory = document.getElementById("frentes");
+  if (!directory) return;
+  for (let next = directory.nextElementSibling; next; next = next.nextElementSibling) {
+    next.style.display = "none";
   }
-  hidden.forEach(el => el.style.setProperty('display', 'none', 'important'));
-  return hidden.map(el => el.className.slice(0, 60) + ' :: ' + el.innerText.replace(/\s+/g, ' ').slice(0, 80));
+  document.querySelector("footer")?.style.setProperty("display", "none");
 }

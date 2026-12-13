@@ -19,3 +19,15 @@ class DetailPageTests(TestCase):
         for label, value in facts:
             self.assertContains(response, label)
             self.assertContains(response, value)
+
+    def test_catalog_links_to_architecture_and_gallery_opens_each_device(self) -> None:
+        detail_url = "/en/projects/diapasao/"
+        self.assertContains(self.client.get("/en/projects/"), f'href="{detail_url}#architecture"')
+        response = self.client.get(detail_url)
+        for section in ("screens", "inside", "architecture"):
+            self.assertContains(response, f'href="#{section}"')
+            self.assertContains(response, f'id="{section}"', count=1)
+        cover = response.context["project"]["pairs"][0]
+        for device in ("large", "phone"):
+            # Both the device mockup and its caption lead to that device's own full capture.
+            self.assertContains(response, f'href="{cover[device].full}"', count=2)

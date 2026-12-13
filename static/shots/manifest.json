@@ -1323,7 +1323,7 @@
     "desktop": {
      "full": [
       1600,
-      1114
+      4500
      ],
      "top": [
       1920,
@@ -1333,7 +1333,7 @@
     "laptop": {
      "full": [
       1440,
-      1337
+      4500
      ],
      "top": [
       1440,
@@ -1343,7 +1343,7 @@
     "phone": {
      "full": [
       390,
-      1626
+      4220
      ],
      "top": [
       585,
@@ -1353,7 +1353,7 @@
     "tablet": {
      "full": [
       820,
-      1552
+      5900
      ],
      "top": [
       1230,
@@ -1363,11 +1363,43 @@
     "ultrawide": {
      "full": [
       1600,
-      836
+      3375
      ],
      "top": [
       2560,
       1080
+     ]
+    }
+   },
+   "panorama": {
+    "desktop": {
+     "full": [
+      1600,
+      1114
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      1337
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      1626
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      1552
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      836
      ]
     }
    },
@@ -1515,12 +1547,12 @@
      "small_webm": "inside-laptop-landing.small.webm",
      "small_mp4": "inside-laptop-landing.small.mp4",
      "bytes": {
-      "webm": 477404,
-      "mp4": 590862,
-      "small_webm": 209909,
-      "small_mp4": 185957
+      "webm": 360515,
+      "mp4": 366475,
+      "small_webm": 160522,
+      "small_mp4": 141949
      },
-     "duration": 14.08
+     "duration": 10.8
     }
    },
    {
@@ -1537,12 +1569,12 @@
      "small_webm": "inside-laptop-painel.small.webm",
      "small_mp4": "inside-laptop-painel.small.mp4",
      "bytes": {
-      "webm": 153984,
-      "mp4": 260052,
-      "small_webm": 70536,
-      "small_mp4": 88663
+      "webm": 338543,
+      "mp4": 337052,
+      "small_webm": 137891,
+      "small_mp4": 123062
      },
-     "duration": 15.0
+     "duration": 17.6
     }
    },
    {
@@ -1559,12 +1591,12 @@
      "small_webm": "inside-laptop-filtro.small.webm",
      "small_mp4": "inside-laptop-filtro.small.mp4",
      "bytes": {
-      "webm": 134462,
-      "mp4": 172270,
-      "small_webm": 60512,
-      "small_mp4": 73270
+      "webm": 274668,
+      "mp4": 242945,
+      "small_webm": 112403,
+      "small_mp4": 99017
      },
-     "duration": 12.64
+     "duration": 15.24
     }
    },
    {
@@ -1581,12 +1613,12 @@
      "small_webm": "inside-laptop-backstage.small.webm",
      "small_mp4": "inside-laptop-backstage.small.mp4",
      "bytes": {
-      "webm": 254710,
-      "mp4": 492855,
-      "small_webm": 106784,
-      "small_mp4": 156286
+      "webm": 619450,
+      "mp4": 558904,
+      "small_webm": 232162,
+      "small_mp4": 212240
      },
-     "duration": 20.0
+     "duration": 22.6
     }
    }
   ],
@@ -1604,36 +1636,40 @@
     "createdAt": "2026-12-04T13:10:08.341Z"
    },
    "desktop-home-full.webp": {
-    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the desktop viewport.",
-    "createdAt": "2026-12-04T13:08:02.373Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayabiz.com/ captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T15:27:48.728Z"
    },
    "desktop-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayabiz.com/ captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T15:27:47.409Z"
+   },
+   "desktop-panorama-full.webp": {
     "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the desktop viewport.",
-    "createdAt": "2026-12-04T13:08:02.037Z"
+    "createdAt": "2026-12-04T13:08:02.373Z"
    },
    "desktop-precos-full.webp": {
     "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/acompanhamento-precos/?p=hist-preco captured on 2026-12-04 at the desktop viewport.",
     "createdAt": "2026-12-04T13:08:06.952Z"
    },
    "inside-laptop-backstage.webp": {
-    "prompt": "Sourced, not generated: a screen recording of the Kaya Board backstage running locally from its repository on an empty database with only fictional brands, people and events seeded for this capture (the people online are throwaway browser sessions of fictional users kept open during the recording), recorded on 2026-12-04 at 1280x800.",
-    "createdAt": "2026-12-04T13:11:54.622Z",
-    "poster": "Frame at 0.0 s of the recording inside-laptop-backstage.mp4, taken by scripts/compress_media.py."
+    "prompt": "Edited tour. Opening view captured on the current public home at https://kayabiz.com/ on 2026-12-13. The following segment retains the original demo footage. Original capture note: Sourced, not generated: a screen recording of the Kaya Board backstage running locally from its repository on an empty database with only fictional brands, people and events seeded for this capture (the people online are throwaway browser sessions of fictional users kept open during the recording), recorded on 2026-12-04 at 1280x800.",
+    "createdAt": "2026-12-13T15:34:00.367Z",
+    "poster": "Opening frame (0.0 s) of inside-laptop-backstage.mp4."
    },
    "inside-laptop-filtro.webp": {
-    "prompt": "Sourced, not generated: poster frame of a screen recording of the Kaya Board running locally from its repository on an empty database with only fictional brands, people and events seeded for this capture; panel data are the repository's synthetic samples with brand and company names replaced by invented ones, recorded on 2026-12-03 at 1280x800.",
-    "createdAt": "2026-12-03T05:36:16.113Z",
-    "poster": "Frame at 0.0 s of the recording inside-laptop-filtro.webm, taken by scripts/compress_media.py."
+    "prompt": "Edited tour. Opening view captured on the current public home at https://kayabiz.com/ on 2026-12-13. The following segment retains the original demo footage. Original capture note: Sourced, not generated: poster frame of a screen recording of the Kaya Board running locally from its repository on an empty database with only fictional brands, people and events seeded for this capture; panel data are the repository's synthetic samples with brand and company names replaced by invented ones, recorded on 2026-12-03 at 1280x800.",
+    "createdAt": "2026-12-13T15:34:00.365Z",
+    "poster": "Opening frame (0.0 s) of inside-laptop-filtro.mp4."
    },
    "inside-laptop-landing.webp": {
-    "prompt": "Sourced, not generated: poster frame of a screen recording of the public landing https://kayabiz.com/ (customer names hidden), recorded on 2026-12-03 at 1280x800.",
-    "createdAt": "2026-12-03T05:37:17.229Z",
-    "poster": "Frame at 0.0 s of the recording inside-laptop-landing.mp4, taken by scripts/compress_media.py."
+    "prompt": "Screen recording of the public home at https://kayabiz.com/, captured in a clean browser session at 1280 \u00d7 800.",
+    "createdAt": "2026-12-13T15:35:19.743Z",
+    "poster": "Opening frame (0.0 s) of inside-laptop-landing.mp4."
    },
    "inside-laptop-painel.webp": {
-    "prompt": "Sourced, not generated: poster frame of a screen recording of the Kaya Board running locally from its repository on an empty database with only fictional brands, people and events seeded for this capture; panel data are the repository's synthetic samples with brand and company names replaced by invented ones, recorded on 2026-12-03 at 1280x800.",
-    "createdAt": "2026-12-03T05:37:38.564Z",
-    "poster": "Frame at 0.0 s of the recording inside-laptop-painel.webm, taken by scripts/compress_media.py."
+    "prompt": "Edited tour. Opening view captured on the current public home at https://kayabiz.com/ on 2026-12-13. The following segment retains the original demo footage. Original capture note: Sourced, not generated: poster frame of a screen recording of the Kaya Board running locally from its repository on an empty database with only fictional brands, people and events seeded for this capture; panel data are the repository's synthetic samples with brand and company names replaced by invented ones, recorded on 2026-12-03 at 1280x800.",
+    "createdAt": "2026-12-13T15:34:00.364Z",
+    "poster": "Opening frame (0.0 s) of inside-laptop-painel.mp4."
    },
    "laptop-ambiente-full.webp": {
     "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/ captured on 2026-12-04 at the laptop viewport.",
@@ -1648,12 +1684,16 @@
     "createdAt": "2026-12-04T13:10:15.478Z"
    },
    "laptop-home-full.webp": {
-    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the laptop viewport.",
-    "createdAt": "2026-12-04T13:08:10.554Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayabiz.com/ captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T15:27:53.932Z"
    },
    "laptop-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayabiz.com/ captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T15:27:53.041Z"
+   },
+   "laptop-panorama-full.webp": {
     "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the laptop viewport.",
-    "createdAt": "2026-12-04T13:08:10.290Z"
+    "createdAt": "2026-12-04T13:08:10.554Z"
    },
    "laptop-precos-full.webp": {
     "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/acompanhamento-precos/?p=hist-preco captured on 2026-12-04 at the laptop viewport.",
@@ -1672,12 +1712,16 @@
     "createdAt": "2026-12-04T13:10:32.777Z"
    },
    "phone-home-full.webp": {
-    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the phone viewport.",
-    "createdAt": "2026-12-04T13:08:31.253Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayabiz.com/ captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T15:28:05.342Z"
    },
    "phone-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayabiz.com/ captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T15:28:04.460Z"
+   },
+   "phone-panorama-full.webp": {
     "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the phone viewport.",
-    "createdAt": "2026-12-04T13:08:30.035Z"
+    "createdAt": "2026-12-04T13:08:31.253Z"
    },
    "phone-precos-full.webp": {
     "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/acompanhamento-precos/?p=hist-preco captured on 2026-12-04 at the phone viewport.",
@@ -1696,12 +1740,16 @@
     "createdAt": "2026-12-04T13:10:24.199Z"
    },
    "tablet-home-full.webp": {
-    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the tablet viewport.",
-    "createdAt": "2026-12-04T13:08:19.352Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayabiz.com/ captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T15:27:59.940Z"
    },
    "tablet-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayabiz.com/ captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T15:27:58.550Z"
+   },
+   "tablet-panorama-full.webp": {
     "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the tablet viewport.",
-    "createdAt": "2026-12-04T13:08:18.203Z"
+    "createdAt": "2026-12-04T13:08:19.352Z"
    },
    "tablet-precos-full.webp": {
     "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/acompanhamento-precos/?p=hist-preco captured on 2026-12-04 at the tablet viewport.",
@@ -1720,12 +1768,16 @@
     "createdAt": "2026-12-04T13:10:02.075Z"
    },
    "ultrawide-home-full.webp": {
-    "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the ultrawide viewport.",
-    "createdAt": "2026-12-04T13:07:54.325Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayabiz.com/ captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T15:27:42.973Z"
    },
    "ultrawide-home.webp": {
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayabiz.com/ captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T15:27:41.594Z"
+   },
+   "ultrawide-panorama-full.webp": {
     "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/panorama-mercado/?p=pac-overview captured on 2026-12-04 at the ultrawide viewport.",
-    "createdAt": "2026-12-04T13:07:53.954Z"
+    "createdAt": "2026-12-04T13:07:54.325Z"
    },
    "ultrawide-precos-full.webp": {
     "prompt": "Sourced, not generated: Kaya Board running locally from its repository (main, 2026-12-04) on an empty database, showing only fictional brands, people, usage events, Sabo questions and dashboard errors seeded for this capture; the panel data are the repository's synthetic sample files with every brand, company and source renamed to invented names. Page http://127.0.0.1:8187/vale-sereno/acompanhamento-precos/?p=hist-preco captured on 2026-12-04 at the ultrawide viewport.",
@@ -1739,7 +1791,7 @@
     "desktop": {
      "full": [
       1600,
-      3328
+      4500
      ],
      "top": [
       1920,
@@ -1749,7 +1801,7 @@
     "laptop": {
      "full": [
       1440,
-      3358
+      4500
      ],
      "top": [
       1440,
@@ -1769,7 +1821,7 @@
     "tablet": {
      "full": [
       820,
-      4309
+      5900
      ],
      "top": [
       1230,
@@ -1779,7 +1831,7 @@
     "ultrawide": {
      "full": [
       1600,
-      2496
+      3375
      ],
      "top": [
       2560,
@@ -1852,91 +1904,115 @@
     }
    }
   },
-  "inside": [],
+  "inside": [
+   {
+    "file": "inside-laptop-landing.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "landing",
+    "video": {
+     "webm": "inside-laptop-landing.webm",
+     "mp4": "inside-laptop-landing.mp4",
+     "small_webm": "inside-laptop-landing.small.webm",
+     "small_mp4": "inside-laptop-landing.small.mp4",
+     "bytes": {
+      "webm": 227017,
+      "mp4": 328147,
+      "small_webm": 93627,
+      "small_mp4": 113621
+     },
+     "duration": 9.15
+    }
+   }
+  ],
   "sources": {
    "desktop-funcionalidades-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/funcionalidades/ captured on 2026-11-21 by scripts/capture.py at the desktop viewport.",
-    "createdAt": "2026-11-21T05:40:58.311Z"
+    "prompt": "Sourced, not generated: Kaya Doc public funcionalidades page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T15:32:51.926Z"
    },
    "desktop-home-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the desktop viewport.",
-    "createdAt": "2026-11-21T05:28:20.187Z",
-    "edited": "2026-12-04: the testimonials band (named doctors with photos) was cut out of the capture."
+    "prompt": "Sourced, not generated: Kaya Doc public home page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T15:32:47.557Z"
    },
    "desktop-home.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the desktop viewport.",
-    "createdAt": "2026-11-21T05:28:20.205Z"
+    "prompt": "Sourced, not generated: Kaya Doc public home page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T15:32:45.844Z"
    },
    "desktop-planos-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/planos/ captured on 2026-11-21 by scripts/capture.py at the desktop viewport.",
-    "createdAt": "2026-11-21T05:40:58.322Z"
+    "prompt": "Sourced, not generated: Kaya Doc public planos page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T15:32:56.579Z"
+   },
+   "inside-laptop-landing.webp": {
+    "prompt": "Screen recording of the local render of the public Kaya Doc home from the official repository at 1755ed1 with an isolated demo database, captured in a clean browser session at 1280 \u00d7 800.",
+    "createdAt": "2026-12-13T15:35:19.748Z",
+    "poster": "Opening frame (0.0 s) of inside-laptop-landing.mp4."
    },
    "laptop-funcionalidades-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/funcionalidades/ captured on 2026-11-21 by scripts/capture.py at the laptop viewport.",
-    "createdAt": "2026-11-21T05:40:58.333Z"
+    "prompt": "Sourced, not generated: Kaya Doc public funcionalidades page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T15:32:51.250Z"
    },
    "laptop-home-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the laptop viewport.",
-    "createdAt": "2026-11-21T05:28:20.223Z",
-    "edited": "2026-12-04: the testimonials band (named doctors with photos) was cut out of the capture; the video block, captured black, too."
+    "prompt": "Sourced, not generated: Kaya Doc public home page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T15:32:47.018Z"
    },
    "laptop-home.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the laptop viewport.",
-    "createdAt": "2026-11-21T05:28:20.243Z"
+    "prompt": "Sourced, not generated: Kaya Doc public home page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T15:32:45.787Z"
    },
    "laptop-planos-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/planos/ captured on 2026-11-21 by scripts/capture.py at the laptop viewport.",
-    "createdAt": "2026-11-21T05:40:58.345Z"
+    "prompt": "Sourced, not generated: Kaya Doc public planos page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T15:32:55.608Z"
    },
    "phone-funcionalidades-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/funcionalidades/ captured on 2026-11-21 by scripts/capture.py at the phone viewport.",
-    "createdAt": "2026-11-21T05:40:58.358Z"
+    "prompt": "Sourced, not generated: Kaya Doc public funcionalidades page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T15:32:50.813Z"
    },
    "phone-home-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the phone viewport.",
-    "createdAt": "2026-11-21T05:28:20.263Z"
+    "prompt": "Sourced, not generated: Kaya Doc public home page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T15:32:46.781Z"
    },
    "phone-home.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the phone viewport.",
-    "createdAt": "2026-11-21T05:28:20.280Z"
+    "prompt": "Sourced, not generated: Kaya Doc public home page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T15:32:45.823Z"
    },
    "phone-planos-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/planos/ captured on 2026-11-21 by scripts/capture.py at the phone viewport.",
-    "createdAt": "2026-11-21T05:40:58.370Z"
+    "prompt": "Sourced, not generated: Kaya Doc public planos page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T15:32:55.041Z"
    },
    "tablet-funcionalidades-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/funcionalidades/ captured on 2026-11-21 by scripts/capture.py at the tablet viewport.",
-    "createdAt": "2026-11-21T05:40:58.383Z"
+    "prompt": "Sourced, not generated: Kaya Doc public funcionalidades page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T15:33:07.843Z"
    },
    "tablet-home-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the tablet viewport.",
-    "createdAt": "2026-11-21T05:28:20.296Z",
-    "edited": "2026-12-04: the testimonials band (named doctors with photos) was cut out of the capture."
+    "prompt": "Sourced, not generated: Kaya Doc public home page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T15:33:03.340Z"
    },
    "tablet-home.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the tablet viewport.",
-    "createdAt": "2026-11-21T05:28:20.312Z"
+    "prompt": "Sourced, not generated: Kaya Doc public home page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T15:33:01.934Z"
    },
    "tablet-planos-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/planos/ captured on 2026-11-21 by scripts/capture.py at the tablet viewport.",
-    "createdAt": "2026-11-21T05:40:58.396Z"
+    "prompt": "Sourced, not generated: Kaya Doc public planos page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T15:33:12.102Z"
    },
    "ultrawide-funcionalidades-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/funcionalidades/ captured on 2026-11-21 by scripts/capture.py at the ultrawide viewport.",
-    "createdAt": "2026-11-21T05:40:58.408Z"
+    "prompt": "Sourced, not generated: Kaya Doc public funcionalidades page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T15:33:08.222Z"
    },
    "ultrawide-home-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the ultrawide viewport.",
-    "createdAt": "2026-11-21T05:28:20.327Z",
-    "edited": "2026-12-04: the testimonials band (named doctors with photos) was cut out of the capture."
+    "prompt": "Sourced, not generated: Kaya Doc public home page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T15:33:04.194Z"
    },
    "ultrawide-home.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/ captured on 2026-11-21 by scripts/capture.py at the ultrawide viewport.",
-    "createdAt": "2026-11-21T05:28:20.346Z"
+    "prompt": "Sourced, not generated: Kaya Doc public home page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T15:33:02.681Z"
    },
    "ultrawide-planos-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayadoc.com.br/planos/ captured on 2026-11-21 by scripts/capture.py at the ultrawide viewport.",
-    "createdAt": "2026-11-21T05:40:58.420Z"
+    "prompt": "Sourced, not generated: Kaya Doc public planos page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T15:33:12.571Z"
    }
   }
  },
@@ -1946,7 +2022,7 @@
     "desktop": {
      "full": [
       1600,
-      2018
+      4500
      ],
      "top": [
       1920,
@@ -1956,7 +2032,7 @@
     "laptop": {
      "full": [
       1440,
-      2422
+      4500
      ],
      "top": [
       1440,
@@ -1976,7 +2052,7 @@
     "tablet": {
      "full": [
       820,
-      2950
+      5900
      ],
      "top": [
       1230,
@@ -1986,11 +2062,43 @@
     "ultrawide": {
      "full": [
       1600,
-      1514
+      3375
      ],
      "top": [
       2560,
       1080
+     ]
+    }
+   },
+   "aluno": {
+    "desktop": {
+     "full": [
+      1600,
+      2018
+     ]
+    },
+    "laptop": {
+     "full": [
+      1440,
+      2422
+     ]
+    },
+    "phone": {
+     "full": [
+      390,
+      4220
+     ]
+    },
+    "tablet": {
+     "full": [
+      820,
+      2950
+     ]
+    },
+    "ultrawide": {
+     "full": [
+      1600,
+      1514
      ]
     }
    },
@@ -2157,6 +2265,28 @@
   },
   "inside": [
    {
+    "file": "inside-laptop-landing.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "landing",
+    "video": {
+     "webm": "inside-laptop-landing.webm",
+     "mp4": "inside-laptop-landing.mp4",
+     "small_webm": "inside-laptop-landing.small.webm",
+     "small_mp4": "inside-laptop-landing.small.mp4",
+     "bytes": {
+      "webm": 412922,
+      "mp4": 482975,
+      "small_webm": 159659,
+      "small_mp4": 171625
+     },
+     "duration": 10.7
+    }
+   },
+   {
     "file": "inside-laptop-aula.webp",
     "size": [
      1280,
@@ -2170,16 +2300,20 @@
      "small_webm": "inside-laptop-aula.small.webm",
      "small_mp4": "inside-laptop-aula.small.mp4",
      "bytes": {
-      "webm": 576348,
-      "mp4": 707374,
-      "small_webm": 231895,
-      "small_mp4": 266237
+      "webm": 979879,
+      "mp4": 771249,
+      "small_webm": 382429,
+      "small_mp4": 300899
      },
-     "duration": 28.44
+     "duration": 31.04
     }
    }
   ],
   "sources": {
+   "desktop-aluno-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the desktop viewport.",
+    "createdAt": "2026-12-04T12:33:51.173Z"
+   },
    "desktop-aula-full.webp": {
     "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/aulas/7e4e5d6a-d1e9-40d4-8631-41a53beee349/ captured on 2026-12-04 at the desktop viewport.",
     "createdAt": "2026-12-04T12:34:01.372Z"
@@ -2193,12 +2327,12 @@
     "createdAt": "2026-12-04T12:42:03.429Z"
    },
    "desktop-home-full.webp": {
-    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the desktop viewport.",
-    "createdAt": "2026-12-04T12:33:51.173Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayaeducation.com.br/ captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T15:28:38.587Z"
    },
    "desktop-home.webp": {
-    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the desktop viewport.",
-    "createdAt": "2026-12-04T12:33:50.353Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayaeducation.com.br/ captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T15:28:37.023Z"
    },
    "desktop-painel-full.webp": {
     "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/ captured on 2026-12-04 at the desktop viewport.",
@@ -2209,9 +2343,18 @@
     "createdAt": "2026-12-04T12:33:55.714Z"
    },
    "inside-laptop-aula.webp": {
-    "prompt": "Sourced, not generated: a screen recording of KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' seeded for this capture: a student opens a course, reads a lesson and marks it complete, recorded on 2026-12-04 at 1280x800.",
-    "createdAt": "2026-12-04T12:44:57.902Z",
-    "poster": "Frame at 0.0 s of the recording inside-laptop-aula.mp4, taken by scripts/compress_media.py."
+    "prompt": "Edited tour. Opening view captured on the current public home at https://kayaeducation.com.br/ on 2026-12-13. The following segment retains the original demo footage. Original capture note: Sourced, not generated: a screen recording of KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' seeded for this capture: a student opens a course, reads a lesson and marks it complete, recorded on 2026-12-04 at 1280x800.",
+    "createdAt": "2026-12-13T15:34:00.368Z",
+    "poster": "Opening frame (0.0 s) of inside-laptop-aula.mp4."
+   },
+   "inside-laptop-landing.webp": {
+    "prompt": "Screen recording of the public home at https://kayaeducation.com.br/, captured in a clean browser session at 1280 \u00d7 800.",
+    "createdAt": "2026-12-13T15:35:19.747Z",
+    "poster": "Opening frame (0.0 s) of inside-laptop-landing.mp4."
+   },
+   "laptop-aluno-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the laptop viewport.",
+    "createdAt": "2026-12-04T12:34:07.076Z"
    },
    "laptop-aula-full.webp": {
     "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/aulas/7e4e5d6a-d1e9-40d4-8631-41a53beee349/ captured on 2026-12-04 at the laptop viewport.",
@@ -2226,12 +2369,12 @@
     "createdAt": "2026-12-04T12:42:19.824Z"
    },
    "laptop-home-full.webp": {
-    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the laptop viewport.",
-    "createdAt": "2026-12-04T12:34:07.076Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayaeducation.com.br/ captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T15:28:54.322Z"
    },
    "laptop-home.webp": {
-    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the laptop viewport.",
-    "createdAt": "2026-12-04T12:34:06.524Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayaeducation.com.br/ captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T15:28:53.108Z"
    },
    "laptop-painel-full.webp": {
     "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/ captured on 2026-12-04 at the laptop viewport.",
@@ -2240,6 +2383,10 @@
    "laptop-trilha-full.webp": {
     "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/trilhas/prescricao-de-exercicio-fisico/ captured on 2026-12-04 at the laptop viewport.",
     "createdAt": "2026-12-04T12:34:11.565Z"
+   },
+   "phone-aluno-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the phone viewport.",
+    "createdAt": "2026-12-04T12:34:46.768Z"
    },
    "phone-aula-full.webp": {
     "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/aulas/7e4e5d6a-d1e9-40d4-8631-41a53beee349/ captured on 2026-12-04 at the phone viewport.",
@@ -2254,12 +2401,12 @@
     "createdAt": "2026-12-04T12:42:58.953Z"
    },
    "phone-home-full.webp": {
-    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the phone viewport.",
-    "createdAt": "2026-12-04T12:34:46.768Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayaeducation.com.br/ captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T15:29:28.743Z"
    },
    "phone-home.webp": {
-    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the phone viewport.",
-    "createdAt": "2026-12-04T12:34:44.505Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayaeducation.com.br/ captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T15:29:27.713Z"
    },
    "phone-painel-full.webp": {
     "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/ captured on 2026-12-04 at the phone viewport, clamped to the device width because the page overflows it.",
@@ -2268,6 +2415,10 @@
    "phone-trilha-full.webp": {
     "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/trilhas/prescricao-de-exercicio-fisico/ captured on 2026-12-04 at the phone viewport.",
     "createdAt": "2026-12-04T12:34:53.179Z"
+   },
+   "tablet-aluno-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the tablet viewport.",
+    "createdAt": "2026-12-04T12:34:25.415Z"
    },
    "tablet-aula-full.webp": {
     "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/aulas/7e4e5d6a-d1e9-40d4-8631-41a53beee349/ captured on 2026-12-04 at the tablet viewport.",
@@ -2282,12 +2433,12 @@
     "createdAt": "2026-12-04T12:42:38.799Z"
    },
    "tablet-home-full.webp": {
-    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the tablet viewport.",
-    "createdAt": "2026-12-04T12:34:25.415Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayaeducation.com.br/ captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T15:29:12.471Z"
    },
    "tablet-home.webp": {
-    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the tablet viewport.",
-    "createdAt": "2026-12-04T12:34:23.542Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayaeducation.com.br/ captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T15:29:09.796Z"
    },
    "tablet-painel-full.webp": {
     "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/ captured on 2026-12-04 at the tablet viewport.",
@@ -2296,6 +2447,10 @@
    "tablet-trilha-full.webp": {
     "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/trilhas/prescricao-de-exercicio-fisico/ captured on 2026-12-04 at the tablet viewport.",
     "createdAt": "2026-12-04T12:34:30.899Z"
+   },
+   "ultrawide-aluno-full.webp": {
+    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the ultrawide viewport.",
+    "createdAt": "2026-12-04T12:33:33.881Z"
    },
    "ultrawide-aula-full.webp": {
     "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/aulas/7e4e5d6a-d1e9-40d4-8631-41a53beee349/ captured on 2026-12-04 at the ultrawide viewport.",
@@ -2310,12 +2465,12 @@
     "createdAt": "2026-12-04T12:41:45.981Z"
    },
    "ultrawide-home-full.webp": {
-    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the ultrawide viewport.",
-    "createdAt": "2026-12-04T12:33:33.881Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayaeducation.com.br/ captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T15:28:22.413Z"
    },
    "ultrawide-home.webp": {
-    "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/ captured on 2026-12-04 at the ultrawide viewport.",
-    "createdAt": "2026-12-04T12:33:32.961Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayaeducation.com.br/ captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T15:28:20.628Z"
    },
    "ultrawide-painel-full.webp": {
     "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/painel/ captured on 2026-12-04 at the ultrawide viewport.",
@@ -2333,7 +2488,7 @@
     "desktop": {
      "full": [
       1600,
-      2225
+      2043
      ],
      "top": [
       1920,
@@ -2343,7 +2498,7 @@
     "laptop": {
      "full": [
       1440,
-      2644
+      2452
      ],
      "top": [
       1440,
@@ -2353,7 +2508,7 @@
     "phone": {
      "full": [
       390,
-      3645
+      3910
      ],
      "top": [
       585,
@@ -2363,7 +2518,7 @@
     "tablet": {
      "full": [
       820,
-      3120
+      2960
      ],
      "top": [
       1230,
@@ -2373,7 +2528,7 @@
     "ultrawide": {
      "full": [
       1600,
-      1710
+      1532
      ],
      "top": [
       2560,
@@ -2414,67 +2569,95 @@
     }
    }
   },
-  "inside": [],
+  "inside": [
+   {
+    "file": "inside-laptop-landing.webp",
+    "size": [
+     1280,
+     800
+    ],
+    "device": "laptop",
+    "name": "landing",
+    "video": {
+     "webm": "inside-laptop-landing.webm",
+     "mp4": "inside-laptop-landing.mp4",
+     "small_webm": "inside-laptop-landing.small.webm",
+     "small_mp4": "inside-laptop-landing.small.mp4",
+     "bytes": {
+      "webm": 231029,
+      "mp4": 419248,
+      "small_webm": 130993,
+      "small_mp4": 150941
+     },
+     "duration": 10.7
+    }
+   }
+  ],
   "sources": {
    "desktop-home-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the desktop viewport.",
-    "createdAt": "2026-12-04T12:29:08.880Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T15:30:50.910Z"
    },
    "desktop-home.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the desktop viewport.",
-    "createdAt": "2026-12-04T12:29:07.567Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T15:30:50.166Z"
    },
    "desktop-relatorios-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/relatorios/ captured on 2026-12-04 at the desktop viewport.",
-    "createdAt": "2026-12-04T12:29:18.059Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/relatorios/ captured on 2026-12-13 at the desktop viewport.",
+    "createdAt": "2026-12-13T15:30:57.586Z"
+   },
+   "inside-laptop-landing.webp": {
+    "prompt": "Screen recording of the public home at https://kayamind.com/, captured in a clean browser session at 1280 \u00d7 800.",
+    "createdAt": "2026-12-13T15:35:19.746Z",
+    "poster": "Opening frame (0.0 s) of inside-laptop-landing.mp4."
    },
    "laptop-home-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the laptop viewport.",
-    "createdAt": "2026-12-04T12:29:25.924Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T15:31:05.728Z"
    },
    "laptop-home.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the laptop viewport.",
-    "createdAt": "2026-12-04T12:29:24.809Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T15:31:05.091Z"
    },
    "laptop-relatorios-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/relatorios/ captured on 2026-12-04 at the laptop viewport.",
-    "createdAt": "2026-12-04T12:29:32.650Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/relatorios/ captured on 2026-12-13 at the laptop viewport.",
+    "createdAt": "2026-12-13T15:31:12.055Z"
    },
    "phone-home-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the phone viewport.",
-    "createdAt": "2026-12-04T12:29:58.272Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T15:31:33.687Z"
    },
    "phone-home.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the phone viewport.",
-    "createdAt": "2026-12-04T12:29:57.002Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T15:31:32.842Z"
    },
    "phone-relatorios-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/relatorios/ captured on 2026-12-04 at the phone viewport.",
-    "createdAt": "2026-12-04T12:30:05.165Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/relatorios/ captured on 2026-12-13 at the phone viewport.",
+    "createdAt": "2026-12-13T15:31:39.778Z"
    },
    "tablet-home-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the tablet viewport.",
-    "createdAt": "2026-12-04T12:29:41.416Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T15:31:18.882Z"
    },
    "tablet-home.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the tablet viewport.",
-    "createdAt": "2026-12-04T12:29:39.904Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T15:31:18.042Z"
    },
    "tablet-relatorios-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/relatorios/ captured on 2026-12-04 at the tablet viewport.",
-    "createdAt": "2026-12-04T12:29:48.878Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/relatorios/ captured on 2026-12-13 at the tablet viewport.",
+    "createdAt": "2026-12-13T15:31:25.448Z"
    },
    "ultrawide-home-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the ultrawide viewport.",
-    "createdAt": "2026-12-04T12:28:52.142Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T15:30:38.025Z"
    },
    "ultrawide-home.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-04 at the ultrawide viewport.",
-    "createdAt": "2026-12-04T12:28:50.652Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/ captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T15:30:36.918Z"
    },
    "ultrawide-relatorios-full.webp": {
-    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/relatorios/ captured on 2026-12-04 at the ultrawide viewport.",
-    "createdAt": "2026-12-04T12:29:00.873Z"
+    "prompt": "Sourced, not generated: screenshot of the public page https://kayamind.com/relatorios/ captured on 2026-12-13 at the ultrawide viewport.",
+    "createdAt": "2026-12-13T15:30:44.707Z"
    }
   }
  },

@@ -14,9 +14,12 @@
       </div>
       <div class="flex flex-col items-start gap-4 lg:items-end">
         <p class="legend leading-relaxed text-ink-soft lg:text-right">{{ project.text.kind }}<br>{{ project.text.role }}{% if project.since %} · {{ project.since }}{% endif %}</p>
-        <div class="flex flex-wrap gap-3">
-          {% if project.url %}<a class="key key-primary" href="{{ project.url }}" rel="noopener">{{ t.projects.live }}{% icon "arrow-up-right" 16 %}</a>{% endif %}
-          {% if project.repo %}<a class="key key-primary" href="{{ project.repo }}" rel="noopener">{% icon "github" 16 %}{{ t.projects.repo }}</a>{% endif %}
+        <div class="project-actions">
+          {% if project.inside %}<a class="key key-primary" href="#inside">{{ t.detail.explore_demo }}{% icon "arrow-right" 16 %}</a>{% endif %}
+          {% if project.pairs %}<a class="key{% if not project.inside %} key-primary{% endif %}" href="#screens">{{ t.detail.explore_screens }}{% icon "arrow-right" 16 %}</a>{% endif %}
+          {% if project.layers or project.stack %}<a class="key" href="#architecture">{{ t.detail.architecture }}</a>{% endif %}
+          {% if project.url %}<a class="key" href="{{ project.url }}" rel="noopener">{{ t.projects.live }}{% icon "arrow-up-right" 16 %}</a>{% endif %}
+          {% if project.repo %}<a class="key" href="{{ project.repo }}" rel="noopener">{% icon "github" 16 %}{{ t.projects.repo }}</a>{% endif %}
         </div>
       </div>
     </div>
@@ -38,104 +41,9 @@
   </div>
 </section>
 
-{# ---------------------------------------------------------------- highlights, fact sheet, then the story in three columns #}
-<section class="band">
-  <div class="band-inner grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
-    <div>
-      <h2 class="display-3">{{ t.detail.highlights }}</h2>
-      <ul class="highlights mt-3">
-        {% for line in project.highlights %}<li>{{ line }}</li>{% endfor %}
-      </ul>
-    </div>
-
-    <aside class="content-start">
-      <h2 class="legend">{{ t.detail.facts }}</h2>
-      <dl class="facts mt-3">
-        {% for fact in project.facts %}
-        <div>
-          <dt class="legend pt-1 text-ink-soft">{{ fact.0 }}</dt>
-          <dd class="font-medium">{{ fact.1 }}</dd>
-        </div>
-        {% endfor %}
-        {% if project.host %}
-        <div>
-          <dt class="legend pt-1 text-ink-soft">URL</dt>
-          <dd class="font-medium break-words"><a href="{% firstof project.url project.repo %}" rel="noopener">{{ project.host }}</a></dd>
-        </div>
-        {% endif %}
-      </dl>
-
-      <h2 class="legend mt-8">{{ t.detail.stack }}</h2>
-      <ul class="service-skills mt-3">
-        {% for skill in project.stack %}<li>{{ skill }}</li>{% endfor %}
-      </ul>
-    </aside>
-  </div>
-  <div class="band-inner story mt-10 grid gap-x-12 gap-y-7 lg:grid-cols-3">
-    <div>
-      <h2 class="display-3">{{ t.detail.problem }}</h2>
-      <p class="mt-2 text-ink-soft">{{ project.text.problem }}</p>
-    </div>
-    <div>
-      <h2 class="display-3">{{ t.detail.built }}</h2>
-      <p class="mt-2 text-ink-soft">{{ project.text.built }}</p>
-    </div>
-    <div>
-      <h2 class="display-3">{{ t.detail.runs }}</h2>
-      <p class="mt-2 text-ink-soft">{{ project.text.runs }}</p>
-    </div>
-  </div>
-</section>
-
-{% if project.pairs %}
-{# ---------------------------------------------------------------- every captured page #}
-<section class="band groove bg-face-up" aria-labelledby="screens-title">
-  <div class="band-inner">
-    {% if project.demo_screens %}{% include "site/_section_head.html" with id="screens-title" title=t.detail.screens lead=t.detail.screens_lead note=t.detail.screens_demo %}
-    {% else %}{% include "site/_section_head.html" with id="screens-title" title=t.detail.screens lead=t.detail.screens_lead %}{% endif %}
-    <div class="screens">
-      {% for pair in project.pairs %}
-      <figure class="screen">
-        {% firstof pair.large.full pair.phone.full as page_url %}
-        {% include "projects/_pair.html" with large=pair.large large_device=pair.large_device phone=pair.phone alt=project.name|add:": "|add:pair.caption reel=pair.reel href=page_url %}
-        <figcaption class="screen-caption mt-3">
-          <span class="display-3">{{ pair.caption }}</span>
-          <a class="legend inline-flex items-center gap-1.5 text-ink-soft" href="{{ page_url }}" target="_blank" rel="noopener">{{ t.detail.full_page }}<span class="sr-only">: {{ pair.caption }}</span>{% icon "arrow-up-right" 14 %}</a>
-        </figcaption>
-      </figure>
-      {% endfor %}
-    </div>
-  </div>
-</section>
-{% endif %}
-
-{# ---------------------------------------------------------------- rack #}
-<section class="band{% if not project.pairs %} groove bg-face-up{% endif %}" aria-labelledby="layers-title">
-  <div class="band-inner">
-    {% include "site/_section_head.html" with id="layers-title" title=t.detail.layers lead=t.detail.layers_lead %}
-    <div class="rack max-w-[70rem]">
-      <div class="rack-frame">
-        {% for layer in project.layers %}
-        <details class="rack-unit" name="rack"{% if forloop.first %} open{% endif %}>
-          <summary>
-            <span class="rack-screw" aria-hidden="true"></span>
-            <span class="display-3">{{ layer.label }}</span>
-            <span class="rack-parts">
-              {% for part in layer.parts %}<span class="rack-part"><span class="lamp" aria-hidden="true"></span>{{ part }}</span>{% endfor %}
-            </span>
-            <span class="rack-chevron" aria-hidden="true">{% icon "chevron" 18 %}</span>
-          </summary>
-          <p class="rack-note text-ink-soft">{{ layer.note }}</p>
-        </details>
-        {% endfor %}
-      </div>
-    </div>
-  </div>
-</section>
-
 {% if project.inside %}
 {# ---------------------------------------------------------------- inside (hand-picked screens) #}
-<section class="band groove bg-face-up" aria-labelledby="inside-title">
+<section id="inside" class="band groove bg-face-up" aria-labelledby="inside-title">
   <div class="band-inner">
     {% include "site/_section_head.html" with id="inside-title" title=t.detail.inside lead=t.detail.inside_lead %}
     <div class="inside">
@@ -170,6 +78,115 @@
         {% elif shot.caption %}<figcaption class="legend mt-3">{{ shot.caption }}</figcaption>{% endif %}
       </figure>
       {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ---------------------------------------------------------------- highlights, fact sheet, then the story in three columns #}
+<section class="band">
+  <div class="band-inner grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+    <div>
+      <h2 class="display-3">{{ t.detail.highlights }}</h2>
+      <ul class="highlights mt-3">
+        {% for line in project.highlights %}<li>{{ line }}</li>{% endfor %}
+      </ul>
+    </div>
+
+    <aside class="content-start">
+      <h2 class="legend">{{ t.detail.facts }}</h2>
+      <dl class="facts mt-3">
+        {% for fact in project.facts %}
+        <div>
+          <dt class="legend pt-1 text-ink-soft">{{ fact.0 }}</dt>
+          <dd class="font-medium">{{ fact.1 }}</dd>
+        </div>
+        {% endfor %}
+        {% if project.host %}
+        <div>
+          <dt class="legend pt-1 text-ink-soft">URL</dt>
+          <dd class="font-medium break-words"><a href="{% firstof project.url project.repo %}" rel="noopener">{{ project.host }}</a></dd>
+        </div>
+        {% endif %}
+      </dl>
+    </aside>
+  </div>
+  <div class="band-inner story mt-10 grid gap-x-12 gap-y-7 lg:grid-cols-3">
+    <div>
+      <h2 class="display-3">{{ t.detail.problem }}</h2>
+      <p class="mt-2 text-ink-soft">{{ project.text.problem }}</p>
+    </div>
+    <div>
+      <h2 class="display-3">{{ t.detail.built }}</h2>
+      <p class="mt-2 text-ink-soft">{{ project.text.built }}</p>
+    </div>
+    <div>
+      <h2 class="display-3">{{ t.detail.runs }}</h2>
+      <p class="mt-2 text-ink-soft">{{ project.text.runs }}</p>
+    </div>
+  </div>
+</section>
+
+{% if project.pairs %}
+{# ---------------------------------------------------------------- every captured page #}
+<section id="screens" class="band groove bg-face-up" aria-labelledby="screens-title">
+  <div class="band-inner">
+    {% if project.demo_screens %}{% include "site/_section_head.html" with id="screens-title" title=t.detail.screens lead=t.detail.screens_lead note=t.detail.demo_screens %}
+    {% else %}{% include "site/_section_head.html" with id="screens-title" title=t.detail.screens lead=t.detail.screens_lead %}{% endif %}
+    <div class="screens">
+      {% for pair in project.pairs %}
+      <figure class="screen">
+        {% include "projects/_pair.html" with large=pair.large large_device=pair.large_device phone=pair.phone alt=project.name|add:": "|add:pair.caption reel=pair.reel %}
+        <figcaption class="screen-caption mt-3">
+          <span class="display-3">{{ pair.caption }}</span>
+          <div class="screen-links">
+            {% if pair.large %}<a href="{{ pair.large.full }}">{{ t.devices|get:pair.large_device }}<span class="sr-only"> · {{ t.detail.full_page }} · {{ pair.caption }}</span>{% icon "arrow-up-right" 14 %}</a>{% endif %}
+            {% if pair.phone %}<a href="{{ pair.phone.full }}">{{ t.devices.phone }}<span class="sr-only"> · {{ t.detail.full_page }} · {{ pair.caption }}</span>{% icon "arrow-up-right" 14 %}</a>{% endif %}
+          </div>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{# ---------------------------------------------------------------- rack #}
+{% if project.layers or project.stack %}
+<section id="architecture" class="band{% if not project.pairs %} groove bg-face-up{% endif %}" aria-labelledby="layers-title">
+  <div class="band-inner">
+    <div class="section-head">
+      <h2 class="display-2" id="layers-title">{{ t.detail.architecture }}</h2>
+      {% if project.layers %}<p class="lead text-ink-soft">{{ t.detail.layers_lead }}</p>{% endif %}
+    </div>
+    <div class="architecture">
+      {% if project.layers %}
+      <div class="rack">
+        <div class="rack-frame">
+          {% for layer in project.layers %}
+          <details class="rack-unit"{% if forloop.first %} open{% endif %}>
+            <summary>
+              <span class="rack-screw" aria-hidden="true"></span>
+              <span class="display-3">{{ layer.label }}</span>
+              <span class="rack-parts">
+                {% for part in layer.parts %}<span class="rack-part"><span class="lamp" aria-hidden="true"></span>{{ part }}</span>{% endfor %}
+              </span>
+              <span class="rack-chevron" aria-hidden="true">{% icon "chevron" 18 %}</span>
+            </summary>
+            <p class="rack-note text-ink-soft">{{ layer.note }}</p>
+          </details>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      {% if project.stack %}
+      <div class="architecture-stack">
+        <h3 class="legend">{{ t.detail.stack }}</h3>
+        <ul class="service-skills mt-3">
+          {% for skill in project.stack %}<li>{{ skill }}</li>{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
     </div>
   </div>
 </section>

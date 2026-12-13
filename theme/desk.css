@@ -157,18 +157,13 @@
 }
 
 /* Cross-page travel: the monitor on one page becomes the monitor on the next. */
-@view-transition {
-  navigation: auto;
-}
-::view-transition-group(monitor) {
-  animation-duration: 600ms;
-  animation-timing-function: var(--ease-out);
-}
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-group(monitor) {
+    animation-duration: 600ms;
+    animation-timing-function: var(--ease-out);
   }
 }
 
@@ -1311,6 +1306,20 @@
   .rack {
     perspective: 1600px;
   }
+  .architecture {
+    display: grid;
+    align-items: start;
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+  }
+  .architecture-stack {
+    border-top: 1px solid var(--groove-a);
+    padding-block-start: 1rem;
+  }
+  @media (min-width: 64rem) {
+    .architecture:has(.rack):has(.architecture-stack) {
+      grid-template-columns: minmax(0, 2.5fr) minmax(12rem, 1fr);
+    }
+  }
   .rack-frame {
     display: grid;
     gap: 0.5rem;
@@ -1700,7 +1709,8 @@
     padding-bottom: 2cqw;
     color: inherit;
   }
-  .pair > span,
+  .pair-large,
+  .pair-phone,
   .pair-lid,
   .pair-screen {
     display: block;
@@ -1832,6 +1842,14 @@
   .project-title {
     font-size: clamp(2.25rem, 1.4rem + 3.2vw, 4rem);
   }
+  .project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  @media (min-width: 64rem) {
+    .project-actions { justify-content: flex-end; }
+  }
   .project-tagline {
     max-width: 36ch;
     font-family: var(--font-display);
@@ -1844,9 +1862,38 @@
   .screen-caption {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 0.25rem 1rem;
+    border-top: 1px solid var(--groove-a);
+    padding-top: 0.5rem;
+  }
+  .screen-links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+  .screen-links a,
+  .entry-stack > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 650;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .screen-links a {
+    min-height: 2.75rem;
+    font-size: 0.875rem;
+  }
+  .entry-stack {
+    display: grid;
+    align-content: center;
+    justify-items: start;
+    min-height: 2.75rem;
+    row-gap: 0.2rem;
+    font-size: 0.875rem;
+    line-height: 1.35;
+  }
+  .entry-stack small {
+    color: var(--ink-soft);
+    font-size: 0.8125rem;
   }
   @media (max-width: 39.99rem) {
     .screen-caption { flex-direction: column; align-items: flex-start; }

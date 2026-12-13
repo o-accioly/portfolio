@@ -38,7 +38,12 @@
             <span class="meter" data-bus="{{ meter.bus }}" title="{{ meter.label }}: {{ meter.count }}">{% for on in meter.cells %}<i data-on="{{ on|yesno:'true,false' }}"></i>{% endfor %}</span>
             {% endfor %}
           </div>
-          <p class="min-w-0 flex-1 text-[0.8125rem] leading-snug text-ink-soft"><span class="sr-only">{{ t.projects.stack }}: </span>{{ project.stack|join:" · " }}</p>
+          {% if project.stack %}
+          <a class="entry-stack min-w-0 flex-1" href="{{ project.href }}#architecture">
+            <span>{{ t.detail.architecture }}<span class="sr-only"> · {{ project.name }}</span> {% icon "arrow-right" 14 %}</span>
+            <small>{{ project.stack|join:" · " }}</small>
+          </a>
+          {% endif %}
         </div>
         <div class="mt-5 flex flex-wrap gap-2.5">
           <a class="key key-primary" href="{{ project.href }}">{{ t.projects.open }}<span class="sr-only">: {{ project.name }}</span>{% icon "arrow-right" 16 %}</a>
