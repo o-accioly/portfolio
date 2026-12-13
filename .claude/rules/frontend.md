@@ -19,9 +19,8 @@ do sistema só a pedido do autor.
 - **Fita crepe** (`.tape`, `.tape-strip`) com letra de caneta (`hand`): só para nome de projeto e para a
   fita da assinatura no rodapé.
 - **Legenda** (`legend`): caixa alta estendida, para rótulo de painel. Não vira subtítulo em cima de título.
-- **Lâmpada** (`.lamp`), **célula** (`.mx-cell`) e **medidor** (`.meter`, escada de LED por barramento
-  nas faixas): o apagado também é desenhado.
-- **Fader** (`.fader`): só na faixa de projeto, como a ação de abrir.
+- **Lâmpada** (`.lamp`) e **célula** (`.mx-cell`): o apagado também é desenhado.
+- **Cartão de projeto** (`.strip`): o cartão inteiro abre o projeto e a ação aparece por escrito junto à seta.
 - **Seletor de monitor** (`.nest`): os cinco tamanhos de tela como contornos aninhados em escala real; o
   atual em linha cheia, os outros tracejados.
 - **Patch bay** (`.patch`): o processo, um conector por etapa, uma etapa em cena por vez.

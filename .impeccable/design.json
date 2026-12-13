@@ -456,11 +456,6 @@
         "purpose": "Aro da lâmpada apagada."
       },
       {
-        "name": "fader-cap",
-        "value": "0 2px 4px -1px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(0 0 0 / 0.3)",
-        "purpose": "Tampa do fader."
-      },
-      {
         "name": "handset",
         "value": "0 14px 22px -12px rgb(0 0 0 / 0.55), 0 2px 0 var(--dv-edge)",
         "purpose": "Aparelho da faixa de projeto."
@@ -503,19 +498,9 @@
         "purpose": "Traço de caneta sob o nome em cena."
       },
       {
-        "name": "fader-travel",
-        "value": "520ms",
-        "purpose": "A tampa do fader corre o trilho quando a faixa recebe cursor ou foco."
-      },
-      {
         "name": "patch-signal",
         "value": "620ms",
         "purpose": "O sinal corre o cabo até a etapa escolhida."
-      },
-      {
-        "name": "meter-step",
-        "value": "90ms steps(1), 110ms por degrau",
-        "purpose": "Medidores sobem em degraus, de baixo para cima."
       },
       {
         "name": "monitor-travel",
@@ -622,14 +607,6 @@
       "css": ".ds-well-demo { padding: 1.5rem; background: var(--well); } .ds-nest { position: relative; width: 100%; max-width: 21rem; aspect-ratio: 2560 / 1180; } .ds-nest-size { position: absolute; left: 0; bottom: 0; width: var(--nw); height: var(--nh); border: 1px dashed color-mix(in oklab, var(--well-ink) 50%, transparent); border-radius: 3px; background: var(--well); color: var(--well-soft); cursor: pointer; transition: border-color 200ms, background-color 200ms, color 200ms; } .ds-nest-size:hover { border-style: solid; border-color: var(--well-ink); color: var(--well-ink); } .ds-nest-size[aria-pressed='true'] { border: 2px solid var(--cap-yellow); background: color-mix(in oklab, var(--cap-yellow) 16%, var(--well)); color: var(--well-ink); } .ds-nest-size:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; } .ds-nest-tag { position: absolute; right: 0.3rem; bottom: 0.2rem; font-family: 'Anybody', 'Arial Narrow', sans-serif; font-size: 0.625rem; font-stretch: 110%; font-weight: 650; letter-spacing: 0.03em; line-height: 1; font-variant-numeric: tabular-nums lining-nums; }"
     },
     {
-      "name": "Ponte de medidores e fader",
-      "kind": "custom",
-      "refersTo": "fader-cap",
-      "description": "Pé da faixa de projeto: uma escada de LED por barramento, com o apagado desenhado, e o fader que abre o projeto.",
-      "html": "<a class=\"ds-strip\" href=\"#\"><span class=\"ds-meters\"><span class=\"ds-meter\" style=\"--cap: var(--cap-red)\"><i></i><i></i><i data-on=\"true\"></i><i data-on=\"true\"></i><i data-on=\"true\"></i></span><span class=\"ds-meter\" style=\"--cap: var(--cap-yellow)\"><i></i><i></i><i></i><i data-on=\"true\"></i><i data-on=\"true\"></i></span><span class=\"ds-meter\" style=\"--cap: var(--cap-cream)\"><i></i><i data-on=\"true\"></i><i data-on=\"true\"></i><i data-on=\"true\"></i><i data-on=\"true\"></i></span><span class=\"ds-meter\" style=\"--cap: var(--cap-blue)\"><i></i><i></i><i></i><i></i><i data-on=\"true\"></i></span><span class=\"ds-meter\" style=\"--cap: var(--cap-green)\"><i></i><i></i><i data-on=\"true\"></i><i data-on=\"true\"></i><i data-on=\"true\"></i></span><span class=\"ds-meter\" style=\"--cap: var(--cap-orange)\"><i></i><i></i><i></i><i data-on=\"true\"></i><i data-on=\"true\"></i></span></span><span class=\"ds-fader\"><span class=\"ds-fader-track\"><span class=\"ds-fader-cap\"></span></span><span class=\"ds-legend\">Abrir projeto</span></span></a>",
-      "css": ".ds-strip { display: flex; flex-direction: column; gap: 0.9rem; max-width: 14rem; padding: 1.5rem 1.15rem 1.4rem; border-right: 1px solid var(--groove-a); border-bottom: 1px solid var(--groove-a); box-shadow: inset -1px 0 0 var(--groove-b), inset 0 -1px 0 var(--groove-b); background: var(--face); color: var(--ink); text-decoration: none; transition: background-color 300ms; } .ds-strip:hover, .ds-strip:focus-visible { background: var(--face-up); } .ds-meters { display: flex; gap: 0.3rem; } .ds-meter { display: grid; grid-auto-rows: 0.3rem; gap: 2px; width: 0.8rem; } .ds-meter i { border-radius: 1px; background: color-mix(in oklab, var(--cap) 20%, var(--face-down)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 16%, transparent); } .ds-meter i[data-on='true'] { background: var(--cap); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.28); } .ds-fader { display: grid; gap: 0.55rem; padding-top: 0.5rem; } .ds-fader-track { position: relative; height: 0.375rem; border-radius: 2px; background: var(--face-down); box-shadow: inset 0 1px 2px var(--groove-a), 0 1px 0 var(--groove-b); } .ds-fader-cap { position: absolute; top: 50%; left: 0; width: 1.75rem; height: 1.125rem; border-radius: 2px; background: linear-gradient(90deg, transparent 46%, rgb(255 255 255 / 0.85) 46% 54%, transparent 54%), var(--cap-red); box-shadow: 0 2px 4px -1px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(0 0 0 / 0.3); translate: 0 -50%; transition: left 520ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-strip:hover .ds-fader-cap, .ds-strip:focus-visible .ds-fader-cap { left: calc(100% - 1.75rem); } .ds-legend { font-family: 'Anybody', 'Arial Narrow', sans-serif; font-size: 0.6875rem; font-stretch: 118%; font-weight: 600; line-height: 1.2; letter-spacing: 0.1em; text-transform: uppercase; }"
-    },
-    {
       "name": "Linha da matriz de canais",
       "kind": "custom",
       "refersTo": "lamp",
@@ -693,12 +670,12 @@
       }
     ],
     "dos": [
-      "Do desenhar o estado apagado de tudo que acende: lâmpada, célula, degrau de medidor, contorno tracejado do seletor.",
+      "Do desenhar o estado apagado de tudo que acende: lâmpada, célula, contorno tracejado do seletor.",
       "Do mostrar a seleção em mais de um lugar: fita, monitor, tecla principal e, no solo, a matriz.",
       "Do dividir o painel com sulco (`groove`, `groove-b`) ou com troca de plano (`face`, `face-up`, poço).",
       "Do usar `key`, `key-primary`, `key-well` e `key-small` para todo botão e link de ação que não seja uma peça própria da mesa (nome na fita, contorno do seletor, conector do patch bay, faixa de projeto), com 2.75rem de altura mínima.",
       "Do dar a cada cena um estado parado completo: movimento novo entra em `@media (prefers-reduced-motion: no-preference)` e parte de um estado já visível.",
-      "Do usar `--ease-out` (`cubic-bezier(0.16, 1, 0.3, 1)`) para resposta e `--ease-in-out` para percurso; medidor sobe em degraus.",
+      "Do usar `--ease-out` (`cubic-bezier(0.16, 1, 0.3, 1)`) para resposta e `--ease-in-out` para percurso.",
       "Do medir em `cqw` dentro de `.rig` e `.dv-screen`.",
       "Do manter a página navegável sem JavaScript: estado em atributo (`aria-pressed`, `data-*`), movimento no CSS."
     ],
@@ -709,7 +686,6 @@
       "Don't acrescentar cor de tampa sem barramento, nem usar tampa como decoração.",
       "Don't escrever a caneta outra coisa que não nome de projeto ou a fita da assinatura.",
       "Don't pôr legenda como subtítulo em cima de título.",
-      "Don't usar o fader fora da faixa de projeto.",
       "Don't escrever cor em hex no template nem variante `dark:` para cor que já tem token.",
       "Don't deixar animação contínua sem pausa."
     ]

@@ -69,9 +69,8 @@ CONTENT = {
         "phone": "Phone",
     },
     "projects": {
-        "title": "Every product is a track.",
-        "lead": "Each track is a product I work on. Open one to see the screens at every size and the layers "
-        "of the system.",
+        "title": "Projects",
+        "lead": "See what each product does and explore its screens and architecture.",
         "open": "Open project",
         "live": "See it live",
         "repo": "View repository",

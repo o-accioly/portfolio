@@ -145,11 +145,6 @@ components:
     backgroundColor: "{colors.cap-red}"
     rounded: "{rounded.lamp}"
     size: "0.5rem"
-  fader-cap:
-    backgroundColor: "{colors.cap-red}"
-    rounded: "{rounded.cap}"
-    width: "1.75rem"
-    height: "1.125rem"
   rack-unit:
     backgroundColor: "{colors.face-up}"
     textColor: "{colors.ink}"
@@ -183,16 +178,16 @@ O que este mundo recusa, por decisão do projeto: nome gigante no alto seguido d
 Um painel frio azul-acinzentado com tinta quase preta, um poço petróleo com tinta creme, fita creme, e seis cores de tampa saturadas usadas em peças pequenas.
 
 ### Primary
-- **Vermelho de tampa** (`cap-red`): a cor de ação. Tecla principal, tampa do fader, sublinhado da navegação, traço de caneta sob o nome em cena, agulha de reprodução da trajetória, e a faixa inteira de contato (texto branco). Também é o barramento `lang`.
+- **Vermelho de tampa** (`cap-red`): a cor de ação. Tecla principal, sublinhado da navegação, traço de caneta sob o nome em cena, agulha de reprodução da trajetória, e a faixa inteira de contato (texto branco). Também é o barramento `lang`.
 
 ### Secondary
 - **Amarelo de sinal** (`cap-yellow`): o que está ligado agora. Contorno cheio do tamanho atual no seletor de monitor, sinal que corre no cabo do patch bay, linha de carregamento da tela, cor da seleção de texto, verbo da assinatura no rodapé. Também é o barramento `data`.
 
 ### Tertiary
-- **Tampas de barramento** (`cap-cream` para `ui`, `cap-blue` para `ai`, `cap-green` para `infra`, `cap-orange` para `integ`): aparecem em lâmpadas, células da matriz, escadas de medidor e regiões da trajetória, sempre pela variável `--cap` herdada de `data-bus`.
+- **Tampas de barramento** (`cap-cream` para `ui`, `cap-blue` para `ai`, `cap-green` para `infra`, `cap-orange` para `integ`): aparecem em lâmpadas, células da matriz e regiões da trajetória, sempre pela variável `--cap` herdada de `data-bus`.
 
 ### Neutral
-- **Painel** (`face`): fundo da página e do cabeçalho. `face-up` é o plano levantado (teclas, faixas alternadas, unidade de rack, faixa sob o cursor); `face-down` é o rebaixo (trilho do fader, fundo da célula apagada do medidor, trilha da trajetória).
+- **Painel** (`face`): fundo da página e do cabeçalho. `face-up` é o plano levantado (teclas, faixas alternadas, unidade de rack, faixa sob o cursor); `face-down` é o rebaixo (trilha da trajetória).
 - **Tinta** (`ink`, `ink-soft`): texto sobre o painel. `ink-soft` é para apoio: leads, legendas secundárias, datas.
 - **Sulco** (`groove-a` corte escuro, `groove-b` lábio claro): toda divisão do painel. Sempre os dois juntos.
 - **Poço** (`well`, `well-up`): fundo escuro do monitor, do patch bay, do rodapé e da navegação entre projetos. `well-ink` e `well-soft` são a tinta lá dentro e não mudam com o tema; `well-groove` é o fio dentro do poço.
@@ -247,7 +242,7 @@ Alvo de toque: 2.75rem de altura mínima em tecla, nome na fita e link de navega
 
 ## Elevation & Depth
 
-O painel é plano e gravado. A profundidade vem de três fontes: o sulco (um corte de 1px em `groove-a` com um lábio de 1px em `groove-b`), a troca de plano tonal (`face-down`, `face`, `face-up`, poço) e o 3D real dos dispositivos. Sombra projetada só existe em objeto físico solto sobre a mesa: tecla, fita, tampa de fader, aparelho, rack.
+O painel é plano e gravado. A profundidade vem de três fontes: o sulco (um corte de 1px em `groove-a` com um lábio de 1px em `groove-b`), a troca de plano tonal (`face-down`, `face`, `face-up`, poço) e o 3D real dos dispositivos. Sombra projetada só existe em objeto físico solto sobre a mesa: tecla, fita, aparelho, rack.
 
 ### Shadow Vocabulary
 - **Sulco** (`border-top: 1px solid var(--groove-a); box-shadow: inset 0 1px 0 var(--groove-b)`): toda divisão do painel.
@@ -256,7 +251,6 @@ O painel é plano e gravado. A profundidade vem de três fontes: o sulco (um cor
 - **Tecla no poço** (`box-shadow: 0 2px 4px -1px rgb(0 0 0 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.08)`).
 - **Fita** (`box-shadow: 0 1px 2px rgb(0 0 0 / 0.28)` na etiqueta; `0 3px 8px -2px rgb(0 0 0 / 0.45)` na tira).
 - **Lâmpada acesa** (`box-shadow: 0 0 6px 1px color-mix(in oklab, var(--cap) 60%, transparent)`): o único brilho do sistema.
-- **Tampa do fader** (`box-shadow: 0 2px 4px -1px rgb(0 0 0 / 0.5), inset 0 0 0 1px rgb(0 0 0 / 0.3)`).
 - **Aparelho da faixa** (`box-shadow: 0 14px 22px -12px rgb(0 0 0 / 0.55), 0 2px 0 var(--dv-edge)`).
 - **Rack** (`box-shadow: 30px 30px 50px -30px rgb(0 0 0 / 0.5)` no quadro; unidade aberta sobe `translateZ(28px)` com `0 16px 22px -8px rgb(0 0 0 / 0.55)`).
 - **Chão do monitor** (gradiente radial preto a 60% com `blur(1.4cqw)`): a sombra de contato do dispositivo 3D.
@@ -268,7 +262,7 @@ O painel é plano e gravado. A profundidade vem de três fontes: o sulco (um cor
 
 ## Shapes
 
-Cantos de equipamento: quase retos. Célula de medidor com 1px, tampa e trilho de fader com 2px, placa do nome, contornos do seletor, células da matriz e unidades de rack com 3px, tecla com 5px, quadro do rack com 6px. Círculo só em lâmpada, conector do patch bay e parafuso do rack. Os raios maiores pertencem aos corpos de dispositivo, calculados em `cqw` por formato.
+Cantos de equipamento: quase retos. Placa do nome, contornos do seletor, células da matriz e unidades de rack com 3px, tecla com 5px, quadro do rack com 6px. Círculo só em lâmpada, conector do patch bay e parafuso do rack. Os raios maiores pertencem aos corpos de dispositivo, calculados em `cqw` por formato.
 
 A fita é um retângulo sem raio, sempre levemente torta (tira a -0.45°, etiquetas entre -1.2° e 1.1° pela variável `--tape-turn`). Contorno tracejado significa "disponível, não em cena"; contorno cheio significa "em cena". O foco visível é um contorno de 2px na cor do texto, afastado 3px.
 
@@ -284,10 +278,9 @@ Tudo que se aperta é tecla: curta, serigrafada, com curso de 1px.
 - **Hover / Focus:** o fundo escurece misturando 14% a 20% da tinta (`color-mix` em oklab); pressionada desce 1px e troca a sombra por um rebaixo interno, em 140ms com `--ease-out`.
 - **Com lâmpada:** uma tecla de estado leva uma `.lamp` antes do texto; `aria-pressed` ou `aria-current` na tecla acende a lâmpada.
 
-### Lâmpada, célula e medidor
+### Lâmpada e célula
 - **Lâmpada (`.lamp`):** círculo de 0.5rem. Apagada: 18% da cor da tampa com aro a 55%. Acesa: cor cheia com brilho.
 - **Célula (`.mx-cell`):** quadrado de 0.8125rem na matriz de canais. No solo, as células do projeto escolhido crescem 1.3 vezes e ganham brilho; as outras colunas recuam para 30% da cor; as linhas fora da mixagem ficam com rótulo a 42%.
-- **Medidor (`.meter`):** escada de células de 0.8rem por 0.3rem, uma escada por barramento, acesa de baixo para cima conforme quantas tecnologias do produto estão naquele barramento. Sobe em degraus de 110ms.
 
 ### Fita
 - **Tira (`.tape-strip`):** atravessa a primeira tela de ponta a ponta com os nomes dos projetos (`.tape-name`). O nome em cena recebe um traço de caneta vermelho, desenhado da esquerda para a direita em 420ms; sob o cursor o traço aparece pela metade.
@@ -298,8 +291,7 @@ Tudo que se aperta é tecla: curta, serigrafada, com curso de 1px.
 - **Background:** transparente sobre `face`; `face-up` sob o cursor ou com foco.
 - **Shadow Strategy:** nenhuma; sulco à direita e embaixo.
 - **Internal Padding:** 1.5rem 1.15rem 1.4rem.
-- **Conteúdo, em ordem:** aparelho com o print real, etiqueta de fita com o nome, frase do produto, legenda de papel e data, ponte de medidores, fader.
-- **Fader (`.fader`):** só existe aqui e é a ação de abrir. A tampa vermelha corre o trilho até o fim em 520ms quando a faixa recebe cursor ou foco, e o aparelho gira em 3D.
+- **Conteúdo, em ordem:** aparelho com o print real, etiqueta de fita com o nome, frase do produto, legenda de papel e data e link “Abrir projeto” com seta.
 
 ### Navigation
 - **Ponte (`.bridge`):** cabeçalho fixo, painel a 92% com desfoque de fundo de 10px, fechado por sulco. À esquerda a placa do nome; à direita teclas pequenas de idioma (com lâmpada) e a tecla de luz.
@@ -369,12 +361,12 @@ Uma família desenhada, só pela tag `{% icon %}`: grade de 24, traço de 1.75, 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** desenhar o estado apagado de tudo que acende: lâmpada, célula, degrau de medidor, contorno tracejado do seletor.
+- **Do** desenhar o estado apagado de tudo que acende: lâmpada, célula, contorno tracejado do seletor.
 - **Do** mostrar a seleção em mais de um lugar: fita, monitor, tecla principal e, no solo, a matriz.
 - **Do** dividir o painel com sulco (`groove`, `groove-b`) ou com troca de plano (`face`, `face-up`, poço).
 - **Do** usar `key`, `key-primary`, `key-well` e `key-small` para todo botão e link de ação que não seja uma peça própria da mesa (nome na fita, contorno do seletor, conector do patch bay, faixa de projeto), com 2.75rem de altura mínima.
 - **Do** dar a cada cena um estado parado completo: movimento novo entra em `@media (prefers-reduced-motion: no-preference)` e parte de um estado já visível.
-- **Do** usar `--ease-out` (`cubic-bezier(0.16, 1, 0.3, 1)`) para resposta e `--ease-in-out` para percurso; medidor sobe em degraus.
+- **Do** usar `--ease-out` (`cubic-bezier(0.16, 1, 0.3, 1)`) para resposta e `--ease-in-out` para percurso.
 - **Do** medir em `cqw` dentro de `.rig` e `.dv-screen`.
 - **Do** manter a página navegável sem JavaScript: estado em atributo (`aria-pressed`, `data-*`), movimento no CSS.
 
@@ -385,6 +377,5 @@ Uma família desenhada, só pela tag `{% icon %}`: grade de 24, traço de 1.75, 
 - **Don't** acrescentar cor de tampa sem barramento, nem usar tampa como decoração.
 - **Don't** escrever a caneta outra coisa que não nome de projeto ou a fita da assinatura.
 - **Don't** pôr legenda como subtítulo em cima de título.
-- **Don't** usar o fader fora da faixa de projeto.
 - **Don't** escrever cor em hex no template nem variante `dark:` para cor que já tem token.
 - **Don't** deixar animação contínua sem pausa.

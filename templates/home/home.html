@@ -59,9 +59,9 @@
   <div class="band-inner">
     {% include "site/_section_head.html" with id="projects-title" title=t.projects.title lead=t.projects.lead %}
 
-    <div class="strips" data-reveal="meters">
+    <div class="strips">
       {% for project in projects %}
-      <a class="strip" href="{{ project.href }}" aria-labelledby="strip-{{ project.slug }} strip-{{ project.slug }}-kind">
+      <a class="strip" href="{{ project.href }}" aria-labelledby="strip-{{ project.slug }}-open strip-{{ project.slug }} strip-{{ project.slug }}-kind">
         <div class="handset">
           <div class="handset-screen">
             {% if project.phone %}
@@ -80,15 +80,7 @@
         <p class="legend text-ink-soft" id="strip-{{ project.slug }}-kind">{{ project.text.kind }}</p>
         <p class="leading-snug font-medium">{{ project.text.tagline }}</p>
         <p class="legend leading-relaxed text-ink-soft">{{ project.text.role }}{% if project.since %}<br>{{ project.since }}{% endif %}</p>
-        <div class="meters mt-auto" aria-hidden="true">
-          {% for meter in project.meters %}
-          <span class="meter" data-bus="{{ meter.bus }}" title="{{ meter.label }}: {{ meter.count }}">{% for on in meter.cells %}<i data-on="{{ on|yesno:'true,false' }}"></i>{% endfor %}</span>
-          {% endfor %}
-        </div>
-        <span class="fader">
-          <span class="fader-track"><span class="fader-cap"></span></span>
-          <span class="legend inline-flex items-center gap-1.5">{{ t.projects.open }}{% icon "arrow-right" 14 %}</span>
-        </span>
+        <span id="strip-{{ project.slug }}-open" class="legend mt-auto inline-flex items-center gap-1.5 pt-2 underline underline-offset-4">{{ t.projects.open }}{% icon "arrow-right" 14 %}</span>
       </a>
       {% endfor %}
     </div>
