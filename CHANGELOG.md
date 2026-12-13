@@ -4,6 +4,14 @@ Mudanças visíveis do site, por versão. Gerado pelo towncrier a partir de `cha
 
 <!-- towncrier release notes start -->
 
+## [2.2.0] — 2026-12-13
+
+### Novidades
+
+- A página Sobre mostra o calendário público de contribuições no GitHub, com um quadrado por dia.
+- Kaya Receitas ganha uma página própria com três demonstrações de preparo na cozinha 3D.
+
+
 ## [2.1.1] — 2026-12-13
 
 ### Melhorias
