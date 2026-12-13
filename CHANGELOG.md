@@ -4,6 +4,13 @@ Mudanças visíveis do site, por versão. Gerado pelo towncrier a partir de `cha
 
 <!-- towncrier release notes start -->
 
+## [2.2.1] — 2026-12-13
+
+### Melhorias
+
+- Os 15 projetos ganham exemplos de uso. O Kaya Mind Flash mostra o feed, o vídeo, a busca e a biblioteca do site público. O Explorando Gramado abre no mapa atual e acompanha a busca de um passeio e a leitura de um guia.
+
+
 ## [2.2.0] — 2026-12-13
 
 ### Novidades
