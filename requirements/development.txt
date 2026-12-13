@@ -1,6 +1,6 @@
 -r base.txt
 # runserver over ASGI (WebSockets in development)
-daphne>=4.2,<5
+daphne>=4.2.3,<5
 # lint, format, types, security
 ruff==0.17.6
 mypy>=2.4,<3
