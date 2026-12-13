@@ -4,6 +4,7 @@ from django.db import migrations
 
 from apps.core.seed import read, translated
 from apps.projects.seed import FILE
+from apps.skills.seed import FILE as SKILLS_FILE
 
 # Only add the new relationships. Editors can remove an older skill or layer in the backstage.
 NEW_SKILLS = {
@@ -78,6 +79,28 @@ def refresh_product_names(queryset, field, current):
         replace_seed_text(queryset, field, previous, current)
 
 
+def move_demo_cover(screens, former, position, public_caption, demo_caption):
+    home = screens.filter(section="monitor", key="home")
+    if not home.exists():
+        return
+    if screens.filter(section="monitor", key=former).exists():
+        # A new install already has both seeded rows. Current captions alone cannot identify a
+        # public capture: an earlier import may have changed the text without replacing its file.
+        if home.filter(
+            assets__isnull=True, jobs__isnull=True, **translated({"caption": public_caption}, "caption")
+        ).exists():
+            return
+        # A backstage editor already uses the destination. Keep it, and move the entire previous
+        # cover to a free key with all of its captions, uploads and pending jobs still attached.
+        taken = set(screens.filter(section="monitor").values_list("key", flat=True))
+        suffix = 1
+        while f"{former}-{suffix}" in taken:
+            suffix += 1
+        former = f"{former}-{suffix}"
+    replace_seed_text(home, "caption", public_caption, demo_caption)
+    home.update(key=former, position=position)
+
+
 def refresh_screens(Screen, project, row):
     screens = Screen.objects.filter(project=project)
     former = FORMER_HOMES.get(row["slug"])
@@ -88,10 +111,9 @@ def refresh_screens(Screen, project, row):
     positions = {(s["section"], s["key"]): i for i, s in enumerate(row["screens"])}
     if former and ("monitor", former) in positions:
         relevant.add(former)
-        # Move the existing row, so its uploaded images and pending video jobs follow the demo.
-        if not screens.filter(section="monitor", key=former).exists():
-            position = positions["monitor", former]
-            screens.filter(section="monitor", key="home").update(key=former, position=position)
+        public_home = row["screens"][positions["monitor", "home"]]
+        position = positions["monitor", former]
+        move_demo_cover(screens, former, position, public_home["caption"], row["screens"][position]["caption"])
 
     for position, screen in enumerate(row["screens"]):
         if screen["key"] not in relevant:
@@ -113,6 +135,13 @@ def forwards(apps, schema_editor):
     Layer = apps.get_model("projects", "ProjectLayer")
     LayerKind = apps.get_model("projects", "LayerKind")
     Skill = apps.get_model("skills", "Skill")
+    original_easypanel = Skill.objects.filter(
+        key="easypanel",
+        group__key="infra",
+        position=3,
+        is_build_tool=False,
+        **translated({"name": dict.fromkeys(("en", "pt-br", "es"), "Easypanel")}, "name"),
+    )
     for row in read(FILE)["projects"]:
         slug = row["slug"]
         if slug not in NEW_SKILLS:
@@ -126,7 +155,7 @@ def forwards(apps, schema_editor):
         replace_seed_text(projects, "tagline", OLD_TAGLINES[slug], row["tagline"])
         project.skills.add(*Skill.objects.filter(key__in=(*NEW_SKILLS[slug], "dokploy")))
         if slug in ("kayadoc", "kaya-board"):
-            project.skills.remove(*Skill.objects.filter(key="easypanel"))
+            project.skills.remove(*original_easypanel)
             old_runs = {lang: value.replace("Dokploy", "Easypanel") for lang, value in row["runs"].items()}
             replace_seed_text(projects, "runs", old_runs, row["runs"])
         if slug == "kayamind":
@@ -152,6 +181,13 @@ def forwards(apps, schema_editor):
                     defaults={"position": position, **translated(layer, "parts", "note")},
                 )
         refresh_screens(Screen, project, row)
+
+    # A custom skill or one still used on another project belongs to the editor.
+    original_easypanel.filter(projects__isnull=True).delete()
+    Group = apps.get_model("skills", "SkillGroup")
+    infra = next(group for group in read(SKILLS_FILE)["skill_groups"] if group["key"] == "infra")
+    previous = {lang: text.replace("(Dokploy)", "(Dokploy, Easypanel)") for lang, text in infra["why"].items()}
+    replace_seed_text(Group.objects.filter(key="infra"), "why", previous, infra["why"])
 
 
 class Migration(migrations.Migration):
