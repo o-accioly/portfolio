@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-conhecimento.mp4",
+  "duration": 7.42,
+  "poster_at": 4.4,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 49101,
+    "mp4": 59534,
+    "small_webm": 18494,
+    "small_mp4": 23700
+  },
+  "sha256": {
+    "webm": "5053478acabc2f8a5338a8ee86d6b40d76b1a9803a9fc7bddaea9058c5d8c47d",
+    "mp4": "fba07f8667d5ab24e4b658f6f35156154a5267fc4a61986d85d5fe9a1066c834",
+    "small_webm": "9470030c4f2e5dc01e0fd85a3ff8d99d4f02f7f6c584a533488da6fb5b332153",
+    "small_mp4": "bb3f06189784b495c8926e5a97ca19a8ae9ff455d1176c7164dd70df822612d1",
+    "poster": "0f1190af7a8545dd499beedd085b9c9962992c808045fa68bec11d2715e720fa"
+  }
+}

@@ -1,21 +1,21 @@
 {
   "settings": 1,
   "source": "inside-phone-feed.mp4",
-  "duration": 11.79,
-  "poster_at": 2.1,
+  "duration": 8.25,
+  "poster_at": 2.8,
   "kept": [],
   "capped": [],
   "bytes": {
-    "webm": 143553,
-    "mp4": 316518,
-    "small_webm": 143553,
-    "small_mp4": 204572
+    "webm": 56937,
+    "mp4": 71816,
+    "small_webm": 68619,
+    "small_mp4": 69336
   },
   "sha256": {
-    "webm": "da1f348907d99bfa4cef2f35c967765af8b784366a2bfcd6c08efe83857996c0",
-    "mp4": "e8e3aa08f9f7157658fab9de9f7a5e0f1c66fc09833829a728866c8a2318f40c",
-    "small_webm": "da1f348907d99bfa4cef2f35c967765af8b784366a2bfcd6c08efe83857996c0",
-    "small_mp4": "7efaf59505c181146a664b39f2237e7557f4818795aba6472544868c9ab08b4d",
-    "poster": "50e45a1c9b72fb957a4887620bfb261a48f1980be3dc82ebeffb15e2e31cda7f"
+    "webm": "53deb7a3e35ab8eff2a7b505c6f6c1d15b570f0274766a989e5189bfdec30cb1",
+    "mp4": "9173e1c833af0029eb1daca66889908f3dcece44f2f0876585518b496f82f1fd",
+    "small_webm": "96bd9d0ec8e40f09a45ebf1663459274eff41172a263e7930f6ff1a31327e72f",
+    "small_mp4": "12855c3af454c00007039e01b5cfe4a2d34a906358a73e0481bdb2a294f4a1a6",
+    "poster": "912073921653acab06143e7cbd34bea21490cbc6baf7505bd6f7cf762e9371a5"
   }
 }

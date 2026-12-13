@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-entrega-propria.mp4",
+  "duration": 9.36,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 196703,
+    "mp4": 408373,
+    "small_webm": 92793,
+    "small_mp4": 128875
+  },
+  "sha256": {
+    "webm": "9395c0d0d700af935d851fd77806f2a082d14918361d5ca222fb580f493c6fba",
+    "mp4": "725ff6b7bbd46fdd787746b07ba7f3de89e0280dd2834e2c9cdfc84e8e35577e",
+    "small_webm": "06d90a4ffb4da5d27ce93bfea5739cb4b2b97f4d03f7a853035eefeb751183c9",
+    "small_mp4": "96664c27bc3136e67b91b8c3bc72a0b0b2b61c46fbfdc57b8c8ffc03463fb15a",
+    "poster": "88de5fa423517412d83899bd1e30c2b1339e40ace6b559e064311c964352c57d"
+  }
+}

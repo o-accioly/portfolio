@@ -31,6 +31,7 @@ export function initStage() {
   const device = rig.querySelector("[data-dv]");
   const screen = rig.querySelector("[data-screen]");
   const states = rig.querySelector("[data-states]");
+  const caption = document.querySelector("[data-stage-caption]");
   const statesTitle = rig.querySelector("[data-states-title]");
   const listeners = new Set();
 
@@ -63,6 +64,11 @@ export function initStage() {
     const pages = pagesNow();
     const shot = pages[state.page];
     const previous = [...screen.querySelectorAll(".dv-shot")];
+    const description = project.captions?.[shot?.key] ?? "";
+    if (caption) {
+      caption.textContent = description;
+      caption.hidden = !description;
+    }
 
     if (statesTitle) statesTitle.textContent = project.name;
     states.hidden = Boolean(shot);
@@ -80,7 +86,7 @@ export function initStage() {
 
     const image = new Image();
     image.className = "dv-shot";
-    image.alt = `${project.name}: ${project.kind}`;
+    image.alt = `${project.name}: ${description || project.kind}`;
     image.decoding = "async";
     image.dataset.entering = how;
     image.style.setProperty("--pan", `${shot.pan}%`);

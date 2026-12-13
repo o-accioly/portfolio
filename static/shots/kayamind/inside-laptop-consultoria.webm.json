@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-consultoria.mp4",
+  "duration": 8.0,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 146602,
+    "mp4": 228543,
+    "small_webm": 64125,
+    "small_mp4": 83523
+  },
+  "sha256": {
+    "webm": "52089ca71b56fc5c47be98fc4e625d1ea5434466c55f9bcc645174c2fd0554d9",
+    "mp4": "efcec293c2d68a4753c395eb55e814064b9800ef745306a51483db7a2dec79d5",
+    "small_webm": "ede959df1cd4421e4def93c205281670c56fbbf4379c13d6eee3de348cf4be5f",
+    "small_mp4": "00acf8c2102ed9126da35a2e931a125c095215871b740fd6f3b39d5fd32b1efc",
+    "poster": "608ddec13f1c8273bcae7d7a5924e7c4a0da6bb7a5963b07d0fd87ebd655991d"
+  }
+}

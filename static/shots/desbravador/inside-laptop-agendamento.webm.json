@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-agendamento.mp4",
+  "duration": 7.33,
+  "poster_at": 3.1,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 75442,
+    "mp4": 124487,
+    "small_webm": 30150,
+    "small_mp4": 48288
+  },
+  "sha256": {
+    "webm": "48f6b98f1beb06d7af302c8382fa8748d4af9c62a98dbccfa01a4f229ad31eea",
+    "mp4": "b3c504c13016290963fd0df12f3d5769a43d83c512bdbdc1d51601f8b6e648cf",
+    "small_webm": "8f470f3f1134e32504537b872b64edc6539c97905f4da9183063c41e9bb25fca",
+    "small_mp4": "c72de05389837017aa76d0a9a8e9c115eed343ff764fa616d55ec77f7dce717c",
+    "poster": "17946abc4744b2907b6df99ad0bb20990af867925733549606d56cc9180bfe37"
+  }
+}

@@ -360,7 +360,9 @@ class PageTests(TestCase):
             self.assertRegex(
                 markup, r'<source data-src="[^"]+\.small\.webm" type="video/webm" media="\(max-width: 700px\)">'
             )
-            self.assertRegex(markup, r'<source data-src="[^"]+inside-(laptop|phone)-[a-z]+\.webm" type="video/webm">')
+            self.assertRegex(
+                markup, r'<source data-src="[^"]+inside-(laptop|phone)-[a-z0-9-]+\.webm" type="video/webm">'
+            )
         posters = re.findall(r"<img\b[^>]*data-inside-poster[^>]*>", html)
         self.assertEqual(len(posters), len(videos))
         for poster in posters:

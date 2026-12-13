@@ -77,8 +77,10 @@ SITES: dict[str, dict[str, str]] = {
         "home": "https://explorandogramado.diapasao.com/",
         "roteiros": "https://explorandogramado.diapasao.com/pagina/roteiros/",
         "transfers": "https://explorandogramado.diapasao.com/pagina/transfers/",
-        "passeio": "https://explorandogramado.diapasao.com/produto/vinhos-queijos-chocolates/",
-        "busca": "https://explorandogramado.diapasao.com/busca/",
+        "passeio": "https://explorandogramado.diapasao.com/produto/matria-parque-das-flores/",
+        "busca": "https://explorandogramado.diapasao.com/busca/?q=matria",
+        "diario": "https://explorandogramado.diapasao.com/blog/",
+        "hospedagem": "https://explorandogramado.diapasao.com/blog/gramado-ou-canela/",
     },
 }
 
@@ -92,7 +94,7 @@ DEMO_ORDER: dict[str, list[str]] = {
     "desbravador": ["home", "extrator", "execucoes", "dados", "caixa-de-entrada", "assistente"],
     "kaya-board": ["home", "panorama", "sabo", "ambiente", "precos", "console", "eventos"],
     "kayaeducation": ["home", "sala-ao-vivo", "aluno", "aula", "trilha", "painel", "engajamento", "conteudo"],
-    "kaya-flash": ["home", "videos"],
+    "kaya-flash": ["home", "videos", "busca", "anuarios"],
     "sabo": ["home", "consultas", "custo"],
     "standup": ["home", "reuniao", "transcricao", "operacional", "daily", "ata"],
     "zipzap": ["home", "conversas", "instancia", "webhooks"],
@@ -101,12 +103,34 @@ DEMO_ORDER: dict[str, list[str]] = {
 # Order of the "inside" gallery (recordings and stills); names not listed follow, alphabetically.
 INSIDE_ORDER: dict[str, list[str]] = {
     "diapasao": ["pdv", "locacao", "prospeccao", "atendimento", "crm", "produtos", "fatura", "mercadolivre", "loja"],
-    "kayadoc": ["agenda", "indicadores", "landing"],
+    "kayadoc": ["agenda", "prontuario", "indicadores", "landing"],
     "kaya-board": ["painel", "sabo", "filtro", "backstage", "landing"],
-    "kayaeducation": ["sala-ao-vivo", "aula", "landing"],
-    "kayamind": ["landing"],
+    "kayaeducation": ["sala-ao-vivo", "metricas", "aula", "landing"],
+    "kayamind": ["consultoria", "landing"],
+    "duetto": ["guitarras", "produto"],
+    "optimum": ["simulacao"],
+    "kaya-flash": ["vertical", "feed", "busca", "acervo"],
+    "explorando-gramado": ["landing", "catalogo", "diario"],
     "kaya-receitas": ["receita-3d", "vitamina", "forno"],
     "standup": ["reuniao", "transcricao", "daily"],
+}
+
+# The page that best illustrates the product in a device. Unlisted projects open on home.
+FEATURED_PAGES: dict[str, list[str]] = {
+    "diapasao": ["pdv", "entrega-propria", "crm"],
+    "kayadoc": ["agenda", "prontuario", "funcionalidades"],
+    "kayaeducation": ["sala-ao-vivo", "metricas", "aula"],
+    "kayamind": ["consultoria", "relatorios"],
+    "kaya-flash": ["videos", "home"],
+    "kaya-board": ["profissionais", "panorama"],
+    "kaya-receitas": ["modelagem", "receita-3d"],
+    "desbravador": ["extrator"],
+    "standup": ["reuniao", "daily"],
+    "duetto": ["guitarras", "categoria"],
+    "trx-energia": ["visita"],
+    "zipzap": ["conversas"],
+    "optimum": ["comparativo"],
+    "sabo": ["consultas"],
 }
 
 # Per project, what a capture leaves out or settles first: `capture_sites/<slug>.css` is injected
@@ -366,7 +390,7 @@ def capture_page(
     today = datetime.now(UTC).date().isoformat()
     origin = source or f"screenshot of the public page {url}"
     detail = ", clamped to the device width because the page overflows it" if clamped else ""
-    if name == COVER:
+    if name == COVER or name in FEATURED_PAGES.get(slug, []):
         target = base.with_suffix(".webp")
         save_webp(page.screenshot(type="png"), target, int(width * min(scale, 1.5)), WEBP_QUALITY["top"])
         note(target, f"Sourced, not generated: {origin} captured on {today} at the {device} viewport{detail}.")
@@ -463,6 +487,8 @@ def write_manifest() -> None:
         notes = previous.get(folder.name, {}).get("sources", {})
         sources = {name: notes[name] for name in sorted(notes) if (folder / name).exists()}
         manifest[folder.name] = {"pages": pages, "inside": inside, "sources": sources}
+        if folder.name in FEATURED_PAGES:
+            manifest[folder.name]["featured"] = FEATURED_PAGES[folder.name]
     save_manifest(manifest)
     print(f"manifest: {MANIFEST.relative_to(ROOT)} ({len(manifest)} projects)")
 

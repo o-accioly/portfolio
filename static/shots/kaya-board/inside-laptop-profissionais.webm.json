@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-profissionais.mp4",
+  "duration": 7.33,
+  "poster_at": 1.6,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 125726,
+    "mp4": 195783,
+    "small_webm": 50431,
+    "small_mp4": 71423
+  },
+  "sha256": {
+    "webm": "4123cbcdf6beea43779ec95ef13e375a9f0827cb537a0b5e62336afc27d78f06",
+    "mp4": "170b44ee5bfb2d8a93ed4d39054d3cc1e03507d2d3fc9c7cb6a862c2a2101a2a",
+    "small_webm": "1c4dfba0c1506af9c01deec9740f1ec1285355245176f157f9866ef4f561ad0f",
+    "small_mp4": "5999b44f15363a5deef05b016b4d727f1aebb6069f973b6ff23a7058f59f62e6",
+    "poster": "98d2b0272f1442feefcf3e3a52703aafbe3348eb1fae06884200bfc0e36ea873"
+  }
+}

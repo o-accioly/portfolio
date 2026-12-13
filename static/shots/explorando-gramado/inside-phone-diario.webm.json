@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-phone-diario.mp4",
+  "duration": 11.92,
+  "poster_at": 4.8,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 168113,
+    "mp4": 397552,
+    "small_webm": 208726,
+    "small_mp4": 253738
+  },
+  "sha256": {
+    "webm": "288d3fabf84f96c31d0ca5a19ca7dfb838810c9ce69036fce34e852db72b4785",
+    "mp4": "ea4357d9959b98157176fc776ca137b46001c13b4dae85fc048575dfcdfa1db7",
+    "small_webm": "c0b4d24fbfbea86053c9d5bbc7f44fd1fe889bdf9475d0621396fbf56c7f9551",
+    "small_mp4": "05af1f710ff258d0d677d4af554fb1d9d2e26bb9fe4f82ddb851a8a11728cb8d",
+    "poster": "f6a7c6a42311bcaf6d8709334de71a2d13f56823c407ee122327af5cd3201c47"
+  }
+}

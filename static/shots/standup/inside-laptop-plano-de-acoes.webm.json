@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-plano-de-acoes.mp4",
+  "duration": 7.5,
+  "poster_at": 2.6,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 70325,
+    "mp4": 86169,
+    "small_webm": 25999,
+    "small_mp4": 31510
+  },
+  "sha256": {
+    "webm": "f9598b3893630cc7e154e7d03469a14524cc7dedadfe154b32878848d89f3143",
+    "mp4": "15a8f0d89cb29badea434a23518fa1f76880926c21ae6a5fb51e4fc1baafb48d",
+    "small_webm": "5bd059dffd557adca70edc88873ac9afe3498c5d8181ab90d603b8d8849d6f62",
+    "small_mp4": "088b55e33076215385d39a83b0e73aae9a47674783af828176ea943c089bf64e",
+    "poster": "56a4239126d5608cc8c4d1e25f93a15792dc28acc5f7c2cfc9190a175d58cc15"
+  }
+}

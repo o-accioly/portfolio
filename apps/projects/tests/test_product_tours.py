@@ -5,7 +5,8 @@ from django.core.cache import cache
 from django.db.migrations.loader import MigrationLoader
 from django.test import TestCase
 
-from apps.projects.models import Project
+from apps.core.seed import translated
+from apps.projects.models import AssetKind, Project
 
 
 class ProductTourTests(TestCase):
@@ -70,10 +71,37 @@ class ProductTourTests(TestCase):
         self.assertFalse(Project.objects.filter(slug="kaya-flash").exists())
         self.assertTrue(Project.objects.filter(slug="kayamind").exists())
 
-    def test_recipe_case_owns_the_three_demonstrations(self):
+    def test_public_capture_upgrade_preserves_pending_or_custom_flash_media(self):
+        migration = import_module("apps.projects.migrations.0011_public_project_examples")
+        historical = MigrationLoader(None).project_state([("projects", "0010_kaya_recipes")]).apps
+        projects = historical.get_model("projects", "Project").objects
+        flash = projects.get(slug="kaya-flash")
+        original = translated({"runs": migration.PREVIOUS_FLASH_ORIGIN}, "runs")
+        projects.filter(pk=flash.pk).update(**original, demo_screens=True)
+        screen = flash.screens.get(section="inside", key="feed")
+        old = translated({"caption": migration.PREVIOUS_CAPTIONS[("kaya-flash", "inside", "feed")]}, "caption")
+        flash.screens.filter(pk=screen.pk).update(**old)
+        job = screen.jobs.create(device="phone", kind=AssetKind.VIDEO_MP4, bytes=12, sha256="a" * 64)
+        migration.forwards(historical, None)
+        flash.refresh_from_db()
+        screen.refresh_from_db()
+        self.assertEqual(screen.caption_pt_br, old["caption_pt_br"])
+        self.assertEqual(flash.runs_pt_br, original["runs_pt_br"])
+        self.assertTrue(flash.demo_screens)
+        job.delete()
+        flash.screens.filter(pk=screen.pk).update(caption_pt_br="Legenda do editor")
+        migration.forwards(historical, None)
+        flash.refresh_from_db()
+        screen.refresh_from_db()
+        self.assertEqual(screen.caption_pt_br, "Legenda do editor")
+        self.assertFalse(flash.demo_screens)
+
+    def test_recipe_case_owns_its_four_demonstrations(self):
         for lang in ("pt-br", "en", "es"):
             case = self.client.get(f"/{lang}/projects/kaya-receitas/").context
-            self.assertEqual(len(case["project"]["inside"]), 3)
+            self.assertEqual(
+                {s["name"] for s in case["project"]["inside"]}, {"receita-3d", "vitamina", "forno", "modelagem"}
+            )
             for shot in case["project"]["inside"]:
                 self.assertTrue(shot["caption"])
                 self.assertTrue(shot["mp4"] and shot["small_webm"])

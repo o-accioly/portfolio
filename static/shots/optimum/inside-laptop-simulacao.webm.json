@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-simulacao.mp4",
+  "duration": 6.17,
+  "poster_at": 4.3,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 82407,
+    "mp4": 145953,
+    "small_webm": 33860,
+    "small_mp4": 51550
+  },
+  "sha256": {
+    "webm": "fa3e5fda26643632f940011828ba243b1d9b67a6ecae11796f89b95488b5a68a",
+    "mp4": "30f2103baf000bceaebd1cb51ca80c9b87a096bae034174c1416657a9adda4d1",
+    "small_webm": "6345195e51dfcbd31407ec8caabdce6205a439ee993d4bfbd198ca09c23386cb",
+    "small_mp4": "06ec4ec4d4d4ef8762f716b7aaf4aafb71f2a44dd066fdf9daa57bbbb3a40c30",
+    "poster": "99a9c81b7fe6a4919619a0e325cd88115085eb2e79817916b1386d1bf80aea65"
+  }
+}
