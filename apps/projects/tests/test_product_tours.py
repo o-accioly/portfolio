@@ -1,4 +1,5 @@
 from importlib import import_module
+from unittest.mock import patch
 
 from django.core.cache import cache
 from django.db.migrations.loader import MigrationLoader
@@ -56,3 +57,15 @@ class ProductTourTests(TestCase):
         trx = Project.objects.get(slug="trx-energia")
         self.assertNotEqual(trx.code, custom.code)
         self.assertTrue(trx.screens.filter(section="inside", key="visita").exists())
+
+    def test_upgrade_accepts_a_later_seed_without_the_original_slugs(self):
+        migration = import_module("apps.projects.migrations.0009_product_tours")
+        historical = MigrationLoader(None).project_state([("projects", "0008_kaya_showcase")]).apps
+        current = migration.read(migration.FILE)
+        current["projects"] = [row for row in current["projects"] if row["slug"] not in {"kaya-flash", "kayamind"}]
+        Project.objects.filter(slug="kaya-flash").delete()
+        skills = migration.read(migration.SKILLS_FILE)
+        with patch.object(migration, "read", side_effect=lambda path: current if path == migration.FILE else skills):
+            migration.forwards(historical, None)
+        self.assertFalse(Project.objects.filter(slug="kaya-flash").exists())
+        self.assertTrue(Project.objects.filter(slug="kayamind").exists())

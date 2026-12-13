@@ -66,7 +66,7 @@ def forwards(apps, schema_editor):
     projects = Project.objects.in_bulk(field_name="slug")
     used_codes = {p.code for p in projects.values()}
     for slug in NEW_PROJECTS:
-        if slug in projects:
+        if slug in projects or slug not in rows:
             continue
         row = rows[slug].copy()
         if row["code"] in used_codes:
@@ -76,7 +76,7 @@ def forwards(apps, schema_editor):
         used_codes.add(row["code"])
 
     for slug, project in projects.items():
-        if slug not in NEW_LAYERS and slug not in NEW_SCREENS:
+        if slug not in rows or (slug not in NEW_LAYERS and slug not in NEW_SCREENS):
             continue
         row = rows[slug]
         for index, layer in enumerate(row["layers"]):
