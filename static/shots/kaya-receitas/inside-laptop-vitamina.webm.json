@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-vitamina.mp4",
+  "duration": 10.64,
+  "poster_at": 4.4,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 51277,
+    "mp4": 84704,
+    "small_webm": 42132,
+    "small_mp4": 54283
+  },
+  "sha256": {
+    "webm": "5f4f46a38779bb8b9c8241d262f49493ca2b2e43d46da90a29fec7e0bb664b99",
+    "mp4": "3b94bf424c4bd1a1eea4e7b16406bebaa4a73ff8af470b7e95aad3feaceec924",
+    "small_webm": "382ca6b99cfac90533afa7dcb80b5d938812a920b3401c2a2372f04df45cf5fe",
+    "small_mp4": "54d5a71d63c82e4eea885f5af3f73bd284ebec3c9ed32d37611726aec7b4dddd",
+    "poster": "b0f447bdb52c94da4ee117a2d0beca8cb88c9e5c3bedda0ffdebf171480e5243"
+  }
+}

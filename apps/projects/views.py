@@ -13,7 +13,7 @@ from .devices import DEFAULT_DEVICE
 
 # These products share a portal or a storefront engine. Resolve siblings from the published catalogue.
 PRODUCT_FAMILIES = (
-    ("kayamind", "kaya-flash", "kayadoc", "kayaeducation", "kaya-board"),
+    ("kayamind", "kaya-flash", "kaya-receitas", "kayadoc", "kayaeducation", "kaya-board"),
     ("diapasao", "trx-energia", "explorando-gramado"),
 )
 

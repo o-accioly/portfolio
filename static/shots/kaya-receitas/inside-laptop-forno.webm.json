@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-forno.mp4",
+  "duration": 14.14,
+  "poster_at": 9.25,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 132221,
+    "mp4": 179480,
+    "small_webm": 102908,
+    "small_mp4": 111689
+  },
+  "sha256": {
+    "webm": "808f7b65b9777a0adf3fc8a0a721f190274da7e0dbaa264a8369ca45f0738a9a",
+    "mp4": "9735c59566d42980c5eee69270bb109378b5b50da3da0d5dd104551f0ec9293f",
+    "small_webm": "57921e3af8787ca1006c7fcf6eaced57310ec7bd5d0b73a64af457973e46157b",
+    "small_mp4": "32e88098ed39531eee8e785dc36fcc6c591c14d3b894a0e3933ddfa2a55e67a6",
+    "poster": "27213411273f26c1effd6aba82dd0adcdaa840662cc08209ddc115333ee851a3"
+  }
+}
