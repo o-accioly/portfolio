@@ -34,7 +34,7 @@ class ProductTourTests(TestCase):
         project = Project.objects.get(slug="kayamind")
         project.is_published = False
         project.save()
-        screen = project.screens.get(section="inside", key="receita-3d")
+        screen = project.screens.create(section="inside", key="receita-3d", caption="Chocolate")
         screen.caption_pt_br = "Uma legenda do editor"
         screen.save()
         historical = MigrationLoader(None).project_state([("projects", "0008_kaya_showcase")]).apps
@@ -69,3 +69,40 @@ class ProductTourTests(TestCase):
             migration.forwards(historical, None)
         self.assertFalse(Project.objects.filter(slug="kaya-flash").exists())
         self.assertTrue(Project.objects.filter(slug="kayamind").exists())
+
+    def test_recipe_case_owns_the_three_demonstrations(self):
+        for lang in ("pt-br", "en", "es"):
+            case = self.client.get(f"/{lang}/projects/kaya-receitas/").context
+            self.assertEqual(len(case["project"]["inside"]), 3)
+            for shot in case["project"]["inside"]:
+                self.assertTrue(shot["caption"])
+                self.assertTrue(shot["mp4"] and shot["small_webm"])
+            mind = self.client.get(f"/{lang}/projects/kayamind/").context
+            self.assertIn("kaya-receitas", [p["slug"] for p in mind["related"]])
+            self.assertNotContains(self.client.get(f"/{lang}/projects/kayamind/"), "inside-laptop-receita-3d")
+
+    def test_recipe_upgrade_keeps_private_screens_and_editorial_captions(self):
+        Project.objects.filter(slug="kaya-receitas").delete()
+        mind = Project.objects.get(slug="kayamind")
+        mind.is_published = False
+        mind.save()
+        original = mind.screens.create(section="inside", key="receita-3d", caption="Personal caption")
+        Project.objects.create(slug="custom", code="KR", name="Custom", position=32)
+        historical = MigrationLoader(None).project_state([("projects", "0009_product_tours")]).apps
+        upgrade = import_module("apps.projects.migrations.0010_kaya_recipes")
+        upgrade.forwards(historical, None)
+        upgrade.forwards(historical, None)
+        original.refresh_from_db()
+        self.assertEqual(original.project.slug, "kaya-receitas")
+        self.assertEqual(original.caption, "Personal caption")
+        self.assertFalse(original.project.is_published)
+        self.assertNotEqual(original.project.code, "KR")
+        self.assertEqual(original.project.position, 33)
+
+    def test_recipe_slug_conflict_stops_before_modifying_existing_content(self):
+        case = Project.objects.get(slug="kaya-receitas")
+        case.screens.all().delete()
+        historical = MigrationLoader(None).project_state([("projects", "0009_product_tours")]).apps
+        with self.assertRaisesRegex(RuntimeError, "existing kaya-receitas"):
+            import_module("apps.projects.migrations.0010_kaya_recipes").forwards(historical, None)
+        self.assertFalse(case.screens.exists())

@@ -1188,7 +1188,6 @@
     "htmx",
     "alpine",
     "tailwind",
-    "threejs",
     "claude_code",
     "codex",
     "docker",
@@ -1381,19 +1380,6 @@
       "pt-br": "Os workers do Celery sincronizam os dados de campanhas do Meta Ads em segundo plano. O Redis mantém a fila de tarefas enquanto o portal continua atendendo os leitores.",
       "es": "Los workers de Celery sincronizan los datos de campañas de Meta Ads en segundo plano. Redis mantiene la cola de tareas mientras el portal sigue atendiendo a los lectores."
      }
-    },
-    {
-     "kind": "media",
-     "parts": {
-      "en": "Three.js\nWebGL",
-      "pt-br": "Three.js\nWebGL",
-      "es": "Three.js\nWebGL"
-     },
-     "note": {
-      "en": "The recipe player turns each step into an animated kitchen scene. Readers can move between steps or follow the same sequence as a list.",
-      "pt-br": "O leitor de receitas transforma cada etapa em uma cena de cozinha animada em 3D. Quem lê pode avançar, voltar ou acompanhar a mesma sequência em lista.",
-      "es": "El visor de recetas transforma cada paso en una escena de cocina animada en 3D. Se puede avanzar, retroceder o seguir la misma secuencia en una lista."
-     }
     }
    ],
    "screens": [
@@ -1422,24 +1408,6 @@
       "en": "A tour of the Kaya Mind public home page",
       "pt-br": "Percurso pela home pública do Kaya Mind",
       "es": "Recorrido por la página pública de inicio de Kaya Mind"
-     }
-    },
-    {
-     "section": "inside",
-     "key": "receita-3d",
-     "caption": {
-      "en": "Chocolate cream in the 3D recipe player · sample recipe",
-      "pt-br": "Creme de chocolate no visualizador de receitas 3D · receita de demonstração",
-      "es": "Crema de chocolate en el visor de recetas 3D · receta de demostración"
-     }
-    },
-    {
-     "section": "monitor",
-     "key": "receita-3d",
-     "caption": {
-      "en": "Chocolate cream in the 3D recipe player · sample recipe",
-      "pt-br": "Creme de chocolate no visualizador de receitas 3D · receita de demonstração",
-      "es": "Crema de chocolate en el visor de recetas 3D · receta de demostración"
      }
     }
    ]
@@ -3963,6 +3931,155 @@
       "en": "Usage and cost",
       "pt-br": "Uso e custo",
       "es": "Uso y costo"
+     }
+    }
+   ]
+  },
+  {
+   "slug": "kaya-receitas",
+   "code": "KR",
+   "name": "Kaya Receitas",
+   "since": null,
+   "url": "",
+   "repo": "",
+   "host": "",
+   "demo_screens": true,
+   "position": 14,
+   "is_published": true,
+   "previous_slugs": [],
+   "skills": [
+    "python",
+    "django",
+    "threejs"
+   ],
+   "kind": {
+    "en": "Interactive 3D cooking",
+    "pt-br": "Culinária interativa em 3D",
+    "es": "Cocina interactiva en 3D"
+   },
+   "tagline": {
+    "en": "Follow a recipe one movement at a time, from a whisk turning in a bowl to a tray sliding into the oven.",
+    "pt-br": "Acompanhe a receita pelo movimento, do giro do fouet na tigela à entrada da assadeira no forno.",
+    "es": "Sigue la receta a través del movimiento, desde el giro de las varillas en el bol hasta la entrada de la bandeja en el horno."
+   },
+   "role": {
+    "en": "Product development",
+    "pt-br": "Desenvolvimento de produto",
+    "es": "Desarrollo de producto"
+   },
+   "problem": {
+    "en": "A written step names the utensil and the action. How can readers see what changes on the counter before moving on?",
+    "pt-br": "Um passo escrito indica o utensílio e a ação. Como mostrar o que muda na bancada antes de avançar?",
+    "es": "Un paso escrito indica el utensilio y la acción. ¿Cómo mostrar qué cambia en la encimera antes de avanzar?"
+   },
+   "built": {
+    "en": "Editors sequence ingredients, vessels and actions. The player turns that timeline into animated scenes and lets readers move at their own pace or switch to the written steps.",
+    "pt-br": "A equipe editorial combina ingredientes, recipientes e ações em uma sequência. O player transforma esse roteiro em cenas animadas. Quem acompanha pode avançar no próprio ritmo ou ler as etapas em lista.",
+    "es": "El equipo editorial combina ingredientes, recipientes y acciones en una secuencia. El visor convierte el guion en escenas animadas. Cada persona puede avanzar a su ritmo o leer los pasos en una lista."
+   },
+   "runs": {
+    "en": "Part of Kaya Mind. The clips show the actual player running locally with sample recipes.",
+    "pt-br": "O Kaya Receitas faz parte da Kaya Mind. Os vídeos mostram o player real em ambiente local com receitas de demonstração.",
+    "es": "Kaya Receitas forma parte de Kaya Mind. Los vídeos muestran el visor real en un entorno local con recetas de demostración."
+   },
+   "illustration": {
+    "en": "",
+    "pt-br": "",
+    "es": ""
+   },
+   "highlights": [
+    {
+     "en": "Replay a step to see the movement again before advancing.",
+     "es": "Repite un paso para volver a ver el movimiento antes de avanzar.",
+     "pt-br": "Cada etapa pode ser repetida para rever o movimento antes de avançar."
+    }
+   ],
+   "facts": [
+    {
+     "label": {
+      "en": "Recipe editor",
+      "pt-br": "Editor de receitas",
+      "es": "Editor de recetas"
+     },
+     "value": {
+      "en": "Step-by-step timeline with a 3D preview",
+      "pt-br": "Roteiro por etapas com prévia 3D",
+      "es": "Secuencia por pasos con vista previa 3D"
+     }
+    }
+   ],
+   "layers": [
+    {
+     "kind": "media",
+     "parts": {
+      "en": "Three.js\nWebGL",
+      "pt-br": "Three.js\nWebGL",
+      "es": "Three.js\nWebGL"
+     },
+     "note": {
+      "en": "The recipe player turns each step into an animated kitchen scene. Readers can move between steps or follow the same sequence as a list.",
+      "pt-br": "O leitor de receitas transforma cada etapa em uma cena de cozinha animada em 3D. Quem lê pode avançar, voltar ou acompanhar a mesma sequência em lista.",
+      "es": "El visor de recetas transforma cada paso en una escena de cocina animada en 3D. Se puede avanzar, retroceder o seguir la misma secuencia en una lista."
+     }
+    },
+    {
+     "kind": "app",
+     "parts": {
+      "en": "Django\nRecipe timeline",
+      "pt-br": "Django\nRoteiro de preparo",
+      "es": "Django\nSecuencia de preparación"
+     },
+     "note": {
+      "en": "The editor sets each action, ingredient and vessel. A Django service uses the same sequence to build the step text and the data for the 3D player.",
+      "pt-br": "No editor, cada passo recebe uma ação, um ingrediente e um recipiente conforme o preparo. Um serviço Django usa esse roteiro para montar o texto e os dados que o player 3D recebe.",
+      "es": "En el editor, cada paso recibe una acción, un ingrediente y un recipiente según la preparación. Un servicio de Django utiliza el guion para generar el texto y los datos del visor 3D."
+     }
+    }
+   ],
+   "screens": [
+    {
+     "section": "monitor",
+     "key": "home",
+     "caption": {
+      "en": "Milk pouring into a mixing bowl",
+      "pt-br": "Leite caindo na tigela de preparo",
+      "es": "Leche al caer en el bol"
+     }
+    },
+    {
+     "section": "monitor",
+     "key": "receita-3d",
+     "caption": {
+      "en": "Chocolate cream in the 3D recipe player · sample recipe",
+      "pt-br": "Creme de chocolate no visualizador de receitas 3D · receita de demonstração",
+      "es": "Crema de chocolate en el visor de recetas 3D · receta de demostración"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "receita-3d",
+     "caption": {
+      "en": "Chocolate cream in the 3D recipe player · sample recipe",
+      "pt-br": "Creme de chocolate no visualizador de receitas 3D · receita de demonstração",
+      "es": "Crema de chocolate en el visor de recetas 3D · receta de demostración"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "vitamina",
+     "caption": {
+      "en": "Banana smoothie · fruit, milk and blender blades",
+      "pt-br": "Vitamina de banana · fruta, leite e lâminas do liquidificador",
+      "es": "Batido de plátano · fruta, leche y cuchillas de la batidora"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "forno",
+     "caption": {
+      "en": "Baked banana · preheating and sliding the tray into the oven",
+      "pt-br": "Banana ao forno · preaquecimento e entrada da assadeira",
+      "es": "Plátano al horno · precalentamiento y entrada de la bandeja"
      }
     }
    ]

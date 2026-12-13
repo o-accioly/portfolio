@@ -88,7 +88,7 @@ SITES: dict[str, dict[str, str]] = {
 DEMO_ORDER: dict[str, list[str]] = {
     "diapasao": ["home", "crm", "loja", "assistente", "locacao", "prospeccao"],
     "kayadoc": ["home", "agenda", "indicadores", "funcionalidades", "planos"],
-    "kayamind": ["home", "receita-3d", "relatorios"],
+    "kayamind": ["home", "relatorios"],
     "desbravador": ["home", "extrator", "execucoes", "dados", "caixa-de-entrada", "assistente"],
     "kaya-board": ["home", "panorama", "sabo", "ambiente", "precos", "console", "eventos"],
     "kayaeducation": ["home", "sala-ao-vivo", "aluno", "aula", "trilha", "painel", "engajamento", "conteudo"],
@@ -104,7 +104,8 @@ INSIDE_ORDER: dict[str, list[str]] = {
     "kayadoc": ["agenda", "indicadores", "landing"],
     "kaya-board": ["painel", "sabo", "filtro", "backstage", "landing"],
     "kayaeducation": ["sala-ao-vivo", "aula", "landing"],
-    "kayamind": ["receita-3d", "landing"],
+    "kayamind": ["landing"],
+    "kaya-receitas": ["receita-3d", "vitamina", "forno"],
     "standup": ["reuniao", "transcricao", "daily"],
 }
 

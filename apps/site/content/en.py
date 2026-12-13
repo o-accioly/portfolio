@@ -98,6 +98,11 @@ CONTENT = {
         "more": "See all technologies",
     },
     "about": {
+        "activity_title": "Contributions on GitHub",
+        "activity_description": "Each square is one day. Brighter greens mark days with more contributions.",
+        "activity_image": "Open full-size calendar",
+        "activity_alt": "Calendar of daily GitHub contributions over one year",
+        "activity_link": "View activity on GitHub",
         "bio": "{name} is a full-stack software engineer with a Forward Deployed profile, from {city}, Brazil, who signs "
         "as {alias}. He has been programming since {since}, founded Diapasão, builds the products of Kaya Mind "
         "(Kaya Doc, Kaya Education, Kaya Board and Sabo) and takes on projects through {brand}, his company.",

@@ -13,9 +13,11 @@ from django.urls import include, path, re_path
 
 from apps.core import views as core_views
 from apps.home import views
+from apps.home.github_calendar import calendar_image
 from apps.site.sitemaps import PortfolioSitemap
 
 urlpatterns = [
+    path("github/contributions.svg", calendar_image, name="github-calendar"),
     path("health/", core_views.health, name="health"),
     path("sitemap.xml", sitemap, {"sitemaps": {"pages": PortfolioSitemap}}, name="sitemap"),
     path("robots.txt", views.robots, name="robots"),
