@@ -4,6 +4,15 @@ Mudanças visíveis do site, por versão. Gerado pelo towncrier a partir de `cha
 
 <!-- towncrier release notes start -->
 
+## [2.1.1] — 2026-12-13
+
+### Melhorias
+
+- Os cartões de projetos mostram a descrição e o link “Abrir projeto”. No catálogo, as tecnologias aparecem por nome junto ao link para a arquitetura.
+- Os quatro projetos Kaya mostram suas novas páginas iniciais em vídeo e em cinco tamanhos de tela, com acesso direto às demonstrações e às tecnologias de cada produto.
+- O catálogo ganha Kaya Mind Flash e TRX Energia. As novas gravações mostram receitas em 3D, aulas ao vivo, reuniões com transcrição e os fluxos do Diapasão, que agora abre a lista de projetos.
+
+
 ## [2.1.0] — 2026-12-04
 
 ### Novidades
