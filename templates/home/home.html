@@ -61,7 +61,7 @@
 
     <div class="strips">
       {% for project in projects %}
-      <a class="strip" href="{{ project.href }}" aria-labelledby="strip-{{ project.slug }} strip-{{ project.slug }}-kind">
+      <a class="strip" href="{{ project.href }}" aria-labelledby="strip-{{ project.slug }}-open strip-{{ project.slug }} strip-{{ project.slug }}-kind">
         <div class="handset">
           <div class="handset-screen">
             {% if project.phone %}
@@ -80,7 +80,7 @@
         <p class="legend text-ink-soft" id="strip-{{ project.slug }}-kind">{{ project.text.kind }}</p>
         <p class="leading-snug font-medium">{{ project.text.tagline }}</p>
         <p class="legend leading-relaxed text-ink-soft">{{ project.text.role }}{% if project.since %}<br>{{ project.since }}{% endif %}</p>
-        <span class="legend mt-auto inline-flex items-center gap-1.5 pt-2 underline underline-offset-4">{{ t.projects.open }}{% icon "arrow-right" 14 %}</span>
+        <span id="strip-{{ project.slug }}-open" class="legend mt-auto inline-flex items-center gap-1.5 pt-2 underline underline-offset-4">{{ t.projects.open }}{% icon "arrow-right" 14 %}</span>
       </a>
       {% endfor %}
     </div>
