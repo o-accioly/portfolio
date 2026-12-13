@@ -20,31 +20,10 @@ from django.utils.translation import get_language
 
 from apps.core.cache import cached
 from apps.site.content import get_content
-from apps.skills.selectors import skill_groups
 
 from .devices import DEFAULT_DEVICE, DEVICES, LARGE_DEVICES
 from .models import Project, ProjectScreen, SlugRedirect
 from .shots import AssetRef, Assets, Shot, inside_shots, shots_for
-
-METER_CELLS = 5
-
-
-def _meters(project: Project, groups: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """One LED ladder per bus: how many of the project's technologies sit on it (capped)."""
-    meters = []
-    for group in groups:
-        count = sum(1 for skill in project.skills.all() if skill.group.key == group["key"])
-        lit = min(count, METER_CELLS)
-        meters.append(
-            {
-                "bus": group["key"],
-                "label": group["label"],
-                "count": count,
-                # Top cell first, the way a ladder is drawn.
-                "cells": [index < lit for index in reversed(range(METER_CELLS))],
-            }
-        )
-    return meters
 
 
 def asset_index(screens: list[ProjectScreen]) -> Assets:
@@ -61,7 +40,7 @@ def _since_label() -> str:
     return get_content(get_language())["projects"]["since"]
 
 
-def _card(project: Project, groups: list[dict[str, Any]]) -> dict[str, Any]:
+def _card(project: Project) -> dict[str, Any]:
     since_label = _since_label()
     screens = list(project.screens.all())
     assets = asset_index(screens)
@@ -94,7 +73,6 @@ def _card(project: Project, groups: list[dict[str, Any]]) -> dict[str, Any]:
         "skill_keys": [skill.key for skill in skills],
         "product_skill_keys": [skill.key for skill in skills if not skill.is_build_tool],
         "groups": sorted({skill.group.key for skill in skills}),
-        "meters": _meters(project, groups),
         "demo_screens": project.demo_screens,
         "screen": project.illustration_items,
         "shots": shots,
@@ -128,8 +106,7 @@ def project_cards() -> list[dict[str, Any]]:
     """Every published project, in order, ready for a card or the monitor."""
 
     def build():
-        groups = skill_groups()
-        return [_card(p, groups) for p in Project.objects.published().for_listing()]
+        return [_card(p) for p in Project.objects.published().for_listing()]
 
     return cached("cards", build)
 
@@ -139,7 +116,7 @@ def project_detail(slug: str) -> dict[str, Any] | None:
         project = Project.objects.published().for_detail().filter(slug=slug).first()
         if project is None:
             return None  # cached too: an unknown slug costs no query on repeat
-        card = _card(project, skill_groups())
+        card = _card(project)
         card["facts"] = [[fact.label, fact.value] for fact in project.facts.all()]
         card["layers"] = [
             {"key": layer.kind.key, "label": layer.kind.name, "parts": layer.part_items, "note": layer.note}

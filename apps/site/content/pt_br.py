@@ -69,9 +69,8 @@ CONTENT = {
         "phone": "Celular",
     },
     "projects": {
-        "title": "Cada produto, uma faixa.",
-        "lead": "Cada faixa é um produto em que trabalho. Abra uma para ver as telas em cada tamanho e as "
-        "camadas do sistema.",
+        "title": "Projetos",
+        "lead": "Veja o que cada produto faz e explore suas telas e sua arquitetura.",
         "open": "Abrir projeto",
         "live": "Ver no ar",
         "repo": "Ver repositório",

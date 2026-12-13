@@ -69,9 +69,8 @@ CONTENT = {
         "phone": "Celular",
     },
     "projects": {
-        "title": "Cada producto, una pista.",
-        "lead": "Cada pista es un producto en el que trabajo. Abre una para ver las pantallas en cada tamaño y "
-        "las capas del sistema.",
+        "title": "Proyectos",
+        "lead": "Descubre qué hace cada producto y explora sus pantallas y su arquitectura.",
         "open": "Abrir proyecto",
         "live": "Ver en línea",
         "repo": "Ver repositorio",

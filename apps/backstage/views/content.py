@@ -108,7 +108,7 @@ class SkillCreateView(_SkillFormView, CreateView):
     title = "New technology"
     audit_action = "skill.add"
     audit_create_action = "skill.add"
-    success_message = "Technology added. Tick it in a project to light its meter."
+    success_message = "Technology added. You can now select it when editing a project."
 
     def get_initial(self) -> dict[str, Any]:
         bus = SkillGroup.objects.filter(key=self.request.GET.get("bus", "")).first()

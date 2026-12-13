@@ -266,7 +266,7 @@ class StorageTests(TestCase):
         self.store()
         self.store(device="phone", size=(390, 2000))
         cache.clear()
-        with translation.override("en"), self.assertNumQueries(6):
+        with translation.override("en"), self.assertNumQueries(4):
             selectors.project_cards()
 
     def test_warm_pages_stay_query_free_and_edits_show_next_request(self) -> None:

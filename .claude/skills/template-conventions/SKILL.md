@@ -14,7 +14,7 @@ um diretório por app.
 
 ```django
 {# certo #}  <div class="bg-well text-well-ink">
-{# certo #}  .meter { background: var(--face-down); }   {# em theme/desk.css #}
+{# certo #}  .mx-cell { background: var(--face-down); }   {# em theme/desk.css #}
 {# ERRADO #} <div class="bg-[#1d2b33]">   <span class="dark:text-white">
 ```
 Tema se resolve em `light-dark()` no token (A Regra do Token): variante `dark:` para cor que já tem token
@@ -23,8 +23,7 @@ não entra. Cor de tampa só carregando barramento (`data-bus` → `--cap`), aç
 
 ## 2. Peça antes de markup novo
 
-Reuse o vocabulário da mesa de `theme/desk.css` (painel, sulco, poço, fita, legenda, lâmpada, medidor,
-fader, tecla, patch bay — lista em `rules/frontend.md`). Peça repetida vira classe em `theme/desk.css` ou
+Reuse o vocabulário da mesa de `theme/desk.css` (painel, sulco, poço, fita, legenda, lâmpada, tecla, patch bay — lista em `rules/frontend.md`). Peça repetida vira classe em `theme/desk.css` ou
 numa folha de `theme/components/` da funcionalidade, nunca utilitário copiado em cinco lugares. Card com
 sombra não existe neste mundo: divisão é sulco.
 

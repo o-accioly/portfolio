@@ -44,8 +44,8 @@ class CacheTests(TestCase):
                 self.client.get(url)
 
     def test_listing_queries_do_not_grow_with_projects(self) -> None:
-        """Projects, skills, highlights, screens, groups and their skills: six, for any count."""
-        with translation.override("en"), self.assertNumQueries(6):
+        """Projects, skills, highlights and screens take four queries for any number of projects."""
+        with translation.override("en"), self.assertNumQueries(4):
             selectors.project_cards()
 
     def test_admin_edit_shows_on_the_next_request(self) -> None:

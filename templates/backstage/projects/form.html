@@ -23,7 +23,7 @@
     </section>
 
     <section class="bs-panel" aria-labelledby="skills-title">
-      {% include "backstage/components/section_head.html" with title="Technologies" id="skills-title" hint="They light up the channel's meters, by bus." %}
+      {% include "backstage/components/section_head.html" with title="Technologies" id="skills-title" hint="Select the technologies used in this project." %}
       <div class="bs-panel-body bs-skills">
         {% for group in form.skill_groups %}
         <fieldset class="bs-fieldset" data-bus="{{ group.key }}">

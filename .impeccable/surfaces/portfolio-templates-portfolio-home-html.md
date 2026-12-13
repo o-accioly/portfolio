@@ -23,7 +23,7 @@ Unresolved: e-mail público, domínio, prints das telas internas, o que exatamen
 
 THESIS: O portfólio é a mesa de um estúdio onde uma pessoa toca todos os instrumentos. Recusa o arranjo padrão de portfólio de dev: nome gigante no alto e grade de cartões de projeto.
 
-OWN-WORLD: Painel esmaltado azul-acinzentado (claro com a luz acesa, petróleo com a luz baixa), dividido por sulcos gravados em faixas e canais. Legendas serigrafadas em caixa alta estendida. Fita crepe branca atravessando a mesa com os nomes dos projetos escritos a caneta. Medidores de LED em escada, com células apagadas desenhadas. Tampas de fader e lâmpadas em vermelho, amarelo, azul e verde, uma cor por barramento. Poço escuro do monitor, onde ficam os dispositivos.
+OWN-WORLD: Painel esmaltado azul-acinzentado (claro com a luz acesa, petróleo com a luz baixa), dividido por sulcos gravados em faixas e canais. Legendas serigrafadas em caixa alta estendida. Fita crepe branca atravessando a mesa com os nomes dos projetos escritos a caneta. Lâmpadas em vermelho, amarelo, azul e verde, uma cor por barramento. Poço escuro do monitor, onde ficam os dispositivos.
 
 STORY: O visitante entende que os produtos são reais e estão no ar, acredita que a mesma pessoa leva do problema à produção, e abre um projeto ou entra em contato.
 
@@ -31,6 +31,6 @@ FIRST VIEWPORT: Faixa fina no alto com a placa do nome (que vira "oAccioly Faz" 
 
 FORM: Sala de controle com mesa de mixagem analógica; posição 4 da lista ordenada; seed:7b532a8f2b7a711b. Elevações herdadas das cartas recusadas: tamanhos de tela aninhados (cheio/tracejado); o apagado também é desenhado; uma leitura monumental por cena; densidade com fio fino no detalhe; toda seleção aparece no canal e no monitor.
 
-Signature interaction: solo de projeto. Motion grammar: o monitor muda de formato por interpolação de largura, altura e raio; medidores sobem em degraus; a página do projeto abre com o monitor viajando entre as duas telas.
+Signature interaction: solo de projeto. Motion grammar: o monitor muda de formato por interpolação de largura, altura e raio; a página do projeto abre com o monitor viajando entre as duas telas.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance

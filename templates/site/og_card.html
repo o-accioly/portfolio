@@ -25,7 +25,6 @@
     .proj-host { position: absolute; left: 64px; top: 236px; font-family: var(--font-display); font-size: 22px; font-weight: 650;
       font-stretch: 116%; letter-spacing: 0.08em; text-transform: uppercase; color: var(--well-soft); }
     .proj-pair { position: absolute; right: 36px; top: 70px; width: 560px; }
-    .proj-meters { position: absolute; left: 64px; top: 300px; transform: scale(2.2); transform-origin: left top; }
     .logo { width: 512px; height: 512px; display: grid; place-items: center; background: var(--well); }
     .logo img { width: 512px; height: 512px; }
   </style>
@@ -51,9 +50,6 @@
   <div class="card">
     <p class="tape proj-name" style="--tape-turn: -1.5deg; --len: {{ project.name|length }}">{{ project.name }}</p>
     <p class="proj-host">{% if project.url or project.repo %}{{ project.host }}{% else %}{{ project.text.kind }}{% endif %}</p>
-    <div class="meters proj-meters">
-      {% for meter in project.meters %}<span class="meter" data-bus="{{ meter.bus }}">{% for on in meter.cells %}<i data-on="{{ on|yesno:'true,false' }}"></i>{% endfor %}</span>{% endfor %}
-    </div>
     <div class="proj-pair">
       {% include "projects/_pair.html" with large=project.large large_device=project.large.device phone=project.phone alt="" href="#" eager=True %}
     </div>
