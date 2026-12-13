@@ -676,7 +676,7 @@
   {
    "slug": "kayadoc",
    "code": "KD",
-   "name": "KayaDoc",
+   "name": "Kaya Doc",
    "since": 2022,
    "url": "https://kayadoc.com.br/",
    "repo": "",
@@ -689,17 +689,22 @@
     "python",
     "django",
     "javascript",
+    "channels",
     "postgresql",
     "redis",
     "celery",
     "htmx",
+    "alpine",
+    "tailwind",
     "pwa",
     "claude_code",
     "codex",
+    "ai_agents",
     "docker",
     "linux",
-    "easypanel",
+    "dokploy",
     "cicd",
+    "whatsapp",
     "payments",
     "signature",
     "n8n"
@@ -710,9 +715,9 @@
     "es": "Plataforma de bienestar"
    },
    "tagline": {
-    "en": "Doctors, patients and brands on the same platform, with payments and digital signatures.",
-    "pt-br": "Médicos, pacientes e marcas na mesma plataforma, com pagamento e assinatura digital.",
-    "es": "Médicos, pacientes y marcas en la misma plataforma, con pagos y firma digital."
+    "en": "From a booked appointment to a signed PDF, the care team works in one patient record.",
+    "pt-br": "Da consulta agendada ao PDF assinado, a equipe atende usando um único prontuário.",
+    "es": "Desde la cita hasta el PDF firmado, el equipo atiende con una sola historia clínica."
    },
    "role": {
     "en": "Architecture and development · Kaya Mind",
@@ -730,9 +735,9 @@
     "es": "Plataforma multi-tenant en Django con experiencias dedicadas para médicos, pacientes y marcas. Pagos con Pagar.me y firma digital con certificado A1 y A3 (VIDaaS, BirdID, Syn y pyHanko). Funciona como PWA, con passkeys, autenticación de dos factores e inicio de sesión con Google."
    },
    "runs": {
-    "en": "About 4,000 registered users. It runs on Docker on Linux, deployed through Easypanel, with CI/CD and operational alerts via n8n, Teams and ntfy.",
-    "pt-br": "Cerca de 4.000 usuários cadastrados. Roda em Docker sobre Linux, com deploy pelo Easypanel, CI/CD e avisos operacionais por n8n, Teams e ntfy.",
-    "es": "Cerca de 4.000 usuarios registrados. Corre en Docker sobre Linux, con despliegue por Easypanel, CI/CD y alertas operativas por n8n, Teams y ntfy."
+    "en": "About 4,000 registered users. It runs on Docker on Linux, deployed through Dokploy, with CI/CD and operational alerts via n8n, Teams and ntfy.",
+    "pt-br": "Cerca de 4.000 usuários cadastrados. Roda em Docker sobre Linux, com deploy pelo Dokploy, CI/CD e avisos operacionais por n8n, Teams e ntfy.",
+    "es": "Cerca de 4.000 usuarios registrados. Corre en Docker sobre Linux, con despliegue por Dokploy, CI/CD y alertas operativas por n8n, Teams y ntfy."
    },
    "illustration": {
     "en": "",
@@ -884,14 +889,40 @@
     {
      "kind": "infra",
      "parts": {
-      "en": "Docker\nLinux\nEasypanel\nCI/CD",
-      "pt-br": "Docker\nLinux\nEasypanel\nCI/CD",
-      "es": "Docker\nLinux\nEasypanel\nCI/CD"
+      "en": "Docker\nLinux\nDokploy\nCI/CD",
+      "pt-br": "Docker\nLinux\nDokploy\nCI/CD",
+      "es": "Docker\nLinux\nDokploy\nCI/CD"
      },
      "note": {
       "en": "Linux containers with automated deploys.",
       "pt-br": "Contêineres em Linux com deploy automatizado.",
       "es": "Contenedores en Linux con despliegue automatizado."
+     }
+    },
+    {
+     "kind": "runtime",
+     "parts": {
+      "en": "WeasyPrint\npyHanko\nPAdES",
+      "pt-br": "WeasyPrint\npyHanko\nPAdES",
+      "es": "WeasyPrint\npyHanko\nPAdES"
+     },
+     "note": {
+      "en": "WeasyPrint turns the document template into a PDF. For a digitally signed document, pyHanko embeds a PAdES signature that the recipient can verify in the PDF itself.",
+      "pt-br": "O WeasyPrint gera o PDF a partir do modelo do documento. Quando há assinatura digital, o pyHanko incorpora uma assinatura PAdES que o destinatário pode verificar no próprio arquivo.",
+      "es": "WeasyPrint genera el PDF a partir de la plantilla del documento. Cuando se firma digitalmente, pyHanko incorpora una firma PAdES que el destinatario puede verificar en el propio archivo."
+     }
+    },
+    {
+     "kind": "ai",
+     "parts": {
+      "en": "PostgreSQL\npgvector\nRAG",
+      "pt-br": "PostgreSQL\npgvector\nRAG",
+      "es": "PostgreSQL\npgvector\nRAG"
+     },
+     "note": {
+      "en": "The CRM keeps its knowledge base in a separate PostgreSQL database. With pgvector it retrieves passages by meaning, so the assistant can draw on relevant material when drafting a reply.",
+      "pt-br": "O CRM mantém a base de conhecimento em um banco PostgreSQL separado. Com o pgvector, busca trechos pelo significado para que o assistente consulte o material relevante ao elaborar uma resposta.",
+      "es": "El CRM guarda su base de conocimiento en una base PostgreSQL independiente. Con pgvector recupera fragmentos por significado para que el asistente consulte el material pertinente al redactar una respuesta."
      }
     }
    ],
@@ -900,27 +931,36 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "en": "Home page",
-      "pt-br": "Página inicial",
-      "es": "Página inicial"
+      "en": "Public home for care teams, patients and brands (local preview with demo data)",
+      "pt-br": "Home pública para profissionais de saúde, pacientes e marcas (prévia local com dados de demonstração)",
+      "es": "Inicio público para profesionales de salud, pacientes y marcas (vista previa local con datos de demostración)"
      }
     },
     {
      "section": "monitor",
      "key": "funcionalidades",
      "caption": {
-      "en": "Features",
-      "pt-br": "Funcionalidades",
-      "es": "Funcionalidades"
+      "en": "Features (local preview with demo data)",
+      "pt-br": "Recursos (prévia local com dados de demonstração)",
+      "es": "Funcionalidades (vista previa local con datos de demostración)"
      }
     },
     {
      "section": "monitor",
      "key": "planos",
      "caption": {
-      "en": "Plans",
-      "pt-br": "Planos",
-      "es": "Planes"
+      "en": "Plans (local preview with demo data)",
+      "pt-br": "Planos (prévia local com dados de demonstração)",
+      "es": "Planes (vista previa local con datos de demostración)"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "landing",
+     "caption": {
+      "en": "A tour of the Kaya Doc public home page (local preview with demo data)",
+      "pt-br": "Percurso pela home pública do Kaya Doc (prévia local com dados de demonstração)",
+      "es": "Recorrido por la página pública de inicio de Kaya Doc (vista previa local con datos de demostración)"
      }
     }
    ]
@@ -940,12 +980,19 @@
    "skills": [
     "python",
     "django",
+    "postgresql",
+    "redis",
+    "celery",
     "scraping",
     "etl",
+    "htmx",
+    "alpine",
+    "tailwind",
     "claude_code",
     "codex",
     "docker",
     "linux",
+    "dokploy",
     "n8n"
    ],
    "kind": {
@@ -954,9 +1001,9 @@
     "es": "Datos del mercado de cannabis"
    },
    "tagline": {
-    "en": "The company where I've been responsible for product development since 2022.",
-    "pt-br": "A empresa onde respondo pelo desenvolvimento dos produtos desde 2022.",
-    "es": "La empresa donde estoy a cargo del desarrollo de los productos desde 2022."
+    "en": "A publishing platform for market reports, research and a searchable archive in three languages.",
+    "pt-br": "Portal de relatórios e pesquisas de mercado, com busca no acervo e navegação em três idiomas.",
+    "es": "Portal de informes y estudios de mercado con búsqueda en el archivo y navegación en tres idiomas."
    },
    "role": {
     "en": "Data scientist and Django developer",
@@ -969,9 +1016,9 @@
     "es": "Una startup de inteligencia de mercado necesita datos nuevos cada semana y producto en producción al mismo tiempo. Con un equipo reducido, la misma persona se encarga de la extracción, la arquitectura, el código y el despliegue de varios proyectos en paralelo."
    },
    "built": {
-    "en": "Kaya's products: KayaDoc, KayaEducation (a white-label LMS with learning paths) and the per-brand analytics environments. Early on, about 20 data extractors a month. Later I taught the method to the team, who started building their own, and I kept the hardest extractions.",
-    "pt-br": "Os produtos da Kaya: o KayaDoc, o KayaEducation (um LMS white-label com trilhas de aprendizagem) e os ambientes de análise por marca. No início, cerca de 20 extratores de dados por mês; depois ensinei o método ao time, que passou a construir os próprios, e fiquei com as extrações mais difíceis.",
-    "es": "Los productos de Kaya: KayaDoc, KayaEducation (un LMS white-label con rutas de aprendizaje) y los entornos de análisis por marca. Al principio, cerca de 20 extractores de datos por mes; después le enseñé el método al equipo, que empezó a construir los suyos, y me quedé con las extracciones más difíciles."
+    "en": "Kaya's products: Kaya Doc, Kaya Education (a white-label LMS with learning paths) and the per-brand analytics environments. Early on, about 20 data extractors a month. Later I taught the method to the team, who started building their own, and I kept the hardest extractions.",
+    "pt-br": "Os produtos da Kaya: o Kaya Doc, o Kaya Education (um LMS white-label com trilhas de aprendizagem) e os ambientes de análise por marca. No início, cerca de 20 extratores de dados por mês; depois ensinei o método ao time, que passou a construir os próprios, e fiquei com as extrações mais difíceis.",
+    "es": "Los productos de Kaya: Kaya Doc, Kaya Education (un LMS white-label con rutas de aprendizaje) y los entornos de análisis por marca. Al principio, cerca de 20 extractores de datos por mes; después le enseñé el método al equipo, que empezó a construir los suyos, y me quedé con las extracciones más difíciles."
    },
    "runs": {
     "en": "I work full-time and remote. Integrations and automated alerts with n8n, Microsoft Teams and ntfy. Delivery is sped up by agents (Claude Code and Codex), with CI/CD, tests and security review.",
@@ -990,9 +1037,9 @@
      "es": "Desarrollo de los productos desde 2022, a tiempo completo y remoto"
     },
     {
-     "en": "KayaDoc, KayaEducation, Kaya Board and Sabo",
-     "pt-br": "KayaDoc, KayaEducation, Kaya Board e Sabo",
-     "es": "KayaDoc, KayaEducation, Kaya Board y Sabo"
+     "en": "Kaya Doc, Kaya Education, Kaya Board and Sabo",
+     "pt-br": "Kaya Doc, Kaya Education, Kaya Board e Sabo",
+     "es": "Kaya Doc, Kaya Education, Kaya Board y Sabo"
     },
     {
      "en": "About 20 data extractors a month at the start",
@@ -1059,9 +1106,9 @@
     {
      "kind": "app",
      "parts": {
-      "en": "KayaDoc\nKayaEducation\nKaya Board",
-      "pt-br": "KayaDoc\nKayaEducation\nKaya Board",
-      "es": "KayaDoc\nKayaEducation\nKaya Board"
+      "en": "Kaya Doc\nKaya Education\nKaya Board",
+      "pt-br": "Kaya Doc\nKaya Education\nKaya Board",
+      "es": "Kaya Doc\nKaya Education\nKaya Board"
      },
      "note": {
       "en": "Three Django products maintained in parallel.",
@@ -1098,14 +1145,40 @@
     {
      "kind": "infra",
      "parts": {
-      "en": "Docker\nLinux\nEasypanel",
-      "pt-br": "Docker\nLinux\nEasypanel",
-      "es": "Docker\nLinux\nEasypanel"
+      "en": "Docker\nLinux\nDokploy",
+      "pt-br": "Docker\nLinux\nDokploy",
+      "es": "Docker\nLinux\nDokploy"
      },
      "note": {
       "en": "Linux containers.",
       "pt-br": "Contêineres em Linux.",
       "es": "Contenedores en Linux."
+     }
+    },
+    {
+     "kind": "interface",
+     "parts": {
+      "en": "Django\nHTMX\nAlpine.js\nTailwind CSS",
+      "pt-br": "Django\nHTMX\nAlpine.js\nTailwind CSS",
+      "es": "Django\nHTMX\nAlpine.js\nTailwind CSS"
+     },
+     "note": {
+      "en": "Editors publish reports, articles and e-books in a custom Django CMS. Visitors can search across titles and body text. HTMX updates page fragments, and Alpine.js handles interactions in the browser.",
+      "pt-br": "A redação publica relatórios, artigos e e-books em um CMS próprio feito em Django. O leitor busca por título ou pelo texto. O HTMX atualiza trechos da página e o Alpine.js cuida das interações no navegador.",
+      "es": "La redacción publica informes, artículos y libros electrónicos en un CMS propio hecho con Django. El lector busca por título o por texto. HTMX actualiza secciones de la página y Alpine.js gestiona las interacciones en el navegador."
+     }
+    },
+    {
+     "kind": "runtime",
+     "parts": {
+      "en": "Celery\nRedis\nMeta Ads",
+      "pt-br": "Celery\nRedis\nMeta Ads",
+      "es": "Celery\nRedis\nMeta Ads"
+     },
+     "note": {
+      "en": "Celery workers synchronize campaign data from Meta Ads in the background. Redis carries the queued work so the editorial site can continue serving readers during a sync.",
+      "pt-br": "Os workers do Celery sincronizam os dados de campanhas do Meta Ads em segundo plano. O Redis mantém a fila de tarefas enquanto o portal continua atendendo os leitores.",
+      "es": "Los workers de Celery sincronizan los datos de campañas de Meta Ads en segundo plano. Redis mantiene la cola de tareas mientras el portal sigue atendiendo a los lectores."
      }
     }
    ],
@@ -1114,9 +1187,9 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "en": "Home page",
-      "pt-br": "Página inicial",
-      "es": "Página inicial"
+      "en": "Public home of the market research portal",
+      "pt-br": "Home pública do portal de pesquisas de mercado",
+      "es": "Inicio público del portal de estudios de mercado"
      }
     },
     {
@@ -1126,6 +1199,15 @@
       "en": "Reports",
       "pt-br": "Relatórios",
       "es": "Informes"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "landing",
+     "caption": {
+      "en": "A tour of the Kaya Mind public home page",
+      "pt-br": "Percurso pela home pública do Kaya Mind",
+      "es": "Recorrido por la página pública de inicio de Kaya Mind"
      }
     }
    ]
@@ -1150,9 +1232,13 @@
     "postgresql",
     "etl",
     "powerbi",
+    "htmx",
+    "alpine",
+    "tailwind",
+    "ai_agents",
     "docker",
     "linux",
-    "easypanel"
+    "dokploy"
    ],
    "kind": {
     "en": "Market intelligence",
@@ -1160,9 +1246,9 @@
     "es": "Inteligencia de mercado"
    },
    "tagline": {
-    "en": "Interactive dashboards on Brazil's medical cannabis market, with individual access for each person at the client brand.",
-    "pt-br": "Painéis interativos sobre o mercado de cannabis medicinal no Brasil, com acesso individual para cada pessoa da marca cliente.",
-    "es": "Paneles interactivos sobre el mercado de cannabis medicinal en Brasil, con acceso individual para cada persona de la marca cliente."
+    "en": "Kaya Biz brings interactive market reports and Sabo, its data assistant, into each brand’s workspace.",
+    "pt-br": "No Kaya Biz, cada marca consulta os painéis de mercado e faz perguntas sobre os dados ao assistente Sabo.",
+    "es": "En Kaya Biz, cada marca consulta los paneles de mercado y plantea preguntas sobre los datos al asistente Sabo."
    },
    "role": {
     "en": "Architecture and development · Kaya Mind",
@@ -1180,9 +1266,9 @@
     "es": "Una plataforma multi-tenant en Django con tres paneles interactivos (Panorama del Mercado, Seguimiento de Precios y Profesionales de la Salud), filtrados por período, región, empresa y especialidad. Cada persona de la empresa cliente tiene su propio acceso, y un backstage muestra al equipo quién la usa y cómo."
    },
    "runs": {
-    "en": "Public landing page at kayabiz.com and access by login. It runs on Docker on Linux, deployed through Easypanel.",
-    "pt-br": "Landing pública em kayabiz.com e acesso por login. Roda em Docker sobre Linux, com deploy pelo Easypanel.",
-    "es": "Landing pública en kayabiz.com y acceso con inicio de sesión. Corre en Docker sobre Linux, con despliegue por Easypanel."
+    "en": "Public landing page at kayabiz.com and access by login. It runs on Docker on Linux, deployed through Dokploy.",
+    "pt-br": "Landing pública em kayabiz.com e acesso por login. Roda em Docker sobre Linux, com deploy pelo Dokploy.",
+    "es": "Landing pública en kayabiz.com y acceso con inicio de sesión. Corre en Docker sobre Linux, con despliegue por Dokploy."
    },
    "illustration": {
     "en": "",
@@ -1309,14 +1395,40 @@
     {
      "kind": "infra",
      "parts": {
-      "en": "Docker\nLinux\nEasypanel",
-      "pt-br": "Docker\nLinux\nEasypanel",
-      "es": "Docker\nLinux\nEasypanel"
+      "en": "Docker\nLinux\nDokploy",
+      "pt-br": "Docker\nLinux\nDokploy",
+      "es": "Docker\nLinux\nDokploy"
      },
      "note": {
       "en": "Linux containers.",
       "pt-br": "Contêineres em Linux.",
       "es": "Contenedores en Linux."
+     }
+    },
+    {
+     "kind": "integrations",
+     "parts": {
+      "en": "Power BI Embedded\nApache ECharts",
+      "pt-br": "Power BI Embedded\nApache ECharts",
+      "es": "Power BI Embedded\nApache ECharts"
+     },
+     "note": {
+      "en": "Django obtains an embed token for the Power BI report each member can open. Dashboards built directly in the app use Apache ECharts to plot market indicators as the visitor changes filters.",
+      "pt-br": "O Django obtém o token de incorporação do relatório Power BI que cada pessoa pode abrir. Nos painéis feitos no próprio app, o Apache ECharts desenha os indicadores conforme o visitante muda os filtros.",
+      "es": "Django obtiene el token de inserción del informe de Power BI que cada persona puede abrir. En los paneles propios, Apache ECharts dibuja los indicadores a medida que el visitante cambia los filtros."
+     }
+    },
+    {
+     "kind": "ai",
+     "parts": {
+      "en": "Sabo",
+      "pt-br": "Sabo",
+      "es": "Sabo"
+     },
+     "note": {
+      "en": "Members with access to Sabo can ask a market question in Portuguese. A question about quarterly share, for example, can yield a comparison by state alongside the summary.",
+      "pt-br": "Quem tem acesso ao Sabo pode fazer perguntas de mercado em português. Uma pergunta sobre participação no trimestre, por exemplo, pode trazer a comparação por estado junto com o resumo.",
+      "es": "Quien tiene acceso a Sabo puede hacer preguntas de mercado en portugués. Una consulta sobre la cuota trimestral, por ejemplo, puede devolver una comparación por estado junto con el resumen."
      }
     }
    ],
@@ -1325,9 +1437,9 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "en": "Authorized patients dashboard, with sample data",
-      "pt-br": "Painel de pacientes autorizados, com dados de exemplo",
-      "es": "Panel de pacientes autorizados, con datos de ejemplo"
+      "en": "Public home with sample market dashboards",
+      "pt-br": "Home pública com painéis de mercado demonstrativos",
+      "es": "Inicio público con paneles de mercado de demostración"
      }
     },
     {
@@ -1370,9 +1482,9 @@
      "section": "inside",
      "key": "landing",
      "caption": {
-      "en": "Scrolling the public landing page",
-      "pt-br": "Rolando a landing pública",
-      "es": "Recorriendo la landing pública"
+      "en": "A tour of the Kaya Board public home page",
+      "pt-br": "Percurso pela home pública do Kaya Board",
+      "es": "Recorrido por la página pública de inicio de Kaya Board"
      }
     },
     {
@@ -1401,13 +1513,22 @@
       "pt-br": "Backstage: visão geral, quem está usando agora e eventos",
       "es": "Backstage: resumen, quién está usando ahora y eventos"
      }
+    },
+    {
+     "section": "monitor",
+     "key": "panorama",
+     "caption": {
+      "en": "Authorized patients dashboard, with sample data",
+      "pt-br": "Painel de pacientes autorizados, com dados de exemplo",
+      "es": "Panel de pacientes autorizados, con datos de ejemplo"
+     }
     }
    ]
   },
   {
    "slug": "kayaeducation",
    "code": "KE",
-   "name": "KayaEducation",
+   "name": "Kaya Education",
    "since": null,
    "url": "https://kayaeducation.com.br/",
    "repo": "",
@@ -1421,10 +1542,13 @@
     "django",
     "postgresql",
     "redis",
+    "celery",
     "htmx",
+    "alpine",
     "tailwind",
     "docker",
-    "linux"
+    "linux",
+    "dokploy"
    ],
    "kind": {
     "en": "White-label LMS",
@@ -1432,9 +1556,9 @@
     "es": "LMS white-label"
    },
    "tagline": {
-    "en": "A course platform with learning paths and a dedicated environment for each brand.",
-    "pt-br": "Plataforma de cursos com trilhas de aprendizagem e um ambiente próprio para cada marca.",
-    "es": "Plataforma de cursos con rutas de aprendizaje y un entorno propio para cada marca."
+    "en": "Each brand runs its own school, from the video lesson a learner resumes to the progress report the team reads.",
+    "pt-br": "Cada marca tem sua escola, da videoaula que o aluno retoma ao relatório de progresso que a equipe acompanha.",
+    "es": "Cada marca tiene su escuela, desde la videoclase que el alumno retoma hasta el informe de progreso que consulta el equipo."
    },
    "role": {
     "en": "Architecture and development · Kaya Mind",
@@ -1452,9 +1576,9 @@
     "es": "Un LMS white-label en Django: rutas de aprendizaje y entornos educativos que cada marca personaliza."
    },
    "runs": {
-    "en": "Live at kayaeducation.com.br, behind a login. It runs in Docker on Linux.",
-    "pt-br": "No ar em kayaeducation.com.br, com acesso por login. Roda em Docker sobre Linux.",
-    "es": "En línea en kayaeducation.com.br, con acceso por inicio de sesión. Corre en Docker sobre Linux."
+    "en": "The public site introduces the school. Learners and brand teams sign in to their own areas. Dokploy deploys the application in Docker containers on Linux.",
+    "pt-br": "A página pública apresenta a escola. Alunos e equipes das marcas entram com login em suas respectivas áreas. O Dokploy publica a aplicação em contêineres Docker sobre Linux.",
+    "es": "La página pública presenta la escuela. Los alumnos y los equipos de las marcas acceden con su cuenta a sus respectivas áreas. Dokploy despliega la aplicación en contenedores Docker sobre Linux."
    },
    "illustration": {
     "en": "",
@@ -1576,14 +1700,40 @@
     {
      "kind": "infra",
      "parts": {
-      "en": "Docker\nLinux",
-      "pt-br": "Docker\nLinux",
-      "es": "Docker\nLinux"
+      "en": "Docker\nLinux\nDokploy",
+      "pt-br": "Docker\nLinux\nDokploy",
+      "es": "Docker\nLinux\nDokploy"
      },
      "note": {
       "en": "Linux containers.",
       "pt-br": "Contêineres em Linux.",
       "es": "Contenedores en Linux."
+     }
+    },
+    {
+     "kind": "runtime",
+     "parts": {
+      "en": "PeerTube\nPostgreSQL RLS",
+      "pt-br": "PeerTube\nPostgreSQL RLS",
+      "es": "PeerTube\nPostgreSQL RLS"
+     },
+     "note": {
+      "en": "PeerTube hosts the lessons. Player events record how far a learner has watched so they can resume later. PostgreSQL row-level security keeps each school’s tenant-scoped records separate.",
+      "pt-br": "O PeerTube hospeda as aulas. Os eventos do player registram até onde o aluno assistiu para que ele possa retomar depois. No PostgreSQL, políticas de segurança por linha isolam os registros específicos de cada escola.",
+      "es": "PeerTube aloja las clases. Los eventos del reproductor registran hasta dónde llegó el alumno para que pueda continuar después. En PostgreSQL, las políticas de seguridad por fila aíslan los registros propios de cada escuela."
+     }
+    },
+    {
+     "kind": "integrations",
+     "parts": {
+      "en": "Webhooks\nHMAC\nCelery",
+      "pt-br": "Webhooks\nHMAC\nCelery",
+      "es": "Webhooks\nHMAC\nCelery"
+     },
+     "note": {
+      "en": "When a partner sends an event, the platform verifies its signature and saves it before acknowledging receipt. Celery processes it in the background and recognizes a repeated event, so a retry does not apply it twice.",
+      "pt-br": "Quando um parceiro envia um evento, a plataforma verifica a assinatura e salva o evento antes de confirmar o recebimento. O Celery processa a fila e reconhece eventos repetidos para evitar aplicar a mesma alteração duas vezes.",
+      "es": "Cuando un socio envía un evento, la plataforma comprueba la firma y lo guarda antes de confirmar la recepción. Celery procesa la cola y reconoce los eventos repetidos para evitar aplicar el mismo cambio dos veces."
      }
     }
    ],
@@ -1592,9 +1742,9 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "en": "Student area",
-      "pt-br": "Área do aluno",
-      "es": "Área del alumno"
+      "en": "Public home of the white-label school platform",
+      "pt-br": "Home pública da plataforma de escolas white-label",
+      "es": "Inicio público de la plataforma de escuelas de marca blanca"
      }
     },
     {
@@ -1649,6 +1799,24 @@
       "en": "A lesson, from the course to marking it complete",
       "pt-br": "Uma aula, do curso até marcar como concluída",
       "es": "Una clase, del curso a marcarla como concluida"
+     }
+    },
+    {
+     "section": "monitor",
+     "key": "aluno",
+     "caption": {
+      "en": "Student area",
+      "pt-br": "Área do aluno",
+      "es": "Área del alumno"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "landing",
+     "caption": {
+      "en": "A tour of the Kaya Education public home page",
+      "pt-br": "Percurso pela home pública do Kaya Education",
+      "es": "Recorrido por la página pública de inicio de Kaya Education"
      }
     }
    ]

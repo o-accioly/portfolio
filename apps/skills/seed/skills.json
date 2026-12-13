@@ -115,9 +115,9 @@
     "es": "Docker en Linux, servidor propio o panel de despliegue, CI/CD y soporte. Lo pongo en producción y sigo cuidándolo."
    },
    "why": {
-    "en": "Docker on Linux, on my own server (bare metal) or with a deploy panel (Dokploy, Easypanel), and CI/CD on every project.",
-    "pt-br": "Docker em Linux, em servidor próprio (bare metal) ou com painel de deploy (Dokploy, Easypanel), e CI/CD em todo projeto.",
-    "es": "Docker en Linux, en servidor propio (bare metal) o con panel de despliegue (Dokploy, Easypanel), y CI/CD en todos los proyectos."
+    "en": "Docker on Linux, on my own server (bare metal) or with a deploy panel (Dokploy), and CI/CD on every project.",
+    "pt-br": "Docker em Linux, em servidor próprio (bare metal) ou com painel de deploy (Dokploy), e CI/CD em todo projeto.",
+    "es": "Docker en Linux, en servidor propio (bare metal) o con panel de despliegue (Dokploy), y CI/CD en todos los proyectos."
    }
   },
   {
@@ -507,17 +507,6 @@
     "en": "Dokploy",
     "pt-br": "Dokploy",
     "es": "Dokploy"
-   }
-  },
-  {
-   "key": "easypanel",
-   "group": "infra",
-   "position": 3,
-   "is_build_tool": false,
-   "name": {
-    "en": "Easypanel",
-    "pt-br": "Easypanel",
-    "es": "Easypanel"
    }
   },
   {

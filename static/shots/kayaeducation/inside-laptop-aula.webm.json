@@ -1,21 +1,21 @@
 {
   "settings": 1,
   "source": "inside-laptop-aula.mp4",
-  "duration": 28.44,
+  "duration": 31.04,
   "poster_at": 0.0,
   "kept": [],
   "capped": [],
   "bytes": {
-    "webm": 576348,
-    "mp4": 707374,
-    "small_webm": 231895,
-    "small_mp4": 266237
+    "webm": 979879,
+    "mp4": 771249,
+    "small_webm": 382429,
+    "small_mp4": 300899
   },
   "sha256": {
-    "webm": "8d94a8947ac91d3d3b88103c4d7d8ba1a34232b8265739949fcb76839f6d12c6",
-    "mp4": "28d72470b128a6f7f6054fc319a58a83e14905e672c46bb015640143a54ab5c3",
-    "small_webm": "935accae3f85143518073320997beaed2c4752d511c9048cdc0a198fe41f4c7c",
-    "small_mp4": "62425ae734a009f0086ed916b060241eca2c3633d9960fc89889202621ad07e0",
-    "poster": "f1292440644b63346119fc0e2aba401632d5fff87ff116628b4ceea5433bdfee"
+    "webm": "134991213675db7eb7e8a3b4f418e79edeacc49497b2d3aed7099688bd7bfd64",
+    "mp4": "64633d53a5f22fc8799b1dc1023e4fb9796d450be5a2fc3677d307f01c4e730a",
+    "small_webm": "a9ee7dfbf0f79f3640f9d81f5fb701957117f0b4f4a3f0bcc67628b0f55e17ff",
+    "small_mp4": "b058536887f6997c2f5769422af3f82a10854eaac7c257a2d9bd19cad100e883",
+    "poster": "43124b98d47e42f307b12893d64174665c39911e1cfb89b118bf96dcbdba7252"
   }
 }

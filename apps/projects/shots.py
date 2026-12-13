@@ -88,6 +88,9 @@ def _shot(slug: str, device: Device, page: str, sizes: dict[str, list[int]], upl
     cover = uploaded.get("cover")
     if cover:
         top = cover.url
+    elif full and page == COVER:
+        # The frames crop the full capture at the top until a matching cover is supplied.
+        top = full.url
     elif "top" in sizes:
         top = static(f"shots/{slug}/{device.key}-{page}.webp")
     else:

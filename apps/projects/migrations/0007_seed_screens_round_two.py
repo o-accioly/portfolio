@@ -19,6 +19,16 @@ RETIRED = {
 }
 
 
+# The seed used by 0002 follows the current release. These keys changed meaning in 0008.
+# Let that migration move old covers with their assets and jobs before applying the new captions.
+DEFER_TO_KAYA_SHOWCASE = {
+    "kaya-board": {("monitor", "home"), ("monitor", "panorama"), ("inside", "landing")},
+    "kayaeducation": {("monitor", "home"), ("monitor", "aluno"), ("inside", "landing")},
+    "kayadoc": {("monitor", "home"), ("monitor", "funcionalidades"), ("monitor", "planos"), ("inside", "landing")},
+    "kayamind": {("monitor", "home"), ("inside", "landing")},
+}
+
+
 def screens_forwards(apps, schema_editor):
     from apps.projects.seed import FILE
 
@@ -29,6 +39,8 @@ def screens_forwards(apps, schema_editor):
         if project is None:
             continue
         for position, screen in enumerate(row.get("screens", [])):
+            if (screen["section"], screen["key"]) in DEFER_TO_KAYA_SHOWCASE.get(row["slug"], set()):
+                continue
             ProjectScreen.objects.update_or_create(
                 project=project,
                 section=screen["section"],

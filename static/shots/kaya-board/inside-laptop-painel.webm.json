@@ -1,21 +1,21 @@
 {
   "settings": 1,
-  "source": "inside-laptop-painel.webm",
-  "duration": 15.0,
+  "source": "inside-laptop-painel.mp4",
+  "duration": 17.6,
   "poster_at": 0.0,
   "kept": [],
   "capped": [],
   "bytes": {
-    "webm": 153984,
-    "mp4": 260052,
-    "small_webm": 70536,
-    "small_mp4": 88663
+    "webm": 338543,
+    "mp4": 337052,
+    "small_webm": 137891,
+    "small_mp4": 123062
   },
   "sha256": {
-    "webm": "2fe783e5fd6b47a596d116af60d05707012a18b0d3c9a16ff1568ae57ac8d4c9",
-    "mp4": "8aaa93ee7282af46fe38e3e14e4d44c707e18087aa5f49517e7fc64adbc414e4",
-    "small_webm": "47c32853b4e5a42d542652eb6ac6f1ec748fd642ee2a54e11c10a2cbbb1ec0a9",
-    "small_mp4": "c495ec948007e06989a73c2c3f96cad853feb0087cc7f78a26caa33aff5c6aca",
-    "poster": "fd55552bb3caf7027e535daa51f275e2dfa8677141029a49f0be0ea3ff93ed8b"
+    "webm": "9cc9c31aaeb9b38e0894c220a6a0d026459473b7be7025c5a911da1f5134d725",
+    "mp4": "d5fa2cdb8c3b6bda00238396795c541d87ade5308fd4079627b05fe036db4fef",
+    "small_webm": "898e207623c51a96cf8e96d339fa13082461944a8f532ee2251d6a22c19e97fc",
+    "small_mp4": "ecee3ad69053e9d7585851391dfb77fcf3386db66d988a72bad8b2a8f8f1c9e0",
+    "poster": "9b0fc26dd2786db3eca662e1f356a29f38da0c1c0d356d4b24c1aee26139f2c1"
   }
 }

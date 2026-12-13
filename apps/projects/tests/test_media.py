@@ -227,6 +227,15 @@ class StorageTests(TestCase):
         # Other devices still use the static captures.
         self.assertIn("/static/", card["shots"]["phone"][0].full)
 
+    def test_full_only_upload_replaces_the_old_home_cover_in_mockups(self) -> None:
+        asset = self.store()
+        response = self.client.get("/en/projects/zipzap/")
+        shot = response.context["project"]["shots"]["laptop"][0]
+        self.assertEqual(shot.full, asset.file.url)
+        self.assertEqual(shot.top, asset.file.url)
+        self.assertNotContains(response, "/static/shots/zipzap/laptop-home.webp")
+        self.assertContains(response, f'src="{asset.file.url}"')
+
     def test_a_screen_that_exists_only_as_uploads_shows_up(self) -> None:
         screen = ProjectScreen.objects.create(project=self.project, section="inside", key="novo", caption="Novo")
         # The real conversion is covered by test_video.py; here only how the site picks the files up.

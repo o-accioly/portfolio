@@ -4,15 +4,15 @@ CONTENT = {
     "meta": {
         "title": "Gabriel Accioly (oAccioly) · Ingeniero de software full-stack",
         "description": "Gabriel Accioly (oAccioly), ingeniero full-stack con perfil Forward Deployed: productos "
-        "reales en producción, como Diapasão, KayaDoc y ZipZap, de punta a punta.",
+        "reales en producción, como Diapasão, Kaya Doc y ZipZap, de punta a punta.",
         "job_title": "Ingeniero de software full-stack",
         "og_locale": "es_ES",
         "person_title": "Gabriel Accioly (oAccioly) · Quién es, trayectoria y contacto",
         "person_description": "Gabriel Accioly (oAccioly), ingeniero de software en Río de Janeiro desde 2017: fundador de "
         "Diapasão, desarrollador en Kaya Mind y dueño de oAccioly Faz.",
         "projects_title": "Proyectos de Gabriel Accioly · SaaS, IA, datos e integraciones",
-        "projects_description": "Productos que Gabriel Accioly construyó y opera: Diapasão, KayaDoc, Kaya "
-        "Dashboard, KayaEducation, Sabo, ZipZap, Desbravador y más, con pantallas y tecnologías.",
+        "projects_description": "Productos que Gabriel Accioly construyó y opera: Diapasão, Kaya Doc, Kaya "
+        "Board, Kaya Education, Sabo, ZipZap, Desbravador y más, con pantallas y tecnologías.",
         "stack_title": "Tecnologías de Gabriel Accioly · Python, Django, IA y Docker",
         "stack_description": "Tecnologías que usa Gabriel Accioly y dónde corre cada una: Python, Django, "
         "PostgreSQL, HTMX, agentes de IA, Docker, WhatsApp, pagos y factura electrónica.",
@@ -100,8 +100,8 @@ CONTENT = {
     },
     "about": {
         "bio": "{name} es ingeniero de software full-stack con perfil Forward Deployed, de {city}, Brasil, y firma como "
-        "{alias}. Programa desde {since}, fundó Diapasão, desarrolla los productos de Kaya Mind (KayaDoc, "
-        "KayaEducation, Kaya Board y Sabo) y atiende proyectos a través de {brand}, su empresa.",
+        "{alias}. Programa desde {since}, fundó Diapasão, desarrolla los productos de Kaya Mind (Kaya Doc, "
+        "Kaya Education, Kaya Board y Sabo) y atiende proyectos a través de {brand}, su empresa.",
         "lead": "Ingeniero de software en Río de Janeiro. Programo desde 2017 y llevo productos de cero a "
         "producción, solo o dentro de equipos reducidos.",
         "teaser_title": "Una persona, todos los instrumentos.",
@@ -115,8 +115,8 @@ CONTENT = {
             "producto propio, empresa y cliente.",
             "Entre 2021 y 2026 automaticé el financiamiento solar entre varios bancos en Volt-x, de B2W Energia "
             "Solar. Desde junio de 2022 soy científico de datos y desarrollador Django en Kaya Mind, a tiempo "
-            "completo y remoto: estoy a cargo de la arquitectura y el desarrollo de KayaDoc (cerca de 4.000 "
-            "usuarios registrados), de KayaEducation, de los entornos de análisis por marca y de Sabo, el agente "
+            "completo y remoto: estoy a cargo de la arquitectura y el desarrollo de Kaya Doc (cerca de 4.000 "
+            "usuarios registrados), de Kaya Education, de los entornos de análisis por marca y de Sabo, el agente "
             "analista de mercado.",
             "En marzo de 2025 entré a Duetto Musical, una tienda de instrumentos, para hacer la tienda en línea, "
             "la atención automatizada y la integración con la gestión. Lo que funcionó ahí se convirtió en "
@@ -269,8 +269,10 @@ CONTENT = {
         "built": "Lo que construí",
         "runs": "Dónde corre",
         "facts": "Ficha",
-        "layers": "Las capas del sistema.",
-        "layers_lead": "Abre una unidad del rack para ver qué hace en este producto.",
+        "architecture": "Arquitectura",
+        "explore_demo": "Ver demostración",
+        "explore_screens": "Explorar pantallas",
+        "layers_lead": "Abre una capa para ver cómo trabajan juntas sus tecnologías.",
         "inside": "Por dentro.",
         "inside_lead": "El producto en uso, grabado en sus páginas públicas o en un entorno de demostración "
         "con datos ficticios.",
@@ -283,12 +285,10 @@ CONTENT = {
         "no_shots": "Este producto no tiene página pública. El monitor muestra una ilustración de lo que hace.",
         "inside_pending": "Las pantallas internas de este producto están detrás de un inicio de sesión y no se "
         "muestran aquí.",
-        "demo_screens": "El monitor muestra el panel ejecutándose en local con datos de demostración.",
+        "demo_screens": "Las pantallas internas usan datos ficticios de demostración.",
         "highlights": "Destacados",
         "screens": "Las pantallas.",
-        "screens_lead": "Cada página capturada, en tamaño grande y en el celular. Abre una para ver la página "
-        "completa.",
-        "screens_demo": "Pantallas del producto ejecutándose en local con datos de demostración. Ningún dato es real.",
+        "screens_lead": "Elige un dispositivo para abrir la captura a tamaño real.",
         "full_page": "Ver la página completa",
         "visit": "Visitar {host}",
     },

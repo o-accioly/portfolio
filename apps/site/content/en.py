@@ -5,15 +5,15 @@ CONTENT = {
     "meta": {
         "title": "Gabriel Accioly (oAccioly) · Full-stack software engineer",
         "description": "Gabriel Accioly (oAccioly) is a full-stack, Forward Deployed software engineer. "
-        "Live products like Diapasão, KayaDoc and ZipZap, built and run end to end.",
+        "Live products like Diapasão, Kaya Doc and ZipZap, built and run end to end.",
         "job_title": "Full-stack software engineer",
         "og_locale": "en_US",
         "person_title": "Gabriel Accioly (oAccioly) · Who he is, career and contact",
         "person_description": "Gabriel Accioly (oAccioly), software engineer in Rio de Janeiro since 2017: founder of Diapasão, "
         "developer at Kaya Mind and owner of oAccioly Faz.",
         "projects_title": "Gabriel Accioly's projects · SaaS, AI, data and integrations",
-        "projects_description": "Products Gabriel Accioly built and runs: Diapasão, KayaDoc, Kaya Board, "
-        "KayaEducation, Sabo, ZipZap, Desbravador and more, with real screens.",
+        "projects_description": "Products Gabriel Accioly built and runs: Diapasão, Kaya Doc, Kaya Board, "
+        "Kaya Education, Sabo, ZipZap, Desbravador and more, with real screens.",
         "stack_title": "Gabriel Accioly's technologies · Python, Django, AI, Docker",
         "stack_description": "Technologies Gabriel Accioly uses and where each runs: Python, Django, PostgreSQL, "
         "HTMX, AI agents, Docker, WhatsApp, payments and invoicing.",
@@ -101,7 +101,7 @@ CONTENT = {
     "about": {
         "bio": "{name} is a full-stack software engineer with a Forward Deployed profile, from {city}, Brazil, who signs "
         "as {alias}. He has been programming since {since}, founded Diapasão, builds the products of Kaya Mind "
-        "(KayaDoc, KayaEducation, Kaya Board and Sabo) and takes on projects through {brand}, his company.",
+        "(Kaya Doc, Kaya Education, Kaya Board and Sabo) and takes on projects through {brand}, his company.",
         "lead": "Software engineer in Rio de Janeiro. I've been programming since 2017 and I take products from "
         "zero to production, on my own or inside lean teams.",
         "teaser_title": "One person, every instrument.",
@@ -115,8 +115,8 @@ CONTENT = {
             "a company and clients.",
             "Between 2021 and 2026 I automated solar financing across several banks at Volt-x, by B2W Energia "
             "Solar. Since June 2022 I've been a data scientist and Django developer at Kaya Mind, full-time and "
-            "remote: I'm responsible for the architecture and development of KayaDoc (about 4,000 registered "
-            "users), KayaEducation, the per-brand analytics environments and Sabo, the market analyst agent.",
+            "remote: I'm responsible for the architecture and development of Kaya Doc (about 4,000 registered "
+            "users), Kaya Education, the per-brand analytics environments and Sabo, the market analyst agent.",
             "In March 2025 I joined Duetto Musical, an instrument store, to build the online store, the "
             "automated customer service and the integration with its management system. What worked there "
             "became Diapasão, the retail SaaS I founded in June 2025.",
@@ -267,8 +267,10 @@ CONTENT = {
         "built": "What I built",
         "runs": "Where it runs",
         "facts": "Spec sheet",
-        "layers": "The layers of the system.",
-        "layers_lead": "Open a rack unit to see what it does in this product.",
+        "architecture": "Architecture",
+        "explore_demo": "Explore the demo",
+        "explore_screens": "View screens",
+        "layers_lead": "Expand a layer to see how its technologies work together.",
         "inside": "Inside.",
         "inside_lead": "The product in use, recorded on its public pages or in a demonstration environment with fictional data.",
         "previous": "Previous",
@@ -279,11 +281,10 @@ CONTENT = {
         "recording": "Recording motion",
         "no_shots": "This product has no public page. The monitor shows an illustration of what it does.",
         "inside_pending": "This product's internal screens sit behind a login and are not shown here.",
-        "demo_screens": "The monitor shows the panel running locally with demonstration data.",
+        "demo_screens": "The internal screens use fictional demo data.",
         "highlights": "Highlights",
         "screens": "The screens.",
-        "screens_lead": "Every captured page, at full size and on the phone. Open one to see the whole page.",
-        "screens_demo": "Screens of the product running locally with demonstration data. None of the data is real.",
+        "screens_lead": "Choose a device to open its full-size capture.",
         "full_page": "See the whole page",
         "visit": "Visit {host}",
     },
