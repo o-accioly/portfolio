@@ -193,5 +193,6 @@ def forwards(apps, schema_editor):
 class Migration(migrations.Migration):
     dependencies = [("projects", "0007_seed_screens_round_two")]
 
-    # Reversing authored content could discard uploads or edits made after publication.
-    operations = [migrations.RunPython(forwards, migrations.RunPython.noop)]
+    # A new upload may now belong to the public home. Replaying this move after a no-op
+    # reversal would misclassify it as an older demo capture.
+    operations = [migrations.RunPython(forwards)]
