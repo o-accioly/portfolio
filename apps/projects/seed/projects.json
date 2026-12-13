@@ -188,6 +188,11 @@
      "en": "2 stores and 20 users in production",
      "pt-br": "2 lojas e 20 usuários em produção",
      "es": "2 tiendas y 20 usuarios en producción"
+    },
+    {
+     "en": "A counter sale can carry its freight charge through to the outbound note. Delivery tracking connects the dispatch to its proof of receipt.",
+     "pt-br": "O frete entra na venda de balcão e segue para a nota de saída. O rastreamento liga o despacho ao comprovante de entrega.",
+     "es": "El flete se incorpora a la venta en caja y pasa a la nota de salida. El seguimiento vincula el despacho con el comprobante de entrega."
     }
    ],
    "facts": [
@@ -493,6 +498,33 @@
       "pt-br": "Fila de prospecção e oportunidades",
       "es": "Cola de prospección y oportunidades"
      }
+    },
+    {
+     "section": "monitor",
+     "key": "entrega-propria",
+     "caption": {
+      "en": "Public delivery walkthrough: point-of-sale freight, outbound note and proof of delivery",
+      "pt-br": "Do balcão à entrega: frete na venda, nota de saída e comprovante",
+      "es": "Presentación pública de entregas: flete en caja, nota de salida y comprobante"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "entrega-propria",
+     "caption": {
+      "en": "Public delivery walkthrough: point-of-sale freight, outbound note and proof of delivery",
+      "pt-br": "Do balcão à entrega: frete na venda, nota de saída e comprovante",
+      "es": "Presentación pública de entregas: flete en caja, nota de salida y comprobante"
+     }
+    },
+    {
+     "section": "monitor",
+     "key": "pdv",
+     "caption": {
+      "en": "Point of sale · counter sale with sample products",
+      "pt-br": "PDV · venda no balcão com produtos de demonstração",
+      "es": "Punto de venta · venta en caja con productos de demostración"
+     }
     }
    ]
   },
@@ -592,6 +624,11 @@
      "en": "About 4,000 registered users",
      "pt-br": "Cerca de 4.000 usuários cadastrados",
      "es": "Cerca de 4.000 usuarios registrados"
+    },
+    {
+     "en": "The pre-visit questionnaire collects answers before the appointment. The record keeps the consultation history together for the care team.",
+     "pt-br": "A anamnese por link recolhe as respostas antes da consulta. A equipe pode acompanhar o histórico de atendimentos no prontuário.",
+     "es": "El cuestionario por enlace recoge las respuestas antes de la consulta. El equipo puede consultar el historial de atención en la ficha clínica."
     }
    ],
    "facts": [
@@ -834,6 +871,33 @@
       "pt-br": "Indicadores de desempenho de uma marca fictícia",
       "es": "Indicadores de rendimiento de una marca ficticia"
      }
+    },
+    {
+     "section": "monitor",
+     "key": "prontuario",
+     "caption": {
+      "en": "Medical record and pre-visit questionnaire · local preview of the public resource page",
+      "pt-br": "Prontuário e anamnese por link na apresentação do Kaya Doc · prévia local",
+      "es": "Ficha clínica y anamnesis por enlace · vista previa local de la página pública"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "prontuario",
+     "caption": {
+      "en": "Medical record and pre-visit questionnaire · local preview of the public resource page",
+      "pt-br": "Prontuário e anamnese por link na apresentação do Kaya Doc · prévia local",
+      "es": "Ficha clínica y anamnesis por enlace · vista previa local de la página pública"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "anamnese",
+     "caption": {
+      "en": "First intake screen on a phone · fictional questionnaire with no answers selected",
+      "pt-br": "Primeira etapa da anamnese no celular · questionário de demonstração sem respostas marcadas",
+      "es": "Primera etapa de la anamnesis en móvil · cuestionario de demostración sin respuestas seleccionadas"
+     }
     }
    ]
   },
@@ -918,6 +982,11 @@
      "en": "Django, HTMX and Tailwind",
      "pt-br": "Django, HTMX e Tailwind",
      "es": "Django, HTMX y Tailwind"
+    },
+    {
+     "en": "The lesson metrics show which classes students opened and where their progress stopped, alongside the live classroom.",
+     "pt-br": "Além da sala ao vivo, as métricas mostram quais aulas os alunos abriram e em que ponto deixaram de avançar.",
+     "es": "Además del aula en directo, las métricas muestran qué clases abrieron los alumnos y dónde dejaron de avanzar."
     }
    ],
    "facts": [
@@ -1162,6 +1231,24 @@
       "pt-br": "Slides, chat ao vivo e votação de uma aluna · turma fictícia",
       "es": "Diapositivas, chat en directo y voto de una alumna · clase ficticia"
      }
+    },
+    {
+     "section": "monitor",
+     "key": "metricas",
+     "caption": {
+      "en": "Lesson metrics: class progress and how activity is measured",
+      "pt-br": "Métricas das aulas: progresso da turma e origem dos dados",
+      "es": "Métricas de las clases: avance del grupo y origen de los datos"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "metricas",
+     "caption": {
+      "en": "Lesson metrics: class progress and how activity is measured",
+      "pt-br": "Métricas das aulas: progresso da turma e origem dos dados",
+      "es": "Métricas de las clases: avance del grupo y origen de los datos"
+     }
     }
    ]
   },
@@ -1250,6 +1337,11 @@
      "en": "Extraction method taught to the team, which went on to build its own",
      "pt-br": "Método de extração ensinado ao time, que passou a construir os próprios",
      "es": "Método de extracción enseñado al equipo, que empezó a construir los suyos"
+    },
+    {
+     "en": "The solutions directory leads into the consulting workflow. Its four stages show how a business question becomes a data project.",
+     "pt-br": "O catálogo de soluções leva à consultoria. Suas quatro etapas mostram como uma pergunta de negócio vira um projeto de dados.",
+     "es": "El catálogo de soluciones lleva a la consultoría. Sus cuatro etapas muestran cómo una pregunta de negocio se convierte en un proyecto de datos."
     }
    ],
    "facts": [
@@ -1409,6 +1501,24 @@
       "pt-br": "Percurso pela home pública do Kaya Mind",
       "es": "Recorrido por la página pública de inicio de Kaya Mind"
      }
+    },
+    {
+     "section": "monitor",
+     "key": "consultoria",
+     "caption": {
+      "en": "From the solutions directory to the four stages of data consulting",
+      "pt-br": "Da escolha da solução às quatro etapas da consultoria de dados",
+      "es": "Del directorio de soluciones a las cuatro etapas de la consultoría de datos"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "consultoria",
+     "caption": {
+      "en": "From the solutions directory to the four stages of data consulting",
+      "pt-br": "Da escolha da solução às quatro etapas da consultoria de dados",
+      "es": "Del directorio de soluciones a las cuatro etapas de la consultoría de datos"
+     }
     }
    ]
   },
@@ -1500,6 +1610,11 @@
      "en": "A public landing page with the questions each dashboard answers",
      "pt-br": "Landing pública com as perguntas que cada painel responde",
      "es": "Landing pública con las preguntas que responde cada panel"
+    },
+    {
+     "en": "The public health professionals panel explains its dataset by specialty and includes a sample of the available fields.",
+     "pt-br": "O painel público de profissionais da saúde apresenta a base por especialidade e traz uma amostra dos campos disponíveis.",
+     "es": "El panel público de profesionales de la salud presenta los datos por especialidad y muestra una selección de los campos disponibles."
     }
    ],
    "facts": [
@@ -1753,6 +1868,24 @@
       "pt-br": "O Sabo responde a uma pergunta de mercado na simulação pública",
       "es": "Sabo responde una pregunta de mercado en la simulación pública"
      }
+    },
+    {
+     "section": "monitor",
+     "key": "profissionais",
+     "caption": {
+      "en": "Health professionals · specialties and a public data sample",
+      "pt-br": "Profissionais da saúde · especialidades e amostra pública dos dados",
+      "es": "Profesionales de la salud · especialidades y muestra pública de datos"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "profissionais",
+     "caption": {
+      "en": "Health professionals · specialties and a public data sample",
+      "pt-br": "Profissionais da saúde · especialidades e amostra pública dos dados",
+      "es": "Profesionales de la salud · especialidades y muestra pública de datos"
+     }
     }
    ]
   },
@@ -1845,6 +1978,11 @@
      "en": "Versioned configuration, with a canary before promotion",
      "pt-br": "Configuração versionada, com canário antes de promover",
      "es": "Configuración versionada, con canario antes de promover"
+    },
+    {
+     "en": "The collection scheduler has week and month views. The recording follows the schedule of a demo project.",
+     "pt-br": "O agendador de coletas permite alternar entre a visão semanal e a mensal. A gravação acompanha a agenda de um projeto fictício.",
+     "es": "El programador de recolecciones ofrece vistas semanales y mensuales. La grabación muestra la agenda de un proyecto ficticio."
     }
    ],
    "facts": [
@@ -2065,6 +2203,24 @@
       "pt-br": "Um extrator novo, da análise aos dados",
       "es": "Un extractor nuevo, del análisis a los datos"
      }
+    },
+    {
+     "section": "monitor",
+     "key": "agendamento",
+     "caption": {
+      "en": "Collection scheduler · week and month in a demo project",
+      "pt-br": "Agendador de coletas · semana e mês em um projeto fictício",
+      "es": "Programador de recolecciones · semana y mes en un proyecto ficticio"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "agendamento",
+     "caption": {
+      "en": "Collection scheduler · week and month in a demo project",
+      "pt-br": "Agendador de coletas · semana e mês em um projeto fictício",
+      "es": "Programador de recolecciones · semana y mes en un proyecto ficticio"
+     }
     }
    ]
   },
@@ -2149,6 +2305,11 @@
      "en": "Next.js on the interface, Django REST Framework on the API",
      "pt-br": "Next.js na interface, Django REST Framework na API",
      "es": "Next.js en la interfaz, Django REST Framework en la API"
+    },
+    {
+     "en": "After a recorded meeting, the team can move from the summary to the action plan, open a task and review who is responsible for it.",
+     "pt-br": "Depois da reunião gravada, a equipe pode ir do resumo ao plano de ações, abrir uma tarefa e conferir quem ficou responsável por ela.",
+     "es": "Tras una reunión grabada, el equipo puede pasar del resumen al plan de acción, abrir una tarea y revisar quién es responsable."
     }
    ],
    "facts": [
@@ -2362,6 +2523,24 @@
       "pt-br": "Filtro por participante e ata · transcrição fictícia",
       "es": "Filtro por participante y acta · transcripción ficticia"
      }
+    },
+    {
+     "section": "monitor",
+     "key": "plano-de-acoes",
+     "caption": {
+      "en": "Action plan for a sample meeting · tasks and owners",
+      "pt-br": "Plano de ações de uma reunião fictícia · tarefas e responsáveis",
+      "es": "Plan de acción de una reunión ficticia · tareas y responsables"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "plano-de-acoes",
+     "caption": {
+      "en": "Action plan for a sample meeting · tasks and owners",
+      "pt-br": "Plano de ações de uma reunião fictícia · tarefas e responsáveis",
+      "es": "Plan de acción de una reunión ficticia · tareas y responsables"
+     }
     }
    ]
   },
@@ -2451,6 +2630,11 @@
      "en": "Where Diapasão was born",
      "pt-br": "Onde nasceu o Diapasão",
      "es": "Donde nació Diapasão"
+    },
+    {
+     "en": "A shopper can narrow the guitar catalogue by body style and then sort the remaining instruments by price.",
+     "pt-br": "Na categoria de guitarras, o visitante filtra pelo tipo de instrumento e ordena os modelos restantes por preço.",
+     "es": "En el catálogo de guitarras se puede filtrar por tipo de instrumento y ordenar los modelos restantes por precio."
     }
    ],
    "facts": [
@@ -2622,6 +2806,24 @@
       "pt-br": "Da página inicial ao produto, no celular",
       "es": "De la página de inicio al producto, en el celular"
      }
+    },
+    {
+     "section": "monitor",
+     "key": "guitarras",
+     "caption": {
+      "en": "Guitar catalogue: filter by body style and sort by price",
+      "pt-br": "Catálogo de guitarras: escolha da categoria e ordenação por preço",
+      "es": "Catálogo de guitarras: filtro por formato y orden por precio"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "guitarras",
+     "caption": {
+      "en": "Guitar catalogue: filter by body style and sort by price",
+      "pt-br": "Catálogo de guitarras: escolha da categoria e ordenação por preço",
+      "es": "Catálogo de guitarras: filtro por formato y orden por precio"
+     }
     }
    ]
   },
@@ -2707,6 +2909,11 @@
      "en": "A blog with tips about the mountain region",
      "pt-br": "Blog com dicas da serra",
      "es": "Blog con consejos de la sierra"
+    },
+    {
+     "en": "Visitors filter the map by theme, open the park card and read the visit details. The local journal answers a separate question: where to stay in Gramado or Canela.",
+     "pt-br": "No mapa, o visitante escolhe um tema, abre a ficha do parque e consulta como é a visita. No Diário da Serra, compara Gramado e Canela para decidir onde se hospedar.",
+     "es": "En el mapa se elige un tema, se abre la ficha del parque y se consulta cómo es la visita. El diario compara Gramado y Canela para elegir dónde alojarse."
     }
    ],
    "facts": [
@@ -2843,18 +3050,18 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "en": "Home page with the map of the Serra Gaúcha",
-      "pt-br": "Página inicial com o mapa da Serra Gaúcha",
-      "es": "Página inicial con el mapa de la Serra Gaúcha"
+      "en": "Nature filter with Parque do Caracol selected on the public map",
+      "pt-br": "Mapa público com o filtro de natureza e o Parque do Caracol selecionado",
+      "es": "Mapa público con el filtro de naturaleza y el Parque do Caracol seleccionado"
      }
     },
     {
      "section": "monitor",
      "key": "roteiros",
      "caption": {
-      "en": "Themed itineraries",
-      "pt-br": "Roteiros por assunto",
-      "es": "Itinerarios por tema"
+      "en": "Nature and viewpoints itinerary",
+      "pt-br": "Roteiro de natureza e mirantes",
+      "es": "Itinerario de naturaleza y miradores"
      }
     },
     {
@@ -2870,27 +3077,63 @@
      "section": "monitor",
      "key": "passeio",
      "caption": {
-      "en": "The Wines, cheeses and chocolates tour",
-      "pt-br": "Passeio Vinhos, queijos e chocolates",
-      "es": "Paseo Vinos, quesos y chocolates"
+      "en": "Mátria Parque de Flores · photos, duration and visitor information",
+      "pt-br": "Mátria Parque de Flores · fotos, duração e informações para a visita",
+      "es": "Mátria Parque de Flores · fotos, duración e información para la visita"
      }
     },
     {
      "section": "monitor",
      "key": "busca",
      "caption": {
-      "en": "Searching tours across the Serra Gaúcha",
-      "pt-br": "Busca de passeios pela Serra Gaúcha",
-      "es": "Búsqueda de paseos por la Serra Gaúcha"
+      "en": "Mátria Parque de Flores in the tour search results",
+      "pt-br": "Mátria Parque de Flores nos resultados da busca de passeios",
+      "es": "Mátria Parque de Flores en los resultados de búsqueda de excursiones"
      }
     },
     {
      "section": "inside",
      "key": "landing",
      "caption": {
-      "en": "Map filters and a scroll through the home page",
-      "pt-br": "Filtros do mapa e rolagem da página inicial",
-      "es": "Filtros del mapa y recorrido por la página inicial"
+      "en": "Filter the map and open the Parque do Caracol details",
+      "pt-br": "Do filtro do mapa à ficha do Parque do Caracol",
+      "es": "Del filtro del mapa a la ficha del Parque do Caracol"
+     }
+    },
+    {
+     "section": "monitor",
+     "key": "diario",
+     "caption": {
+      "en": "Diário da Serra · travel guides and local stories",
+      "pt-br": "Diário da Serra · guias de viagem e histórias locais",
+      "es": "Diário da Serra · guías de viaje e historias locales"
+     }
+    },
+    {
+     "section": "monitor",
+     "key": "hospedagem",
+     "caption": {
+      "en": "Where to stay · comparing Gramado and Canela",
+      "pt-br": "Onde se hospedar · comparação entre Gramado e Canela",
+      "es": "Dónde alojarse · comparación entre Gramado y Canela"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "catalogo",
+     "caption": {
+      "en": "Search for Mátria Parque de Flores and open the visit details",
+      "pt-br": "Busca por Mátria Parque de Flores, fotos do passeio e informações para a visita",
+      "es": "Búsqueda de Mátria Parque de Flores, fotos e información para la visita"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "diario",
+     "caption": {
+      "en": "From the local journal to the lodging guide on a phone",
+      "pt-br": "Do Diário da Serra ao guia de hospedagem no celular",
+      "es": "Del diario local a la guía de alojamiento en el móvil"
      }
     }
    ]
@@ -2903,7 +3146,7 @@
    "url": "https://kayamind.com/flash/",
    "repo": "",
    "host": "kayamind.com/flash",
-   "demo_screens": true,
+   "demo_screens": false,
    "position": 9,
    "is_published": true,
    "previous_slugs": [],
@@ -2939,9 +3182,9 @@
     "es": "Flash organiza las noticias como un feed de red social. El lector elige temas, se desplaza al siguiente grupo de tarjetas y puede abrir una secuencia dedicada a vídeos cortos."
    },
    "runs": {
-    "en": "Part of the Kaya Mind portal. The portfolio recording uses a local edition with fictional posts.",
-    "pt-br": "O Flash faz parte do portal da Kaya Mind. A gravação do portfólio usa uma edição local com publicações fictícias.",
-    "es": "Flash forma parte del portal de Kaya Mind. La grabación usa una edición local con publicaciones ficticias."
+    "en": "Flash is part of the Kaya Mind portal. The recordings were made on its public site, using the business feed, editorial video player, search and library.",
+    "pt-br": "O Flash faz parte do portal da Kaya Mind. As gravações foram feitas no site público, no feed de Negócios, no player de vídeo, na busca e na biblioteca.",
+    "es": "Flash forma parte del portal de Kaya Mind. Las grabaciones se hicieron en el sitio público, en el feed de negocios, el visor de vídeo, la búsqueda y la biblioteca."
    },
    "illustration": {
     "en": "",
@@ -2953,6 +3196,11 @@
      "en": "Topics influence which stories appear next.",
      "pt-br": "Os temas escolhidos influenciam as próximas notícias.",
      "es": "Los temas elegidos influyen en las siguientes noticias."
+    },
+    {
+     "en": "A reader can open a video from a story carousel, return to the article, search for another story or browse yearbooks by publication year.",
+     "pt-br": "Quem lê pode abrir o vídeo do carrossel em tela cheia, voltar à reportagem, buscar outro tema e filtrar os anuários pelo ano de publicação.",
+     "es": "Quien lee puede abrir el vídeo del carrusel a pantalla completa, volver al artículo, buscar otro tema y filtrar los anuarios por año."
     }
    ],
    "facts": [
@@ -3002,27 +3250,72 @@
      "section": "monitor",
      "key": "home",
      "caption": {
-      "en": "Personalised feed · fictional edition",
-      "pt-br": "Feed personalizado · edição fictícia",
-      "es": "Feed personalizado · edición ficticia"
+      "en": "Business desk · a public editorial carousel",
+      "pt-br": "Editoria de Negócios · carrossel de uma reportagem pública",
+      "es": "Sección de negocios · carrusel de un reportaje público"
      }
     },
     {
      "section": "monitor",
      "key": "videos",
      "caption": {
-      "en": "Short video feed",
-      "pt-br": "Feed de vídeos curtos",
-      "es": "Feed de vídeos cortos"
+      "en": "Full-screen video in the industrial fibres story",
+      "pt-br": "Vídeo em tela cheia na reportagem sobre fibras industriais",
+      "es": "Vídeo a pantalla completa en el reportaje sobre fibras industriales"
      }
     },
     {
      "section": "inside",
      "key": "feed",
      "caption": {
-      "en": "Topic selection, infinite scroll and videos · fictional edition",
-      "pt-br": "Escolha de temas, rolagem contínua e vídeos · edição fictícia",
-      "es": "Selección de temas, desplazamiento continuo y vídeos · edición ficticia"
+      "en": "Swipe through the slides of the public business story and expand its caption",
+      "pt-br": "Deslize pelos slides da reportagem de Negócios e abra a legenda",
+      "es": "Recorre las diapositivas del reportaje de negocios y abre su descripción"
+     }
+    },
+    {
+     "section": "monitor",
+     "key": "anuarios",
+     "caption": {
+      "en": "Library · published yearbooks organised by year",
+      "pt-br": "Biblioteca · anuários publicados organizados por ano",
+      "es": "Biblioteca · anuarios publicados organizados por año"
+     }
+    },
+    {
+     "section": "monitor",
+     "key": "busca",
+     "caption": {
+      "en": "Search results for the industrial fibres story",
+      "pt-br": "Resultados de busca para a reportagem sobre fibras industriais",
+      "es": "Resultados de búsqueda del reportaje sobre fibras industriales"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "vertical",
+     "caption": {
+      "en": "Open the editorial video in full screen, watch it and return to the same story",
+      "pt-br": "Da reportagem ao vídeo vertical em tela cheia e de volta ao carrossel",
+      "es": "Del reportaje al vídeo vertical a pantalla completa y de vuelta al carrusel"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "busca",
+     "caption": {
+      "en": "Change search terms, see the results update and open a story",
+      "pt-br": "Troca do termo de busca, atualização dos resultados e abertura da reportagem",
+      "es": "Cambio del término de búsqueda, actualización de resultados y apertura del reportaje"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "acervo",
+     "caption": {
+      "en": "Browse the yearbooks, select 2024 and return to all editions",
+      "pt-br": "Consulta aos anuários, filtro de 2024 e retorno a todas as edições",
+      "es": "Consulta de anuarios, filtro de 2024 y regreso a todas las ediciones"
      }
     }
    ]
@@ -3084,6 +3377,11 @@
      "en": "Customers can request maintenance, rental or a technical visit.",
      "pt-br": "O cliente pode solicitar manutenção, locação ou uma visita técnica.",
      "es": "El cliente puede solicitar mantenimiento, alquiler o una visita técnica."
+    },
+    {
+     "en": "The rental page brings the cable specifications, intended use and rental period into the same request.",
+     "pt-br": "Na locação, a especificação dos cabos, o uso previsto e o prazo fazem parte do mesmo pedido.",
+     "es": "En el alquiler, las especificaciones de los cables, el uso previsto y el plazo forman parte de la misma solicitud."
     }
    ],
    "facts": [
@@ -3163,6 +3461,24 @@
       "en": "Choosing the service and site for a technical visit",
       "pt-br": "Escolha do serviço e do local para a visita técnica",
       "es": "Selección del servicio y del lugar para la visita técnica"
+     }
+    },
+    {
+     "section": "monitor",
+     "key": "locacao",
+     "caption": {
+      "en": "Cable and generator rental: specifications and requested timeframe",
+      "pt-br": "Locação de cabos e geradores: especificação e prazo do pedido",
+      "es": "Alquiler de cables y generadores: especificaciones y plazo solicitado"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "locacao",
+     "caption": {
+      "en": "Cable and generator rental: specifications and requested timeframe",
+      "pt-br": "Locação de cabos e geradores: especificação e prazo do pedido",
+      "es": "Alquiler de cables y generadores: especificaciones y plazo solicitado"
      }
     }
    ]
@@ -3257,6 +3573,11 @@
      "en": "Used by Diapasão",
      "pt-br": "Usado pelo Diapasão",
      "es": "Usado por Diapasão"
+    },
+    {
+     "en": "The administration screen lists messaging providers and companies. The message queue shows delivery states for a demo store. Both examples come from the published documentation.",
+     "pt-br": "O painel administrativo lista provedores e empresas. Na fila de mensagens de uma loja de demonstração, dá para conferir o estado de entrega. As duas telas vêm da documentação pública do projeto.",
+     "es": "El panel administrativo muestra proveedores y empresas. La cola muestra los estados de entrega de una tienda de demostración. Ambas pantallas proceden de la documentación pública."
     }
    ],
    "facts": [
@@ -3446,6 +3767,24 @@
       "pt-br": "Reconectando um número de WhatsApp e respondendo",
       "es": "Reconectando un número de WhatsApp y respondiendo"
      }
+    },
+    {
+     "section": "monitor",
+     "key": "plataforma",
+     "caption": {
+      "en": "Platform overview · official project screenshot",
+      "pt-br": "Visão geral da plataforma · captura oficial do projeto",
+      "es": "Vista general de la plataforma · captura oficial del proyecto"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "estados",
+     "caption": {
+      "en": "Message states · official project screenshot",
+      "pt-br": "Estados das mensagens · captura oficial do projeto",
+      "es": "Estados de los mensajes · captura oficial del proyecto"
+     }
     }
    ]
   },
@@ -3528,6 +3867,11 @@
      "en": "Celery and Redis for background tasks",
      "pt-br": "Celery e Redis para as tarefas em segundo plano",
      "es": "Celery y Redis para las tareas en segundo plano"
+    },
+    {
+     "en": "Changing the term or instrument recalculates the simulated net value, taxes and comparison with the benchmark rates shown on the page.",
+     "pt-br": "Alterar o prazo ou o título muda o valor líquido simulado, os impostos e a comparação com os índices exibidos na página.",
+     "es": "Cambiar el plazo o el instrumento modifica el valor neto simulado, los impuestos y la comparación con los índices de la página."
     }
    ],
    "facts": [
@@ -3674,6 +4018,24 @@
       "pt-br": "Calculadora",
       "es": "Calculadora"
      }
+    },
+    {
+     "section": "monitor",
+     "key": "comparativo",
+     "caption": {
+      "en": "Simulation results · net value, tax and benchmark comparison",
+      "pt-br": "Resultado da simulação · valor líquido, imposto e comparação com os índices",
+      "es": "Resultado de la simulación · valor neto, impuesto y comparación con índices"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "simulacao",
+     "caption": {
+      "en": "Change the term and the instrument, then compare the simulated results",
+      "pt-br": "Mudança do prazo e do título para comparar os resultados simulados",
+      "es": "Cambio del plazo y del instrumento para comparar los resultados simulados"
+     }
     }
    ]
   },
@@ -3761,6 +4123,11 @@
      "en": "Quota and cost measured per person; version 1.0 in October 2026",
      "pt-br": "Cota e custo medidos por pessoa; versão 1.0 em outubro de 2026",
      "es": "Cuota y costo medidos por persona; versión 1.0 en octubre de 2026"
+    },
+    {
+     "en": "In the knowledge base, an editor opens a reference and edits the text that gives the assistant context. The example uses a fictional monthly series.",
+     "pt-br": "Na base de conhecimento, o editor abre uma referência e edita o texto que dá contexto ao assistente. O exemplo usa uma série mensal fictícia.",
+     "es": "En la base de conocimiento, el editor abre una referencia y edita el texto que da contexto al asistente. El ejemplo utiliza una serie mensual ficticia."
     }
    ],
    "facts": [
@@ -3932,6 +4299,24 @@
       "pt-br": "Uso e custo",
       "es": "Uso y costo"
      }
+    },
+    {
+     "section": "monitor",
+     "key": "conhecimento",
+     "caption": {
+      "en": "Knowledge base · editing a reference with fictional data",
+      "pt-br": "Base de conhecimento · edição de uma referência com dados fictícios",
+      "es": "Base de conocimiento · edición de una referencia con datos ficticios"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "conhecimento",
+     "caption": {
+      "en": "Knowledge base · editing a reference with fictional data",
+      "pt-br": "Base de conhecimento · edição de uma referência com dados fictícios",
+      "es": "Base de conocimiento · edición de una referencia con datos ficticios"
+     }
     }
    ]
   },
@@ -3992,6 +4377,11 @@
      "en": "Replay a step to see the movement again before advancing.",
      "es": "Repite un paso para volver a ver el movimiento antes de avanzar.",
      "pt-br": "Cada etapa pode ser repetida para rever o movimento antes de avançar."
+    },
+    {
+     "en": "The chocolate animation follows three steps: portion the dough, shape six pieces and coat them in cocoa. The viewer can move between steps to see how the shape changes.",
+     "pt-br": "A animação de chocolate mostra como porcionar a massa, modelar seis bolinhas e cobri-las com cacau. Dá para avançar e voltar nas etapas para observar a mudança de forma.",
+     "es": "La animación de chocolate muestra cómo dividir la masa, formar seis bolitas y cubrirlas con cacao. Se puede avanzar y retroceder para observar cómo cambia la forma."
     }
    ],
    "facts": [
@@ -4080,6 +4470,24 @@
       "en": "Baked banana · preheating and sliding the tray into the oven",
       "pt-br": "Banana ao forno · preaquecimento e entrada da assadeira",
       "es": "Plátano al horno · precalentamiento y entrada de la bandeja"
+     }
+    },
+    {
+     "section": "monitor",
+     "key": "modelagem",
+     "caption": {
+      "en": "3D kitchen · portioning chocolate, shaping the pieces and coating them in cocoa",
+      "pt-br": "Cozinha 3D · porcionar a massa de chocolate, modelar as bolinhas e cobrir com cacau",
+      "es": "Cocina 3D · dividir la masa de chocolate, formar bolitas y cubrirlas con cacao"
+     }
+    },
+    {
+     "section": "inside",
+     "key": "modelagem",
+     "caption": {
+      "en": "3D kitchen · portioning chocolate, shaping the pieces and coating them in cocoa",
+      "pt-br": "Cozinha 3D · porcionar a massa de chocolate, modelar as bolinhas e cobrir com cacau",
+      "es": "Cocina 3D · dividir la masa de chocolate, formar bolitas y cubrirlas con cacao"
      }
     }
    ]

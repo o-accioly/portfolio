@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-acervo.mp4",
+  "duration": 4.92,
+  "poster_at": 2.1,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 93929,
+    "mp4": 133426,
+    "small_webm": 38573,
+    "small_mp4": 49223
+  },
+  "sha256": {
+    "webm": "cc03c5044fd3c58b089149543bd2658f174dd402185406142a276c068e350fac",
+    "mp4": "1ab68afd5f7cc0c33dfd3a4ef45af947f0e3127714006e9772b5dafa26946e85",
+    "small_webm": "6909773df0a1b9d4486feb0b24805e82db9c48aa5ea57e1496c28b6dc7ca6763",
+    "small_mp4": "a9a0bf98bb13ba5e2bdcdc1eea227362bea7bd36ec5af2f4f25daf5a38a0be5b",
+    "poster": "30e3d7145cbf76f4ef6c402ac46b2f0e8c4a7c4a7983b854d5eb6558d30c877e"
+  }
+}

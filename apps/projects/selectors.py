@@ -11,6 +11,7 @@ Uploaded screen files (`ScreenAsset`) ride along the screens query as a JSON agg
 from __future__ import annotations
 
 import json
+from collections.abc import Sequence
 from datetime import date
 from typing import Any
 
@@ -47,6 +48,11 @@ def _card(project: Project) -> dict[str, Any]:
     shots = shots_for(project.slug, assets)
     large = next((shots[key][0] for key in LARGE_DEVICES if key in shots), None)
     skills = list(project.skills.all())
+    visible_pages = {shot.page for device_shots in shots.values() for shot in device_shots}
+    captions = {
+        s.key: s.caption for s in screens if s.section == ProjectScreen.Section.MONITOR and s.key in visible_pages
+    }
+    laptop = shots[DEFAULT_DEVICE][0] if DEFAULT_DEVICE in shots else None
     return {
         "pk": project.pk,
         "slug": project.slug,
@@ -67,7 +73,8 @@ def _card(project: Project) -> dict[str, Any]:
             "runs": project.runs,
             "inside": {s.key: s.caption for s in screens if s.section == ProjectScreen.Section.INSIDE},
         },
-        "captions": {s.key: s.caption for s in screens if s.section == ProjectScreen.Section.MONITOR},
+        "captions": captions,
+        "opening_caption": captions.get(laptop.page, "") if laptop else "",
         "highlights": [highlight.text for highlight in project.highlights.all()],
         "stack": [skill.name for skill in skills],
         "skill_keys": [skill.key for skill in skills],
@@ -76,10 +83,10 @@ def _card(project: Project) -> dict[str, Any]:
         "demo_screens": project.demo_screens,
         "screen": project.illustration_items,
         "shots": shots,
-        "screen_count": len({shot.page for pages in shots.values() for shot in pages}),
-        # Covers: the first page of the site at two sizes, for thumbnails and the first paint.
+        "screen_count": len(visible_pages),
+        # Lead examples at two sizes, for thumbnails and the first paint.
         "phone": shots["phone"][0] if "phone" in shots else None,
-        "laptop": shots[DEFAULT_DEVICE][0] if DEFAULT_DEVICE in shots else None,
+        "laptop": laptop,
         "large": large,
         "reel": _reel(shots, large),
         "updated": project.updated_at.date(),
@@ -94,10 +101,13 @@ def _reel(shots: dict[str, list[Shot]], large: Shot | None) -> str:
     phones = {shot.page: shot for shot in shots.get("phone", [])}
     if large is None:
         return _reel_json([(None, shot) for shot in phones.values()])
-    return _reel_json([(shot, phones.get(shot.page)) for shot in shots[large.device]])
+    pairs = [(shot, phones.get(shot.page)) for shot in shots[large.device]]
+    # The opening pair uses the editorial example available on each device. Later pages stay matched by key.
+    pairs[0] = (large, next(iter(phones.values()), None))
+    return _reel_json(pairs)
 
 
-def _reel_json(pages: list[tuple[Shot | None, Shot | None]]) -> str:
+def _reel_json(pages: Sequence[tuple[Shot | None, Shot | None]]) -> str:
     reel = [{"l": big.as_json() if big else None, "p": phone.as_json() if phone else None} for big, phone in pages]
     return json.dumps(reel, separators=(",", ":"))
 
@@ -139,7 +149,9 @@ def _screen_pairs(card: dict[str, Any]) -> list[dict[str, Any]]:
         for shot in device_shots:
             pages.setdefault(shot.page, {})[device] = shot
     pairs = []
-    for name, by_device in pages.items():
+    lead = card["large"] or card["phone"]
+    for name in sorted(pages, key=lambda key: lead is not None and key != lead.page):
+        by_device = pages[name]
         large_key = next((key for key in LARGE_DEVICES if key in by_device), None)
         pairs.append(
             {
@@ -167,8 +179,9 @@ def stage_data(projects: list[dict[str, Any]], no_page: str, open_label: str) ->
                 "host": p["host"] if p["url"] else no_page,
                 "open": open_label.format(name=p["name"]),
                 "screen": p["screen"],
+                "captions": p["captions"],
                 "shots": {
-                    key: {"top": pages[0].top, "pages": [page.as_json() for page in pages]}
+                    key: {"top": pages[0].top, "pages": [{**page.as_json(), "key": page.page} for page in pages]}
                     for key, pages in p["shots"].items()
                 },
             }

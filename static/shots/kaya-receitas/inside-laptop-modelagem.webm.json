@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-modelagem.mp4",
+  "duration": 9.5,
+  "poster_at": 5.8,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 47391,
+    "mp4": 73610,
+    "small_webm": 39025,
+    "small_mp4": 47159
+  },
+  "sha256": {
+    "webm": "c3c693820a09bdd878ca45de718ab869f255e08bcab80d88b6f8160c91e1a835",
+    "mp4": "778ba1bcb571b8308f08e31044141347ddf46536ef143cc8e62308f648046a58",
+    "small_webm": "992938ac3a8fae11c476bdb053dd9fb775537721ff76cbd04f37c16a47f5f408",
+    "small_mp4": "e5d19102481523118a192a70685b137950efc7a748ddabbe414cb7385a117bd4",
+    "poster": "cf7498da0b77ba41e7e8232fffd93416671c271dee4c145f441be9e4d59bf808"
+  }
+}

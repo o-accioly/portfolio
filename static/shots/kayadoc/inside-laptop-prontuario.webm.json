@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-prontuario.mp4",
+  "duration": 9.07,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 79599,
+    "mp4": 156103,
+    "small_webm": 53632,
+    "small_mp4": 57831
+  },
+  "sha256": {
+    "webm": "7e814e969c0a734a4b0b5a5d9310595fa01aa08d45491c53e43a8acd3311042b",
+    "mp4": "8f43717f7d7b42238d2e9ac0e069e8450a5f54ae8bb21abf24df545d58524552",
+    "small_webm": "7da695f83761fa5e7194a30cd1a4db3727de2309cd2c3618140d0a7d0abfbeb7",
+    "small_mp4": "e370f0c47df45e7788d48a21a8caf388a4183c51e64f7aceff2259994fec0ffa",
+    "poster": "a01af5e8a541d7717467156f019e8639d10bd7a566d770d03d0ea900c72cfd4b"
+  }
+}

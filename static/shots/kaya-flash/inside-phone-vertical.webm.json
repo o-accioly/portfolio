@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-phone-vertical.mp4",
+  "duration": 6.58,
+  "poster_at": 3.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 85942,
+    "mp4": 126422,
+    "small_webm": 107657,
+    "small_mp4": 104645
+  },
+  "sha256": {
+    "webm": "707ab5de46bd06a0fefba8eff442843f1138a79be7fb25b5f7f0880293e09db9",
+    "mp4": "d37d5291d70987267d96cac2bd9058175b0a56f9e6d0c1390497cb9a993dddad",
+    "small_webm": "408c19cd2c3652548d7d58f58e0868e2d1c674b6904d2d33e8944eea2a03b102",
+    "small_mp4": "62832edeb5bf43e5b2a513f27e13bb9afc8ddd874409c6e38601bfccce787409",
+    "poster": "6ef2f346fe44cc168ce808d5ba53dd8f43a6e0bf97fffc3441e457992fabd51b"
+  }
+}

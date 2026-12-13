@@ -25,7 +25,7 @@ Public pages are captured by script:
 ```
 
 `SITES` in the script lists each product's pages. The first one, `home`, is the cover; the device
-navigates through the others. Per product, `scripts/capture_sites/<slug>.css` hides what is not part of
+can navigate to every captured page. `FEATURED_PAGES` picks the opening example per project in priority order, using the first one captured on the selected device. An uploaded home cover retains precedence for its device. Per product, `scripts/capture_sites/<slug>.css` hides what is not part of
 the page (trial bars, floating chat buttons, cookie cards, testimonials that name or show real people)
 and `<slug>.js` settles what a still needs (scroll reveals, one carousel slide). A device whose layout
 the product itself breaks is listed in `SKIP_DEVICES` and is never captured, so the selector disables

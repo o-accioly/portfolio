@@ -52,7 +52,7 @@ class Shot:
     height: int
     pan: float  # how far the scrolled page travels, in % of its own height (negative)
     duration: float  # seconds for one pass
-    top: str = ""  # first viewport; only the cover has one
+    top: str = ""  # first viewport, or the full capture when there is no separate thumbnail
 
     @property
     def pan_css(self) -> str:
@@ -85,20 +85,21 @@ def _shot(slug: str, device: Device, page: str, sizes: dict[str, list[int]], upl
     full_width, full_height = (full.width, full.height) if full else sizes["full"]
     screens = (full_height / full_width) * device.ratio if full_width else 0.0
     travel = max(0.0, 1 - 1 / screens) if screens else 0.0
+    full_url = full.url if full else static(f"shots/{slug}/{device.key}-{page}-full.webp")
     cover = uploaded.get("cover")
     if cover:
         top = cover.url
-    elif full and page == COVER:
+    elif full:
         # The frames crop the full capture at the top until a matching cover is supplied.
         top = full.url
     elif "top" in sizes:
         top = static(f"shots/{slug}/{device.key}-{page}.webp")
     else:
-        top = ""
+        top = full_url
     return Shot(
         device=device.key,
         page=page,
-        full=full.url if full else static(f"shots/{slug}/{device.key}-{page}-full.webp"),
+        full=full_url,
         width=full_width,
         height=full_height,
         pan=round(-travel * 100, 3),
@@ -114,12 +115,14 @@ def _uploaded(assets: Assets | None, section: str, key: str, device: str) -> dic
 
 
 def shots_for(slug: str, assets: Assets | None = None) -> dict[str, list[Shot]]:
-    """Per device, the pages the monitor shows in order: the cover, then the inner pages.
+    """Per device, the pages the monitor shows in order: lead example first.
 
     A device appears only when its cover page has a capture (static or uploaded); a page appears on
     a device when it has a full-page image there.
     """
-    pages = _manifest().get(slug, {}).get("pages", {})
+    entry = _manifest().get(slug, {})
+    pages = entry.get("pages", {})
+    priority = {name: index for index, name in enumerate(entry.get("featured", []))}
     uploaded_pages = [key for section, key in (assets or {}) if section == MONITOR]
     names = [COVER] + [name for name in [*pages, *uploaded_pages] if name != COVER]
     names = list(dict.fromkeys(names))
@@ -132,6 +135,11 @@ def shots_for(slug: str, assets: Assets | None = None) -> dict[str, list[Shot]]:
             if "full" in uploaded or "full" in static_sizes:
                 found.append(_shot(slug, device, name, static_sizes, uploaded))
         if found and found[0].page == COVER:
+            # An editor's explicit home capture takes precedence on that device. Otherwise start
+            # with the chosen example if available, preserving the home and every other screen.
+            home_upload = _uploaded(assets, MONITOR, COVER, device.key)
+            if priority and not ("full" in home_upload or "cover" in home_upload):
+                found.sort(key=lambda shot: priority.get(shot.page, len(priority)))
             result[device.key] = found
     return result
 

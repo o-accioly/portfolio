@@ -27,7 +27,7 @@ class DetailPageTests(TestCase):
         for section in ("screens", "inside", "architecture"):
             self.assertContains(response, f'href="#{section}"')
             self.assertContains(response, f'id="{section}"', count=1)
-        cover = response.context["project"]["pairs"][0]
+        cover = next(pair for pair in response.context["project"]["pairs"] if pair["large"] and pair["phone"])
         for device in ("large", "phone"):
             # Both the device mockup and its caption lead to that device's own full capture.
             self.assertContains(response, f'href="{cover[device].full}"', count=2)

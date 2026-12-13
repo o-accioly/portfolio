@@ -1,12 +1,15 @@
 """The screen reel: every page of a product, in order, for the pairs that play by themselves."""
 
 import json
+from unittest.mock import patch
 
 from django.core.cache import cache
 from django.test import TestCase
 from django.utils import translation
 
 from apps.projects import selectors
+from apps.projects.models import Project
+from apps.projects.shots import AssetRef, shots_for
 
 
 class ReelTests(TestCase):
@@ -39,3 +42,26 @@ class ReelTests(TestCase):
         response = self.client.get("/en/projects/")
         self.assertContains(response, "data-reel=")
         self.assertContains(response, "data-reel-toggle")
+
+    def test_featured_pages_follow_device_availability_and_respect_an_uploaded_home(self) -> None:
+        sizes = {"full": [1200, 800]}
+        pages = {"home": {"laptop": sizes, "phone": sizes}, "grid": {"laptop": sizes}, "search": {"phone": sizes}}
+        entry = {"featured": ["grid", "search"], "pages": pages}
+        with patch("apps.projects.shots._manifest", return_value={"sample": entry}):
+            shots = shots_for("sample")
+            self.assertEqual([s.page for s in shots["laptop"]], ["grid", "home"])
+            self.assertEqual([s.page for s in shots["phone"]], ["search", "home"])
+            self.assertEqual(shots["laptop"][0].top, shots["laptop"][0].full)
+            for kind in ("full", "cover"):
+                upload = AssetRef("/media/editor.webp", 1200, 800)
+                shots = shots_for("sample", {("monitor", "home"): {("phone", kind): upload}})
+                self.assertEqual(shots["phone"][0].page, "home")
+                self.assertEqual(shots["phone"][0].top, upload.url)
+                self.assertEqual(shots["laptop"][0].page, "grid")
+
+    def test_unillustrated_backstage_screen_stays_out_of_public_page_data(self) -> None:
+        project = Project.objects.get(slug="diapasao")
+        project.screens.create(section="monitor", key="unpublished-page", caption_en="Editorial draft without media")
+        response = self.client.get("/en/projects/diapasao/")
+        self.assertNotContains(response, "Editorial draft without media")
+        self.assertNotContains(response, "unpublished-page")

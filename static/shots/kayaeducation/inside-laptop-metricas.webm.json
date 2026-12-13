@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-metricas.mp4",
+  "duration": 12.0,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 272917,
+    "mp4": 359452,
+    "small_webm": 106532,
+    "small_mp4": 121423
+  },
+  "sha256": {
+    "webm": "9862e081695781503964e269b11dd289612591acf8ad089e0e23e8a66a3057c5",
+    "mp4": "d0c7f3a5e9e5eaaf84e6236104596aca745c4c116af809864e6a2dc1aa52cb84",
+    "small_webm": "e2a8ec61c0499264b0fce93cdda54c379f451ff95ecde27c0ef5d71ede6f51d0",
+    "small_mp4": "4c0e9d91d9bb2aee4803b643e0614ca041edbd90e0ee6dc74a785ff676b7c18f",
+    "poster": "2862a9489964d594b2bb2c4b31c73659cbff8fbe4095b6f91b063db7c2fd4229"
+  }
+}

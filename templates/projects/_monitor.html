@@ -13,7 +13,7 @@
           <div class="dv-screen" data-screen>
             {% if current_shot %}
             <img class="dv-shot" src="{{ current_shot.full }}" width="{{ current_shot.width }}" height="{{ current_shot.height }}"
-                 alt="{{ current.name }}: {{ current.text.kind }}" fetchpriority="high" decoding="async"
+                 alt="{{ current.name }}: {% firstof current.opening_caption current.text.kind %}" fetchpriority="high" decoding="async"
                  style="--pan: {{ current_shot.pan_css }}; --pan-dur: {{ current_shot.duration_css }}">
             {% endif %}
             <div class="dv-states" data-states{% if current_shot %} hidden{% endif %}>

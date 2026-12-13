@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-busca.mp4",
+  "duration": 6.42,
+  "poster_at": 2.7,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 99556,
+    "mp4": 122067,
+    "small_webm": 36993,
+    "small_mp4": 43318
+  },
+  "sha256": {
+    "webm": "5f1d30f16c819ff70586d6b1716c0c8773cbaf50dd1fbff6c5826cf5a3419f72",
+    "mp4": "33969c0188b43fcb4046e6f9013470e44d1b402236bda6beb41951edbe86e2bc",
+    "small_webm": "7eb42c5b9778682b2e1b48e17aaaad97432e96ee0ce1dd36722fe719355525fb",
+    "small_mp4": "d8594fcf3bf5d15e0cc7f743a013218ff3acb26dc402421d027430de362aa3b8",
+    "poster": "2e998f19e616e111136233ded85664ffed26c5648b04be160c038cd13978a895"
+  }
+}

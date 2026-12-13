@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-guitarras.mp4",
+  "duration": 7.21,
+  "poster_at": 0.0,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 86737,
+    "mp4": 104969,
+    "small_webm": 34812,
+    "small_mp4": 42347
+  },
+  "sha256": {
+    "webm": "9e9adf1182d6fdc9c0c962706159cd7874c35fcbbce085c9c48b6f607b105a1b",
+    "mp4": "30d7ca1912f086ce655f181d577490f028651f042e955f3df2c14d253d832683",
+    "small_webm": "ad5f42dcef157fc909b6c3fa8db394ae4c09d634159f2bc389ea8317c316b997",
+    "small_mp4": "c2ff57aa07f637d4295c8a42375d0572a36ee6316a58db05f2ad29d012f42d9b",
+    "poster": "1abce3fe5264a74cf7d346016a54462bf4fcd0480fce56e8cf6dc8c53d4df51b"
+  }
+}

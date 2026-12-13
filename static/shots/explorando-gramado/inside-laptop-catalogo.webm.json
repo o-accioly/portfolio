@@ -1,0 +1,21 @@
+{
+  "settings": 1,
+  "source": "inside-laptop-catalogo.mp4",
+  "duration": 10.08,
+  "poster_at": 6.4,
+  "kept": [],
+  "capped": [],
+  "bytes": {
+    "webm": 321568,
+    "mp4": 385159,
+    "small_webm": 172680,
+    "small_mp4": 176453
+  },
+  "sha256": {
+    "webm": "b949a5fe6caaee32f7f251dd5b918e6e450f2a7473fcfd182051e22fa137378b",
+    "mp4": "46a5a1e453dd1de6d5489d69f366aba217a0a77145cb54187346030e7dedd534",
+    "small_webm": "b8918d0951272b857ff189c9f28b1e05cf9455d0945a287a361c37ac62c4bb8e",
+    "small_mp4": "f950d37cb3beb111538c9184521f06f93687cba9f5ff2627c1e133a2ac688070",
+    "poster": "d6c803a24e2327481600fa7ca63c6ac175164c3ebfbc681d9ecd95b312553a2b"
+  }
+}
