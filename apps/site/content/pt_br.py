@@ -69,6 +69,7 @@ CONTENT = {
         "phone": "Celular",
     },
     "projects": {
+        "phone_previews": "Animações dos celulares",
         "title": "Projetos",
         "lead": "Veja o que cada produto faz e explore suas telas e sua arquitetura.",
         "open": "Abrir projeto",

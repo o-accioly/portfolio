@@ -20,3 +20,4 @@ if (present("[data-matrix]")) {
 if (present("[data-patch]")) import("./patch.js").then(({ initPatch }) => initPatch());
 if (present("[data-inside-video]")) import("./inside.js").then(({ initInside }) => initInside());
 if (present(".pair[data-reel]")) import("./reel.js").then(({ initReel }) => initReel());
+if (present("[data-handset-src]")) import("./handsets.js").then(({ initHandsets }) => initHandsets());

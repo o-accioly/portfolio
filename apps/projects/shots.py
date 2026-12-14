@@ -148,6 +148,15 @@ def shots_for(slug: str, assets: Assets | None = None) -> dict[str, list[Shot]]:
 VIDEO_KINDS = {"webm": "video_webm", "mp4": "video_mp4", "small_webm": "small_webm", "small_mp4": "small_mp4"}
 
 
+def handset_preview(slug: str, assets: Assets) -> dict[str, str] | None:
+    """Use the published phone film only while its original mobile screens are still current."""
+    if not _manifest().get(slug, {}).get("handset"):
+        return None
+    if any(device == "phone" for files in assets.values() for device, _kind in files):
+        return None
+    return {kind: static(f"shots/{slug}/handset.{ext}") for kind, ext in (("poster", "webp"), ("video", "mp4"))}
+
+
 def static_files(slug: str) -> dict[tuple[str, str], dict[tuple[str, str], AssetRef]]:
     """The static captures of a project in the shape of `Assets`: `{(section, screen): {(device, kind): ref}}`.
 

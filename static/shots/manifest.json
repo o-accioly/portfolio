@@ -350,6 +350,15 @@
     "prompt": "Sourced, not generated: Desbravador (web-extraction platform) running locally from a fresh clone, with a fictional workspace seeded for this capture (invented store, listings, events and companies on .example domains; no real data). Page http://127.0.0.1:8960/dashboard/ captured on 2026-12-04 at the desktop viewport.",
     "createdAt": "2026-12-04T12:44:58.496Z"
    },
+   "handset.mp4": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-extrator-full.webp (scroll 175 to 720px); phone-execucoes-full.webp (scroll 75 to 590px); phone-agendamento-full.webp (scroll 0 to 0px).",
+    "createdAt": "2026-12-14T00:07:29+00:00"
+   },
+   "handset.webp": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-extrator-full.webp (scroll 175 to 720px); phone-execucoes-full.webp (scroll 75 to 590px); phone-agendamento-full.webp (scroll 0 to 0px).",
+    "createdAt": "2026-12-14T00:07:29+00:00",
+    "poster": "Opening frame of handset.mp4."
+   },
    "inside-laptop-agendamento.mp4": {
     "prompt": "Desbravador running locally from its product image sha256:10f33db4045fc99ce1a341093063b236f6fd4ed147d741a1cf695d5b39c8bb29. The scheduler at /agenda/ uses a fresh isolated database populated with the official demo fixture. No external collection ran. Actual screen recording of the native interface.",
     "createdAt": "2026-12-13T18:27:43.718Z"
@@ -524,6 +533,7 @@
     "createdAt": "2026-12-04T12:44:40.767Z"
    }
   },
+  "handset": true,
   "featured": [
    "extrator"
   ]
@@ -977,6 +987,15 @@
     "prompt": "Sourced, not generated: screenshot of the public page https://diapasao.com/loja-virtual/ captured on 2026-12-13 at the desktop viewport.",
     "createdAt": "2026-12-13T16:23:18.552Z"
    },
+   "handset.mp4": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: inside-phone-loja.mp4 (1s for 3.375s); phone-crm-full.webp (scroll 90 to 630px); phone-entrega-propria-full.webp (scroll 0 to 0px).",
+    "createdAt": "2026-12-14T00:07:25+00:00"
+   },
+   "handset.webp": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: inside-phone-loja.mp4 (1s for 3.375s); phone-crm-full.webp (scroll 90 to 630px); phone-entrega-propria-full.webp (scroll 0 to 0px).",
+    "createdAt": "2026-12-14T00:07:25+00:00",
+    "poster": "Opening frame of handset.mp4."
+   },
    "inside-laptop-atendimento.webp": {
     "prompt": "Recorded on December 13, 2026 in the real Diapas\u00e3o app (revision d60c3b03c, v3.145.0), using the local, separately seeded Casa do Som demo store and fictional data. Opened the fictional store's WhatsApp inbox and selected three seeded customer conversations. Contact details masked for publication.",
     "createdAt": "2026-12-13T16:45:16.086Z",
@@ -1154,6 +1173,7 @@
     "createdAt": "2026-12-13T16:22:14.565Z"
    }
   },
+  "handset": true,
   "featured": [
    "pdv",
    "entrega-propria",
@@ -1317,6 +1337,15 @@
     "prompt": "Sourced, not generated: screenshot of the public page https://duettomusical.com.br/ captured on 2026-12-04 at the desktop viewport.",
     "createdAt": "2026-12-04T12:21:19.102Z"
    },
+   "handset.mp4": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-guitarras-full.webp (scroll 0 to 0px); inside-phone-produto.mp4 (2s for 4s); phone-categoria-full.webp (scroll 270 to 755px).",
+    "createdAt": "2026-12-14T00:07:31+00:00"
+   },
+   "handset.webp": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-guitarras-full.webp (scroll 0 to 0px); inside-phone-produto.mp4 (2s for 4s); phone-categoria-full.webp (scroll 270 to 755px).",
+    "createdAt": "2026-12-14T00:07:31+00:00",
+    "poster": "Opening frame of handset.mp4."
+   },
    "inside-laptop-guitarras.mp4": {
     "prompt": "Public Duetto Musical guitar catalogue captured in Chrome at https://duettomusical.com.br/categoria/guitarra/. The browser filters to Les Paul and sorts by lowest price. No cart or order was created.",
     "createdAt": "2026-12-13T18:24:25.689Z"
@@ -1392,6 +1421,7 @@
     "createdAt": "2026-12-04T12:21:07.106Z"
    }
   },
+  "handset": true,
   "featured": [
    "guitarras",
    "categoria"
@@ -1745,6 +1775,15 @@
     "prompt": "Public site https://explorandogramado.diapasao.com/pagina/transfers/ captured in Chrome at the desktop viewport on 2026-12-13. Public visitor view.",
     "createdAt": "2026-12-13T18:20:09.035Z"
    },
+   "handset.mp4": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-home-full.webp (scroll 0 to 40px); phone-passeio-full.webp (scroll 0 to 480px); inside-phone-diario.mp4 (2s for 4s).",
+    "createdAt": "2026-12-14T00:07:32+00:00"
+   },
+   "handset.webp": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-home-full.webp (scroll 0 to 40px); phone-passeio-full.webp (scroll 0 to 480px); inside-phone-diario.mp4 (2s for 4s).",
+    "createdAt": "2026-12-14T00:07:32+00:00",
+    "poster": "Opening frame of handset.mp4."
+   },
    "inside-laptop-catalogo.mp4": {
     "prompt": "Chrome recording of the public Explorando Gramado site. Narrowing the catalogue search to M\u00e1tria Parque de Flores, its gardens and the visit details. From https://explorandogramado.diapasao.com/busca/?q=parque to https://explorandogramado.diapasao.com/produto/matria-parque-das-flores/.",
     "createdAt": "2026-12-13T18:33:12.129Z"
@@ -1936,7 +1975,8 @@
     "prompt": "Public site https://explorandogramado.diapasao.com/pagina/transfers/ captured in Chrome at the ultrawide viewport on 2026-12-13. Public visitor view.",
     "createdAt": "2026-12-13T18:20:23.224Z"
    }
-  }
+  },
+  "handset": true
  },
  "kaya-board": {
   "pages": {
@@ -2360,6 +2400,15 @@
     "prompt": "Chrome capture of the public Kaya Board product page https://kayabiz.com/paineis/profissionais-da-saude/ on 2026-12-13. The public page itself presents anonymous illustrative rows and labels the metrics as demonstration data. Screenshot in the desktop viewport.",
     "createdAt": "2026-12-13T18:25:42.686Z"
    },
+   "handset.mp4": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-panorama-full.webp (scroll 55 to 590px); phone-ambiente-full.webp (scroll 0 to 440px); phone-profissionais-full.webp (scroll 0 to 0px).",
+    "createdAt": "2026-12-14T00:07:28+00:00"
+   },
+   "handset.webp": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-panorama-full.webp (scroll 55 to 590px); phone-ambiente-full.webp (scroll 0 to 440px); phone-profissionais-full.webp (scroll 0 to 0px).",
+    "createdAt": "2026-12-14T00:07:28+00:00",
+    "poster": "Opening frame of handset.mp4."
+   },
    "inside-laptop-backstage.webp": {
     "prompt": "Edited tour. Opening view captured on the current public home at https://kayabiz.com/ on 2026-12-13. The following segment retains the original demo footage. Original capture note: Sourced, not generated: a screen recording of the Kaya Board backstage running locally from its repository on an empty database with only fictional brands, people and events seeded for this capture (the people online are throwaway browser sessions of fictional users kept open during the recording), recorded on 2026-12-04 at 1280x800.",
     "createdAt": "2026-12-13T15:34:00.367Z",
@@ -2538,6 +2587,7 @@
     "createdAt": "2026-12-13T18:25:44.458Z"
    }
   },
+  "handset": true,
   "featured": [
    "profissionais",
    "panorama"
@@ -2805,6 +2855,15 @@
     "prompt": "Full-screen playback of the public industrial fibres video at kayamind.com/flash/fibras-do-canhamo-utilidades/. Captured directly in Chrome at the desktop viewport.",
     "createdAt": "2026-12-13T18:22:30.492Z"
    },
+   "handset.mp4": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: inside-phone-feed.mp4 (1.8s for 3.375s); inside-phone-vertical.mp4 (1.4s for 3.6875s); phone-anuarios-full.webp (scroll 0 to 0px).",
+    "createdAt": "2026-12-14T00:07:33+00:00"
+   },
+   "handset.webp": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: inside-phone-feed.mp4 (1.8s for 3.375s); inside-phone-vertical.mp4 (1.4s for 3.6875s); phone-anuarios-full.webp (scroll 0 to 0px).",
+    "createdAt": "2026-12-14T00:07:33+00:00",
+    "poster": "Opening frame of handset.mp4."
+   },
    "inside-laptop-acervo.mp4": {
     "prompt": "Public library at kayamind.com/flash/materiais/?tipo=anuarios. Applied the 2024 filter and returned to the full yearbook collection.",
     "createdAt": "2026-12-13T18:22:27.268Z"
@@ -2970,6 +3029,7 @@
     "createdAt": "2026-12-13T18:22:30.492Z"
    }
   },
+  "handset": true,
   "featured": [
    "videos",
    "home"
@@ -3173,6 +3233,15 @@
     "prompt": "Local native Three.js/WebGL Kaya Receitas player, from Kaya Mind revision f852c81e7648050a71798295ad0000d37010fdce. Fictional conventional chocolate-ball preparation, cocoa, a mixing bowl and the native shape and coat animations. Screenshot in the desktop viewport.",
     "createdAt": "2026-12-13T18:34:24.975Z"
    },
+   "handset.mp4": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: Local Kaya Receitas 3D chocolate demonstration, recorded at 390x844, no account data (1s for 3.5s); phone-home-full.webp (scroll 0 to 0px); Local Kaya Receitas 3D chocolate demonstration, recorded at 390x844, no account data (5s for 3.5s).",
+    "createdAt": "2026-12-14T00:08:18+00:00"
+   },
+   "handset.webp": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: Local Kaya Receitas 3D chocolate demonstration, recorded at 390x844, no account data (1s for 3.5s); phone-home-full.webp (scroll 0 to 0px); Local Kaya Receitas 3D chocolate demonstration, recorded at 390x844, no account data (5s for 3.5s).",
+    "createdAt": "2026-12-14T00:08:18+00:00",
+    "poster": "Opening frame of handset.mp4."
+   },
    "inside-laptop-forno.mp4": {
     "prompt": "Local Chrome capture of the Kaya Mind Three.js recipe player, revision f852c81e7648050a71798295ad0000d37010fdce, with fictional cooking steps. Baked banana.",
     "createdAt": "2026-12-13T17:48:41.820Z"
@@ -3309,6 +3378,7 @@
     "createdAt": "2026-12-13T18:34:33.423Z"
    }
   },
+  "handset": true,
   "featured": [
    "modelagem",
    "receita-3d"
@@ -3596,6 +3666,15 @@
     "prompt": "Sourced, not generated: Kaya Doc public planos page rendered locally from the official repository at revision 1755ed18083551e1fc37814ac8a02c1214e1f131 captured on 2026-12-13 at the desktop viewport.",
     "createdAt": "2026-12-13T15:32:56.579Z"
    },
+   "handset.mp4": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: Kaya Doc official fictional demo, revision 1755ed1, static/videos/site/agenda-celular.mp4 (0s for 2.8125s); Kaya Doc official fictional demo, revision 1755ed1, static/videos/site/perfil-celular.mp4 (0.6s for 3s); phone-prontuario-full.webp (scroll 0 to 0px).",
+    "createdAt": "2026-12-14T00:07:26+00:00"
+   },
+   "handset.webp": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: Kaya Doc official fictional demo, revision 1755ed1, static/videos/site/agenda-celular.mp4 (0s for 2.8125s); Kaya Doc official fictional demo, revision 1755ed1, static/videos/site/perfil-celular.mp4 (0.6s for 3s); phone-prontuario-full.webp (scroll 0 to 0px).",
+    "createdAt": "2026-12-14T00:07:26+00:00",
+    "poster": "Opening frame of handset.mp4."
+   },
    "inside-laptop-agenda.webp": {
     "prompt": "Official Kaya Doc fictional calendar demo distributed in static/videos/site/agenda.mp4 at revision 1755ed1.",
     "createdAt": "2026-12-13T16:25:19+00:00",
@@ -3726,6 +3805,7 @@
     "createdAt": "2026-12-13T15:33:12.571Z"
    }
   },
+  "handset": true,
   "featured": [
    "agenda",
    "prontuario",
@@ -4141,6 +4221,15 @@
     "prompt": "Sourced, not generated: KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' and fictional students, courses and comments seeded for this capture. Page http://127.0.0.1:8890/aluno/trilhas/prescricao-de-exercicio-fisico/ captured on 2026-12-04 at the desktop viewport.",
     "createdAt": "2026-12-04T12:33:55.714Z"
    },
+   "handset.mp4": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-aluno-full.webp (scroll 325 to 900px); phone-trilha-full.webp (scroll 55 to 580px); phone-metricas-full.webp (scroll 0 to 0px).",
+    "createdAt": "2026-12-14T00:07:27+00:00"
+   },
+   "handset.webp": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-aluno-full.webp (scroll 325 to 900px); phone-trilha-full.webp (scroll 55 to 580px); phone-metricas-full.webp (scroll 0 to 0px).",
+    "createdAt": "2026-12-14T00:07:27+00:00",
+    "poster": "Opening frame of handset.mp4."
+   },
    "inside-laptop-aula.webp": {
     "prompt": "Edited tour. Opening view captured on the current public home at https://kayaeducation.com.br/ on 2026-12-13. The following segment retains the original demo footage. Original capture note: Sourced, not generated: a screen recording of KayaEducation running locally (throwaway demo stack, fresh database) with the fictional school 'Clarivo Educa\u00e7\u00e3o M\u00e9dica' seeded for this capture: a student opens a course, reads a lesson and marks it complete, recorded on 2026-12-04 at 1280x800.",
     "createdAt": "2026-12-13T15:34:00.368Z",
@@ -4327,6 +4416,7 @@
     "createdAt": "2026-12-04T12:33:38.669Z"
    }
   },
+  "handset": true,
   "featured": [
    "sala-ao-vivo",
    "metricas",
@@ -4510,6 +4600,15 @@
     "createdAt": "2026-12-13T18:36:15.584Z",
     "poster": "First viewport of desktop-relatorios-full.webp."
    },
+   "handset.mp4": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-relatorios-full.webp (scroll 30 to 600px); phone-consultoria-full.webp (scroll 0 to 0px); phone-home-full.webp (scroll 10 to 460px).",
+    "createdAt": "2026-12-14T00:07:28+00:00"
+   },
+   "handset.webp": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-relatorios-full.webp (scroll 30 to 600px); phone-consultoria-full.webp (scroll 0 to 0px); phone-home-full.webp (scroll 10 to 460px).",
+    "createdAt": "2026-12-14T00:07:28+00:00",
+    "poster": "Opening frame of handset.mp4."
+   },
    "inside-laptop-consultoria.mp4": {
     "prompt": "Chrome capture, https://kayamind.com/solucoes/. Public solutions directory and the four stages of data consulting.",
     "createdAt": "2026-12-13T18:22:19.244Z"
@@ -4602,6 +4701,7 @@
     "poster": "First viewport of ultrawide-relatorios-full.webp."
    }
   },
+  "handset": true,
   "featured": [
    "consultoria",
    "relatorios"
@@ -4803,6 +4903,15 @@
     "prompt": "Sourced, not generated: screenshot of the public page https://optimumcapital.com.br/ captured on 2026-12-04 at the desktop viewport.",
     "createdAt": "2026-12-04T12:34:02.009Z"
    },
+   "handset.mp4": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-calculadora-full.webp (scroll 0 to 360px); phone-comparativo-full.webp (scroll 0 to 0px); phone-calculadora-full.webp (scroll 610 to 1110px).",
+    "createdAt": "2026-12-14T00:09:52+00:00"
+   },
+   "handset.webp": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-calculadora-full.webp (scroll 0 to 360px); phone-comparativo-full.webp (scroll 0 to 0px); phone-calculadora-full.webp (scroll 610 to 1110px).",
+    "createdAt": "2026-12-14T00:09:52+00:00",
+    "poster": "Opening frame of handset.mp4."
+   },
    "inside-laptop-simulacao.mp4": {
     "prompt": "Public calculator on optimumcapital.com.br/calculadora/. Changed the term and instrument and displayed the net result and comparison. Sample values; no contact details entered.",
     "createdAt": "2026-12-13T18:22:30.491Z"
@@ -4905,6 +5014,7 @@
     "createdAt": "2026-12-04T12:33:38.660Z"
    }
   },
+  "handset": true,
   "featured": [
    "comparativo"
   ]
@@ -5124,6 +5234,15 @@
     "prompt": "Sourced, not generated: Sabo running locally from its repository with a fictitious market database (invented brands, importers and volumes, built for this capture) and the default admin user of its compose file. The answers are the agent's real output over that database. Captured on 2026-11-21 at the desktop viewport.",
     "createdAt": "2026-11-21T16:56:28.993Z"
    },
+   "handset.mp4": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-consultas-full.webp (scroll 130 to 670px); phone-conhecimento-full.webp (scroll 0 to 0px); phone-custo-full.webp (scroll 120 to 640px).",
+    "createdAt": "2026-12-14T00:07:36+00:00"
+   },
+   "handset.webp": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-consultas-full.webp (scroll 130 to 670px); phone-conhecimento-full.webp (scroll 0 to 0px); phone-custo-full.webp (scroll 120 to 640px).",
+    "createdAt": "2026-12-14T00:07:36+00:00",
+    "poster": "Opening frame of handset.mp4."
+   },
    "inside-laptop-conhecimento.mp4": {
     "prompt": "Sabo native Django editorial console at revision 50dddb3775626ea3bd4032838cb6fc4a2f09e0de, running locally against a fresh SQLite database. The editor and /knowledge/ list contain fictional documents prepared for this demonstration. No model call was made. Actual screen recording of the native interface.",
     "createdAt": "2026-12-13T18:27:43.178Z"
@@ -5241,6 +5360,7 @@
     "createdAt": "2026-11-21T16:56:15.626Z"
    }
   },
+  "handset": true,
   "featured": [
    "consultas"
   ]
@@ -5548,6 +5668,15 @@
     "prompt": "Standup native Next.js and Django applications at revision 5fe144d7d5a5a71c743fc7797a2f09429d2baa9c. The local meeting and its editable action plan at /gravacoes/1 use an isolated database populated with a fictional trail-mapping team, transcript and action proposals. These demo proposals were seeded. Screenshot in the desktop viewport.",
     "createdAt": "2026-12-13T18:31:37.256Z"
    },
+   "handset.mp4": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-daily-full.webp (scroll 0 to 395px); phone-ata-full.webp (scroll 45 to 620px); phone-plano-de-acoes-full.webp (scroll 0 to 0px).",
+    "createdAt": "2026-12-14T00:07:30+00:00"
+   },
+   "handset.webp": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-daily-full.webp (scroll 0 to 395px); phone-ata-full.webp (scroll 45 to 620px); phone-plano-de-acoes-full.webp (scroll 0 to 0px).",
+    "createdAt": "2026-12-14T00:07:30+00:00",
+    "poster": "Opening frame of handset.mp4."
+   },
    "inside-laptop-daily.webp": {
     "prompt": "Sourced, not generated: a screen recording of Standup running locally from its repository with the fictional company \"Est\u00fadio Aurora\" (invented people and dailies seeded for this capture): Marina fills her Friday daily while a second fictitious member, Rafael, connected to the same daily from another browser, adds his own items live, page /daily/mCWwHkOT, recorded on 2026-12-04 at 1280x800.",
     "createdAt": "2026-12-04T12:56:17.931Z",
@@ -5678,6 +5807,7 @@
     "createdAt": "2026-12-13T18:31:44.411Z"
    }
   },
+  "handset": true,
   "featured": [
    "reuniao",
    "daily"
@@ -5904,6 +6034,15 @@
     "createdAt": "2026-12-13T18:36:15.584Z",
     "poster": "First viewport of desktop-visita-full.webp."
    },
+   "handset.mp4": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-visita-full.webp (scroll 0 to 570px); phone-locacao-full.webp (scroll 0 to 0px); phone-manutencao-full.webp (scroll 300 to 840px).",
+    "createdAt": "2026-12-14T00:07:34+00:00"
+   },
+   "handset.webp": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-visita-full.webp (scroll 0 to 570px); phone-locacao-full.webp (scroll 0 to 0px); phone-manutencao-full.webp (scroll 300 to 840px).",
+    "createdAt": "2026-12-14T00:07:34+00:00",
+    "poster": "Opening frame of handset.mp4."
+   },
    "inside-laptop-locacao.mp4": {
     "prompt": "Chrome capture, https://www.trxenergia.com.br/pagina/aluguel-de-cabos-e-geradores/. Public equipment rental page, technical cable specifications and project timeframe. No request submitted.",
     "createdAt": "2026-12-13T18:22:19.996Z"
@@ -6022,6 +6161,7 @@
     "poster": "First viewport of ultrawide-visita-full.webp."
    }
   },
+  "handset": true,
   "featured": [
    "visita"
   ]
@@ -6189,6 +6329,15 @@
     "prompt": "Sourced, not generated: ZipZap running locally from its repository with the WhatsApp simulator and the repository's own synthetic demonstration seed (scripts/screens/demo-seed.sql, fictional store, contacts and messages); every phone number on screen is masked with zeros. Page http://127.0.0.1:8098/painel/webhooks captured on 2026-12-04 at the desktop viewport.",
     "createdAt": "2026-12-04T13:13:30.033Z"
    },
+   "handset.mp4": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-conversas-full.webp (scroll 0 to 0px); phone-instancia-full.webp (scroll 80 to 590px); phone-webhooks-full.webp (scroll 0 to 195px).",
+    "createdAt": "2026-12-14T00:07:35+00:00"
+   },
+   "handset.webp": {
+    "prompt": "Portrait home preview at 390x844. Scenes in playback order: phone-conversas-full.webp (scroll 0 to 0px); phone-instancia-full.webp (scroll 80 to 590px); phone-webhooks-full.webp (scroll 0 to 195px).",
+    "createdAt": "2026-12-14T00:07:35+00:00",
+    "poster": "Opening frame of handset.mp4."
+   },
    "inside-laptop-estados.webp": {
     "prompt": "The official ZipZap public repository documents its product screenshots as captures made with its demo seed. The administration screen shows the messaging providers and example companies. Source: https://github.com/o-accioly/zipzap/blob/0bbbecc23e8bcd2cae32953789b675231eddecfa/docs/screenshots/mensagens.png. The crop highlights message states and excludes the recipient and instance columns.",
     "createdAt": "2026-12-13T18:26:23.630Z"
@@ -6247,6 +6396,7 @@
     "createdAt": "2026-12-04T13:14:04.101Z"
    }
   },
+  "handset": true,
   "featured": [
    "conversas"
   ]

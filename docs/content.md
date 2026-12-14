@@ -31,6 +31,11 @@ and `<slug>.js` settles what a still needs (scroll reveals, one carousel slide).
 the product itself breaks is listed in `SKIP_DEVICES` and is never captured, so the selector disables
 it instead of showing it broken. The script reports any image that failed to load.
 
+Each project can also have a silent portrait film for the home grid. Store it as
+`handset.mp4` (390 × 844) beside its opening frame `handset.webp`, record both origins in the
+manifest and run `scripts/capture.py --manifest`. Keep each scene in the phone viewport.
+An uploaded phone capture takes precedence over the bundled film and poster.
+
 Screens behind a login are captured only from environments seeded with fictitious data. No client data
 enters this repository. They go in one of two places:
 

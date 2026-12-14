@@ -24,7 +24,7 @@ from apps.site.content import get_content
 
 from .devices import DEFAULT_DEVICE, DEVICES, LARGE_DEVICES
 from .models import Project, ProjectScreen, SlugRedirect
-from .shots import AssetRef, Assets, Shot, inside_shots, shots_for
+from .shots import AssetRef, Assets, Shot, handset_preview, inside_shots, shots_for
 
 
 def asset_index(screens: list[ProjectScreen]) -> Assets:
@@ -85,6 +85,7 @@ def _card(project: Project) -> dict[str, Any]:
         "shots": shots,
         "screen_count": len(visible_pages),
         # Lead examples at two sizes, for thumbnails and the first paint.
+        "handset": handset_preview(project.slug, assets) if "phone" in shots else None,
         "phone": shots["phone"][0] if "phone" in shots else None,
         "laptop": laptop,
         "large": large,
