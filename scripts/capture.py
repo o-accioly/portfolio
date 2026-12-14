@@ -487,6 +487,8 @@ def write_manifest() -> None:
         notes = previous.get(folder.name, {}).get("sources", {})
         sources = {name: notes[name] for name in sorted(notes) if (folder / name).exists()}
         manifest[folder.name] = {"pages": pages, "inside": inside, "sources": sources}
+        if (folder / "handset.mp4").is_file() and (folder / "handset.webp").is_file():
+            manifest[folder.name]["handset"] = True
         if folder.name in FEATURED_PAGES:
             manifest[folder.name]["featured"] = FEATURED_PAGES[folder.name]
     save_manifest(manifest)

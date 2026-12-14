@@ -38,7 +38,7 @@
     <p class="home-role"><b>{{ t.hero.name }}</b>{{ t.hero.role }}</p>
     <div class="phones">
       {% for project in projects %}
-      <div class="handset"><div class="handset-screen"><img src="{{ project.phone.top }}" alt=""></div></div>
+      <div class="handset"><div class="handset-screen"><img src="{% firstof project.handset.poster project.phone.top %}" alt=""></div></div>
       {% endfor %}
     </div>
     <div class="card-foot">

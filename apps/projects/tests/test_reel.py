@@ -9,7 +9,7 @@ from django.utils import translation
 
 from apps.projects import selectors
 from apps.projects.models import Project
-from apps.projects.shots import AssetRef, shots_for
+from apps.projects.shots import AssetRef, handset_preview, shots_for
 
 
 class ReelTests(TestCase):
@@ -65,3 +65,18 @@ class ReelTests(TestCase):
         response = self.client.get("/en/projects/diapasao/")
         self.assertNotContains(response, "Editorial draft without media")
         self.assertNotContains(response, "unpublished-page")
+
+    def test_home_uses_dedicated_phone_clips_and_lazy_posters(self) -> None:
+        response = self.client.get("/pt-br/")
+        for slug in Project.objects.published().values_list("slug", flat=True):
+            self.assertContains(response, f'data-handset-src="/static/shots/{slug}/handset.mp4"')
+            self.assertContains(response, f'src="/static/shots/{slug}/handset.webp"')
+        self.assertContains(response, "data-handset-toggle")
+        self.assertNotContains(response, '<source src="/static/shots/')
+
+    def test_phone_uploads_take_precedence_over_the_prerecorded_film(self) -> None:
+        upload = AssetRef("/media/upload.webp", 390, 844)
+        with patch("apps.projects.shots._manifest", return_value={"sample": {"handset": True}}):
+            self.assertIsNone(handset_preview("unknown", {}))
+            self.assertIsNone(handset_preview("sample", {("monitor", "home"): {("phone", "cover"): upload}}))
+            self.assertIsNotNone(handset_preview("sample", {("monitor", "home"): {("laptop", "cover"): upload}}))

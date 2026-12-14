@@ -59,13 +59,22 @@
   <div class="band-inner">
     {% include "site/_section_head.html" with id="projects-title" title=t.projects.title lead=t.projects.lead %}
 
+    <div class="mb-4 flex justify-end">
+      <button class="key key-small" type="button" data-handset-toggle aria-pressed="false" hidden>
+        <span data-handset-play>{% icon "play" 14 %}</span><span data-handset-pause hidden>{% icon "pause" 14 %}</span>
+        {{ t.projects.phone_previews }}
+      </button>
+    </div>
     <div class="strips">
       {% for project in projects %}
       <a class="strip" href="{{ project.href }}" aria-labelledby="strip-{{ project.slug }}-open strip-{{ project.slug }} strip-{{ project.slug }}-kind">
         <div class="handset">
           <div class="handset-screen">
             {% if project.phone %}
-            <img src="{{ project.phone.top }}" alt="" width="585" height="1266" loading="lazy" decoding="async">
+            <img src="{% firstof project.handset.poster project.phone.top %}" alt="" width="390" height="844" loading="lazy" decoding="async">
+            {% if project.handset %}
+            <video data-handset-src="{{ project.handset.video }}" width="390" height="844" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
+            {% endif %}
             {% else %}
             <div class="dv-states">
               {% for line in project.screen %}

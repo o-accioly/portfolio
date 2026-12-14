@@ -941,17 +941,11 @@
   .strip:focus-visible {
     background: var(--face-up);
   }
-  .strip .handset {
-    transition: transform 500ms var(--ease-out);
-  }
-  .strip:hover .handset,
-  .strip:focus-visible .handset {
-    transform: perspective(42rem) translateY(-8px) rotateY(-16deg) rotateX(5deg);
-  }
   .handset {
     position: relative;
     width: min(100%, 10.5rem);
-    aspect-ratio: 390 / 800;
+    flex: none;
+    align-self: start;
     margin-inline: auto;
     padding: 0.3rem;
     border-radius: 1.3rem;
@@ -962,17 +956,22 @@
     container-type: inline-size;
     position: relative;
     width: 100%;
-    height: 100%;
+    aspect-ratio: 390 / 844;
     overflow: hidden;
     border-radius: 1.05rem;
     background: var(--dv-glass);
   }
-  .handset-screen img {
+  .handset-screen > img,
+  .handset-screen > video {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     object-position: top;
   }
+  .handset-screen > video { opacity: 0; pointer-events: none; }
+  .handset-screen > video[data-ready] { opacity: 1; }
   .handset-screen .dv-states {
     gap: 5cqw;
     padding: 12cqw 10cqw;
@@ -985,7 +984,7 @@
     .strips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .strip {
       display: grid;
-      grid-template-columns: 5.5rem minmax(0, 1fr);
+      grid-template-columns: 6.5rem minmax(0, 1fr);
       align-content: start;
       column-gap: 1rem;
       row-gap: 0.5rem;
