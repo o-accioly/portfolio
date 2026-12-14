@@ -4,6 +4,13 @@ Mudanças visíveis do site, por versão. Gerado pelo towncrier a partir de `cha
 
 <!-- towncrier release notes start -->
 
+## [2.2.2] — 2026-12-13
+
+### Melhorias
+
+- Os celulares na página inicial mostram os projetos em movimento, com telas enquadradas em retrato. Você pode pausar as animações dos cartões.
+
+
 ## [2.2.1] — 2026-12-13
 
 ### Melhorias
