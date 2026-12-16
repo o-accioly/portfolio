@@ -24,7 +24,8 @@ git tag -a vX.Y.Z -m vX.Y.Z origin/main && git push origin vX.Y.Z
    - `pyproject.toml` declares the same version;
    - `CHANGELOG.md` has a section for it.
 
-   The `promote` job then waits for the `sha-<tag commit>` images and verifies their provenance with
+   The `promote` job then waits for the `sha-<tag commit>` images and their attestations (CI pushes an
+   image before attesting it), and verifies their provenance with
    `gh attestation verify`: built by `ci.yml`, on `main`, from that commit, on a GitHub runner. It scans
    the digests with Trivy and adds the `vX.Y.Z` tag to the same digest, without rebuilding.
 3. **Deploy** (job `deploy`, environment `production`,
